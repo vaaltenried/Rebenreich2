@@ -335,8 +335,8 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .rmap .rn:focus{outline:none}.rmap .rn:focus-visible .selring{stroke:#3b86d8}
 .rmap .halo{transform-box:fill-box;transform-origin:center;animation:rk-halo 1.6s ease-in-out infinite}
 @keyframes rk-halo{0%,100%{transform:scale(.9);opacity:.25}50%{transform:scale(1.08);opacity:.6}}
-.rmap .rn.ready>.ic{animation:rk-bob 1.6s ease-in-out infinite}
-@keyframes rk-bob{0%,100%{transform:translateY(-9px) scale(1.1)}50%{transform:translateY(-12px) scale(1.1)}}
+.rmap .rn.ready .ic{animation:rk-bob 1.6s ease-in-out infinite}
+@keyframes rk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .rmap .selring{transform-box:fill-box;transform-origin:center;animation:rk-spin 9s linear infinite}
 @keyframes rk-spin{to{transform:rotate(360deg)}}
 .rmap .flow{animation:rk-flow 1.1s linear infinite}
@@ -347,7 +347,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 @keyframes rk-appear{0%{opacity:0;transform:var(--t) scale(.3)}100%{opacity:1;transform:var(--t) scale(1)}}
 .rmap .spark{animation:rk-spark .9s ease-out forwards}
 @keyframes rk-spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
-@media (prefers-reduced-motion:reduce){.rmap .halo,.rmap .flow,.rmap .selring,.rmap .rn.ready>.ic,.rmap .rn.pop,.rmap .rn.appear,.rmap .spark{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.rmap .halo,.rmap .flow,.rmap .selring,.rmap .rn.ready .ic,.rmap .rn.pop,.rmap .rn.appear,.rmap .spark{animation:none!important}}
 @container (max-width:350px){.rlegend{font-size:9.5px;gap:2px 5px;padding:3px 4px}.rlegend span{gap:3px}.rlegend i{width:9px;height:9px;border-width:1.5px}.rhint{font-size:10.5px;padding:4px 9px}}
 .r.off{opacity:.55}
 
@@ -1486,10 +1486,10 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   const RES = [
     { id: 'schild', br: 'sales',  n: 'Hofschild an der Straße',     txt: 'Nachfrage +30 %',                          c: 120,   dem: 1.3 },
     { id: 'kelter', br: 'cellar', n: 'Reinzuchthefe',               txt: 'Chargen im Gärkeller +25 %',               c: 200,   bat: 1.25 },
-    { id: 'km',     br: 'auto',   n: 'Kellermeister einstellen',    txt: 'Fertige Fässer werden automatisch abgefüllt, auch offline', c: 450 },
+    { id: 'km',     br: 'auto',   n: 'Kellermeister einstellen',    txt: 'Fertige Gefäße im Gärkeller werden von selbst abgefüllt, auch wenn das Spiel zu ist', c: 450 },
     { id: 'draht',  br: 'vine',   n: 'Drahtrahmen im Weinberg',     txt: 'Weinberge +30 %',                           c: 900,   vine: 1.3 },
     { id: 'schnitt',br: 'vine',   pre: ['draht'],   n: 'Rebschnitt-Kurs', txt: 'Weinberge +20 %, Gärung 20 % schneller', c: 1500, spd: 1.2, vine: 1.2 },
-    { id: 'leiter', br: 'auto',   n: 'Werksleiter einstellen',      txt: 'Baut von selbst die schwächste Station aus. Einstellbar unter Automatik', c: 8000 },
+    { id: 'leiter', br: 'auto',   n: 'Werksleiter einstellen',      txt: 'Baut von selbst die schwächste Station aus. Einstellen und ausbilden kannst du ihn im Werksleiter-Büro', c: 8000 },
     { id: 'barr',   br: 'cellar', pre: ['kelter'],  n: 'Barrique-Keller', txt: 'Schaltet Barrique-Fässer frei',     c: 12000 },
     { id: 'markt',  br: 'auto',   pre: ['km'],      n: 'Marktanalyse', txt: 'Preise stellen sich pro Wein automatisch ein', c: 20000 },
     { id: 'pneu',   br: 'tech',   n: 'Pneumatische Presse',         txt: 'Kelterhaus +50 %',                         c: 30000, press: 1.5 },
@@ -1507,8 +1507,8 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     { id: 'somm',   br: 'sales',  pre: ['etikett'], n: 'Sommelier-Partnerschaften', txt: 'Preise +25 %',           c: 3e10,  pri: 1.25 },
     { id: 'guide',  br: 'sales',  pre: ['somm'],    n: 'Eintrag im großen Weinführer', txt: 'Nachfrage ×2',         c: 2.5e11, dem: 2 },
     // Neue Gebiete auf der Karte
-    { id: 'nord',   br: 'vine',   pre: ['lage'], neu: 1, n: 'Nordhang erschließen', txt: 'Neues Land: Platz für 4 weitere Weinberge', c: 5e11, plots: 4, needPlots: 16 },
-    { id: 'fluss',  br: 'vine',   pre: ['nord'], neu: 1, n: 'Lage am Flussufer', txt: 'Neues Land: Platz für 4 weitere Weinberge', c: 2e13, plots: 4, needPlots: 20 },
+    { id: 'nord',   br: 'vine',   pre: ['lage'], neu: 1, n: 'Nordhang erschließen', txt: 'Neues Land am Nordhang: Platz für 4 weitere Weinberge', c: 5e11, plots: 4, needPlots: 16 },
+    { id: 'fluss',  br: 'vine',   pre: ['nord'], neu: 1, n: 'Lage am Flussufer', txt: 'Neues Land am Fluss: Platz für 4 weitere Weinberge', c: 2e13, plots: 4, needPlots: 20 },
     // Erfahrung: kostet kein Geld, sondern Flaschen
     { id: 'x_mt', br: 'exp', neu: 1, w: 'mt', make: 200, n: 'Erste Gehversuche', txt: 'Chargen +5 %',            c: 0, bat: 1.05 },
     { id: 'x_df', br: 'exp', neu: 1, w: 'df', make: 500, n: 'Rotwein-Routine',   txt: 'Weinberge +5 %',          c: 0, vine: 1.05 },
@@ -2865,10 +2865,15 @@ const RESUI = (() => {
     function mix(a, b, t) { const A = h2r(a), B = h2r(b); return '#' + A.map((v, k) => Math.round(v + (B[k] - v) * t).toString(16).padStart(2, '0')).join(''); }
     function puff(x, y, s, o = 1) { return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})" opacity="${o}"><path d="M-34 12c-13 0-15-16-3-19-1-13 15-19 24-10 5-11 25-11 29 3 12-2 18 14 7 22-1 6-6 8-12 8z" fill="#fff" stroke="${OC}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-20 0c4-6 10-7 15-4" fill="none" stroke="#dfeaf2" stroke-width="3" stroke-linecap="round"/></g>`; }
     function tree(x, y, s) { return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})"><ellipse cx="0" cy="14" rx="14" ry="5" fill="#000" opacity=".15"/><rect x="-3" y="2" width="6" height="12" fill="#7a4a28" stroke="${OC}" stroke-width="1.8"/><circle cy="-6" r="14" fill="#46a847" stroke="${OC}" stroke-width="2.2"/><circle cx="-5" cy="-10" r="5" fill="#7ad05a"/></g>`; }
-    function flag(x, y, txt, cls) {
-      const w = txt.length * 6.5 + 14;
-      return `<g class="pl ${cls}" transform="translate(${r1(x)} ${r1(y)})"><path d="M0 0v-34" stroke="${OC}" stroke-width="2.6" stroke-linecap="round"/>
-        <rect x="0" y="-36" width="${r1(w)}" height="19" rx="4" stroke="${OC}" stroke-width="2"/><text x="${r1(w / 2)}" y="-22.5" text-anchor="middle" class="t11">${esc(txt)}</text></g>`;
+    // Preisschild unten auf dem eigenen Feld: liegt nie unter einem Nachbarfeld (Valentin, 21.12.2026: Preise waren teils verdeckt).
+    // Bei Erfahrung (Flaschen) und neuem Land (Weinberge) füllt sich das Schild grün mit dem Fortschritt.
+    function pill(r, st) {
+      const ok = st === 'ready', txt = r.w ? (ok ? 'Gratis!' : fmt(r.make) + ' Fl.') : eur(cost(r));
+      const w = Math.max(46, txt.length * 6.4 + 16), fillW = w - 4;
+      let s = `<g class="pl ${ok ? 'ok' : 'no'}" transform="translate(0 30)"><rect x="${r1(-w / 2)}" y="-9" width="${r1(w)}" height="18" rx="9" stroke="${OC}" stroke-width="2"/>`;
+      const grow = !ok && (r.w || (r.needPlots && !needOk(r)));
+      if (grow) s += `<rect data-pb="${r.id}" data-pw="${r1(fillW)}" x="${r1(-fillW / 2)}" y="-7" width="${r1(fillW * needPct(r))}" height="14" rx="7" style="fill:#9fdc72"/>`;
+      return s + `<text y="4" text-anchor="middle" class="t11" style="font-size:10.5px${grow ? ';fill:#2a1a0a' : ''}">${esc(txt)}</text></g>`;
     }
     function path(a, b, st) {
       const A = pos[a], B = pos[b];
@@ -2881,23 +2886,26 @@ const RESUI = (() => {
     function node(r, sel) {
       const [x, y] = pos[r.id], st = rstate(r), b = BR[r.br];
       let h = `<g class="rn ${st}${sel ? ' sel' : ''}" data-rn="${r.id}" transform="translate(${r1(x)} ${r1(y)})" role="button" tabindex="0" aria-label="${esc(st === 'fog' ? 'Unbekannte Forschung' : r.n)}">`;
-      if (st === 'fog') return h + `<polygon points="${ptsStr(hexPts(HR - 6))}" fill="#000" opacity="0"/>${puff(-14, 0, 1.05)}${puff(20, 14, .85)}${puff(10, -18, .7)}</g>`;
+      if (st === 'fog') return [h + `<polygon points="${ptsStr(hexPts(HR - 6))}" fill="#000" opacity="0"/>${puff(-14, 0, 1.05)}${puff(20, 14, .85)}${puff(10, -18, .7)}</g>`, ''];
       if (sel) h += `<polygon class="selring" points="${ptsStr(hexPts(HR + 9, 6))}" fill="none" stroke="${OC}" stroke-width="3" stroke-dasharray="6 6"/>`;
       if (st === 'ready') h += `<polygon class="halo" points="${ptsStr(hexPts(HR + 8, 4))}" fill="#ffd23f" opacity=".6"/>`;
       const top = st === 'done' ? b.c : st === 'locked' ? '#c9d8b4' : '#fffaf0', side = st === 'done' ? b.d : st === 'locked' ? '#93a982' : '#d9c39a';
       h += prism(HR, top, side, st === 'done' ? 15 : 9);
       if (st === 'done') h += `<polygon points="${ptsStr(hexPts(HR - 10))}" fill="#fff" opacity=".16"/>`;
       else h += `<polygon points="${ptsStr(hexPts(HR - 8))}" fill="none" stroke="${st === 'locked' ? '#a9bb98' : b.c}" stroke-width="4"/>`;
-      if ((st === 'open' || st === 'ready') && (r.w || r.needPlots)) {
-        const p = needPct(r); h += `<rect x="-24" y="23" width="48" height="8" rx="4" fill="#e8dcc4" stroke="${OC}" stroke-width="1.6"/><rect data-pb="${r.id}" x="-23" y="24" width="${r1(46 * p)}" height="6" rx="3" fill="#3fae2a"/>`;
-      }
-      h += `<g class="ic" transform="translate(0 -9) scale(1.1)">${iconFor(r)}</g>`;
-      h += `<text y="${(st === 'open' || st === 'ready') && (r.w || r.needPlots) ? 19 : 26}" text-anchor="middle" class="t11" style="${st === 'done' ? 'fill:#fff;paint-order:stroke;stroke:#2a1a0a;stroke-width:3px' : st === 'locked' ? 'fill:#6b7a5e' : ''}">${esc(SHORT[r.id] || r.n)}</text>`;
-      if (st === 'locked') h += puff(-22, -30, .62, .96) + puff(26, 24, .55, .96) + `<g transform="translate(26 -26) scale(.85)">${ICON.lock()}</g>`;
-      if (st === 'done') h += `<g transform="translate(30 -30)"><circle r="10" fill="#3fae2a" stroke="${OC}" stroke-width="2.2"/><g transform="scale(.8)">${ICON.check()}</g></g>`;
-      if (r.neu && st !== 'done') h += `<g transform="translate(-30 -34)"><rect x="-17" y="-9" width="34" height="18" rx="9" fill="#e53a2f" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" class="tneu">NEU</text></g>`;
-      if (st === 'ready' || st === 'open') h += flag(22, -18, r.w ? (st === 'ready' ? 'Gratis!' : fmt(r.make) + ' Fl.') : eur(cost(r)), st === 'ready' ? 'ok' : 'no');
-      return h + '</g>';
+      const priced = st === 'open' || st === 'ready';
+      // Mit Preisschild rückt das Symbol etwas nach oben; ohne bleibt alles wie bisher
+      h += `<g transform="${priced ? 'translate(0 -17)' : 'translate(0 -9) scale(1.1)'}"><g class="ic">${iconFor(r)}</g></g>`;
+      h += `<text y="${priced ? 11 : 26}" text-anchor="middle" class="t11" style="${st === 'done' ? 'fill:#fff;paint-order:stroke;stroke:#2a1a0a;stroke-width:3px' : st === 'locked' ? 'fill:#5f6f52' : ''}">${esc(SHORT[r.id] || r.n)}</text>`;
+      if (priced) h += pill(r, st);
+      if (st === 'locked') h += puff(-22, -30, .62, .96);
+      h += '</g>';
+      // Abzeichen ragen ins Nachbarfeld: Sie kommen in eine eigene Ebene über allen Feldern, damit nichts sie verdeckt
+      let o = '';
+      if (st === 'locked') o += `<g transform="translate(26 -26) scale(.85)">${ICON.lock()}</g>`;
+      if (st === 'done') o += `<g transform="translate(30 -30)"><circle r="10" fill="#3fae2a" stroke="${OC}" stroke-width="2.2"/><g transform="scale(.8)">${ICON.check()}</g></g>`;
+      if (r.neu && st !== 'done') o += `<g transform="translate(-30 -34)"><rect x="-17" y="-9" width="34" height="18" rx="9" fill="#e53a2f" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" class="tneu">NEU</text></g>`;
+      return [h, o ? `<g class="rov" data-rt="${r.id}" transform="translate(${r1(x)} ${r1(y)})">${o}</g>` : ''];
     }
     let bgCache = '';
     function bg() {
@@ -2920,7 +2928,7 @@ const RESUI = (() => {
       return (bgCache = bg + deco);
     }
     function fg(selId) {
-      let paths = '', tops = '', nodes = '';
+      let paths = '', tops = '', nodes = '', over = '';
       for (const b of BR_ORDER) paths += path('hub', 'T_' + b, 'done');
       for (const g of EXPG) paths += path('T_exp', 'G_' + g.id, g.ids.some(id => S.up[id] || rstate(RM[id]) !== 'fog') ? 'done' : 'locked');
       for (const r of RES) { const st = rstate(r); paths += path(parentOf(r), r.id, st === 'done' ? 'done' : st === 'fog' ? 'fog' : st === 'locked' ? 'locked' : 'open'); }
@@ -2929,8 +2937,8 @@ const RESUI = (() => {
         const w = B.n.length * 8.4 + 22;
         tops += `<g transform="translate(${r1(x)} ${r1(y)})">${prism(HR, B.c, B.d, 15)}<polygon points="${ptsStr(hexPts(HR - 11))}" fill="#fff" opacity=".2"/>
           <circle cy="-8" r="21" fill="#fffaf0" stroke="${OC}" stroke-width="2.6"/><g transform="translate(0 -8) scale(.95)">${ICON[B.ic]()}</g>
-          <g transform="translate(0 24)"><rect x="${r1(-w / 2)}" y="-11" width="${r1(w)}" height="22" rx="11" fill="${OC}"/><text y="5" text-anchor="middle" class="ttop" style="font-size:13px">${B.n}</text></g>
-          <g transform="translate(32 -30)"><rect x="-15" y="-9" width="30" height="18" rx="9" fill="#fffaf0" stroke="${OC}" stroke-width="2"/><text y="4.5" text-anchor="middle" class="t11">${d}/${n}</text></g></g>`;
+          <g transform="translate(0 24)"><rect x="${r1(-w / 2)}" y="-11" width="${r1(w)}" height="22" rx="11" fill="${OC}"/><text y="5" text-anchor="middle" class="ttop" style="font-size:13px">${B.n}</text></g></g>`;
+        over += `<g transform="translate(${r1(x + 32)} ${r1(y - 30)})"><rect x="-15" y="-9" width="30" height="18" rx="9" fill="#fffaf0" stroke="${OC}" stroke-width="2"/><text y="4.5" text-anchor="middle" class="t11">${d}/${n}</text></g>`;
       }
       for (const g of EXPG) {
         const [x, y] = pos['G_' + g.id], vis = g.ids.some(id => rstate(RM[id]) !== 'fog');
@@ -2938,7 +2946,7 @@ const RESUI = (() => {
           <g transform="translate(0 -6) scale(.9)"><path d="M-8 -13h16c1 9-2 14-8 14s-9-5-8-14z" fill="#e9f7ff" ${O(2.2)}/><path d="M-7.6 -6h15.2c-.4 4-3 6.5-7.6 6.5s-7.2-2.5-7.6-6.5z" fill="${g.col}"/><path d="M0 1v10M-6 12h12" ${O(2.2)}/></g>
           <text y="22" text-anchor="middle" class="t11" style="font-size:10.5px">${g.n}</text></g>`;
       }
-      for (const r of RES) nodes += node(r, r.id === selId);
+      for (const r of RES) { const [t, o] = node(r, r.id === selId); nodes += t; over += o; }
       const dc = doneCount();
       const hub = `<g>${prism(HR + 6, '#ffe7a0', '#d9a54a', 18)}
         <g transform="translate(0 -6)"><polygon points="-30,8 0,-8 30,8 30,26 -30,26" fill="#fff4e0" stroke="${OC}" stroke-width="2.4" stroke-linejoin="round"/>
@@ -2947,7 +2955,7 @@ const RESUI = (() => {
         <rect x="14" y="-24" width="8" height="16" fill="#cdb894" stroke="${OC}" stroke-width="2"/><circle cx="20" cy="-32" r="6" fill="#bdf5a0" opacity=".8" class="smoke"/><circle cx="25" cy="-42" r="4.5" fill="#bdf5a0" opacity=".6" class="smoke"/>
         <g transform="translate(0 -30) scale(.8)">${ICON.flask()}</g></g>
         <g transform="translate(0 46)"><rect x="-58" y="-13" width="116" height="26" rx="13" fill="url(#hubC)" stroke="${OC}" stroke-width="2.6"/><text y="5" text-anchor="middle" class="thub" style="font-size:13px">Forschung ${dc}/${RES.length}</text></g></g>`;
-      return `<g>${paths}</g>` + tops + nodes + hub;
+      return `<g>${paths}</g>` + tops + nodes + hub + `<g class="rover">${over}</g>`;
     }
     return { name: 'Waben-Insel', bg, fg, pos, box: [-760, -700, 1480, 1420], start: { x: -10, y: -20, z: .66 } };
   })();
@@ -3013,7 +3021,7 @@ const RESUI = (() => {
   const setT = (el, t) => { if (el.textContent !== t) el.textContent = t; };
   function progress() {
     const p = $('p-res'), r = RM[curSel()];
-    p.querySelectorAll('[data-pb]').forEach(el => { const q = RM[el.dataset.pb], w = q ? String(r1(46 * needPct(q))) : ''; if (q && el.getAttribute('width') !== w) el.setAttribute('width', w); });
+    p.querySelectorAll('[data-pb]').forEach(el => { const q = RM[el.dataset.pb], w = q ? String(r1((+el.dataset.pw || 46) * needPct(q))) : ''; if (q && el.getAttribute('width') !== w) el.setAttribute('width', w); });
     p.querySelectorAll('[data-lt]').forEach(el => { const q = RM[el.dataset.lt]; if (q) setT(el, needTxt(q)); });
     if (!r) return;
     const b = $('rpb'), t = $('rpt'), m = $('rmiss');
@@ -3052,7 +3060,7 @@ const RESUI = (() => {
     if (st === 'done') btn = '<button class="btn" disabled>✓ Erforscht</button>';
     else if (st === 'fog') { rq = 'Liegt noch in den Wolken. Erforsche erst die Felder davor.'; btn = '<button class="btn" disabled>Noch gesperrt</button>'; }
     else if (st === 'locked') {
-      rq = r.w ? `Erst ${W[r.w].n} freischalten.` : `Erst erforschen: ${(r.pre || []).filter(p => !S.up[p]).map(p => RM[p].n).join(', ')}.`;
+      rq = r.w ? `Erst ${W[r.w].n} im Weinkontor freischalten.` : `Erst erforschen: ${(r.pre || []).filter(p => !S.up[p]).map(p => RM[p].n).join(', ')}.`;
       btn = '<button class="btn" disabled>Noch gesperrt</button>';
     } else if (r.w) {
       rq = `Kostet kein Geld: Fülle in diesem Weingut ${fmt(r.make)} Flaschen ${W[r.w].n} ab.` + bar();
@@ -3064,7 +3072,7 @@ const RESUI = (() => {
       rq = S.money < c ? `Dir fehlen noch <b id="rmiss">${eur(c - S.money)}</b>.` : 'Du hast genug Geld.';
       btn = `<button class="btn gold" data-act="res:${r.id}" data-cost="${c}">Erforschen · ${eur(c)}</button>`;
     }
-    const plots = r.plots ? ` <span class="ct">(${S.up[r.id] ? 'erschlossen' : 'danach ' + (R.plotMax(S) + (S.up[r.id] ? 0 : r.plots)) + ' Weinberge möglich'})</span>` : '';
+    const plots = r.plots ? ` <span class="ct">(${S.up[r.id] ? 'erschlossen' : 'danach ' + (Math.max(R.plotMax(S), r.needPlots || 0) + r.plots) + ' Weinberge möglich'})</span>` : '';
     el.innerHTML = `<span class="ci" style="background:${st === 'done' ? b.c : b.l}" aria-hidden="true"><svg viewBox="-17 -17 34 34">${iconFor(r)}</svg></span>
       <div><h3>${esc(r.n)} <span class="rchip" style="background:${b.c}">${b.n}</span>${r.neu && st !== 'done' ? ' <span class="rchip neu">NEU</span>' : ''}</h3>
       <div class="fx">${esc(r.txt)}${plots}</div></div>
@@ -3123,7 +3131,7 @@ const RESUI = (() => {
     mapEl.addEventListener('pointerdown', e => {
       if (e.target.closest('.rzoom')) return;
       try { mapEl.setPointerCapture(e.pointerId); } catch (err) {} ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-      if (ptrs.size === 1) { moved = false; start = { x: e.clientX, y: e.clientY, cx: cam ? cam.x : 0, cy: cam ? cam.y : 0, tgt: e.target.closest('[data-rn]') }; }
+      if (ptrs.size === 1) { moved = false; start = { x: e.clientX, y: e.clientY, cx: cam ? cam.x : 0, cy: cam ? cam.y : 0, tgt: e.target.closest('[data-rn],[data-rt]') }; }
       if (ptrs.size === 2 && cam) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: cam.z }; moved = true; }
       cancelAnimationFrame(anim);
     });
@@ -3144,7 +3152,7 @@ const RESUI = (() => {
       if (!ptrs.has(e.pointerId)) return;
       ptrs.delete(e.pointerId);
       if (ptrs.size < 2) pinch = null;
-      if (ptrs.size === 0) { mapEl.classList.remove('drag'); if (!moved && start && start.tgt && e.type === 'pointerup') select(start.tgt.dataset.rn, true); start = null; }
+      if (ptrs.size === 0) { mapEl.classList.remove('drag'); if (!moved && start && start.tgt && e.type === 'pointerup') select(start.tgt.dataset.rn || start.tgt.dataset.rt, true); start = null; }
     };
     mapEl.addEventListener('pointerup', up); mapEl.addEventListener('pointercancel', up);
     // Mausrad scrollt die Seite; mit Strg (oder zwei Fingern am Trackpad) wird gezoomt
