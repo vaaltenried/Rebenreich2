@@ -504,6 +504,9 @@ body.karte{overflow:hidden}
 @keyframes mtruck{0%{transform:translate(288px,144px);opacity:0}5%{opacity:1}92%{opacity:1}100%{transform:translate(-352px,-176px);opacity:0}}
 .mppl{animation:mppl 14s linear infinite}
 @keyframes mppl{0%{transform:translate(0,0);opacity:0}5%{opacity:1}93%{opacity:1}100%{transform:translate(-320px,-160px);opacity:0}}
+.wg .wgz,.wg.zur .wgh{display:none}.wg.zur .wgz{display:inline}
+.wg.wgo .wgb{animation:wgbob .42s ease-in-out infinite alternate}
+@keyframes wgbob{to{transform:translateY(-1.6px)}}
 .mwalk{animation:mwalk 9s ease-in-out infinite alternate}
 @keyframes mwalk{to{transform:translate(44px,22px)}}
 .duck{animation:duck 10s ease-in-out infinite alternate}
@@ -4851,7 +4854,7 @@ function shops() {
     TOP.push(nameTag(tx, ty, SHOP_SHORT[x.id], 'Stufe ' + lv, 'shop', x.n + ' öffnen'));
   });
   // Kundschaft auf dem Weg zu den Läden
-  [[0, '#2f7fd0'], [4.7, '#e0a020'], [9.3, '#7a3fb0']].forEach(([dl, c]) => add(23.9, `<g class="mppl ms" style="animation-delay:-${dl}s">${person(11.4, 12.5, c, { box: 1 })}</g>`, 1.6));
+  wegLeute(list);
   const rows = Math.ceil(list.length / 4);
   RING.push(poly([P(0.8, 13.1), P(11.2, 13.1), P(11.2, rows * 3 + 13.2), P(0.8, rows * 3 + 13.2)], 'none', 'class="mring" id="mring-dem"'));
   MAPPOS.dem = P(6, 15.5);
@@ -4922,28 +4925,154 @@ function nature() {
   [[11.55, 6.5], [11.55, 15.5], [12.85, 9.8], [12.85, 20.5], [15.2, 11.55], [21.5, 11.55], [8.5, 12.85], [3.5, 12.85], [16, 4.6], [16.05, 16.6]].forEach(([i, j]) => lantern(i, j));
 }
 // ---------- Fahrzeuge ----------
+// ---------- Wege: Fahrzeuge und Leute pendeln sauber hin und her (Valentin, 21.12.2026) ----------
+// Früher fuhren sie einmal durch und sprangen an den Anfang zurück. Jetzt: hinfahren, kurz warten, umdrehen, zurück.
+// Die Uhr jeder Figur liegt außerhalb der Karte, darum springt beim Neuzeichnen der Karte nichts.
+// Weitergestellt wird sie vom Taktgeber (kartenTakt) mit 30 Bildern pro Sekunde.
+// run: Fahrzeuge fahren nur, solange gearbeitet wird. Hört die Arbeit auf, fahren sie die Runde zu Ende und warten am Start.
+// a = Start (i, j), b = Ziel, v = Kacheln pro Sekunde, wa / wb = Pause am Start / am Ziel in ms, t = Stelle in der Runde.
+const WEGE = {
+  trac: { a: [11.92, 6.5], b: [11.92, 1.0], v: 0.55, wa: 2600, wb: 2600, run: 'on-vine', t: 0 },
+  truck: { a: [21.4, 11.95], b: [4.6, 11.95], v: 1.1, wa: 2600, wb: 2400, run: 'on-ship', t: 0 },
+  ppl0: { a: [11.1, 12.55], b: [2.25, 12.55], v: 0.5, wa: 1600, wb: 2200, run: 'on-ship', t: 0 },
+  ppl1: { a: [11.1, 12.55], b: [2.25, 12.55], v: 0.46, wa: 1600, wb: 2200, run: 'on-ship', t: 13000 },
+  ppl2: { a: [11.1, 12.55], b: [2.25, 12.55], v: 0.53, wa: 1600, wb: 2200, run: 'on-ship', t: 26000 }
+};
+const wegDur = w => Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) / w.v * 1000;
+const wegEase = f => f * f * (3 - 2 * f);
+// Wo steht die Figur gerade? dx/dy = Verschiebung gegenüber dem Start, back = dreht zurück zum Start, go = bewegt sich
+function wegState(id) {
+  const w = WEGE[id], D = wegDur(w), t = w.t;
+  let f, back, go = false;
+  if (t < D) { f = wegEase(t / D); back = false; go = true; }
+  else if (t < D + w.wb) { f = 1; back = t > D + w.wb / 2; }
+  else if (t < 2 * D + w.wb) { f = 1 - wegEase((t - D - w.wb) / D); back = true; go = true; }
+  else { f = 0; back = t < 2 * D + w.wb + w.wa / 2; }
+  const di = (w.b[0] - w.a[0]) * f, dj = (w.b[1] - w.a[1]) * f;
+  return { dx: (di - dj) * TWH, dy: (di + dj) * THH, back, go, f };
+}
+const wegT = st => `translate(${r1(st.dx)} ${r1(st.dy)})`;
+// Neues Ziel (z. B. weil ein Laden dazukam): nur übernehmen, wenn die Figur am Start steht, sonst vormerken.
+// Die Wartezeit am Start läuft weiter, darum springt nichts.
+function wegZiel(w, b) {
+  if (Math.abs(w.b[0] - b[0]) < 0.01 && Math.abs(w.b[1] - b[1]) < 0.01) { w.nb = null; return; }
+  const home = 2 * wegDur(w) + w.wb;
+  if (w.t === 0 || w.t >= home) { const hw = w.t - home; w.b = b; w.nb = null; if (hw >= 0) w.t = 2 * wegDur(w) + w.wb + hw; }
+  else w.nb = b;
+}
+const WEG_MQ = matchMedia('(prefers-reduced-motion: reduce)'), wegStill = () => WEG_MQ.matches;
+let wegGs = [];
+// Wird vom Taktgeber (kartenTakt) 30 mal pro Sekunde aufgerufen: dt = vergangene Zeit, v = sichtbarer Ausschnitt
+function wegStep(dt, v) {
+  const mp = $('map'), still = wegStill();
+  for (const id in WEGE) {
+    const w = WEGE[id];
+    if (w.nb) wegZiel(w, w.nb); // vorgemerktes Ziel, sobald die Figur am Start steht
+    const D = wegDur(w), C = 2 * D + w.wb + w.wa, home = 2 * D + w.wb;
+    const on = !still && mp && mp.classList.contains(w.run);
+    if (on) w.t = (w.t + dt) % C;
+    else if (!still && w.t < home) w.t = Math.min(home, w.t + dt); // Runde zu Ende fahren, dann am Start warten
+  }
+  if (mapScene !== 'cellar') {
+    if (!wegGs.length || !wegGs[0].isConnected) wegGs = [...document.querySelectorAll('#mapsvg [data-weg]')];
+    for (const g of wegGs) {
+      const w = WEGE[g.dataset.weg], st = wegState(g.dataset.weg), tr = wegT(st);
+      // Nicht im Bild: nur die Uhr läuft, gezeichnet wird erst, wenn die Figur wieder ins Bild kommt
+      const [px, py] = P(w.a[0], w.a[1]);
+      if (v && !taktIn(v, { x: px + st.dx - 70, y: py + st.dy - 60, width: 140, height: 80 })) continue;
+      if (g.getAttribute('transform') !== tr) g.setAttribute('transform', tr);
+      g.classList.toggle('zur', st.back); g.classList.toggle('wgo', st.go);
+    }
+  }
+}
+// Gruppe für eine Figur: zwei Zeichnungen (hin und zurück), die passende ist sichtbar (Klasse zur, siehe CSS)
+// Nur Klasse und transform hängen von der Uhr ab: renderMap erkennt so, ob sich an der Karte sonst etwas geändert hat.
+function wegG(id, hin, zur) {
+  const st = wegState(id);
+  return `<g class="wg${st.back ? ' zur' : ''}${st.go ? ' wgo' : ''}" data-weg="${id}" transform="${wegT(st)}" pointer-events="none"><g class="wgh">${hin}</g><g class="wgz">${zur}</g></g>`;
+}
+// Lieferwagen: weißer Koffer mit Schriftzug, weinrotes Führerhaus mit kurzer Motorhaube. fwd: fährt nach links oben zu den Läden
+// (Führerhaus links), sonst zurück nach rechts unten (Führerhaus rechts, man sieht Frontscheibe und Scheinwerfer).
+// Gezeichnet wird von hinten nach vorne: was weiter rechts unten liegt (größeres i), zuletzt.
+function truckSvg(i, j, fwd) {
+  const C = '#a62748', len = 1.84, j0 = j - 0.28;
+  const bi = fwd ? i + 0.64 : i, ci = fwd ? i + 0.18 : i + 1.22, hi = fwd ? i : i + 1.62;
+  let s = poly([P(i - 0.08, j0 + 0.1), P(i + len + 0.12, j0 + 0.1), P(i + len + 0.12, j + 0.42), P(i - 0.08, j + 0.42)], '#000', 'opacity=".16" ' + NO);
+  // Koffer mit rotem Streifen, Schriftzug und Traube
+  const L = wallL(bi, j0, 1.2, 0.56);
+  let koffer = box(bi, j0, 1.2, 0.56, 22, '#fbf8f2', 5);
+  koffer += poly(wq(L, 0, 1, 5, 9), fc(C, L), NO) + poly(wq(wallR(bi, j0, 1.2, 0.56), 0, 1, 5, 9), sh(C, 'right'), NO);
+  koffer += wtext(L, fwd ? 0.54 : 0.46, 14.8, 'Rebenreich', 7.2, fc('#7a1a33', L), 900);
+  const [gx, gy] = L(fwd ? 0.92 : 0.08, 21.5);
+  koffer += dots([[gx - 1.3, gy - 1, 1.2], [gx + 1.3, gy - 1, 1.2], [gx, gy + 1, 1.2]], '#7a1a33', NO);
+  // Führerhaus mit hellerem Dach und Seitenfenster
+  const CL = wallL(ci, j - 0.26, 0.44, 0.52), CR = wallR(ci, j - 0.26, 0.44, 0.52);
+  let haus = box(ci, j - 0.26, 0.44, 0.52, 16, C, 5, lt(C, .22));
+  haus += poly(wq(CL, fwd ? 0.16 : 0.24, fwd ? 0.76 : 0.84, 12, 19), '#bfe6ff', NO) + poly(wq(CL, fwd ? 0.16 : 0.24, fwd ? 0.34 : 0.42, 12, 19), '#e8f7ff', NO);
+  haus += poly(wq(CL, 0, 1, 5, 6.6), '#2a2a2a', NO);
+  if (!fwd) haus += poly(wq(CR, 0.1, 0.9, 11, 19), '#bfe6ff', NO) + poly(wq(CR, 0.1, 0.34, 11, 19), '#e8f7ff', NO);
+  // Motorhaube vorne, niedriger als das Führerhaus
+  const HL = wallL(hi, j - 0.24, 0.22, 0.48), HR = wallR(hi, j - 0.24, 0.22, 0.48);
+  let haube = box(hi, j - 0.24, 0.22, 0.48, 6, C, 5, lt(C, .12)) + poly(wq(HL, 0, 1, 5, 6.6), '#2a2a2a', NO);
+  if (fwd) haube += poly(wq(HL, 0, 0.36, 8, 10.2), '#ffd54a', NO); // Blinker
+  else haube += poly(wq(HR, 0, 1, 5, 6.6), '#2a2a2a', NO) + poly(wq(HR, 0.3, 0.7, 7.4, 10), '#5a1424', NO) + [0.14, 0.86].map(u => { const [x, y] = HR(u, 8.6); return circ(x, y, 1.6, '#fff3b0'); }).join('');
+  s += fwd ? haube + haus + koffer : koffer + haus + haube;
+  // Räder mit Felge: vorne unter dem Führerhaus, hinten unter dem Koffer
+  const WF = wallL(i, j0, len, 0.56);
+  s += [fwd ? 0.17 : 0.83, fwd ? 0.8 : 0.2].map(u => wheel(WF, u, 4.6, 4.4)).join('');
+  return `<g ${OL()}>${s}</g>`;
+}
+// Traktor mit Anhänger. fwd: fährt nach rechts oben zum Kelterhaus (voll mit Trauben), sonst leer zurück zum Weinberg.
+function tracSvg(i0, j0, fwd) {
+  const T = 2.08, J = (a, d) => fwd ? j0 + a : j0 + T - a - d; // a = Abstand von vorne in Fahrtrichtung
+  let s = poly([P(i0 - 0.1, J(0, T)), P(i0 + 0.66, J(0, T)), P(i0 + 0.66, J(0, T) + T), P(i0 - 0.1, J(0, T) + T)], '#000', 'opacity=".15" ' + NO);
+  const ti = i0 - 0.02, tj = J(1.08, 1.0);
+  // Anhänger zuerst, wenn er hinten-oben liegt (zurück), sonst zuletzt
+  const trailer = () => {
+    let t = box(ti, tj, 0.6, 1.0, 9, ST.wood, 5, dk(ST.wood, .25)) + planks(wallR(ti, tj, 0.6, 1.0), 5, 14, 4) + planks(wallL(ti, tj, 0.6, 1.0), 5, 14, 3);
+    if (fwd) { const gp = []; for (let a = 0; a < 3; a++) for (let b2 = 0; b2 < 5; b2++) { const [x, y] = P(ti + 0.12 + a * 0.18, tj + 0.1 + b2 * 0.2, 15 + ((a + b2) % 2) * 1.5); gp.push([x, y, 3]); } t += `<g style="fill:var(--tg,#4b1838)">${dots(gp, 'inherit', NO)}</g>`; }
+    const [ax, ay] = P(ti + 0.3, fwd ? tj : tj + 1.0, 7), [bx, by] = P(ti + 0.3, fwd ? tj - 0.1 : tj + 1.1, 7);
+    return t + ln([ax, ay], [bx, by], '#3a3a3a', 2.2) + wheel(wallR(ti, tj, 0.6, 1.0), 0.5, 5, 5);
+  };
+  let tr = '';
+  const hood = J(0, 0.55), body = J(0.5, 0.48);
+  tr += box(i0 + 0.06, hood, 0.44, 0.55, 9, '#e04a3a', 6, lt('#e04a3a', .25)) + box(i0, body, 0.56, 0.48, 6, '#e04a3a', 6) + box(i0 + 0.03, J(0.53, 0.42), 0.5, 0.42, 13, '#bfe6ff', 12, false);
+  const cj0 = J(0.53, 0.42), cj1 = cj0 + 0.42;
+  tr += `<path d="${dpath([[P(i0 + 0.03, cj1, 12), P(i0 + 0.03, cj1, 25)], [P(i0 + 0.53, cj1, 12), P(i0 + 0.53, cj1, 25)], [P(i0 + 0.53, cj0, 12), P(i0 + 0.53, cj0, 25)]])}" stroke="#c23a2c" stroke-width="2"/>`;
+  tr += box(i0 - 0.02, body, 0.6, 0.5, 2.5, '#c23a2c', 25, lt('#e04a3a', .2));
+  const [ex, ey] = P(i0 + 0.3, J(0.12, 0), 15);
+  tr += `<path d="M${r1(ex)} ${r1(ey)}v-9" stroke="#555" stroke-width="2.4"/>`;
+  if (!fwd) { const HL = wallL(i0 + 0.06, hood, 0.44, 0.55); tr += poly(wq(HL, 0.25, 0.75, 7, 13), '#3a3a3a', NO) + [0.12, 0.88].map(u => { const [x, y] = HL(u, 11); return circ(x, y, 1.6, '#fff3b0'); }).join(''); }
+  const WR = wallR(i0, J(0, 0.98), 0.56, 0.98);
+  tr += wheel(WR, fwd ? 0.85 : 0.15, 7, 4.6) + wheel(WR, fwd ? 0.25 : 0.75, 9, 8.5);
+  // Zeichenreihenfolge: was weiter hinten liegt (kleineres j), zuerst
+  return `<g ${OL()}>${s}${fwd ? tr + trailer() : trailer() + tr}</g>`;
+}
+function wegTrac() {
+  const [i0, j0] = WEGE.trac.a;
+  add(i0 + j0 + 1.5, wegG('trac', tracSvg(i0, j0, true), tracSvg(i0, j0, false)), 0.5);
+}
+function wegTruck() {
+  const w = WEGE.truck, [i, j] = w.a;
+  // Halt rechts neben der vorderen Ladenreihe (bis 4 Plätze), dort verdeckt ihn kein Laden und kein Schild
+  const n = Math.min(4, R.SHOPS.filter(x => S.shops[x.id] !== undefined || R.nextShop(S) === x).length) || 1;
+  wegZiel(w, [2.5 * (n - 1) + 2.1, j]);
+  add(i + j + 1, wegG('truck', truckSvg(i, j, true), truckSvg(i, j, false)), 1.5);
+}
+// Kundschaft: geht zu einem offenen Laden, kauft und kommt mit einer Weinkiste zurück
+function wegLeute(list) {
+  const open = list.filter(x => S.shops[x.id] !== undefined).slice(0, 4).length || 1;
+  [['ppl0', '#2f7fd0'], ['ppl1', '#e0a020'], ['ppl2', '#7a3fb0']].forEach(([id, c], k) => {
+    const w = WEGE[id], [i, j] = w.a, bi = 1.4 + (k % open) * 2.5 + 0.85;
+    wegZiel(w, [bi, j]);
+    const keep = SH.length, [sx, sy] = P(i, j), sha = ell(sx, sy, 4.5, 2.2, '#000', NO + ' opacity=".18"'); // Schatten läuft mit, statt fest am Start zu liegen
+    const hin = sha + `<g class="wgb">${person(i, j, c)}</g>`, zur = sha + `<g class="wgb">${person(i, j, c, { box: 1 })}</g>`;
+    SH.length = keep;
+    add(23.9, wegG(id, hin, zur), 1.6);
+  });
+}
 function vehicles() {
-  { // Traktor bringt Trauben zum Kelterhaus (fährt, solange gelesen wird)
-    const i0 = 11.92, j0 = 3.4;
-    let s = '';
-    s += box(i0 + 0.06, j0, 0.44, 0.55, 9, '#e04a3a', 6, lt('#e04a3a', .25)) + box(i0, j0 + 0.5, 0.56, 0.48, 6, '#e04a3a', 6) + box(i0 + 0.03, j0 + 0.53, 0.5, 0.42, 13, '#bfe6ff', 12, false);
-    s += `<path d="${dpath([[P(i0 + 0.03, j0 + 0.95, 12), P(i0 + 0.03, j0 + 0.95, 25)], [P(i0 + 0.53, j0 + 0.95, 12), P(i0 + 0.53, j0 + 0.95, 25)], [P(i0 + 0.53, j0 + 0.53, 12), P(i0 + 0.53, j0 + 0.53, 25)]])}" stroke="#c23a2c" stroke-width="2"/>`;
-    s += box(i0 - 0.02, j0 + 0.5, 0.6, 0.5, 2.5, '#c23a2c', 25, lt('#e04a3a', .2));
-    s += `<path d="M${r1(P(i0 + 0.3, j0 + 0.12, 15)[0])} ${r1(P(i0 + 0.3, j0 + 0.12, 15)[1])}v-9" stroke="#555" stroke-width="2.4"/>`;
-    s += wheel(wallR(i0, j0, 0.56, 0.98), 0.85, 7, 4.6) + wheel(wallR(i0, j0, 0.56, 0.98), 0.25, 9, 8.5);
-    const ti = i0 - 0.02, tj = j0 + 1.08;
-    s += box(ti, tj, 0.6, 1.0, 9, ST.wood, 5, dk(ST.wood, .25)) + planks(wallR(ti, tj, 0.6, 1.0), 5, 14, 4);
-    const gp = []; for (let a = 0; a < 3; a++) for (let b2 = 0; b2 < 5; b2++) { const [x, y] = P(ti + 0.12 + a * 0.18, tj + 0.1 + b2 * 0.2, 15 + ((a + b2) % 2) * 1.5); gp.push([x, y, 3]); }
-    s += `<g style="fill:var(--tg,#4b1838)">${dots(gp, 'inherit', NO)}</g>` + wheel(wallR(ti, tj, 0.6, 1.0), 0.5, 5, 5);
-    add(i0 + j0 + 1.5, `<g class="mtrac mv"><g ${OL()}>${s}</g></g>`, 0.5);
-  }
-  { // Lieferwagen fährt zu den Kunden (solange verkauft wird)
-    const i = 13.1, j = 11.95, L = wallL(i + 0.5, j - 0.28, 1.3, 0.56);
-    let s = box(i + 0.5, j - 0.28, 1.3, 0.56, 22, '#fbf8f2', 4) + wtext(L, 0.5, 9, 'Rebenreich', 8, fc('#7a1a33', L), 900);
-    s += box(i, j - 0.26, 0.52, 0.52, 14, '#a62748', 4, lt('#a62748', .2)) + poly(wq(wallL(i, j - 0.26, 0.52, 0.52), 0.15, 0.9, 12, 18), '#bfe6ff', NO);
-    const wh = (a, b) => { const [x, y] = P(a, b, 4); return `<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="3" ry="4.2" fill="#2a2a2a"/>`; };
-    add(i + j + 1, `<g class="mtruck ms"><g ${OL()}>${s}${wh(i + 0.25, j + 0.28)}${wh(i + 1.5, j + 0.28)}</g></g>`, 1.5);
-  }
+  wegTrac(); wegTruck();
 }
 // ---------- Neues Land: Nordhang und Flussufer ----------
 // Nordhang: Hügel hinter den Weinbergen (oben rechts), Plätze 17 bis 20 oben auf der Kuppe.
