@@ -5117,7 +5117,7 @@ function drawOut() {
 
 // ---------- Drinnen: die Keller-Karte ----------
 const CELL_N = 12.4, SPOT = k => [2 + (k % 4) * 2.8, 2 + Math.floor(k / 4) * 2.8];
-function barrelIso(b, k) {
+function barrelIso0(b, k) {
   const [ci, cj] = SPOT(k), [x, y] = P(ci, cj), col = R.W[b.w].col, s = 1 + Math.min(0.12, b.lv * 0.006);
   let body;
   if (b.ty === 'amph') {
@@ -5139,6 +5139,143 @@ function barrelIso(b, k) {
     <g fill="#fff" opacity=".85" ${NO}><circle class="mbub kbub" cx="${r1(x - 5)}" cy="${r1(y - h - 4)}" r="2.6"/><circle class="mbub kbub" cx="${r1(x + 4)}" cy="${r1(y - h - 6)}" r="2"/><circle class="mbub kbub" cx="${r1(x)}" cy="${r1(y - h - 2)}" r="2.3"/></g></g>`,
     `<g data-act="kopen:${k}" class="kb"><rect x="${r1(x - 25)}" y="${r1(y + 11)}" width="50" height="7" rx="3.5" class="kbar0"/><rect id="kbp${k}" x="${r1(x - 24)}" y="${r1(y + 12)}" width="0" height="5" rx="2.5" fill="${col}"/>
 ${badgeLv(x + rr + 6, y + 3, b.lv, col)}</g><g id="kbc${k}" class="kready" data-act="col:${k}" style="display:none"><g class="mbdi"><g transform="translate(${r1(x)} ${r1(y - h - 24)})"><rect x="-40" y="-12" width="80" height="24" rx="12" class="kn"/><text y="4.5" text-anchor="middle" class="knt">Abfüllen!</text></g></g></g>`];
+}
+// ---------- Gärgefäße im Keller wachsen mit (Valentin, 21.12.2026) ----------
+// Wie draußen bei den Gebäuden: Stufe 10 kommt Zubehör dazu, Stufe 20 wird das Gefäß größer und steht erhöht,
+// Stufe 30 glänzt es in Gold und trägt eine Rosette. Unter Stufe 10 zeichnet barrelIso0 genau wie vorher.
+const KG_GOLD = '#f2c23a', KG_GOLD2 = '#b8861c';
+// Punkt auf der Vorderseite eines stehenden Gefäßes: dx = -1..1 (mal r) von der Mitte, z = Höhe über dem Boden
+const kFront = (x, y, r, dx, z) => [x + dx * r, y - z + r / 2 * Math.sqrt(Math.max(0, 1 - dx * dx))];
+// Linie mit dunklem Rand (wie die Umrisse im Spiel)
+const kStab = (d, c, w) => `<path d="${d}" fill="none" stroke="#2b1a10" stroke-width="${r1(w + 2.4)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${r1(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// Stehender Zylinder wie bisher; mid liegt auf dem Körper unter Schatten und Reifen, rim ist ein Ring am Deckel
+function kZyl(x, y, r, h, c, top, bulge, hoops, hc, hw, col, mid = '', rim = '') {
+  const hb = bulge * .8;
+  return `<path d="M${r1(x - r)} ${r1(y - h)}Q${r1(x - r - bulge)} ${r1(y - h / 2)} ${r1(x - r)} ${r1(y)}A${r1(r)} ${r1(r / 2)} 0 0 0 ${r1(x + r)} ${r1(y)}Q${r1(x + r + bulge)} ${r1(y - h / 2)} ${r1(x + r)} ${r1(y - h)}Z" fill="${sh(c, 'left')}"/>${mid}
+      <path d="M${r1(x + r * .45)} ${r1(y - h)}V${r1(y + r * .42)}" stroke="#000" stroke-opacity=".16" stroke-width="${r1(r * .6)}" ${NO}/><path d="M${r1(x - r * .55)} ${r1(y - h)}V${r1(y + r * .4)}" stroke="#fff" stroke-opacity=".22" stroke-width="${r1(r * .18)}" ${NO}/>
+      ${hoops.map(f => `<path d="M${r1(x - r - hb)} ${r1(y - h * (1 - f))}A${r1(r)} ${r1(r / 2)} 0 0 0 ${r1(x + r + hb)} ${r1(y - h * (1 - f))}" stroke="${hc}" stroke-width="${hw}" fill="none"/>`).join('')}
+      <ellipse cx="${r1(x)}" cy="${r1(y - h)}" rx="${r1(r)}" ry="${r1(r / 2)}" fill="${sh(top, 'top')}"/>${rim}<ellipse cx="${r1(x)}" cy="${r1(y - h)}" rx="${r1(r * .55)}" ry="${r1(r * .27)}" fill="${col}"/>`;
+}
+// Band um einen Zylinder zwischen den Höhen z0 und z1 (von unten gemessen)
+const kBand = (x, y, r, z0, z1, fill) => `<path d="M${r1(x - r)} ${r1(y - z1)}A${r1(r)} ${r1(r / 2)} 0 0 0 ${r1(x + r)} ${r1(y - z1)}V${r1(y - z0)}A${r1(r)} ${r1(r / 2)} 0 0 1 ${r1(x - r)} ${r1(y - z0)}Z" fill="${fill}" ${NO}/>`;
+// Gold-Rosette mit zwei Bändern in der Farbe des Weins
+function kRosette(x, y, col, s = 1) {
+  const R0 = 5 * s, pet = [];
+  for (let q = 0; q < 10; q++) { const a = q * Math.PI / 5; pet.push([x + Math.cos(a) * R0, y + Math.sin(a) * R0, 2.2 * s]); }
+  const rib = d => `<path d="${d}" fill="${col}"/>`;
+  return rib(`M${r1(x - 1.5 * s)} ${r1(y + 2 * s)}l${r1(-4.5 * s)} ${r1(9 * s)}l${r1(3 * s)} ${r1(-.6 * s)}l${r1(1.6 * s)} ${r1(2.8 * s)}l${r1(2.6 * s)} ${r1(-10 * s)}Z`) + rib(`M${r1(x + 1.5 * s)} ${r1(y + 2 * s)}l${r1(4.5 * s)} ${r1(9 * s)}l${r1(-3 * s)} ${r1(-.6 * s)}l${r1(-1.6 * s)} ${r1(2.8 * s)}l${r1(-2.6 * s)} ${r1(-10 * s)}Z`)
+    + dots(pet, KG_GOLD) + circ(x, y, R0, KG_GOLD) + circ(x, y, 2.6 * s, col, NO) + circ(x - 1.6 * s, y - 1.8 * s, 1.1 * s, '#fff', NO + ' opacity=".7"');
+}
+const kGlanz = (x, y, s = 1) => `<path d="M${r1(x)} ${r1(y - 5 * s)}L${r1(x + 1.2 * s)} ${r1(y - 1.2 * s)}L${r1(x + 5 * s)} ${r1(y)}L${r1(x + 1.2 * s)} ${r1(y + 1.2 * s)}L${r1(x)} ${r1(y + 5 * s)}L${r1(x - 1.2 * s)} ${r1(y + 1.2 * s)}L${r1(x - 5 * s)} ${r1(y)}L${r1(x - 1.2 * s)} ${r1(y - 1.2 * s)}Z" fill="#fff7cf" ${NO}/>`;
+// Liegendes kleines Fass, Achse entlang j (vorne der runde Boden), mit Reifen in Farbe hc
+function kLiegend(i, j, z, r, len, c, hc) {
+  const n = 18, rt = r / TL, ring = (jj, a0 = 0, a1 = Math.PI * 2, m = n) => { const a = []; for (let k = 0; k < m; k++) { const t = a0 + (a1 - a0) * k / (m - 1 || 1); a.push(P(i + Math.cos(t) * rt, jj, z + r + Math.sin(t) * r)); } return a; };
+  const full = Math.PI * 2 * (n - 1) / n, A = ring(j, 0, full), B = ring(j + len, 0, full);
+  const [mx, my] = P(i, j + len / 2, z + r), M = ring(j + len / 2, 0, full).map(([x, y]) => [mx + (x - mx) * 1.1, my + (y - my) * 1.1]);
+  let s = poly(hull(A.concat(B, M)), sh(c, 'right'));
+  s += [0.2, 0.8].map(f => { const k = 1 + 0.1 * Math.sin(Math.PI * f), [cx, cy] = P(i, j + len * f, z + r); return `<path d="M${ring(j + len * f, -0.85, 2.3, 12).map(([x, y]) => `${r1(cx + (x - cx) * k)} ${r1(cy + (y - cy) * k)}`).join('L')}" stroke="${hc}" stroke-width="2.2" fill="none"/>`; }).join('');
+  s += poly(B, sh(lt(c, .1), 'left'));
+  const [cx, cy] = P(i, j + len, z + r), C = B.map(([x, y]) => [cx + (x - cx) * .6, cy + (y - cy) * .6]);
+  return s + poly(C, 'none', `stroke="${dk(c, .4)}" stroke-width="1"`) + circ(cx, cy, 1.4, '#2b1a10', NO);
+}
+// Eimer (Metall oder Holz) auf dem Boden
+function kEimer(x, y, c, hoop) {
+  return `<path d="M${r1(x - 6)} ${r1(y - 10)}L${r1(x - 4.6)} ${r1(y)}A4.6 2.2 0 0 0 ${r1(x + 4.6)} ${r1(y)}L${r1(x + 6)} ${r1(y - 10)}Z" fill="${sh(c, 'left')}"/>${hoop ? `<path d="M${r1(x - 5.5)} ${r1(y - 6)}A5.5 2.4 0 0 0 ${r1(x + 5.5)} ${r1(y - 6)}" stroke="${hoop}" stroke-width="1.6" fill="none"/>` : ''}
+    <ellipse cx="${r1(x)}" cy="${r1(y - 10)}" rx="6" ry="2.6" fill="${dk(c, .35)}"/><path d="M${r1(x - 6)} ${r1(y - 10)}Q${r1(x)} ${r1(y - 19)} ${r1(x + 6)} ${r1(y - 10)}" fill="none" stroke="#2b1a10" stroke-width="1.3"/>`;
+}
+function barrelIso(b, k) {
+  const t = WT(b.lv);
+  if (!t) return barrelIso0(b, k);
+  const [ci, cj] = SPOT(k), [x, yf] = P(ci, cj), col = R.W[b.w].col, ty = b.ty, gold = t >= 3;
+  const s = (1 + Math.min(0.12, b.lv * 0.006)) * (t >= 2 ? 1.1 : 1);
+  const z0 = t >= 2 ? (ty === 'amph' ? 3 : 7) : 0, y = yf - z0;
+  let back = '', body = '', front = '', h, rr;
+  if (ty === 'amph') {
+    h = 50 * s; const r = 18 * s; rr = r;
+    const hc = gold ? KG_GOLD2 : dk('#c0673a', .5);
+    if (t >= 2) { // Sandbett und kleine Schwester links
+      back += `<ellipse cx="${r1(x)}" cy="${r1(yf + 1)}" rx="${r1(r * 1.25)}" ry="${r1(r * .62)}" fill="${sh('#e2c48e', 'top')}"/>`;
+      const [ax, ay] = [x - r - 15, yf - 4], hs = 22, rs = 8;
+      back += `<path d="M${r1(ax - rs * .4)} ${r1(ay - hs)}H${r1(ax + rs * .4)}Q${r1(ax + rs * .3)} ${r1(ay - hs * .8)} ${r1(ax + rs)} ${r1(ay - hs * .55)}Q${r1(ax + rs * 1.1)} ${r1(ay - hs * .2)} ${r1(ax + rs * .35)} ${r1(ay)}H${r1(ax - rs * .35)}Q${r1(ax - rs * 1.1)} ${r1(ay - hs * .2)} ${r1(ax - rs)} ${r1(ay - hs * .55)}Q${r1(ax - rs * .3)} ${r1(ay - hs * .8)} ${r1(ax - rs * .4)} ${r1(ay - hs)}Z" fill="${sh('#c97a4a', 'left')}"/><rect x="${r1(ax - rs * .7)}" y="${r1(ay - hs * .55)}" width="${r1(rs * 1.4)}" height="2.4" fill="${gold ? KG_GOLD : col}" ${NO}/>`;
+    } else { // Strohkranz-Becher und Schöpfkelle
+      const [ax, ay] = [x - r - 10, yf + 2];
+      back += `<path d="M${r1(ax - 4)} ${r1(ay - 7)}L${r1(ax - 3)} ${r1(ay)}A3 1.4 0 0 0 ${r1(ax + 3)} ${r1(ay)}L${r1(ax + 4)} ${r1(ay - 7)}Z" fill="${sh('#c97a4a', 'left')}"/><ellipse cx="${r1(ax)}" cy="${r1(ay - 7)}" rx="4" ry="1.7" fill="${col}"/>`;
+      back += kStab(`M${r1(ax + 7)} ${r1(ay + 1)}L${r1(x - r * .55)} ${r1(y - h * .78)}`, '#a8743a', 1.6) + `<ellipse cx="${r1(ax + 7)}" cy="${r1(ay + 1)}" rx="3.6" ry="2" fill="#a8743a"/>`;
+    }
+    if (t >= 2) { // Henkel
+      const hd = `M${r1(x - r * .42)} ${r1(y - h * .88)}C${r1(x - r * 1.3)} ${r1(y - h * .96)} ${r1(x - r * 1.3)} ${r1(y - h * .66)} ${r1(x - r * .9)} ${r1(y - h * .6)}M${r1(x + r * .42)} ${r1(y - h * .88)}C${r1(x + r * 1.3)} ${r1(y - h * .96)} ${r1(x + r * 1.3)} ${r1(y - h * .66)} ${r1(x + r * .9)} ${r1(y - h * .6)}`;
+      body += kStab(hd, gold ? KG_GOLD : sh('#c0673a', 'left'), r * .2);
+    }
+    body += `<path d="M${r1(x - r * .4)} ${r1(y - h)}H${r1(x + r * .4)}Q${r1(x + r * .3)} ${r1(y - h * .8)} ${r1(x + r)} ${r1(y - h * .55)}Q${r1(x + r * 1.1)} ${r1(y - h * .2)} ${r1(x + r * .35)} ${r1(y)}H${r1(x - r * .35)}Q${r1(x - r * 1.1)} ${r1(y - h * .2)} ${r1(x - r)} ${r1(y - h * .55)}Q${r1(x - r * .3)} ${r1(y - h * .8)} ${r1(x - r * .4)} ${r1(y - h)}Z" fill="${sh('#c0673a', 'left')}"/>
+      <path d="M${r1(x + r * .2)} ${r1(y - h)}Q${r1(x + r * .9)} ${r1(y - h * .5)} ${r1(x + r * .3)} ${r1(y)}" stroke="#000" stroke-opacity=".15" stroke-width="${r1(r * .5)}" fill="none" ${NO}/>`;
+    if (t >= 2) { // gemaltes Wellenband unter dem Farbband
+      const wy = y - h * .36, seg = []; for (let q = 0; q <= 8; q++) seg.push(`${q ? 'L' : 'M'}${r1(x - r * .78 + q * r * .195)} ${r1(wy + (q % 2 ? 2.6 : -2.6))}`);
+      body += `<path d="${seg.join('')}" fill="none" stroke="${gold ? KG_GOLD : col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+    }
+    body += `<ellipse cx="${r1(x)}" cy="${r1(y - h)}" rx="${r1(r * .4)}" ry="${r1(r * .15)}" fill="${col}"${gold ? ` stroke="${KG_GOLD2}" stroke-width="2.4"` : ''}/><rect x="${r1(x - r * .7)}" y="${r1(y - h * .52)}" width="${r1(r * 1.4)}" height="${t >= 2 ? 5 : 4}" fill="${gold ? KG_GOLD : col}" ${NO}/>`;
+    if (t === 1) body += `<path d="M${r1(x - r * .62)} ${r1(y - 3)}Q${r1(x)} ${r1(y + r * .5)} ${r1(x + r * .62)} ${r1(y - 3)}" fill="none" stroke="#e8c870" stroke-width="3.4" stroke-dasharray="2.4 1.6"/>`; // Strohkranz
+    if (gold) front += kRosette(x - r * .05, y - h * .74, col, 1.05) + kGlanz(x + r * .55, y - h * .9) + kGlanz(x - r * .9, y - h * .3, .7);
+  } else {
+    const st = ty === 'stahl', r = (st ? 20 : ty === 'gross' ? 23 : 18) * s; h = (st ? 58 : ty === 'gross' ? 48 : 40) * s; rr = r;
+    const c = st ? '#b9c2c9' : ty === 'barr' ? '#6b3f22' : ST.wood, top = st ? '#dfe4e8' : lt(c, .12), bulge = st ? 0 : r * 0.12;
+    let hoops = st ? [0.18, 0.82] : t >= 2 ? [0.12, 0.38, 0.62, 0.88] : [0.15, 0.5, 0.85];
+    const hc = gold ? KG_GOLD : st ? '#7d8790' : '#2b1d16', hw = st ? 2.5 : 3.5;
+    let mid = '', rim = gold ? `<ellipse cx="${r1(x)}" cy="${r1(y - h)}" rx="${r1(r * .78)}" ry="${r1(r * .39)}" fill="none" stroke="${KG_GOLD}" stroke-width="2.6"/>` : '';
+    if (st) {
+      if (t >= 2) { // drei Beine, Kühlmantel, Leiter
+        for (const dx of [-.74, .06, .74]) { const [lx, ly] = kFront(x, yf, r, dx, 0); back += `<rect x="${r1(lx - 1.8)}" y="${r1(ly - z0 - 4 - 3)}" width="3.6" height="${r1(z0 + 4)}" fill="#8f99a2"/><ellipse cx="${r1(lx)}" cy="${r1(ly - 2.6)}" rx="3.4" ry="1.5" fill="#6f7a84"/>`; }
+        mid += kBand(x, y, r, h * .5, h * .72, sh('#98bcd4', 'left')) + [.5, .61, .72].map(f => `<path d="M${r1(x - r)} ${r1(y - h * f)}A${r1(r)} ${r1(r / 2)} 0 0 0 ${r1(x + r)} ${r1(y - h * f)}" stroke="#5f8399" stroke-width="${f === .61 ? 1 : 1.4}" fill="none" ${NO}/>`).join('');
+        hoops = [0.18, 0.28, 0.5, 0.82];
+        const fx = x - r - 13, fy = yf + 5, tx = x - r * .62, ty2 = y - h + r * .42 + 2, n = 7;
+        let lad = kStab(`M${r1(fx)} ${r1(fy)}L${r1(tx)} ${r1(ty2)}M${r1(fx + 8)} ${r1(fy + 3)}L${r1(tx + 8)} ${r1(ty2 + 3)}`, '#d7dde2', 1.8);
+        const rung = []; for (let q = 1; q < n; q++) { const f = q / n; rung.push(`M${r1(fx + (tx - fx) * f)} ${r1(fy + (ty2 - fy) * f)}l8 3`); }
+        front += lad + `<path d="${rung.join('')}" stroke="#2b1a10" stroke-width="3.2" stroke-linecap="round"/><path d="${rung.join('')}" stroke="#d7dde2" stroke-width="1.4" stroke-linecap="round"/>`;
+        // Steuerkasten mit grüner Anzeige
+        const [bx, by] = kFront(x, y, r, .38, h * .34);
+        front += `<rect x="${r1(bx - 5)}" y="${r1(by - 5)}" width="10" height="8" rx="1.5" fill="#e9edf0"/><rect x="${r1(bx - 3.2)}" y="${r1(by - 3.4)}" width="6.4" height="3.2" fill="#3fd26a" ${NO}/><circle cx="${r1(bx + 2.4)}" cy="${r1(by + 1.2)}" r=".9" fill="#d23a2a" ${NO}/>`;
+      } else { // Eimer mit Schlauch
+        const [vx, vy] = kFront(x, y, r, -.5, 7), ex = x - r - 12, ey = yf + 3;
+        back += kEimer(ex, ey, '#c9d2d9', '#8f99a2');
+        front += kStab(`M${r1(vx)} ${r1(vy)}Q${r1(vx - 4)} ${r1(vy + 8)} ${r1(ex + 3)} ${r1(ey - 10)}`, '#d8463a', 1.8) + `<circle cx="${r1(vx)}" cy="${r1(vy - 1)}" r="3.4" fill="#d23a2a"/><circle cx="${r1(vx)}" cy="${r1(vy - 1)}" r="1.2" fill="#fff" ${NO}/>`;
+      }
+      // Schauglas: zeigt den Wein im Tank
+      const gx = x + r * .5, g0 = kFront(x, y, r, .5, h * .14)[1], g1 = kFront(x, y, r, .5, h * .8)[1], gw = g0 - (g0 - g1) * .62;
+      front += `<rect x="${r1(gx - 2.4)}" y="${r1(g1)}" width="4.8" height="${r1(g0 - g1)}" rx="2.4" fill="#eef8fc"/><rect x="${r1(gx - 1.3)}" y="${r1(gw)}" width="2.6" height="${r1(g0 - gw - 1)}" rx="1.3" fill="${col}" ${NO}/><rect x="${r1(gx - 3.2)}" y="${r1(g1 - 1.5)}" width="6.4" height="3" rx="1" fill="${gold ? KG_GOLD : '#7d8790'}"/><rect x="${r1(gx - 3.2)}" y="${r1(g0 - 1.5)}" width="6.4" height="3" rx="1" fill="${gold ? KG_GOLD : '#7d8790'}"/>`;
+    } else if (ty === 'gross') {
+      if (t >= 2) { // Fasslager aus zwei Balken
+        back += box(ci - 0.62, cj - 0.42, 1.24, 0.24, 7, '#8a4a2a') + box(ci - 0.62, cj + 0.18, 1.24, 0.24, 7, '#8a4a2a');
+        // geschnitztes Wappen vorne mit Traube
+        const [mx, my] = kFront(x, y, r, 0, h * .46), rx2 = r * .34, ry2 = r * .4;
+        const gp = []; for (const [a, b2] of [[-2.6, -3], [0, -3], [2.6, -3], [-1.3, -.6], [1.3, -.6], [0, 1.8]]) gp.push([mx + a, my + b2, 1.7]);
+        front += `<ellipse cx="${r1(mx)}" cy="${r1(my)}" rx="${r1(rx2)}" ry="${r1(ry2)}" fill="${lt(ST.wood, .22)}" stroke="${gold ? KG_GOLD : dk(ST.wood, .45)}" stroke-width="${gold ? 2.6 : 1.6}"/>` + dots(gp, col, `stroke="#2b1a10" stroke-width=".8"`) + `<path d="M${r1(mx)} ${r1(my - 4.6)}l1.6 -2.6" stroke="#4f7a2a" stroke-width="1.4" ${NO}/>`;
+      } else { // Zapfhahn und Holzeimer
+        const [vx, vy] = kFront(x, y, r, -.78, h * .2), ex = x - r - 11, ey = yf + 3;
+        back += kEimer(ex, ey, '#b8703e', '#2b1d16');
+        front += `<path d="M${r1(vx + 1)} ${r1(vy - 2.6)}h-7v6h-2.6v3.6h6.4v-3.6h-.8v-2.4h4z" fill="#e2b23f"/><rect x="${r1(vx - 9)}" y="${r1(vy - 8.6)}" width="3.2" height="6.4" rx="1.4" fill="#e2b23f"/>`;
+      }
+    } else { // Barrique
+      const hcs = gold ? KG_GOLD : '#4a4a52', cB = '#6b3f22';
+      if (t >= 2) { // Gestell mit zwei liegenden Barriques übereinander
+        back += box(ci - 1.02, cj - 0.08, 0.5, 0.16, 3, '#5a3220') + box(ci - 1.02, cj + 0.5, 0.5, 0.16, 3, '#5a3220');
+        back += kLiegend(ci - 0.77, cj - 0.02, 3, 8, 0.62, cB, hcs) + kLiegend(ci - 0.77, cj - 0.02, 3 + 16, 8, 0.62, cB, hcs);
+        back += box(ci - 0.5, cj - 0.5, 1, 1, 7, '#5a3220');
+      } else { // ein liegendes Barrique auf zwei Klötzen
+        back += box(ci - 1.02, cj - 0.08, 0.5, 0.16, 3, '#5a3220') + box(ci - 1.02, cj + 0.5, 0.5, 0.16, 3, '#5a3220');
+        back += kLiegend(ci - 0.77, cj - 0.02, 3, 8, 0.62, cB, hcs);
+      }
+      // Kreide-Striche vorne (zählt die Jahrgänge)
+      const [kx, ky] = kFront(x, y, r, -.18, h * .62);
+      front += `<path d="M${r1(kx - 5)} ${r1(ky - 3)}v6M${r1(kx - 2)} ${r1(ky - 3)}v6M${r1(kx + 1)} ${r1(ky - 3)}v6M${r1(kx + 4)} ${r1(ky - 3)}v6M${r1(kx - 6.5)} ${r1(ky + 2.5)}l12 -5" stroke="#f4efe4" stroke-width="1.2" stroke-linecap="round" opacity=".9" ${NO}/>`;
+    }
+    body += kZyl(x, y, r, h, c, top, bulge, hoops, hc, hw, col, mid, rim);
+    if (gold) { const [px, py] = kFront(x, y, r, st ? .04 : ty === 'gross' ? -.52 : .2, h * (st ? .86 : ty === 'gross' ? .74 : .5)); front += kRosette(px, py, col, 1.05) + kGlanz(x + r * .62, y - h + r * .1) + kGlanz(x - r * .95, y - h * .35, .7); }
+  }
+  h += z0; // ab hier: Höhe über dem Boden
+  return [`<g class="kb" id="ks${k}" data-act="kopen:${k}" role="button" tabindex="0" aria-label="${R.TYPES[b.ty].n} mit ${R.W[b.w].n}, Stufe ${b.lv}">
+    ${ell(x, yf + 2, 30 * s, 14 * s, '#000', NO + ' opacity=".28"')}<g ${OL()}>${back}${body}${front}</g>
+    <g fill="#fff" opacity=".85" ${NO}><circle class="mbub kbub" cx="${r1(x - 5)}" cy="${r1(yf - h - 4)}" r="2.6"/><circle class="mbub kbub" cx="${r1(x + 4)}" cy="${r1(yf - h - 6)}" r="2"/><circle class="mbub kbub" cx="${r1(x)}" cy="${r1(yf - h - 2)}" r="2.3"/></g></g>`,
+    `<g data-act="kopen:${k}" class="kb"><rect x="${r1(x - 25)}" y="${r1(yf + 11)}" width="50" height="7" rx="3.5" class="kbar0"/><rect id="kbp${k}" x="${r1(x - 24)}" y="${r1(yf + 12)}" width="0" height="5" rx="2.5" fill="${col}"/>
+${badgeLv(x + rr + 6, yf + 3, b.lv, col)}</g><g id="kbc${k}" class="kready" data-act="col:${k}" style="display:none"><g class="mbdi"><g transform="translate(${r1(x)} ${r1(yf - h - 24)})"><rect x="-40" y="-12" width="80" height="24" rx="12" class="kn"/><text y="4.5" text-anchor="middle" class="knt">Abfüllen!</text></g></g></g>`];
 }
 function drawCellar() {
   ISO = { ox: CELL_N * TWH + 60, oy: 170 };
