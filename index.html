@@ -1052,6 +1052,13 @@ body.karte{overflow:hidden}
 #map .tutfix,#map .tutfix *{animation:none!important}
 :is(#sheet,#map) .tuthi.tuthi.tuthi,.tuthi{outline:none;box-shadow:0 0 0 4px #ffd54a,0 0 0 6px rgba(42,26,10,.5),0 0 18px 8px rgba(255,213,74,.9);animation:tuthi .9s ease-in-out infinite alternate}
 @keyframes tuthi{to{box-shadow:0 0 0 5px #fff6c4,0 0 0 7px rgba(42,26,10,.5),0 0 24px 10px rgba(255,213,74,.95)}}
+/* Runde Leucht-Ringe um Rebsorten-Plaketten (Safari zeichnet box-shadow an svg eckig) */
+.karte #sheet .fybd.cur .fxem{box-shadow:none}
+.karte #sheet .fybd.cur::before,.karte #sheet .fybd.tuthi::after{content:'';position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;pointer-events:none}
+.karte #sheet .fybd.cur::before{box-shadow:0 0 0 3px #ffe27a,0 0 0 5.5px #2a1a0a,0 0 16px 6px rgba(255,226,122,.8)}
+.karte #sheet .fystrip.s7 .fybd::before,.karte #sheet .fystrip.s7 .fybd.tuthi::after,.karte #sheet .fystrip.c4 .fybd::before,.karte #sheet .fystrip.c4 .fybd.tuthi::after{width:54px;height:54px;margin:-27px 0 0 -27px}
+:is(#sheet,#map) .fybd.tuthi.tuthi.tuthi{box-shadow:none;animation:none}
+.karte #sheet .fybd.tuthi::after{width:62px;height:62px;margin:-31px 0 0 -31px;box-shadow:0 0 0 4px #ffd54a,0 0 0 6px rgba(42,26,10,.5),0 0 18px 8px rgba(255,213,74,.9);animation:tuthi .9s ease-in-out infinite alternate}
 .tspot.own{outline:none!important;box-shadow:none!important;animation:none!important}
 .tspot.nodim #tdim{display:none}
 .karte .tut{padding:10px 14px 12px}
