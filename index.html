@@ -4338,6 +4338,7 @@ function vinePlotAt(k) {
     }
     // Lesehelfer mit Korb (läuft, solange gelesen wird)
     s += `<g class="mwalk mv" style="animation-delay:-${(k * 2.3) % 9}s">${person(pi + 0.25, pj + 1.9, SHIRTS[k % SHIRTS.length], { hat: '#e8c870', basket: g, z: 3 })}</g>`;
+    s += wachsPlot(pi, pj, p.lv, g);
     const [bx, by] = P(pi + 2, pj + 2, 12);
     TOP.push(`<g ${mBtn('plot:' + k, `Weinberg ${k + 1}, ${w.n}, Stufe ${p.lv}`)}>${badgeLv(bx + 6, by - 2, p.lv, w.col)}</g>`);
     add(pi + pj + 2, `<g ${mBtn('plot:' + k, `Weinberg ${k + 1}, ${w.n}, Stufe ${p.lv}`)}><g ${OL()}>${s}</g></g>`, 0);
@@ -4409,28 +4410,291 @@ const wheel = (F, u, v, r) => { const [x, y] = F(u, v, 0.02); return `<g transfo
 const ring = (key, x, y, rx, ry) => RING.push(`<ellipse class="mring" id="mring-${key}" cx="${r1(x)}" cy="${r1(y)}" rx="${rx}" ry="${ry}"/>`);
 let MAPPOS = {};
 
+// ---------- Gebäude wachsen beim Ausbau mit (Valentin, 21.12.2026: „Beides zusammen“) ----------
+// Bei Stufe 10, 20 und 30 wird das Haus selbst größer und schöner, und daneben kommt etwas dazu.
+// Neues steht immer vorne oder seitlich, denn die Schilder über den Häusern verdecken den Platz direkt darüber.
+function WT(lv) { return lv >= 30 ? 3 : lv >= 20 ? 2 : lv >= 10 ? 1 : 0; }
+// Edelstahl-Tank auf kurzen Beinen, oben ein Kegel mit Einstieg
+function wTank(i, j, r, h, o = {}) {
+  const [x, y] = P(i, j), c = '#c9d2d9', z = o.leg ?? 6, yb = y - z, yt = yb - h;
+  shBlob(i, j, r * 0.95, h + z);
+  let s = '';
+  if (z) s += `<path d="M${r1(x - r * .7)} ${r1(y + 1)}V${r1(yb)}M${r1(x + r * .7)} ${r1(y + 1)}V${r1(yb)}M${r1(x)} ${r1(y + r * .45)}V${r1(yb + r * .4)}" stroke="#6a7480" stroke-width="2.4"/>`;
+  s += `<path d="M${r1(x - r)} ${r1(yt)}V${r1(yb)}A${r1(r)} ${r1(r / 2)} 0 0 0 ${r1(x + r)} ${r1(yb)}V${r1(yt)}Z" fill="${sh(c, 'left')}"/>`;
+  s += `<path d="M${r1(x + r * .45)} ${r1(yt)}V${r1(yb + r * .44)}" stroke="#000" stroke-opacity=".16" stroke-width="${r1(r * .6)}" ${NO}/><path d="M${r1(x - r * .55)} ${r1(yt)}V${r1(yb + r * .4)}" stroke="#fff" stroke-opacity=".3" stroke-width="${r1(r * .22)}" ${NO}/>`;
+  s += [0.2, 0.55, 0.88].map(f => `<path d="M${r1(x - r)} ${r1(yt + h * f)}A${r1(r)} ${r1(r / 2)} 0 0 0 ${r1(x + r)} ${r1(yt + h * f)}" stroke="#7d8790" stroke-width="1.3" fill="none"/>`).join('');
+  const k = r * 0.55;
+  s += `<path d="M${r1(x - r)} ${r1(yt)}L${r1(x - r * .22)} ${r1(yt - k)}H${r1(x + r * .22)}L${r1(x + r)} ${r1(yt)}A${r1(r)} ${r1(r / 2)} 0 0 1 ${r1(x - r)} ${r1(yt)}Z" fill="${sh('#dfe4e8', 'left')}"/>`;
+  s += `<ellipse cx="${r1(x)}" cy="${r1(yt - k)}" rx="${r1(r * .22)}" ry="${r1(r * .11)}" fill="#7d8790"/>`;
+  if (o.plate) s += `<g transform="translate(${r1(x - r * .25)} ${r1(yt + h * .3)})"><rect x="-6" y="-1" width="12" height="11" rx="2.5" fill="#fff6e0"/><g transform="translate(0 -1) scale(.62)">${ICON.grape(o.plate)}</g></g>`;
+  if (o.tap) s += `<rect x="${r1(x - 2)}" y="${r1(yb - 4)}" width="4" height="5" fill="#6a7480"/><circle cx="${r1(x)}" cy="${r1(yb - 6)}" r="2.4" fill="#e04a3a"/>`;
+  return s;
+}
+// Alte Korbpresse mit Spindel, Querbalken und Hebel; der Saft läuft vorne in einen Bottich
+function wKorbpresse(i, j, g, k = 1.25) {
+  const [x, y] = P(i, j);
+  shBlob(i, j, 15 * k, 30 * k);
+  const wd = ST.wood, wd2 = ST.wood2;
+  let s = `<path d="M${x - 17} ${y - 5}V${y}A17 8.5 0 0 0 ${x + 17} ${y}V${y - 5}Z" fill="${sh(wd2, 'left')}"/><ellipse cx="${x}" cy="${y - 5}" rx="17" ry="8.5" fill="${sh(wd2, 'top')}"/>`;
+  s += `<ellipse cx="${x}" cy="${y - 5.4}" rx="13.5" ry="6.6" fill="${dk(g, .1)}" ${NO}/>`;
+  s += `<path d="M${x - 13} ${y - 33}V${y - 6}M${x + 13} ${y - 33}V${y - 6}" stroke="${dk(wd2, .15)}" stroke-width="4.2"/>`;
+  s += `<path d="M${x - 10} ${y - 24}V${y - 7}A10 5 0 0 0 ${x + 10} ${y - 7}V${y - 24}Z" fill="${sh(wd, 'left')}"/>`;
+  s += `<path d="M${x - 6} ${y - 24}V${y - 3.4}M${x - 2} ${y - 24}V${y - 2.1}M${x + 2} ${y - 24}V${y - 2.1}M${x + 6} ${y - 24}V${y - 3.4}" stroke="${dk(wd, .35)}" stroke-width="1"/>`;
+  s += `<path d="M${x - 10.6} ${y - 11}A10.6 5.2 0 0 0 ${x + 10.6} ${y - 11}M${x - 10.6} ${y - 20}A10.6 5.2 0 0 0 ${x + 10.6} ${y - 20}" stroke="#3a3a44" stroke-width="1.8" fill="none"/>`;
+  s += `<ellipse cx="${x}" cy="${y - 24}" rx="10" ry="5" fill="${dk(g, .25)}"/>` + dots([[x - 4, y - 24.5, 1.7], [x + 1, y - 26, 1.7], [x + 5, y - 24, 1.6], [x - 1, y - 22.5, 1.6]], g, NO);
+  s += `<ellipse cx="${x}" cy="${y - 27}" rx="8" ry="4" fill="${sh(lt(wd, .1), 'top')}"/><path d="M${x - 8} ${y - 27}v2.4a8 4 0 0 0 16 0V${y - 27}" fill="${sh(wd, 'left')}"/>`;
+  s += `<rect x="${x - 1.8}" y="${y - 42}" width="3.6" height="14" fill="#5a5f6a"/><path d="M${x - 1.8} ${y - 40}l3.6 -1.6M${x - 1.8} ${y - 37}l3.6 -1.6M${x - 1.8} ${y - 34}l3.6 -1.6M${x - 1.8} ${y - 31}l3.6 -1.6" stroke="#2a2a30" stroke-width=".8"/>`;
+  s += `<path d="M${x - 16} ${y - 36}H${x + 16}V${y - 32}H${x - 16}Z" fill="${sh(wd2, 'left')}"/>`;
+  s += `<path d="M${x - 19} ${y - 28}L${x + 18} ${y - 33.5}" stroke="#3a3a44" stroke-width="2.6" stroke-linecap="round"/><circle cx="${x + 18}" cy="${y - 33.5}" r="2.8" fill="#e04a3a"/><circle cx="${x - 19}" cy="${y - 28}" r="2.6" fill="#e04a3a"/>`;
+  s += `<path d="M${x + 13} ${y - 2}l7 3" stroke="${dk(wd2, .2)}" stroke-width="3" stroke-linecap="round"/><path d="M${x + 20} ${y + 1.5}v5" stroke="${g}" stroke-width="1.8" ${NO}/>`;
+  return k === 1 ? s : `<g transform="translate(${r1(x)} ${r1(y)}) scale(${k}) translate(${r1(-x)} ${r1(-y)})">${s}</g>`;
+}
+// Moderne Presse: liegende Edelstahl-Trommel auf einem Gestell, mit Einfüll-Luke und Schaltkasten
+function wTrommel(i, j, len, rz, zc) {
+  const n = 18, rt = rz / TL, ring = ii => { const a = []; for (let k = 0; k < n; k++) { const t = k / n * Math.PI * 2; a.push(P(ii, j + Math.cos(t) * rt, zc + Math.sin(t) * rz)); } return a; };
+  const A = ring(i), B = ring(i + len), c = '#c9d2d9';
+  shadow([[i, j - rt, 0], [i + len, j - rt, 0], [i + len, j + rt, 0], [i, j + rt, 0], [i, j, zc + rz], [i + len, j, zc + rz]]);
+  let s = '';
+  const legs = [[i + 0.12, j - rt * .6], [i + len - 0.12, j - rt * .6], [i + 0.12, j + rt * .7], [i + len - 0.12, j + rt * .7]];
+  s += `<path d="${dpath(legs.map(([a, b]) => [P(a, b, 0), P(a, b, zc)]))}" stroke="#5a6470" stroke-width="3"/>`;
+  s += poly(hull(A.concat(B)), sh(c, 'left'));
+  const q = len / 6;
+  s += `<path d="${dpath([1, 2, 3, 4, 5].map(k => { const a = P(i + q * k, j + rt * .98, zc - rz * .2), b = P(i + q * k, j - rt * .3, zc + rz * .95); return [a, b]; }))}" stroke="#7d8790" stroke-width="1.2" opacity=".8"/>`;
+  s += `<path d="${dpath([[P(i, j + rt * .15, zc + rz * .99), P(i + len, j + rt * .15, zc + rz * .99)]])}" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" ${NO}/>`;
+  s += `<path d="${dpath([[P(i, j + rt * .9, zc - rz * .45), P(i + len, j + rt * .9, zc - rz * .45)]])}" stroke="#000" stroke-opacity=".14" stroke-width="5" ${NO}/>`;
+  s += poly(B, sh('#dfe4e8', 'right')) + `<circle cx="${r1(P(i + len, j, zc)[0])}" cy="${r1(P(i + len, j, zc)[1])}" r="3.4" fill="#7d8790"/>`;
+  s += poly([P(i + len * .38, j - rt * .35, zc + rz * .96), P(i + len * .62, j - rt * .35, zc + rz * .96), P(i + len * .62, j + rt * .35, zc + rz * .96), P(i + len * .38, j + rt * .35, zc + rz * .96)], '#7d8790') + poly([P(i + len * .41, j - rt * .25, zc + rz + 2), P(i + len * .59, j - rt * .25, zc + rz + 2), P(i + len * .59, j + rt * .25, zc + rz + 1), P(i + len * .41, j + rt * .25, zc + rz + 1)], '#aab4bc');
+  const bx = i + len + 0.12, bj = j + rt + 0.05;
+  s += box(bx, bj, 0.22, 0.14, 12, '#e8edf0', 14) + `<path d="${dpath([[P(bx + 0.11, bj + 0.07, 0), P(bx + 0.11, bj + 0.07, 14)]])}" stroke="#5a6470" stroke-width="2"/>`;
+  { const [lx, ly] = wallL(bx, bj, 0.22, 0.14)(0.5, 20); s += circ(lx - 2.5, ly, 1.6, '#3fbf5a', NO) + circ(lx + 2.5, ly + 1.2, 1.6, '#e04a3a', NO); }
+  return s;
+}
+// Goldene Fahne auf einer Stange: zeigt Stufe 30
+function wFahne(x, y, hgt = 26, col = '#ffd54a') {
+  return `<g ${NO}><rect x="${r1(x - 1.1)}" y="${r1(y - hgt)}" width="2.2" height="${hgt}" fill="#5a3a22"/><circle cx="${r1(x)}" cy="${r1(y - hgt - 1.6)}" r="2.4" fill="#ffd54a"/>
+    <path class="wfl" d="M${r1(x + 1)} ${r1(y - hgt + 1)}c6 -3 10 3 17 0v11c-7 3 -11 -3 -17 0z" fill="${col}" stroke="#2b1a10" stroke-width="1"/><path d="M${r1(x + 1)} ${r1(y - hgt + 5.6)}c6 -3 10 3 17 0" stroke="#e04a3a" stroke-width="2.2" fill="none"/></g>`;
+}
+// Gabelstapler mit Palette und Kisten (fährt nach rechts)
+function wStapler(i, j) {
+  const y0 = '#f2b632';
+  let s = box(i, j, 0.62, 0.42, 8, y0, 4, lt(y0, .2)) + box(i - 0.08, j, 0.14, 0.42, 9, '#3a3a44', 4);
+  const posts = [[i + 0.06, j + 0.04], [i + 0.06, j + 0.38], [i + 0.4, j + 0.04], [i + 0.4, j + 0.38]];
+  s += `<path d="${dpath(posts.map(([a, b]) => [P(a, b, 12), P(a, b, 26)]))}" stroke="#3a3a44" stroke-width="1.6"/>` + box(i + 0.02, j, 0.44, 0.42, 1.6, '#3a3a44', 26);
+  s += box(i + 0.12, j + 0.14, 0.18, 0.16, 5, '#2a2a30', 12) + (() => { const [x, y] = P(i + 0.2, j + 0.22, 21); return `<circle cx="${r1(x)}" cy="${r1(y)}" r="2.6" fill="#f2d2b0"/><rect x="${r1(x - 2.6)}" y="${r1(y + 2)}" width="5.2" height="5" rx="2" fill="#2f7fd0"/>`; })();
+  s += `<path d="${dpath([[P(i + 0.66, j + 0.08, 2), P(i + 0.66, j + 0.08, 30)], [P(i + 0.66, j + 0.34, 2), P(i + 0.66, j + 0.34, 30)]])}" stroke="#3a3a44" stroke-width="2.6"/>`;
+  s += box(i + 0.68, j + 0.02, 0.5, 0.38, 2.5, '#d9b07a', 7) + crate(i + 0.72, j + 0.03, 9.5) + crate(i + 0.74, j + 0.05, 18.5, '#b9824e');
+  const L = wallL(i, j, 0.62, 0.42);
+  s += wheel(L, 0.18, 5, 4.6) + wheel(L, 0.8, 4, 3.6);
+  return s;
+}
+// Palette mit Kisten
+function wPalette(i, j, n = 2) { return box(i, j, 0.5, 0.5, 2.5, '#d9b07a') + crate(i + 0.07, j + 0.07, 2.5) + (n > 1 ? crate(i + 0.07, j + 0.07, 11.5, '#b9824e') : ''); }
+// Lastwagen am Lager: Anhänger an der Rampe, Führerhaus zur Kamera
+function wLkw(i, j) {
+  let s = '';
+  const tw = 0.66, tl = 1.85, cab = 0.62;
+  const wh = (a, b) => { const [x, y] = P(a, b, 4.5); return `<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="3.4" ry="4.8" fill="#2a2a2a"/><ellipse cx="${r1(x + .6)}" cy="${r1(y)}" rx="1.4" ry="2" fill="#aab4bc" ${NO}/>`; };
+  shBox(i, j, tw, tl + cab + 0.05, 30);
+  s += box(i + 0.05, j + 0.1, tw - 0.1, tl + cab - 0.15, 3, '#3a3a44', 2);
+  s += box(i, j, tw, tl, 26, '#fbf8f2', 5);
+  const RR = wallR(i, j, tw, tl);
+  s += poly(wq(RR, 0.06, 0.94, 22, 27), fc('#a62748', RR)) + wtext(RR, 0.5, 9.5, 'Rebenreich', 10, fc('#7a1a33', RR));
+  s += `<path d="${dpath([0.25, 0.5, 0.75].map(u => [RR(u, 5.5), RR(u, 21.5)]))}" stroke="#000" stroke-opacity=".08" stroke-width="1" ${NO}/>`;
+  const cj = j + tl + 0.05;
+  s += box(i + 0.02, cj, tw - 0.04, cab, 15, '#d8473a', 5, lt('#d8473a', .2)) + box(i + 0.02, cj, tw - 0.04, 0.34, 8, '#d8473a', 20, lt('#d8473a', .25));
+  const CL = wallL(i + 0.02, cj, tw - 0.04, cab), CR = wallR(i + 0.02, cj, tw - 0.04, cab);
+  s += poly(wq(CL, 0.1, 0.9, 12, 19), '#bfe6ff', NO) + poly(wq(CL, 0.15, 0.85, 4, 7), '#3a3a44', NO) + circ(...CL(0.12, 9), 1.8, '#ffe08a', NO) + circ(...CL(0.88, 9), 1.8, '#ffe08a', NO);
+  s += poly(wq(CR, 0.15, 0.5, 12, 19), fc('#bfe6ff', CR), NO);
+  s += wh(i + tw, j + 0.35) + wh(i + tw, j + 0.75) + wh(i + tw, cj + 0.42);
+  return s;
+}
+// Zweite Lagerhalle: modern, Flachdach, Rolltor, Lampe
+function wHalle(i, j, w, d, h) {
+  shBox(i, j, w, d, h + 4);
+  const L = wallL(i, j, w, d), R_ = wallR(i, j, w, d), c = '#e6ddd0';
+  let s = box(i, j, w, d, h, c, 0, false) + poly(wq(L, 0, 1, 0, 4), fc(ST.stone, L)) + poly(wq(R_, 0, 1, 0, 4), fc(ST.stone, R_));
+  s += `<path d="${dpath([0.2, 0.4, 0.6, 0.8].map(u => [R_(u, 4), R_(u, h)]).concat([0.25, 0.5, 0.75].map(u => [L(u, 4), L(u, h)])))}" stroke="${fc(dk(c, .25), L)}" stroke-width="1" opacity=".6"/>`;
+  s += poly(wq(L, 0.16, 0.84, 0, 22), fc('#7d8790', L)) + `<path d="${dpath([3, 6, 9, 12, 15, 18].map(v => [L(0.16, v), L(0.84, v)]))}" stroke="${fc('#5a6470', L)}" stroke-width="1"/>`;
+  s += poly(wq(L, 0.12, 0.88, 22, 25), fc('#3f9a55', L));
+  s += win(R_, 0.2, 0.42, 14, 22, { cross: false }) + win(R_, 0.58, 0.8, 14, 22, { cross: false });
+  s += flatRoof(i, j, w, d, h, ST.roofs.green);
+  s += poly(wq(R_, 0.25, 0.75, h - 9, h - 2), fc('#fff6e0', R_)) + wtext(R_, 0.5, h - 7.2, 'LAGER 2', 6.4, fc('#2f6a3f', R_));
+  const [lx, ly] = L(0.5, 27, 0.1); s += `<path d="M${r1(lx)} ${r1(ly)}v-3" stroke="#3a3a44" stroke-width="1.4"/><path d="M${r1(lx - 4)} ${r1(ly + 1)}h8l-2 3h-4z" fill="#3a3a44"/>`;
+  return s;
+}
+// Silo mit Kegeldach und goldener Spitze
+function wSilo(si, sj, r, hgt, cg) {
+  const [x, y] = P(si, sj), X = v => r1(x + v), Y = v => r1(y + v);
+  shBlob(si, sj, r, hgt);
+  let o = `<path d="M${X(-r)} ${Y(-hgt)}V${Y(0)}A${r} ${r / 2} 0 0 0 ${X(r)} ${Y(0)}V${Y(-hgt)}Z" fill="${sh('#e8e2d6', 'left')}"/>`;
+  o += `<path d="M${X(r * .45)} ${Y(-hgt)}V${Y(r * .44)}" stroke="#000" stroke-opacity=".14" stroke-width="${r1(r * .6)}" ${NO}/>`;
+  o += [0.12, 0.3, 0.48, 0.66, 0.84].map(f => `<path d="M${X(-r)} ${Y(-hgt * f)}A${r} ${r / 2} 0 0 0 ${X(r)} ${Y(-hgt * f)}" stroke="#b9ae9a" stroke-width="1.2" fill="none"/>`).join('');
+  o += `<path d="M${X(-r - 2)} ${Y(-hgt)}L${X(0)} ${Y(-hgt - 22)}L${X(r + 2)} ${Y(-hgt)}A${r + 2} ${(r + 2) / 2} 0 0 1 ${X(-r - 2)} ${Y(-hgt)}Z" fill="${sh(cg, 'left')}"/>`;
+  o += `<path d="M${X(-2)} ${Y(-4)}V${Y(-hgt + 6)}M${X(4)} ${Y(-4)}V${Y(-hgt + 6)}" stroke="#7d8790" stroke-width="1.2"/>`;
+  return o + `<circle cx="${X(0)}" cy="${Y(-hgt - 23.5)}" r="3" fill="#ffd54a" stroke="#2b1a10" stroke-width="1"/>`;
+}
+// Gauben auf der vorderen Dachfläche (First entlang i)
+function wGauben(i, j, w, d, h, col, wall, us) {
+  return us.map(t => { const dw = 0.62, di = i + t * w - dw / 2, dj = j + d - 0.95, dz = h + 5;
+    return box(di, dj, dw, 0.85, 12, wall, dz, false) + roof(di, dj, dw, 0.85, dz + 12, 9, col, false, { ov: 0.07, rows: 2, tiles: false, wall }) + win(wallL(di, dj, dw, 0.85), 0.24, 0.76, dz + 2, dz + 10, { cross: false }); }).join('');
+}
+// Pultdach (eine Schräge, hoch an der Wand bei i, niedrig bei i + w)
+function wPult(i, j, w, d, zh, zl, col, wall) {
+  const ov = 0.1;
+  let s = poly([P(i, j + d, 0), P(i + w, j + d, 0), P(i + w, j + d, zl), P(i, j + d, zh)], sh(wall, 'left')) + poly([P(i + w, j + d, 0), P(i + w, j, 0), P(i + w, j, zl), P(i + w, j + d, zl)], sh(wall, 'right'));
+  const a = P(i, j - ov, zh + 1), b = P(i, j + d + ov, zh + 1), c = P(i + w + ov, j + d + ov, zl - 1), e = P(i + w + ov, j - ov, zl - 1);
+  s += poly([a, b, c, e], sh(col, 'rr')) + poly([b, c, [c[0], c[1] + 2.5], [b[0], b[1] + 2.5]], sh(dk(col, .3), 'left'));
+  const seg = []; for (let k = 1; k < 4; k++) { const t = k / 4; seg.push([[a[0] + (e[0] - a[0]) * t, a[1] + (e[1] - a[1]) * t], [b[0] + (c[0] - b[0]) * t, b[1] + (c[1] - b[1]) * t]]); }
+  return s + `<path d="${dpath(seg)}" stroke="${sh(dk(col, .28), 'rr')}" stroke-width="1.1" opacity=".5"/>`;
+}
+// Kundin oder Kunde mit Weintüte
+function wKunde(i, j, shirt) { const [x, y] = P(i, j); return person(i, j, shirt) + `<rect x="${r1(x + 3)}" y="${r1(y - 11)}" width="4.6" height="6" rx="1" fill="#fff6e0" stroke="#2b1a10" stroke-width=".8"/><rect x="${r1(x + 4.6)}" y="${r1(y - 14)}" width="1.4" height="3.4" fill="#5a1124"/>`; }
+// Liegendes Fass, Achse entlang j: vorne sieht man den runden Boden (für die Fass-Pyramide)
+function wFass(i, j, z, r, len) {
+  const n = 18, rt = r / TL, ring = (jj, a0 = 0, a1 = Math.PI * 2, m = n) => { const a = []; for (let k = 0; k < m; k++) { const t = a0 + (a1 - a0) * k / (m - 1 || 1); a.push(P(i + Math.cos(t) * rt, jj, z + r + Math.sin(t) * r)); } return a; };
+  const full = Math.PI * 2 * (n - 1) / n, A = ring(j, 0, full), B = ring(j + len, 0, full);
+  const [mx, my] = P(i, j + len / 2, z + r), M = ring(j + len / 2, 0, full).map(([x, y]) => [mx + (x - mx) * 1.1, my + (y - my) * 1.1]);
+  let s = poly(hull(A.concat(B, M)), sh(ST.wood, 'right'));
+  s += [0.16, 0.84].map(f => `<path d="${dpath([ring(j + len * f, -0.85, 2.3, 10).map(([x, y]) => { const [cx, cy] = P(i, j + len * f, z + r), k = 1 + 0.1 * Math.sin(Math.PI * f); return [cx + (x - cx) * k, cy + (y - cy) * k]; })])}" stroke="#4a4a52" stroke-width="1.8" fill="none"/>`).join('');
+  s += poly(B, sh(lt(ST.wood, .1), 'left'));
+  const C = ring(j + len + 0.005, 0, Math.PI * 2 * (n - 1) / n).map(([x, y]) => { const [cx, cy] = P(i, j + len, z + r); return [cx + (x - cx) * .62, cy + (y - cy) * .62]; });
+  const [cx, cy] = P(i, j + len, z + r);
+  return s + poly(C, 'none', `stroke="${dk(ST.wood, .35)}" stroke-width="1"`) + circ(cx, cy, 1.3, '#3a2a1a', NO);
+}
+// Blumenkasten unter einem Fenster (wie bei win mit flowers, ohne das Fenster noch einmal zu malen)
+function wBlumen(F, u0, u1, v0, col) {
+  return poly([F(u0, v0 - 2, .04), F(u1, v0 - 2, .04), F(u1, v0 - 6, .04), F(u0, v0 - 6, .04)], fc('#9a5a30', F)) + dots([.15, .35, .55, .75, .9].map((t, k) => { const [x, y] = F(u0 + (u1 - u0) * t, v0 - 7 - (k % 2) * 2, .06); return [x, y, 2]; }), col, NO) + dots([.25, .45, .65, .85].map(t => { const [x, y] = F(u0 + (u1 - u0) * t, v0 - 6, .06); return [x, y, 1.6]; }), '#3f8f3a', NO);
+}
+
+// Kelterhaus, was daneben dazukommt: 10 alte Korbpresse mit Helfer, 20 zwei Most-Tanks mit Rohr ins Haus, 30 moderne Trommelpresse
+function wachsKelter(t) {
+  if (t < 1) return;
+  const pk = (d, s) => addB(d, s, 'press', 'Kelterhaus öffnen', 1);
+  if (t >= 2) {
+    [[18.45, 3.1, '#8b1a2d'], [18.3, 4.0, '#c9c45a']].forEach(([a, b, c]) => pk(a + b + 0.4, wTank(a, b, 12.5, 36, { plate: c, tap: true })));
+    const p0 = P(16.82, 3.1, 30), p1 = P(18.12, 3.1, 30), p2 = P(18.12, 3.1, 40);
+    add(16.9 + 3.1, `<g ${OL()}><path d="M${r1(p0[0])} ${r1(p0[1])}L${r1(p1[0])} ${r1(p1[1])}L${r1(p2[0])} ${r1(p2[1])}" stroke="#9aa6b0" stroke-width="4" fill="none" stroke-linejoin="round"/></g>`, 1);
+  }
+  if (t >= 3) pk(16.95 + 3.95 + 0.6, wTrommel(16.95, 3.95, 1.05, 13, 19));
+  else {
+    pk(17.45 + 3.95 + 0.45, wKorbpresse(17.45, 3.95, '#6b2a5a'));
+    add(17.0 + 3.2 + 0.3, `<g ${OL()}>${crate(16.95, 3.05) + crate(16.95, 3.45) + crate(16.97, 3.25, 9, '#b9824e')}</g>`, 1);
+    add(17.95 + 4.5, person(17.95, 4.5, '#2f7fd0'), 1);
+  }
+}
+// Lager, was daneben dazukommt: 10 Gabelstapler und Paletten, 20 Halle „LAGER 2“, 30 Silo dahinter und Lastwagen an der Rampe
+function wachsLager(t) {
+  if (t < 1) return;
+  const lg = (d, s) => addB(d, s, 'lag', 'Lager und Versand öffnen', 1);
+  if (t < 2) add(22.55 + 3.6, `<g ${OL()}>${wPalette(22.6, 3.5) + wPalette(22.65, 2.85, 1)}</g>`, 1);
+  if (t < 3) add(21.2 + 5.25, `<g ${OL()}>${wStapler(21.0, 5.0)}</g>`, 1);
+  if (t >= 3) lg(23.35 + 1.15 + 0.5, wSilo(23.35, 1.15, 17, 86, ST.roofs.green));
+  if (t >= 2) lg(22.8 + 2.2 + 0.6 + 1.0, wHalle(22.8, 2.2, 1.2, 2.0, 28));
+  if (t >= 3) {
+    lg(28.2, wLkw(20.95, 5.0));
+    add(19.2 + 5.3, `<g ${OL()}>${wStapler(19.25, 5.05)}</g>`, 1);
+  }
+}
+// Läden: 10 Kundschaft vor der Tür, 20 Anbau an der Seite, 30 Fahne auf dem Anbau und eine kleine Schlange
+const W_SHOP = { hof: ['#c07a45', '#e04a3a'], strauss: ['#fff4e0', '#9a5a34'], bar: ['#3f3a52', '#3a4250'], vino: ['#cdb894', '#5a6b86'], online: ['#f4f6f8', '#7a4fd0'], sterne: ['#fbf8f2', '#3a4250'], export: ['#c9d2d9', '#2f4f8f'] };
+function wachsLaden(id, i, j, w, d, h, rh, lv) {
+  const t = WT(lv); if (t < 1) return;
+  const [wall, rf] = W_SHOP[id] || ['#fbf8f2', '#3a4250'];
+  if (t >= 2) { // Anbau rechts am Laden
+    const ai = i + w, aj = j + 0.3, aw = 0.5, ad = d - 0.6, zh = h - 6, zl = h - 14;
+    shBox(ai, aj, aw, ad, zh);
+    const AL = wallL(ai, aj, aw, ad), AR = wallR(ai, aj, aw, ad);
+    let s = wPult(ai, aj, aw, ad, zh, zl, rf, wall) + win(AR, 0.25, 0.75, 6, 13, { cross: false }) + poly(wq(AL, 0.2, 0.8, 0, 11), fc(ST.wood2, AL));
+    if (t >= 3) { const [fx, fy] = P(ai + 0.14, aj + ad / 2, zh - 1); s += wFahne(fx, fy, 20); }
+    add(ai + aj + 1.4, `<g ${mBtn('shop', 'Verkaufsstellen öffnen')}><g ${OL()}>${s}</g></g>`, 2);
+  }
+  const ppl = t >= 3 ? [[1.42, 0.98], [1.7, 0.86], [1.98, 0.74], [2.26, 0.62]] : [[1.72, 0.8], [2.02, 0.68]];
+  ppl.forEach(([a, b], k) => add(i + a + j + d + b + 0.3, wKunde(i + a, j + d + b, SHIRTS[(k + id.length) % SHIRTS.length]), 2));
+}
+// Gärkeller: Stufe = Durchschnitt der Gärgefäße
+function wKellerLv() { return S.barrels.length ? Math.floor(S.barrels.reduce((a, b) => a + b.lv, 0) / S.barrels.length) : 0; }
+// Am Haus selbst: 10 Blumenkästen unter den Fenstern, 30 Goldrahmen um das Schild GÄRKELLER
+function wKellerWand(L, R_, t) {
+  let s = '';
+  if (t >= 1) s += [[L, 0.1, 0.19, 22, '#ff6f91'], [L, 0.81, 0.9, 22, '#ffd23f'], [R_, 0.12, 0.24, 20, '#ffd23f'], [R_, 0.44, 0.56, 20, '#ff6f91'], [R_, 0.76, 0.88, 20, '#ffd23f']].map(([F, a, b, v, c]) => wBlumen(F, a, b, v, c)).join('');
+  if (t >= 3) s += poly(wq(L, 0.325, 0.675, 39.8, 51.2), 'none', 'stroke="#e8b020" stroke-width="2"');
+  return s;
+}
+// Daneben: 10 Fass-Pyramide, 20 Fasshalle rechts am Haus, 30 Weinprobe und Fahne am Giebel
+function wachsKeller(t) {
+  if (t < 1) return;
+  const fk = (d, s) => addB(d, s, 'ferm', 'Gärkeller betreten', 1);
+  if (t >= 2) { // Fasshalle: an der rechten Wand, vorne offen mit liegenden Fässern
+    const ai = 20.6, aj = 8.1, aw = 1.05, ad = 2.0, zh = 40, zl = 30;
+    shBox(ai, aj, aw, ad, zh);
+    let s = wPult(ai, aj, aw, ad, zh, zl, ST.roofs.slate, ST.sand);
+    const R_ = wallR(ai, aj, aw, ad), L = wallL(ai, aj, aw, ad);
+    s += stones(R_, 0, zl, 8, 0.1, ST.sand) + poly(archPts(R_, 0.2, 0.8, 0, 24), fc('#3a2a1a', R_));
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) { const [x, y] = R_(0.3 + c * 0.2, 5 + r * 9, 0.02); s += `<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="4.2" ry="4.6" fill="${sh(ST.wood, 'right')}"/><ellipse cx="${r1(x)}" cy="${r1(y)}" rx="1.4" ry="1.6" fill="#3a2a1a" ${NO}/>`; }
+    s += win(L, 0.3, 0.7, 12, 22, { arch: true });
+    fk(ai + aj + aw / 2 + ad / 2 + 1.2, s);
+  }
+  { // Fass-Pyramide (3, 2, 1) auf einer Palette vorne rechts, die Böden zeigen nach vorne
+    const bi = 21.75, bj = 10.6, r = 7, dd = 0.4, len = 0.55, rt = r / TL;
+    let s = box(bi - rt - 0.06, bj - 0.05, dd * 2 + rt * 2 + 0.12, len + 0.1, 2, ST.wood2);
+    [[0, 0], [1, 0], [2, 0], [0.5, 1], [1.5, 1], [1, 2]].forEach(([a, row]) => { s += wFass(bi + a * dd, bj, 2 + row * r * 1.74, r, len); });
+    fk(bi + bj + 1.4, s);
+  }
+  if (t >= 3) {
+    const [fx, fy] = P(20.68, 10.02, 40); add(20.6 + 10.1 + 0.2, `<g ${OL()}>${wFahne(fx, fy, 24)}</g>`, 1);
+    const [x, y] = P(23.2, 8.95); // Weinprobe: Stehtisch mit zwei Gläsern, zwei Gäste
+    add(23.2 + 8.95 + 0.3, `<g ${OL()}><rect x="${r1(x - 1.2)}" y="${r1(y - 14)}" width="2.4" height="14" fill="#5a3a22"/><ellipse cx="${r1(x)}" cy="${r1(y - 14)}" rx="8" ry="4" fill="${sh(ST.wood, 'top')}"/><path d="M${r1(x - 3)} ${r1(y - 20)}v4M${r1(x + 3)} ${r1(y - 21)}v4" stroke="#8b1a2d" stroke-width="2.4" ${NO}/></g>` + wKunde(22.9, 9.2, '#2f6f8f') + wKunde(23.5, 8.7, '#b5702f'), 1);
+  }
+}
+// Weinberge: 10 Rosen an den Zeilenenden, 20 Trockenmauer an den vorderen Kanten, 30 goldenes Lagenschild
+function wachsPlot(pi, pj, lv, col) {
+  const t = WT(lv); if (t < 1) return '';
+  let s = '';
+  if (t >= 2) {
+    s += box(pi, pj + 1.94, 2, 0.12, 6, ST.stone, 0) + box(pi + 1.94, pj, 0.12, 1.94, 6, ST.stone, 0);
+    const L = wallL(pi, pj + 1.94, 2, 0.12), R_ = wallR(pi + 1.94, pj, 0.12, 1.94);
+    s += stones(L, 0, 6, 3, 0.07) + stones(R_, 0, 6, 3, 0.07);
+  }
+  const rose = []; for (let r = 0; r < 4; r++) { const [x, y] = P(pi + 1.9, pj + 0.3 + r * 0.47, 3); rose.push([x + 4, y - 6, 3.4]); }
+  s += dots(rose.map(([x, y]) => [x, y + 3, 4]), dk(ST.leaf, .1), NO) + dots(rose, '#ff5d8a', NO) + dots(rose.map(([x, y]) => [x - 1, y - 1, 1.2]), '#ffd6e2', NO);
+  if (t >= 3) { const [x, y] = P(pi + 1.15, pj + 2.14); s += `<g transform="translate(${r1(x)} ${r1(y)})"><rect x="-1" y="-12" width="2" height="12" fill="${ST.post}"/><rect x="-8" y="-23.5" width="16" height="12.5" rx="3" fill="#2b1a10"/><rect x="-6.8" y="-22.3" width="13.6" height="10.1" rx="2.2" fill="#fff6e0" stroke="#e8b020" stroke-width="1.8"/><g transform="translate(0 -22.6) scale(.6)">${ICON.grape(col)}</g></g>`; }
+  return s;
+}
+// Büsche, auf deren Platz beim Ausbau etwas Neues steht
+function wBebaut(i, j) { return (i === 23.3 && j === 3.2 && WT(S.lag) >= 2) || (i === 21.4 && j === 10.8 && WT(wKellerLv()) >= 1); }
+
 // ---------- Gebäude der Produktion ----------
 function kelterhaus() {
-  const i = 13.8, j = 1.2, w = 3, d = 2.8, h = 40, rh = 30;
+  // Wächst beim Ausbau mit (Valentin, 21.12.2026, „Beides zusammen“): Stufe 10 Gauben, 20 ein Stockwerk mehr,
+  // 30 Schild KELTEREI, Goldkante, Blumen und Fahne. Was daneben dazukommt, zeichnet wachsKelter.
+  const t = WT(S.press), i = 13.8, j = 1.2, w = 3, d = 2.8, h = t >= 2 ? 56 : 40, rh = 30, base = t >= 3 ? 13 : 9;
   shBox(i, j, w, d, h, [[i, j + d / 2, h + rh], [i + w, j + d / 2, h + rh]]);
   const L = wallL(i, j, w, d), R_ = wallR(i, j, w, d);
   let s = box(i, j, w, d, h, ST.plaster, 0, false);
-  s += poly(wq(L, 0, 1, 0, 9), fc(ST.stone, L)) + poly(wq(R_, 0, 1, 0, 9), fc(ST.stone, R_)) + stones(L, 0, 9, 4.5, .09) + stones(R_, 0, 9, 4.5, .1);
-  s += timber(L, 9, h, [0.02, 0.3, 0.7, 0.98]) + timber(R_, 9, h, [0.02, 0.5, 0.98], false);
+  s += poly(wq(L, 0, 1, 0, base), fc(ST.stone, L)) + poly(wq(R_, 0, 1, 0, base), fc(ST.stone, R_)) + stones(L, 0, base, 4.5, .09) + stones(R_, 0, base, 4.5, .1);
+  if (t >= 3) s += poly(wq(L, 0, 1, base - 1.6, base), fc('#e8b020', L)) + poly(wq(R_, 0, 1, base - 1.6, base), fc('#e8b020', R_));
+  s += timber(L, base, h, [0.02, 0.3, 0.7, 0.98]) + timber(R_, base, h, [0.02, 0.5, 0.98], false);
+  if (h > 40) s += `<path d="${dpath([[L(0, 40), L(1, 40)], [R_(0, 40), R_(1, 40)]])}" stroke="${fc(ST.timber, L)}" stroke-width="2.6"/>`;
   s += door(L, 0.37, 0.63, 25, { arch: true, planks: 4, bands: [8, 17] });
-  s += win(L, 0.09, 0.22, 27, 36, { shut: ST.shut }) + win(L, 0.78, 0.91, 27, 36, { shut: ST.shut }) + win(L, 0.1, 0.2, 13, 21) + win(L, 0.8, 0.9, 13, 21);
+  s += win(L, 0.09, 0.22, 27, 36, { shut: ST.shut, flowers: t >= 3 ? '#ffd23f' : null }) + win(L, 0.78, 0.91, 27, 36, { shut: ST.shut, flowers: t >= 3 ? '#ff6f91' : null }) + win(L, 0.1, 0.2, 13, 21) + win(L, 0.8, 0.9, 13, 21);
   s += win(R_, 0.14, 0.34, 26, 35, { flowers: '#ff6f91' }) + win(R_, 0.66, 0.86, 26, 35, { flowers: '#ffd23f' }) + win(R_, 0.4, 0.6, 12, 21);
-  s += roof(i, j, w, d, h, rh, ST.roofs.red, true, { mid: chimney(i + 2.2, j + 0.55, h, rh + 8, ST.stone), gable: win(R_, 0.42, 0.58, h + 6, h + 15, { cross: false }) });
+  if (h > 40) s += [0.1, 0.32, 0.68, 0.9].map(u => win(L, u - 0.055, u + 0.055, 44, 52, { shut: ST.shut })).join('') + win(L, 0.44, 0.56, 44, 52) + win(R_, 0.14, 0.34, 43, 51, { flowers: '#ff6f91' }) + win(R_, 0.66, 0.86, 43, 51, { flowers: '#ffd23f' });
+  s += roof(i, j, w, d, h, rh, ST.roofs.red, true, { mid: chimney(i + 2.2, j + 0.55, h, rh + 8, ST.stone), gable: win(R_, 0.42, 0.58, h + 6, h + 15, { cross: false }), after: t >= 1 ? wGauben(i, j, w, d, h, ST.roofs.red, ST.plaster, [0.3, 0.7]) : '' });
   s += smoke(i + 2.42, j + 0.76, h + rh + 14, 'mp');
   s += hangSign(L, 0.66, 30, ICON.grape('#6b2a5a'));
+  if (t >= 3) s += poly(wq(L, 0.33, 0.67, 30, 37), fc('#5a2a18', L)) + poly(wq(L, 0.34, 0.66, 31, 36), fc('#e8b020', L)) + wtext(L, 0.5, 32.2, 'KELTEREI', 5.6, fc('#5a2a18', L));
   s += tub(i + 0.55, j + d + 0.5, '#4b1838') + tub(i + 2.45, j + d + 0.45, '#c9c45a') + crate(i + 2.7, j + d + 0.95) + crate(i + 0.2, j + d + 0.95);
   addB(i + j + w / 2 + d / 2 + 1, s, 'press', 'Kelterhaus öffnen', 1);
+  if (t >= 3) { const [fx, fy] = P(i + w + 0.2, j + d / 2, h + rh); add(i + j + w / 2 + d / 2 + 1.05, `<g ${OL()}>${wFahne(fx, fy + 1, 24)}</g>`, 1); }
   const [gx, gy] = P(i + w / 2, j + d / 2); ring('press', gx, gy, 130, 65); MAPPOS.press = [gx, gy - 40];
   const [tx, ty] = P(i + w / 2, j + d / 2, h + rh + 30);
   TOP.push(stTag(tx, ty, 'press', 'Kelterhaus', IC.press, '#d8473a', 'press', 'Kelterhaus öffnen'));
+  wachsKelter(t);
 }
 function lager() {
-  const i = 19, j = 1.2, w = 3.4, d = 3, h = 44, rh = 34;
+  // Wächst beim Ausbau mit (Valentin, 21.12.2026, „Beides zusammen“): Stufe 10 Seilzug am Giebel, 20 ein Stockwerk mehr,
+  // 30 Goldrahmen um VERSAND und Fahne. Was daneben dazukommt, zeichnet wachsLager.
+  const t = WT(S.lag), i = 19, j = 1.2, w = 3.4, d = 3, h = t >= 2 ? 58 : 44, rh = 34;
   shBox(i, j, w, d, h, [[i + w / 2, j, h + rh], [i + w / 2, j + d, h + rh]]);
   const L = wallL(i, j, w, d), R_ = wallR(i, j, w, d), white = '#fff8ec';
   let s = box(i, j, w, d, h, ST.wood, 0, false) + planks(L, 0, h, 18) + planks(R_, 0, h, 16);
@@ -4438,14 +4702,23 @@ function lager() {
   s += poly(wq(L, 0.27, 0.73, 0, 32), fc(white, L)) + poly(wq(L, 0.29, 0.71, 0, 30), fc(ST.wood2, L));
   s += `<path d="${dpath([[L(0.29, 0), L(0.5, 30)], [L(0.5, 0), L(0.29, 30)], [L(0.5, 0), L(0.71, 30)], [L(0.71, 0), L(0.5, 30)], [L(0.5, 0), L(0.5, 30)]])}" stroke="${fc(white, L)}" stroke-width="2.2"/>`;
   s += win(R_, 0.15, 0.32, 22, 32) + win(R_, 0.68, 0.85, 22, 32);
-  const gab = poly(wq(L, 0.42, 0.58, h + 4, h + 18), fc(ST.wood2, L)) + `<path d="${dpath([[L(0.42, h + 4), L(0.58, h + 18)], [L(0.58, h + 4), L(0.42, h + 18)]])}" stroke="${fc(white, L)}" stroke-width="1.6"/>`;
+  if (h > 44) s += win(R_, 0.15, 0.32, 40, 50) + win(R_, 0.68, 0.85, 40, 50) + win(L, 0.08, 0.2, 38, 48) + win(L, 0.8, 0.92, 38, 48) + `<path d="${dpath([[L(0, 34), L(1, 34)], [R_(0, 34), R_(1, 34)]])}" stroke="${fc(white, L)}" stroke-width="2.4"/>`;
+  const gab = t >= 1 ? poly(wq(L, 0.4, 0.6, h + 3, h + 17), fc(white, L)) + poly(wq(L, 0.42, 0.58, h + 4.5, h + 15.5), fc(ST.wood2, L)) + `<path d="${dpath([[L(0.42, h + 4.5), L(0.58, h + 15.5)], [L(0.58, h + 4.5), L(0.42, h + 15.5)]])}" stroke="${fc(white, L)}" stroke-width="1.6"/>`
+    : poly(wq(L, 0.42, 0.58, h + 4, h + 18), fc(ST.wood2, L)) + `<path d="${dpath([[L(0.42, h + 4), L(0.58, h + 18)], [L(0.58, h + 4), L(0.42, h + 18)]])}" stroke="${fc(white, L)}" stroke-width="1.6"/>`;
   s += roof(i, j, w, d, h, rh, ST.roofs.green, false, { wall: ST.wood, gable: gab, rows: 5 });
+  if (t >= 1) { // Seilzug am Giebel mit hängender Kiste
+    const a = L(0.5, h + 24, 0), b = L(0.5, h + 24, 0.55), c = L(0.5, h + 2, 0.5);
+    s += ln(a, b, '#5a3a22', 3.4) + ln([b[0] - 1, b[1]], [c[0], c[1] + 6], '#3a2a1a', 1) + `<g transform="translate(${r1(c[0] - 6)} ${r1(c[1] + 6)})"><rect width="12" height="9" rx="1.5" fill="#c9924f" stroke="#2b1a10" stroke-width="1"/><path d="M0 4.5h12" stroke="#6a4224" stroke-width="1"/></g>`;
+  }
   s += poly(wq(R_, 0.3, 0.7, 32, 41), fc('#fff6e0', R_)) + wtext(R_, 0.5, 34.4, 'VERSAND', 7.4, fc('#7a1a33', R_));
+  if (t >= 3) s += poly(wq(R_, 0.28, 0.72, 31, 42.4), 'none', `stroke="#e8b020" stroke-width="1.6"`);
   s += box(i + 0.5, j + d, 2.4, 0.75, 6, ST.wood2) + crate(i + 0.65, j + d + 0.2, 6) + crate(i + 1.05, j + d + 0.2, 6) + crate(i + 0.85, j + d + 0.25, 15) + crate(i + 2.3, j + d + 0.2, 6);
   addB(i + j + w / 2 + d / 2 + 1, s, 'lag', 'Lager und Versand öffnen', 1);
+  if (t >= 3) { const [fx, fy] = P(i + w / 2, j + d + 0.2, h + rh); add(i + j + w / 2 + d / 2 + 1.05, `<g ${OL()}>${wFahne(fx, fy + 1, 24)}</g>`, 1); }
   const [gx, gy] = P(i + w / 2, j + d / 2); ring('ship', gx, gy, 150, 75); MAPPOS.ship = [gx, gy - 40];
   const [tx, ty] = P(i + w / 2, j + d / 2, h + rh + 28);
   TOP.push(stTag(tx, ty, 'ship', 'Lager und Versand', IC.ship, '#c98a2a', 'lag', 'Lager und Versand öffnen'));
+  wachsLager(t);
 }
 function gaerkeller() {
   const i = 15.4, j = 6.2, w = 5.2, d = 4.4, h = 54, rh = 44;
@@ -4462,6 +4735,7 @@ function gaerkeller() {
   s += win(L, 0.1, 0.19, 22, 36, { arch: true }) + win(L, 0.81, 0.9, 22, 36, { arch: true });
   s += win(R_, 0.12, 0.24, 20, 36, { arch: true }) + win(R_, 0.44, 0.56, 20, 36, { arch: true }) + win(R_, 0.76, 0.88, 20, 36, { arch: true });
   s += poly(wq(L, 0.34, 0.66, 41, 50), fc('#5a2a18', L)) + poly(wq(L, 0.35, 0.65, 42, 49), fc('#7a3a22', L)) + wtext(L, 0.5, 43.4, 'GÄRKELLER', 7.6, fc('#ffd98a', L));
+  s += wKellerWand(L, R_, WT(wKellerLv()));
   const [lx, ly] = L(0.31, 30, 0.12);
   s += `<rect x="${r1(lx - 2.5)}" y="${r1(ly - 6)}" width="5" height="7" rx="1" fill="${ST.lit ? '#ffd27a' : '#fff3c4'}"/>`;
   if (ST.lit) FX.push(ell(lx, ly - 2, 22, 18, 'url(#kglow)'));
@@ -4475,6 +4749,7 @@ function gaerkeller() {
   const [gx, gy] = P(i + w / 2, j + d / 2); ring('ferm', gx, gy, 235, 118); MAPPOS.ferm = [gx, gy - 50];
   const [tx, ty] = P(i + w / 2, j + d / 2, h + rh + 34);
   TOP.push(stTag(tx, ty, 'ferm', 'Gärkeller', IC.ferm, '#8a5a33', 'ferm', 'Gärkeller betreten', 'ferm'));
+  wachsKeller(WT(wKellerLv()));
   const [ex, ey] = P(i + w / 2, j + d + 0.35);
   if (!S.qc.kin) TOP.push(`<g ${mBtn('ferm', 'Gärkeller betreten')}>${priceTag(ex, ey + 4, 'Eingang ›')}</g>`);
 }
@@ -4558,6 +4833,7 @@ function shops() {
     shBox(i, j, w, d, h, [[i, j + d / 2, h + rh], [i + w, j + d / 2, h + rh]]);
     s = shopArt(x.id, i, j, w, d, h, rh, L, R_);
     addB(i + j + 2, s, 'shop', x.n + ' öffnen', 2);
+    wachsLaden(x.id, i, j, w, d, h, rh, lv);
     TOP.push(nameTag(tx, ty, SHOP_SHORT[x.id], 'Stufe ' + lv, 'shop', x.n + ' öffnen'));
   });
   // Kundschaft auf dem Weg zu den Läden
@@ -4628,7 +4904,7 @@ function nature() {
     const sheep = [[7.6, 20.4], [9.4, 21], [8.2, 22.3], [9.9, 22.6]].map(([i, j], k) => { const [x, y] = P(i, j); shBlob(i, j, 9, 10); return `<g class="sheep" style="animation-delay:-${k * 1.7}s"><g transform="translate(${r1(x)} ${r1(y)})"><rect x="-6" y="-4" width="2.4" height="5" fill="#3a2a22"/><rect x="4" y="-4" width="2.4" height="5" fill="#3a2a22"/><path d="M-10 -8a5 5 0 0 1 6 -6a6 6 0 0 1 10 1a5 5 0 0 1 4 8a5 5 0 0 1 -6 4h-9a5 5 0 0 1 -5 -7z" fill="#fbf8f2"/><ellipse cx="-11" cy="-10" rx="4" ry="3.4" fill="#3a2a22"/></g></g>`; }).join('');
     add(30, `<g ${OL()}>${f}${sheep}</g>`, 2); }
   [[11.6, 0.2, .9], [23.6, 6, 1], [23.4, 10.8, .8], [13.1, 23.5, 1], [0.4, 23, .9], [8, 23.6, 1.1], [23.6, 22.6, .9], [5.9, 11.25, .7], [3, 18.6, .8], [10.6, 18.6, .9], [13.1, 8.6, 1], [13.1, 10.7, .8], [22.6, 4.9, .9], [23.5, 13.4, .9], [23.6, 16.3, .8], [13.15, 21.3, .9], [14.4, 22.9, 1], [16.8, 23.4, .8], [19.6, 23.3, 1], [22.3, 23.5, .9]].forEach(([i, j, s]) => tree(i, j, s));
-  [[0.2, 4, '#ff9de2'], [0.2, 8.5, '#ffd23f'], [13.2, 0.5, '#fff'], [23.3, 3.2, '#ff5d5d'], [13.1, 13.2, '#ffd23f'], [23.4, 15.5, '#ff9de2'], [13.15, 16.2, '#fff'], [6.5, 23.3, '#ffd23f'], [15.2, 5.9, '#ff5d5d'], [21.4, 10.8, '#ffd23f'], [13.3, 11.2, '#ff9de2']].forEach(([i, j, c]) => bush(i, j, c));
+  [[0.2, 4, '#ff9de2'], [0.2, 8.5, '#ffd23f'], [13.2, 0.5, '#fff'], [23.3, 3.2, '#ff5d5d'], [13.1, 13.2, '#ffd23f'], [23.4, 15.5, '#ff9de2'], [13.15, 16.2, '#fff'], [6.5, 23.3, '#ffd23f'], [15.2, 5.9, '#ff5d5d'], [21.4, 10.8, '#ffd23f'], [13.3, 11.2, '#ff9de2']].filter(([i, j]) => !wBebaut(i, j)).forEach(([i, j, c]) => bush(i, j, c));
   [[11.55, 6.5], [11.55, 15.5], [12.85, 9.8], [12.85, 20.5], [15.2, 11.55], [21.5, 11.55], [8.5, 12.85], [3.5, 12.85], [16, 4.6], [16.05, 16.6]].forEach(([i, j]) => lantern(i, j));
 }
 // ---------- Fahrzeuge ----------
