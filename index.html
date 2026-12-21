@@ -388,6 +388,7 @@ body.karte{overflow:hidden}
 .karte #map{display:block;position:fixed;inset:0;z-index:1;background:#5db552;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;cursor:grab}
 .karte #map.incellar{background:#1c120d}
 #map svg{display:block;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
+#map #mapsvg{position:absolute;left:-50%;top:-50%;width:200%;height:200%;will-change:transform}
 .kgrade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(140% 95% at 50% 45%,transparent 62%,rgba(10,40,10,.16))}
 .incellar .kgrade{background:radial-gradient(120% 90% at 50% 45%,transparent 48%,rgba(0,0,0,.5))}
 /* Bedienleiste über der Karte */
@@ -2449,12 +2450,14 @@ let S, M, inc = 0, dirty = true, preAsk = false, wipeAsk = false, compW = null, 
 
 // ---------- Formatierung ----------
 const U = ['Mio.', 'Mrd.', 'Bio.', 'Brd.', 'Trio.', 'Trd.'];
+// Ein Formatierer je Nachkommastellen (toLocaleString baut ihn bei jedem Aufruf neu, das kostete bei jedem Takt viel Zeit)
+const FMTC = {}, fmtN = (n, d) => (FMTC[d] || (FMTC[d] = new Intl.NumberFormat('de-DE', { maximumFractionDigits: d }))).format(n);
 function fmt(n, dec) {
   if (!isFinite(n)) return '0';
-  if (n < 1e6) return n.toLocaleString('de-DE', { maximumFractionDigits: dec ?? (n < 10 ? 1 : 0) });
+  if (n < 1e6) return fmtN(n, dec ?? (n < 10 ? 1 : 0));
   let i = -1; n /= 1e3;
   while (n >= 1e3 && i < U.length - 1) { n /= 1e3; i++; }
-  return n.toLocaleString('de-DE', { maximumFractionDigits: n < 10 ? 2 : n < 100 ? 1 : 0 }) + ' ' + U[i];
+  return fmtN(n, n < 10 ? 2 : n < 100 ? 1 : 0) + ' ' + U[i];
 }
 const eur = n => fmt(n, n < 100 ? 2 : 0) + ' €';
 const pct = x => Math.round(x * 100) + ' %';
@@ -3109,8 +3112,11 @@ const RESUI = (() => {
   }
 
   // Jede Sekunde ein paar Mal: nur neu zeichnen, wenn sich etwas geändert hat
+  let visT = -1e9, visV = false;
   function tick() {
-    if (!mapEl || !$('p-res').getClientRects().length) return;
+    if (!mapEl) return;
+    const now = performance.now(); if (now - visT > 700) { visT = now; visV = !!$('p-res').getClientRects().length; }
+    if (!visV) return;
     if (stateSig() !== sig) { if (!pointerDown) render(); return; } // nicht mitten im Antippen neu zeichnen
     progress();
   }
@@ -3908,7 +3914,7 @@ function tick() {
   else if (tl && tl.t !== trSeen) { trSeen = tl.t; if (!R.bossOn(S, 'trade')) toast((tl.ok ? 'Bestellung geliefert! ' : '') + trLastText(tl)); }
   if ((S.apps || []).map(a => a.id).join() !== appKey) dirty = true;
   if (S.boss.n !== bossN) { bossN = S.boss.n; autoDirty = true; }
-  if (autoDirty && !pointerDown && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) { autoDirty = false; dirty = true; }
+  if (autoDirty && !pointerDown && performance.now() - mapTouchT > 1500 && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) { autoDirty = false; dirty = true; }
   const fest = S.festT > 0;
   if (fest !== wasFest) { wasFest = fest; dirty = true; }
   if (dirty) renderAll();
@@ -5315,11 +5321,83 @@ function drawCellar() {
   }
   return s + top;
 }
+// ---------- Taktgeber: alles, was sich auf der Karte bewegt (Valentin, 21.12.2026: „ruckelt, Handy wird sehr warm“) ----------
+// Bewegungen auf der Karte laufen mit 30 Bildern pro Sekunde statt mit 60 bis 120. Große Flächen (Fluss, roter Engpass-Ring)
+// mit 12, die ändern sich nur langsam. So muss das Handy viel seltener neu malen.
+// Was gerade nicht im Bild ist, steht still (merkt niemand, spart aber viel Malen am Handy).
+// Die Endlos-Animationen aus dem CSS stellt der Taktgeber selbst weiter. Jede hat eine feste Uhr (Name und Ort auf der Karte),
+// darum laufen sie nach dem Neuzeichnen der Karte nahtlos weiter, statt vorne anzufangen.
+const TAKT = { fps: 30, slowFps: 12, slow: { kflow: 1, mring: 1 }, clk: new Map(), own: new WeakMap(), list: [], at: -1e9, last: 0, acc: 0, accS: 0 };
+function taktBox(el) { if (!el.getBBox) return null; try { const b = el.getBBox(); return b.width || b.height ? b : null; } catch (e) { return null; } }
+function taktKey(a, el, b) {
+  return a.animationName + '@' + (el.id || (b ? Math.round(b.x) + ',' + Math.round(b.y) : '') || el.getAttribute('class') || el.tagName);
+}
+// Sichtbarer Ausschnitt der Karte (in Karten-Einheiten) mit etwas Rand. Die Größe der Karte wird nur jede Sekunde
+// gemessen (getBoundingClientRect 30 mal pro Sekunde würde das Layout erzwingen).
+function taktSicht() {
+  const c = cam[mapScene]; if (!c) return null;
+  if (!TAKT.r || performance.now() - TAKT.rAt > 1000) { TAKT.r = mapRect(); TAKT.rAt = performance.now(); }
+  const r = TAKT.r, h = c.w * r.h / r.w, m = 0.15;
+  return { x0: c.cx - c.w * (0.5 + m), x1: c.cx + c.w * (0.5 + m), y0: c.cy - h * (0.5 + m), y1: c.cy + h * (0.5 + m) };
+}
+const taktIn = (v, b, pad = 40) => !v || !b || (b.x + b.width + pad > v.x0 && b.x - pad < v.x1 && b.y + b.height + pad > v.y0 && b.y - pad < v.y1);
+// Wie weit bewegt sich ein Teil höchstens von seinem Platz weg (aus den Schlüsselbildern)? So weit reicht der Rand beim Stillstellen.
+function taktWeit(a) {
+  let m = 0;
+  for (const f of a.effect.getKeyframes()) for (const x of String(f.transform || '').matchAll(/-?\d+(?:\.\d+)?px/g)) m = Math.max(m, Math.abs(parseFloat(x[0])));
+  return m;
+}
+const taktBillig = a => a.effect.getKeyframes().every(f => Object.keys(f).every(k => ['offset', 'computedOffset', 'easing', 'composite', 'transform', 'opacity'].includes(k)));
+// Neue Animationen übernehmen (nach dem Neuzeichnen sofort, sonst alle 0,4 s). Der Name der Uhr wird nur einmal bestimmt.
+function taktHolen() {
+  const out = [];
+  for (const a of document.getAnimations()) {
+    if (!(a instanceof CSSAnimation) || a.effect.getTiming().iterations !== Infinity) continue;
+    let o = TAKT.own.get(a);
+    if (!o) {
+      const el = a.effect.target; if (!el || !el.closest || !el.closest('#map')) continue;
+      // Knöpfe über der Karte, die nur wachsen oder blinken (transform/opacity), bewegt der Browser selbst ohne Neumalen: die bleiben
+      if (!el.closest('#mapsvg') && taktBillig(a)) continue;
+      const bb = el.closest('#mapsvg') && !el.closest('[data-weg]') ? taktBox(el) : null; // laufende Figuren: Ort ändert sich
+      o = { a, key: taktKey(a, el, bb), el, bb, pad: 40 + (bb ? taktWeit(a) : 0), slow: !!TAKT.slow[a.animationName] };
+      TAKT.own.set(a, o); a.pause();
+      const c = TAKT.clk.get(o.key);
+      if (isFinite(c)) a.currentTime = c; else TAKT.clk.set(o.key, a.currentTime || 0);
+    }
+    out.push(o);
+  }
+  TAKT.list = out; TAKT.at = performance.now();
+}
+// Wie die CSS-Regeln: .mv nur beim Lesen, .ms beim Verkaufen, .mp beim Keltern, .mf beim Gären
+function taktLauf(el) {
+  const c = el.classList, m = $('map').classList;
+  return c.contains('mv') ? m.contains('on-vine') : c.contains('ms') ? m.contains('on-ship') : c.contains('mp') ? m.contains('on-press') : c.contains('mf') ? m.contains('on-ferm') : true;
+}
+function kartenTakt(now) {
+  requestAnimationFrame(kartenTakt);
+  const dt = Math.min(100, Math.max(0, now - (TAKT.last || now))); TAKT.last = now;
+  if (shownView !== 'karte' || document.hidden) return;
+  if (now - TAKT.at > 400) taktHolen();
+  TAKT.acc += dt; TAKT.accS += dt;
+  if (TAKT.acc < 1000 / TAKT.fps - 2) return;
+  const df = TAKT.acc, slow = TAKT.accS >= 1000 / TAKT.slowFps - 2, ds = slow ? TAKT.accS : 0;
+  TAKT.acc = 0; if (slow) TAKT.accS = 0;
+  const v = taktSicht(), done = new Set();
+  for (const o of TAKT.list) {
+    if ((o.slow && !slow) || !o.el.isConnected || !taktIn(v, o.bb, o.pad) || !taktLauf(o.el)) continue;
+    let c = TAKT.clk.get(o.key); if (!isFinite(c)) c = o.a.currentTime || 0;
+    if (!done.has(o.key)) { done.add(o.key); c += o.slow ? ds : df; TAKT.clk.set(o.key, c); } // gleiche Uhr nur einmal weiterstellen
+    o.a.currentTime = c;
+  }
+  if (typeof wegStep === 'function') wegStep(df, v);
+}
+let mapNorm = '';
 function renderMap() {
   const t = kstilNow();
   if (ST !== KSTY[t]) ST = KSTY[t];
   document.body.classList.remove('kA', 'kB', 'kC'); document.body.classList.add('k' + t);
-  $('mapsvg').innerHTML = mapScene === 'cellar' ? drawCellar() : drawOut();
+  const html = mapScene === 'cellar' ? drawCellar() : drawOut(), norm = mapScene + '|' + html.replace(/<g class="wg[^"]*" data-weg="([^"]+)" transform="[^"]*"/g, '<g data-weg="$1"');
+  if (norm !== mapNorm) { mapNorm = norm; $('mapsvg').innerHTML = html; taktHolen(); }
   $('map').classList.toggle('incellar', mapScene === 'cellar');
   $('mapcol').hidden = mapScene !== 'cellar' || !!S.up.km;
 }
@@ -5409,12 +5487,29 @@ function camClamp() {
   const fit = (mid, size, lo, len) => { const a = lo + size * 0.2, b = lo + len - size * 0.2; return Math.max(Math.min(a, b), Math.min(mid, Math.max(a, b))); };
   c.cx = fit(c.cx, c.w, W.x0, W.w); c.cy = fit(c.cy, h, W.y0, W.h);
 }
+// Wischen ohne Neumalen (Valentin, 21.12.2026: „ruckelt beim Swipen, Handy wird warm“): Die Karte wird rundherum einen
+// halben Bildschirm größer gemalt (MAPM). Beim Wischen wird nur das fertige Bild verschoben. Neu gemalt wird erst,
+// wenn der Rand ins Bild käme, beim Zoomen und in der ersten Pause nach dem Wischen.
+const MAPM = 0.5;
+let camBase = null, camRuheT = 0, mapTouchT = 0;
 function camApply() {
   if (shownView !== 'karte') return;
   if (!cam[mapScene]) camInit(mapScene);
   camClamp();
-  const c = cam[mapScene], r = mapRect(), h = c.w * r.h / r.w;
-  $('mapsvg').setAttribute('viewBox', `${(c.cx - c.w / 2).toFixed(1)} ${(c.cy - h / 2).toFixed(1)} ${c.w.toFixed(1)} ${h.toFixed(1)}`);
+  const c = cam[mapScene], r = mapRect(), h = c.w * r.h / r.w, f = 1 + 2 * MAPM, svg = $('mapsvg');
+  svg.setAttribute('viewBox', `${(c.cx - c.w * f / 2).toFixed(1)} ${(c.cy - h * f / 2).toFixed(1)} ${(c.w * f).toFixed(1)} ${(h * f).toFixed(1)}`);
+  svg.style.transform = '';
+  camBase = { cx: c.cx, cy: c.cy, w: c.w, sc: mapScene, rw: r.w, rh: r.h };
+}
+function camPan() {
+  if (shownView !== 'karte') return;
+  const c = cam[mapScene]; if (!c) return;
+  camClamp();
+  const b = camBase, r = mapRect();
+  if (!b || b.sc !== mapScene || Math.abs(b.w - c.w) > 1e-6 || b.rw !== r.w || b.rh !== r.h) return camApply();
+  const k = r.w / c.w, tx = (b.cx - c.cx) * k, ty = (b.cy - c.cy) * k;
+  if (Math.abs(tx) > r.w * MAPM * 0.85 || Math.abs(ty) > r.h * MAPM * 0.85) return camApply();
+  $('mapsvg').style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
 }
 function camZoom(f, px, py) {
   const c = cam[mapScene], r = mapRect();
@@ -5429,6 +5524,7 @@ function camZoom(f, px, py) {
   const mp = $('map');
   mp.addEventListener('pointerdown', e => {
     if (e.target.closest('.mapui')) return;
+    clearTimeout(camRuheT); mapTouchT = performance.now();
     ptr.set(e.pointerId, [e.clientX, e.clientY]);
     if (ptr.size === 1) { moved = 0; }
     last = null; pinch = 0;
@@ -5446,11 +5542,17 @@ function camZoom(f, px, py) {
       if (moved > 30) mp.classList.add('moved');
       c.cx -= (cx - last[0]) * k; c.cy -= (cy - last[1]) * k;
       if (dist && pinch) { camZoom(pinch / dist, cx - r.l, cy - r.t); moved += 10; }
-      else camApply();
+      else camPan();
+      mapTouchT = performance.now();
     }
     last = [cx, cy]; pinch = dist;
   });
-  const up = e => { if (ptr.delete(e.pointerId)) { last = null; pinch = 0; } };
+  const up = e => {
+    if (!ptr.delete(e.pointerId)) return;
+    last = null; pinch = 0; mapTouchT = performance.now();
+    // In der ersten Pause nach dem Wischen neu malen, damit beim nächsten Wischen wieder rundherum Rand da ist
+    if (!ptr.size) { clearTimeout(camRuheT); camRuheT = setTimeout(() => { if (!ptr.size && $('mapsvg').style.transform) camApply(); }, 700); }
+  };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   // Nach dem Wischen kein Antippen auslösen
   mp.addEventListener('click', e => { if (moved > 10 && !e.target.closest('.mapui')) { e.stopPropagation(); e.preventDefault(); } moved = 0; }, true);
@@ -6080,14 +6182,15 @@ function updateMap(st, bn, f, waiting) {
   mp.classList.toggle('on-press', f.press > 0.01);
   mp.classList.toggle('on-ferm', S.barrels.some(b => b.st === 'run'));
   mp.classList.toggle('on-ship', f.sold > 0.01);
-  mp.style.setProperty('--tg', $('scene').style.getPropertyValue('--grape') || '#4b1838');
+  const tg = $('scene').style.getPropertyValue('--grape') || '#4b1838';
+  if (mp.dataset.tg !== tg) { mp.dataset.tg = tg; mp.style.setProperty('--tg', tg); }
   for (const k in st) {
-    const v = $('mv-' + k); if (v) v.textContent = fmt(st[k][0], 1) + ' ' + st[k][2];
+    const v = $('mv-' + k), vt = fmt(st[k][0], 1) + ' ' + st[k][2]; if (v && v.textContent !== vt) v.textContent = vt;
     const b = $('mbn-' + k); if (b) b.classList.toggle('on', k === bn);
     const rg = $('mring-' + k); if (rg) rg.classList.toggle('on', k === bn);
   }
   bnShow(bn);
-  const badge = (k, txt) => { const g = $('mbd-' + k); if (!g) return; g.classList.toggle('on', !!txt); if (txt) $('mbt-' + k).textContent = txt; };
+  const badge = (k, txt) => { const g = $('mbd-' + k); if (!g) return; g.classList.toggle('on', !!txt); if (txt && $('mbt-' + k).textContent !== txt) $('mbt-' + k).textContent = txt; };
   badge('ferm', waiting ? 'Abfüllen!' : '');
   const can = (pan, sel) => !!$(pan).querySelector(sel + ':not(:disabled)');
   badge('wines', can('p-wines', '[data-act^="unl:"]') ? 'Neue Sorte!' : '');
@@ -6131,6 +6234,7 @@ function start(d) {
   last = performance.now();
   setInterval(tick, 100);
   requestAnimationFrame(tutFrame);
+  requestAnimationFrame(kartenTakt);
 }
 const hot = window.claude?.hot;
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
