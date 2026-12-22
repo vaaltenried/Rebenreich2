@@ -1,7 +1,7 @@
 // Rebenreich 2: Spiel auch ohne Internet starten. Immer zuerst die neueste Version holen.
 // Eigener Cache-Name; beim Aufraeumen nur eigene alte Caches loeschen (die alte Seite liegt auf derselben Adresse).
 const PREFIX = 'rebenreich2-';
-const CACHE = PREFIX + 'v9';
+const CACHE = PREFIX + 'v10';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
