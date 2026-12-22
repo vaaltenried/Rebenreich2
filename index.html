@@ -349,6 +349,103 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 @keyframes rk-spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
 @media (prefers-reduced-motion:reduce){.rmap .halo,.rmap .flow,.rmap .selring,.rmap .rn.ready .ic,.rmap .rn.pop,.rmap .rn.appear,.rmap .spark{animation:none!important}}
 @container (max-width:350px){.rlegend{font-size:9.5px;gap:2px 5px;padding:3px 4px}.rlegend span{gap:3px}.rlegend i{width:9px;height:9px;border-width:1.5px}.rhint{font-size:10.5px;padding:4px 9px}}
+/* ---------- Forschung neu (22.12.2026): Insel mit sechs Hängen, halbe Seite beim Antippen ---------- */
+.karte #sheet.rsh{height:94vh;height:94dvh;max-height:94vh;max-height:94dvh}
+.karte #sheet.rsh #sheet-b{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0}
+.karte #sheet.rsh #p-res{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
+#p-res .rsub{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px 8px;font:700 14px/1.2 "Nunito Sans",system-ui,sans-serif;color:#7a6048}
+#p-res .rcash{display:inline-flex;align-items:center;gap:6px;background:#2a1a0a;color:#fff;border-radius:99px;padding:4px 12px 4px 5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+#p-res .rcash i{width:20px;height:20px;border-radius:50%;background:#f2b21c;border:2px solid #fff3c4;display:grid;place-items:center;font:900 11px/1 "Nunito Sans",sans-serif;color:#7a4b00;font-style:normal;box-sizing:border-box}
+#p-res .rmap.rm2{flex:1;min-height:0;height:auto;margin:0 12px;border-radius:22px;background:#7cc8f2}
+#p-res .rz2{position:absolute;right:9px;bottom:9px;display:flex;flex-direction:column;gap:8px}
+#p-res .rz2 button{width:42px;height:42px;padding:0;border-radius:12px;background:#fff;border:2.5px solid #2a1a0a;box-shadow:0 3px 0 #2a1a0a;display:grid;place-items:center;font:900 23px/1 "Nunito Sans",sans-serif;color:#2a1a0a;cursor:pointer}
+#p-res .rtb2{flex:none;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+#p-res .rtb2 button{flex:1;min-width:0;height:48px;border-radius:14px;border:3px solid #2a1a0a;box-shadow:0 4px 0 #2a1a0a;background:#fff;color:#2a1a0a;font:900 15px/1 "Nunito Sans",sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:0 8px;cursor:pointer}
+#p-res .rtb2 button svg{flex:none}
+#p-res .rtb2 .gold{background:#ffd23f}
+#p-res .rtb2 b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:#2a1a0a;color:#fff;font-size:13px;padding:0 6px;box-sizing:border-box}
+#p-res .rtb2 b[hidden]{display:none}
+#p-res :is(.rtb2,.rz2) button:active{transform:translateY(2px);box-shadow:0 1px 0 #2a1a0a}
+/* Karte: Namen, Preise und Wegweiser bleiben auf dem Bildschirm gleich groß */
+.rm2 .lb{transform:scale(var(--iz,1))}
+.rm2 .sg{transform:scale(var(--sz,1))}
+.rm2:not(.lod) .rn .lb{display:none}
+.rm2 .nb{transition:transform .25s}
+.rm2:not(.lod) .nb{transform:scale(1.16)}
+.rm2 .rn,.rm2 .rsign{cursor:pointer;outline:none}
+.rm2 .rlb{font:900 11.5px "Nunito Sans",sans-serif;fill:#2a1a0a;stroke:#fff;stroke-width:3.4px;stroke-linejoin:round;paint-order:stroke}
+.rm2 .rlb.lk{fill:#6f6250;stroke:#f4efe4}
+.rm2 .rlb.lk2{font-size:9.8px;font-weight:800;fill:#7d6f5a;stroke:#f4efe4;stroke-width:2.9px}
+.rm2 .rpl{font:900 10.5px "Nunito Sans",sans-serif;fill:#2a1a0a}
+.rm2 .rsg{font:900 12px "Nunito Sans",sans-serif;fill:#fff;stroke:#2a1a0a;stroke-width:2.6px;paint-order:stroke;stroke-linejoin:round}
+.rm2 .rsgn{font:900 11.5px "Nunito Sans",sans-serif;fill:#2a1a0a}
+.rm2 .rlab{font:900 11.5px "Nunito Sans",sans-serif;fill:#2a1a0a;stroke:#fff;stroke-width:3.4px;stroke-linejoin:round;paint-order:stroke}
+.rm2 .rqm{font:900 15.5px "Nunito Sans",sans-serif;opacity:.75}
+.rm2 .rneu{font:900 7px "Nunito Sans",sans-serif;fill:#fff;letter-spacing:.03em}
+.rm2 .rn:focus-visible .nb{filter:drop-shadow(0 0 3px #3b86d8)}
+/* halbe Seite von unten, die Karte dahinter wird abgedunkelt (Lichtkegel auf dem Feld) */
+#p-res .rdim{position:absolute;inset:0;z-index:5;background:rgba(20,12,5,.5)}
+#p-res .rdim[hidden],#p-res .rdet[hidden]{display:none}
+#p-res .rdet{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:86%;overflow-y:auto;overscroll-behavior:contain;touch-action:none;box-sizing:border-box;background:#fffaf0;border-top:3px solid #2a1a0a;border-radius:26px 26px 0 0;box-shadow:0 -5px 0 rgba(42,26,10,.25);padding:8px 18px calc(16px + env(safe-area-inset-bottom));color:#2b1a10;font-family:"Nunito Sans",system-ui,sans-serif;animation:rd-up .28s cubic-bezier(.2,.9,.3,1.06)}
+#p-res .rdet.scr{touch-action:pan-y}
+@keyframes rd-up{from{transform:translateY(100%)}to{transform:none}}
+#p-res .rdgrab{width:46px;height:5px;border-radius:3px;background:#cdbd9f;margin:0 auto 10px}
+#p-res .rdx{position:absolute;right:14px;top:14px;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;background:linear-gradient(#ff6a5c,#e0362a);border:3px solid #2a1a0a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.3);cursor:pointer}
+#p-res .rdx::before,#p-res .rdx::after{content:'';position:absolute;left:50%;top:50%;width:17px;height:4.5px;border-radius:3px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
+#p-res .rdx::after{transform:translate(-50%,-50%) rotate(-45deg)}
+#p-res .rdhead{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;padding-right:46px}
+#p-res .rdci{width:58px;height:58px;border-radius:50%;border:3px solid #2a1a0a;display:grid;place-items:center;box-sizing:border-box;position:relative}
+#p-res .rdneu{position:absolute;top:-7px;left:-8px;font:900 10px/1 "Nunito Sans",sans-serif;background:#e53a2f;color:#fff;border:2px solid #2a1a0a;border-radius:99px;padding:2px 5px}
+#p-res .rdci svg{width:42px;height:42px}
+#p-res .rdhead h3{margin:0 0 5px;font-size:19px;line-height:1.12}
+#p-res .rdchips{display:flex;flex-wrap:wrap;gap:6px}
+#p-res .rchip2{font:900 11.5px/1.4 "Nunito Sans",sans-serif;border:2px solid #2a1a0a;border-radius:99px;padding:1px 8px;background:#fff;color:#2a1a0a;white-space:nowrap}
+#p-res .rchip2.go{background:#7fd34e}
+#p-res .rchip2.ok{background:#d6f2c4}
+#p-res .rchip2.wait{background:#fff3c4}
+#p-res .rchip2.lk{background:#e9e1d1;color:#6b5a48;border-color:#a99a80}
+#p-res .rchip2.neu{background:#e53a2f;color:#fff}
+#p-res .rdeff{margin:12px 0 0;font-size:30px;font-weight:900;line-height:1.05;letter-spacing:-.3px}
+#p-res .rdeff.long{font-size:25px}
+#p-res .rdeff2{margin:4px 0 0;font-size:20px;font-weight:900;line-height:1.1}
+#p-res .rdvn{margin:7px 0 0;font-size:14px;font-weight:800;color:#2f7d1e;display:flex;align-items:center;gap:6px;line-height:1.25}
+#p-res .rdvn svg{flex:none}
+#p-res .rddesc{margin:8px 0 0;font-size:15px;font-weight:700;line-height:1.3;color:#3d2e22}
+#p-res .rdstory{margin:5px 0 0;font-size:14px;font-style:italic;font-weight:700;line-height:1.32;color:#857258}
+#p-res .rneed{margin:10px 0 0;width:100%;display:flex;align-items:center;gap:8px;background:#f3ede1;border:2.5px solid #a99a80;border-radius:14px;padding:7px 11px;font:800 13.5px/1.25 "Nunito Sans",sans-serif;color:#4f3f30;text-align:left;cursor:pointer;box-shadow:none;min-height:0}
+#p-res .rneed span{flex:1}
+#p-res .rneed svg{flex:none}
+#p-res .rprice{margin:10px 0;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#4f3f30;flex-wrap:wrap}
+#p-res .rprice b{color:#2b1a10;font-weight:900}
+#p-res .rprice svg{flex:none}
+#p-res .rhave{margin-left:auto;font-weight:800;color:#2f7d1e}
+#p-res .rmiss{margin-left:auto;font-weight:800;color:#b5462f}
+#p-res .rbar{margin:-4px 0 12px;height:14px;border-radius:7px;border:2.5px solid #2a1a0a;background:#fff;overflow:hidden}
+#p-res .rbar i{display:block;height:100%;background:#9fdc72}
+#p-res .rbig{display:block;width:100%;height:52px;min-height:0;margin:0;border-radius:14px;border:3px solid #2a1a0a;box-shadow:0 4px 0 #2a1a0a;font:900 17px/1 "Nunito Sans",sans-serif;background:#7fd34e;color:#2a1a0a;cursor:pointer;padding:0 10px}
+#p-res .rbig:active{transform:translateY(2px);box-shadow:0 2px 0 #2a1a0a}
+#p-res .rbig.off,#p-res .rbig:disabled{background:#e9e1d1;color:#8b7d68;box-shadow:0 4px 0 #b8ab93;border-color:#b8ab93;cursor:default;transform:none}
+/* Kleine Handys (z. B. iPhone SE): halbe Seite enger, damit das Feld darüber sichtbar bleibt */
+@media (max-height:740px){
+#p-res .rdet{padding:6px 14px calc(12px + env(safe-area-inset-bottom))}
+#p-res .rdgrab{margin-bottom:6px}
+#p-res .rdx{width:36px;height:36px;top:10px;right:10px}
+#p-res .rdhead{grid-template-columns:46px minmax(0,1fr);gap:10px;padding-right:40px}
+#p-res .rdci{width:46px;height:46px}
+#p-res .rdci svg{width:34px;height:34px}
+#p-res .rdhead h3{font-size:17px;margin-bottom:4px}
+#p-res .rdeff{margin-top:8px;font-size:25px}
+#p-res .rdeff.long{font-size:21px}
+#p-res .rdeff2{font-size:17px;margin-top:2px}
+#p-res .rdvn{margin-top:5px;font-size:13px}
+#p-res .rddesc{margin-top:5px;font-size:13.5px;line-height:1.25}
+#p-res .rdstory{margin-top:3px;font-size:12.5px;line-height:1.26}
+#p-res .rneed{margin-top:7px;padding:5px 9px;font-size:12.5px}
+#p-res .rprice{margin:7px 0;font-size:14px}
+#p-res .rbar{margin:-2px 0 9px}
+#p-res .rbig{height:46px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){#p-res .rdet{animation:none}.rm2 .nb{transition:none}}
 .r.off{opacity:.55}
 
 .comp{background:var(--soft);border-radius:12px;padding:12px;display:grid;gap:8px;margin-bottom:10px}
@@ -2723,7 +2820,7 @@ const RESUI = (() => {
     barr: 'Barrique', markt: 'Marktanalyse', pneu: 'Neue Presse', etikett: 'Etiketten', sensorik: 'Sensorik', regal: 'Hochregal', temp: 'Kühle Gärung',
     oeno: 'Önologin', band: 'Förderband', amph: 'Amphoren', lage: 'Steillage', barr2: 'Barrique-Profi', logist: 'Spedition', lese: 'Vollernter',
     somm: 'Sommeliers', guide: 'Weinführer', nord: 'Nordhang', fluss: 'Flussufer',
-    x_mt: 'Müller-Th.', x_df: 'Dornfelder', x_sv: 'Silvaner', x_ri: 'Riesling', x_gb: 'Grauburg.', x_sb: 'Spätburg.', x_sk: 'Winzersekt', x_au: 'Auslese' };
+    x_mt: 'Müller-Thurgau', x_df: 'Dornfelder', x_sv: 'Silvaner', x_ri: 'Riesling', x_gb: 'Grauburgunder', x_sb: 'Spätburgunder', x_sk: 'Winzersekt', x_au: 'Auslese' };
 
   // ----- kleine Hilfen -----
   const r1 = n => Math.round(n * 10) / 10;
@@ -2852,305 +2949,543 @@ const RESUI = (() => {
   };
   const iconFor = r => r.w ? ICON.bottle(W[r.w].col) : ICON[RES_ICON[r.id]]();
 
-  // ===== Stil 3: Waben-Insel – Forschung als Spielbrett, Nebel lichtet sich =====
-  const VC = (() => {
-    const HR = 50, GR = 60, HX = Math.sqrt(3) * GR, HY = 1.5 * GR;     // Kachelgröße und Gitterabstand (Spitze oben)
-    const hxy = (q, r) => [HX * (q + r / 2), HY * r];
-    // Felder auf dem Wabengitter (q, r) – von Hand gesetzt
-    const CELL = {
-      hub: [0, 0],
-      T_vine: [0, -1], T_cellar: [1, -1], T_tech: [1, 0], T_sales: [0, 1], T_exp: [-1, 1], T_auto: [-1, 0],
-      draht: [0, -2], schnitt: [-1, -2], lese: [-2, -2], lage: [0, -3], nord: [-1, -3], fluss: [-2, -3],
-      kelter: [2, -2], barr: [2, -3], temp: [3, -3], sensorik: [3, -2], amph: [1, -3], barr2: [2, -4], oeno: [3, -4],
-      pneu: [2, -1], band: [3, -1], regal: [2, 0], logist: [3, 0],
-      schild: [1, 1], etikett: [2, 1], somm: [2, 2], guide: [3, 2],
-      km: [-2, 0], leiter: [-1, -1], markt: [-2, -1],
-      G_edel: [-2, 1], G_erste: [-2, 2], G_klass: [-1, 2],
-      x_sk: [-3, 1], x_au: [-3, 2], x_mt: [-3, 3], x_df: [-2, 3], x_sv: [-3, 4], x_ri: [-1, 3], x_gb: [0, 2], x_sb: [0, 3]
-    };
-    const pos = {}; for (const k in CELL) pos[k] = hxy(...CELL[k]);
-    const parentOf = r => (r.pre && r.pre.length) ? r.pre[0] : r.br === 'exp' ? 'G_' + EXPG_OF[r.id] : 'T_' + r.br;
-    const hexPts = (R, oy = 0) => Array.from({ length: 6 }, (_, k) => { const a = (60 * k - 90) * Math.PI / 180; return [Math.cos(a) * R, Math.sin(a) * R + oy]; });
-    const ptsStr = a => a.map(p => r1(p[0]) + ',' + r1(p[1])).join(' ');
-    function prism(R, top, side, h = 13) { // sechseckige Platte mit Seitenwand
-      const T = hexPts(R), B = hexPts(R, h);
-      const sides = [1, 2, 3].map(k => `<polygon points="${ptsStr([T[k], T[k + 1], B[k + 1], B[k]])}" fill="${k === 2 ? side : mix(side, '#000000', .12)}" stroke="${OC}" stroke-width="2.4" stroke-linejoin="round"/>`).join('');
-      return `<polygon points="${ptsStr(hexPts(R + 2, h + 7))}" fill="#000" opacity=".16"/>` + sides + `<polygon points="${ptsStr(T)}" fill="${top}" stroke="${OC}" stroke-width="2.6" stroke-linejoin="round"/>`;
-    }
-    const h2r = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
-    function mix(a, b, t) { const A = h2r(a), B = h2r(b); return '#' + A.map((v, k) => Math.round(v + (B[k] - v) * t).toString(16).padStart(2, '0')).join(''); }
-    function puff(x, y, s, o = 1) { return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})" opacity="${o}"><path d="M-34 12c-13 0-15-16-3-19-1-13 15-19 24-10 5-11 25-11 29 3 12-2 18 14 7 22-1 6-6 8-12 8z" fill="#fff" stroke="${OC}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-20 0c4-6 10-7 15-4" fill="none" stroke="#dfeaf2" stroke-width="3" stroke-linecap="round"/></g>`; }
-    function tree(x, y, s) { return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})"><ellipse cx="0" cy="14" rx="14" ry="5" fill="#000" opacity=".15"/><rect x="-3" y="2" width="6" height="12" fill="#7a4a28" stroke="${OC}" stroke-width="1.8"/><circle cy="-6" r="14" fill="#46a847" stroke="${OC}" stroke-width="2.2"/><circle cx="-5" cy="-10" r="5" fill="#7ad05a"/></g>`; }
-    // Preisschild unten auf dem eigenen Feld: liegt nie unter einem Nachbarfeld (Valentin, 21.12.2026: Preise waren teils verdeckt).
-    // Bei Erfahrung (Flaschen) und neuem Land (Weinberge) füllt sich das Schild grün mit dem Fortschritt.
-    function pill(r, st) {
-      const ok = st === 'ready', txt = r.w ? (ok ? 'Gratis!' : fmt(r.make) + ' Fl.') : eur(cost(r));
-      const w = Math.max(46, txt.length * 6.4 + 16), fillW = w - 4;
-      let s = `<g class="pl ${ok ? 'ok' : 'no'}" transform="translate(0 30)"><rect x="${r1(-w / 2)}" y="-9" width="${r1(w)}" height="18" rx="9" stroke="${OC}" stroke-width="2"/>`;
-      const grow = !ok && (r.w || (r.needPlots && !needOk(r)));
-      if (grow) s += `<rect data-pb="${r.id}" data-pw="${r1(fillW)}" x="${r1(-fillW / 2)}" y="-7" width="${r1(fillW * needPct(r))}" height="14" rx="7" style="fill:#9fdc72"/>`;
-      return s + `<text y="4" text-anchor="middle" class="t11" style="font-size:10.5px${grow ? ';fill:#2a1a0a' : ''}">${esc(txt)}</text></g>`;
-    }
-    function path(a, b, st) {
-      const A = pos[a], B = pos[b];
-      if (st === 'fog') return '';
-      const d = `M${r1(A[0])} ${r1(A[1] + 4)}L${r1(B[0])} ${r1(B[1] + 4)}`;
-      if (st === 'locked') return `<path d="${d}" stroke="#d8c08a" stroke-width="7" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>`;
-      if (st === 'done') return `<path d="${d}" stroke="${OC}" stroke-width="22" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#f2d59c" stroke-width="17" stroke-linecap="round" fill="none"/><path d="${d}" stroke="#dcb877" stroke-width="2" stroke-dasharray="3 9" fill="none"/>`;
-      return `<path d="${d}" stroke="${OC}" stroke-width="16" stroke-linecap="round" fill="none" opacity=".35"/><path d="${d}" stroke="#f6e7c6" stroke-width="12" stroke-linecap="round" fill="none"/><path class="flow" d="${d}" stroke="#f2a11f" stroke-width="4" stroke-dasharray="7 9" stroke-linecap="round" fill="none"/>`;
-    }
-    function node(r, sel) {
-      const [x, y] = pos[r.id], st = rstate(r), b = BR[r.br];
-      let h = `<g class="rn ${st}${sel ? ' sel' : ''}" data-rn="${r.id}" transform="translate(${r1(x)} ${r1(y)})" role="button" tabindex="0" aria-label="${esc(st === 'fog' ? 'Unbekannte Forschung' : r.n)}">`;
-      if (st === 'fog') return [h + `<polygon points="${ptsStr(hexPts(HR - 6))}" fill="#000" opacity="0"/>${puff(-14, 0, 1.05)}${puff(20, 14, .85)}${puff(10, -18, .7)}</g>`, ''];
-      if (sel) h += `<polygon class="selring" points="${ptsStr(hexPts(HR + 9, 6))}" fill="none" stroke="${OC}" stroke-width="3" stroke-dasharray="6 6"/>`;
-      if (st === 'ready') h += `<polygon class="halo" points="${ptsStr(hexPts(HR + 8, 4))}" fill="#ffd23f" opacity=".6"/>`;
-      const top = st === 'done' ? b.c : st === 'locked' ? '#c9d8b4' : '#fffaf0', side = st === 'done' ? b.d : st === 'locked' ? '#93a982' : '#d9c39a';
-      h += prism(HR, top, side, st === 'done' ? 15 : 9);
-      if (st === 'done') h += `<polygon points="${ptsStr(hexPts(HR - 10))}" fill="#fff" opacity=".16"/>`;
-      else h += `<polygon points="${ptsStr(hexPts(HR - 8))}" fill="none" stroke="${st === 'locked' ? '#a9bb98' : b.c}" stroke-width="4"/>`;
-      const priced = st === 'open' || st === 'ready';
-      // Mit Preisschild rückt das Symbol etwas nach oben; ohne bleibt alles wie bisher
-      h += `<g transform="${priced ? 'translate(0 -17)' : 'translate(0 -9) scale(1.1)'}"><g class="ic">${iconFor(r)}</g></g>`;
-      h += `<text y="${priced ? 11 : 26}" text-anchor="middle" class="t11" style="${st === 'done' ? 'fill:#fff;paint-order:stroke;stroke:#2a1a0a;stroke-width:3px' : st === 'locked' ? 'fill:#5f6f52' : ''}">${esc(SHORT[r.id] || r.n)}</text>`;
-      if (priced) h += pill(r, st);
-      if (st === 'locked') h += puff(-22, -30, .62, .96);
-      h += '</g>';
-      // Abzeichen ragen ins Nachbarfeld: Sie kommen in eine eigene Ebene über allen Feldern, damit nichts sie verdeckt
-      let o = '';
-      if (st === 'locked') o += `<g transform="translate(26 -26) scale(.85)">${ICON.lock()}</g>`;
-      if (st === 'done') o += `<g transform="translate(30 -30)"><circle r="10" fill="#3fae2a" stroke="${OC}" stroke-width="2.2"/><g transform="scale(.8)">${ICON.check()}</g></g>`;
-      if (r.neu && st !== 'done') o += `<g transform="translate(-30 -34)"><rect x="-17" y="-9" width="34" height="18" rx="9" fill="#e53a2f" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" class="tneu">NEU</text></g>`;
-      return [h, o ? `<g class="rov" data-rt="${r.id}" transform="translate(${r1(x)} ${r1(y)})">${o}</g>` : ''];
-    }
-    let bgCache = '';
-    function bg() {
-      if (bgCache) return bgCache;
-      // Insel aus allen Feldern plus Rand
-      const all = Object.values(CELL), land = new Set(all.map(c => c.join())), ring = [];
-      const NB = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
-      for (const [q, r] of all) for (const [dq, dr] of NB) { const k = (q + dq) + ',' + (r + dr); if (!land.has(k)) { land.add(k); ring.push([q + dq, r + dr]); } }
-      for (const [q, r] of ring.slice()) for (const [dq, dr] of NB) { const k = (q + dq) + ',' + (r + dr); if (!land.has(k) && Math.random() < 0) land.add(k); }
-      const cells = [...land].map(k => k.split(',').map(Number));
-      let bg = `<defs><pattern id="wavC" width="64" height="40" patternUnits="userSpaceOnUse"><path d="M6 14c6-5 12-5 18 0M38 32c6-5 12-5 18 0" fill="none" stroke="#a8e2fb" stroke-width="2.6" stroke-linecap="round"/></pattern>
-        <linearGradient id="hubC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f2a922"/></linearGradient></defs>
-        <rect x="-1400" y="-1400" width="2800" height="2800" fill="#4fb6e8"/><rect x="-1400" y="-1400" width="2800" height="2800" fill="url(#wavC)"/>`;
-      // Strand und Wiese: jedes Feld als etwas größeres Sechseck, so verschmelzen sie
-      bg += cells.map(([q, r]) => { const [x, y] = hxy(q, r); return `<polygon points="${ptsStr(hexPts(GR + 16).map(p => [p[0] + x, p[1] + y + 10]))}" fill="${OC}"/>`; }).join('');
-      bg += cells.map(([q, r]) => { const [x, y] = hxy(q, r); return `<polygon points="${ptsStr(hexPts(GR + 13).map(p => [p[0] + x, p[1] + y + 10]))}" fill="#e9d3a6"/>`; }).join('');
-      bg += cells.map(([q, r]) => { const [x, y] = hxy(q, r); return `<polygon points="${ptsStr(hexPts(GR + 4).map(p => [p[0] + x, p[1] + y]))}" fill="#8cd160"/>`; }).join('');
-      const rnd = rng(7); let deco = '';
-      for (const [q, r] of ring) { const [x, y] = hxy(q, r); if (rnd() < .55) deco += tree(x + (rnd() - .5) * 30, y + (rnd() - .5) * 20, .9 + rnd() * .4); else if (rnd() < .5) deco += `<g transform="translate(${r1(x)} ${r1(y)})">${[0, 1, 2].map(k => `<circle cx="${r1((rnd() - .5) * 50)}" cy="${r1((rnd() - .5) * 40)}" r="4" fill="${['#ff9de2', '#fff', '#ffd23f'][k]}" stroke="${OC}" stroke-width="1.4"/>`).join('')}</g>`; }
-      return (bgCache = bg + deco);
-    }
-    function fg(selId) {
-      let paths = '', tops = '', nodes = '', over = '';
-      for (const b of BR_ORDER) paths += path('hub', 'T_' + b, 'done');
-      for (const g of EXPG) paths += path('T_exp', 'G_' + g.id, g.ids.some(id => S.up[id] || rstate(RM[id]) !== 'fog') ? 'done' : 'locked');
-      for (const r of RES) { const st = rstate(r); paths += path(parentOf(r), r.id, st === 'done' ? 'done' : st === 'fog' ? 'fog' : st === 'locked' ? 'locked' : 'open'); }
-      for (const b of BR_ORDER) {
-        const [x, y] = pos['T_' + b], B = BR[b], n = RES.filter(r => r.br === b).length, d = RES.filter(r => r.br === b && S.up[r.id]).length;
-        const w = B.n.length * 8.4 + 22;
-        tops += `<g transform="translate(${r1(x)} ${r1(y)})">${prism(HR, B.c, B.d, 15)}<polygon points="${ptsStr(hexPts(HR - 11))}" fill="#fff" opacity=".2"/>
-          <circle cy="-8" r="21" fill="#fffaf0" stroke="${OC}" stroke-width="2.6"/><g transform="translate(0 -8) scale(.95)">${ICON[B.ic]()}</g>
-          <g transform="translate(0 24)"><rect x="${r1(-w / 2)}" y="-11" width="${r1(w)}" height="22" rx="11" fill="${OC}"/><text y="5" text-anchor="middle" class="ttop" style="font-size:13px">${B.n}</text></g></g>`;
-        over += `<g transform="translate(${r1(x + 32)} ${r1(y - 30)})"><rect x="-15" y="-9" width="30" height="18" rx="9" fill="#fffaf0" stroke="${OC}" stroke-width="2"/><text y="4.5" text-anchor="middle" class="t11">${d}/${n}</text></g>`;
+  // ===== Forschungs-Insel neu (Valentin, 22.12.2026: „Ja, so umbauen“) =====
+  // Sechs Hänge, in jedem wächst eine Ranke von unten (billig) nach oben (teuer), ganz oben steht das Wahrzeichen.
+  // Antippen öffnet eine halbe Seite von unten: Effekt fett, vorher -> nachher, ein Satz, kurze Geschichte, Preis, Knopf.
+  // Die Karte steht dabei still. Herausgezoomt passt die ganze Insel aufs Handy, Namen und Preise kommen beim Hineinzoomen.
+  // Leistung: keine endlosen Animationen; Namen und Schilder bleiben per CSS-Variable gleich groß (kein Neuzeichnen beim Zoomen).
+  const KIDS = {}; for (const r of RES) for (const p of (r.pre || [])) (KIDS[p] = KIDS[p] || []).push(r.id);
+  const wIdx = id => WINES.findIndex(w => w.id === id);
+  const EXP_ORDER = RES.filter(r => r.w).sort((a, b) => wIdx(a.w) - wIdx(b.w)).map(r => r.id);
+  const byBr = b => b === 'exp' ? EXP_ORDER.map(id => RM[id]) : RES.filter(r => r.br === b && !r.w);
+  // Wahrzeichen: die teuerste Forschung eines Hangs (bei Erfahrung die letzte Sorte)
+  const CROWN = {};
+  for (const b of BR_ORDER) { const l = byBr(b); if (l.length) CROWN[b] = b === 'exp' ? l[l.length - 1].id : l.reduce((a, r) => (r.c || 0) > (a.c || 0) ? r : a).id; }
+  // Kurzer Satz und kleine Geschichte zu jeder Forschung (Valentin: Effekt fett, dazu eine ganz kurze Geschichte)
+  const DESC = {
+    schild: 'Ein Schild an der Straße lockt neue Kundschaft auf deinen Hof.',
+    kelter: 'Eine ausgewählte Hefe macht mehr Wein aus jeder Charge.',
+    draht: 'Die Reben ranken an Drähten und bekommen mehr Sonne.',
+    schnitt: 'Dein Team lernt, die Reben richtig zu schneiden.',
+    pneu: 'Ein Luftkissen presst die Trauben sanft und schnell.',
+    etikett: 'Ein Designbüro gestaltet deine Etiketten neu.',
+    sensorik: 'Dein Team lernt, Wein richtig zu probieren und zu beschreiben.',
+    regal: 'Hohe Regale schaffen Platz für viel mehr Flaschen.',
+    temp: 'Kühlschlangen halten jeden Tank auf der richtigen Temperatur.',
+    oeno: 'Eine Önologin betreut jede Charge im Gärkeller.',
+    band: 'Die Trauben fahren von selbst zur Presse.',
+    lage: 'Ein steiler Hang mit viel Sonne für besonders reife Trauben.',
+    barr2: 'Deine Barrique-Fässer werden perfekt gepflegt.',
+    logist: 'Eigene Lastwagen bringen deinen Wein zur Kundschaft.',
+    lese: 'Eine große Maschine erntet die Trauben in Rekordzeit.',
+    somm: 'Bekannte Sommeliers empfehlen deinen Wein in guten Restaurants.',
+    guide: 'Dein Weingut steht im wichtigsten Weinführer des Landes.',
+    x_mt: 'Deine ersten Flaschen machen dich sicherer im Gärkeller.',
+    x_df: 'Mit Dornfelder lernst du, deine Reben besser zu pflegen.',
+    x_sv: 'Silvaner bringt dir bei, die Gärung genau zu steuern.',
+    x_ri: 'Wer viel Riesling abfüllt, kennt die Kelter genau.',
+    x_gb: 'Viel Grauburgunder heißt: Dein Lager läuft wie am Schnürchen.',
+    x_sb: 'Spätburgunder macht dein Weingut berühmt für Rotwein.',
+    x_sk: 'Mit Winzersekt wird dein Hof zum Ort für jede Feier.',
+    x_au: 'Edelsüße Auslese ist die Krönung der Winzerkunst.'
+  };
+  const STORY = {
+    schild: 'Gemalt hat es deine Nichte. Die Traube sieht aus wie eine Wolke. Die Leute halten trotzdem an.',
+    kelter: 'Die Hefe heißt Helga. Sie arbeitet Tag und Nacht und will nur ein bisschen Zucker.',
+    km: 'Er kommt um fünf Uhr früh und geht als Letzter. Pausen findet er überbewertet.',
+    draht: 'Früher lagen die Trauben im Gras. Jetzt hängen sie ordentlich am Draht. Die Amseln sind enttäuscht.',
+    schnitt: 'Der Kursleiter schneidet seit 40 Jahren Reben. Er redet mit jeder einzelnen. Sie hören zu.',
+    leiter: 'Er trägt immer einen gelben Helm, auch im Büro. Sicher ist sicher.',
+    barr: 'Der Keller riecht jetzt nach Vanille und Holz. Der Kellermeister übernachtet gern hier unten.',
+    markt: 'Lauter Tabellen und bunte Kurven. Du verstehst nur die Hälfte. Der Gewinn versteht alles.',
+    pneu: 'Sie zischt bei jedem Pressen. Die Kinder vom Nachbarhof kommen extra zum Zuhören.',
+    etikett: 'Der Designer wollte Gold, Samt und einen Hirsch. Geworden ist es eine Traube. Die Kunden lieben sie.',
+    sensorik: 'Am ersten Tag schmeckte alles nach Wein. Am dritten nach Kirsche, Leder und Sommerregen.',
+    regal: 'Die oberste Reihe erreichst du nur mit dem Gabelstapler. Oder mit sehr viel Mut.',
+    temp: 'Die Tanks haben jetzt eine Klimaanlage. Im Sommer sitzt das halbe Team im Keller.',
+    oeno: 'Sie riecht einen Korkfehler durch zwei geschlossene Türen. Der Kellermeister ist ein bisschen beleidigt.',
+    band: 'Niemand muss mehr Kisten schleppen. Der Rücken vom Kellermeister bedankt sich.',
+    amph: 'Schon die alten Griechen machten Wein in Ton. Deine Amphoren sind nur weniger zerbrechlich.',
+    lage: 'Zum Arbeiten brauchst du gute Schuhe und starke Waden. Die Trauben danken es dir.',
+    barr2: 'Jedes Fass hat jetzt einen Namen. Fass Nummer 7 ist der heimliche Star im Keller.',
+    logist: 'Auf den Lastwagen steht groß dein Name. Andere Autofahrer winken.',
+    lese: 'Laut, riesig und passt kaum durchs Hoftor. Aber er erntet eine ganze Reihe pro Minute.',
+    somm: 'Ein Sommelier nannte deinen Wein unverschämt gut. Seitdem steht er auf jeder Karte.',
+    guide: 'Drei Trauben von fünf! Deine Mutter hat das Buch zehnmal gekauft.',
+    nord: 'Hier oben weht immer ein frischer Wind. Der Riesling mag das. Deine Mütze auch.',
+    fluss: 'Der Fluss wärmt die Reben im Herbst. Und abends schauen die Enten vorbei.',
+    x_mt: 'Die erste Flasche hast du eingerahmt. Sie hängt bis heute über der Kelter.',
+    x_df: 'Dornfelder färbt alles rot: die Fässer, die Hände und manchmal den Hund.',
+    x_sv: 'Silvaner ist bescheiden. Er will nur Ruhe, Zeit und eine gute Brotzeit dazu.',
+    x_ri: 'Riesling verzeiht keine Eile. Zum Glück hast du gelernt zu warten.',
+    x_gb: 'Grauburgunder ist gar nicht grau. Das erklärst du jetzt jedem Kunden.',
+    x_sb: 'Ein Spätburgunder braucht Geduld. Und am besten eine Kerze auf dem Tisch.',
+    x_sk: 'Der Korken knallt, der Hund bellt, alle lachen. So klingt Erfolg.',
+    x_au: 'Jede Beere einzeln gelesen, fast mit der Pinzette. Dein Rücken erinnert sich an jede.'
+  };
+  // Forschungen ohne Zahl im Effekt: kurze fette Zeile, der Spieltext steht darunter
+  const EFFX = { km: 'Füllt von selbst ab', leiter: 'Baut von selbst aus', markt: 'Beste Preise von selbst', barr: 'Neu: Barrique-Fässer', amph: 'Neu: Amphoren' };
+  function effParts(r) {
+    if (r.plots) return [`+${r.plots} Weinberge`];
+    if (EFFX[r.id]) return [EFFX[r.id]];
+    const parts = r.txt.split(/,\s+/).map(p => p.replace(' im Gärkeller', '').replace('nochmals ', '').replace(/^Prämierungen: (\+\d+ Punkte) für alle Weine$/, 'Prämierungen $1'));
+    return parts.every(p => /\d/.test(p)) ? parts : [r.txt];
+  }
+  function sentence(r) {
+    if (DESC[r.id]) return DESC[r.id];
+    if (r.id === 'barr' || r.id === 'amph') { const t = R.TYPES[r.id]; return (t && t.txt ? t.txt + ' ' : '') + 'Du kaufst sie im Gärkeller.'; }
+    return r.txt;
+  }
+  // Was die Forschung in echten Zahlen bringt (vorher -> nachher)
+  function vnTxt(r) {
+    if (S.up[r.id]) return '';
+    try {
+      if (r.plots) { const a = Math.max(R.plotMax(S), r.needPlots || 0); return `Weinberge möglich: ${a} → ${a + r.plots}`; }
+      const M0 = R.mul(S), S1 = Object.assign({}, S, { up: Object.assign({}, S.up, { [r.id]: 1 }) }), M1 = R.mul(S1);
+      if (r.bat && S.barrels.length) { const b = S.barrels[0]; return `Flaschen pro Charge: ${fmt(R.batch(S, b, M0), 0)} → ${fmt(R.batch(S1, b, M1), 0)}`; }
+      if (r.pri) {
+        const ws = WINES.filter(w => S.unl[w.id]); if (!ws.length) return '';
+        const w = ws.reduce((a, b) => R.unitPrice(S, b.id, M0) > R.unitPrice(S, a.id, M0) ? b : a);
+        return `${w.n}: ${eur(R.unitPrice(S, w.id, M0))} → ${eur(R.unitPrice(S1, w.id, M1))} pro Flasche`;
       }
-      for (const g of EXPG) {
-        const [x, y] = pos['G_' + g.id], vis = g.ids.some(id => rstate(RM[id]) !== 'fog');
-        tops += `<g transform="translate(${r1(x)} ${r1(y)})">${prism(HR - 12, vis ? BR.exp.l : '#c9d8b4', vis ? '#b9a3e0' : '#93a982', 10)}
-          <g transform="translate(0 -6) scale(.9)"><path d="M-8 -13h16c1 9-2 14-8 14s-9-5-8-14z" fill="#e9f7ff" ${O(2.2)}/><path d="M-7.6 -6h15.2c-.4 4-3 6.5-7.6 6.5s-7.2-2.5-7.6-6.5z" fill="${g.col}"/><path d="M0 1v10M-6 12h12" ${O(2.2)}/></g>
-          <text y="22" text-anchor="middle" class="t11" style="font-size:10.5px">${g.n}</text></g>`;
-      }
-      for (const r of RES) { const [t, o] = node(r, r.id === selId); nodes += t; over += o; }
-      const dc = doneCount();
-      const hub = `<g>${prism(HR + 6, '#ffe7a0', '#d9a54a', 18)}
-        <g transform="translate(0 -6)"><polygon points="-30,8 0,-8 30,8 30,26 -30,26" fill="#fff4e0" stroke="${OC}" stroke-width="2.4" stroke-linejoin="round"/>
-        <polygon points="-36,10 0,-14 36,10 30,12 0,-6 -30,12" fill="#5a6b86" stroke="${OC}" stroke-width="2.4" stroke-linejoin="round"/>
-        <rect x="-8" y="12" width="16" height="14" fill="#9a5a34" stroke="${OC}" stroke-width="2"/><rect x="-24" y="12" width="10" height="8" fill="#9fd8ff" stroke="${OC}" stroke-width="1.8"/><rect x="14" y="12" width="10" height="8" fill="#9fd8ff" stroke="${OC}" stroke-width="1.8"/>
-        <rect x="14" y="-24" width="8" height="16" fill="#cdb894" stroke="${OC}" stroke-width="2"/><circle cx="20" cy="-32" r="6" fill="#bdf5a0" opacity=".8" class="smoke"/><circle cx="25" cy="-42" r="4.5" fill="#bdf5a0" opacity=".6" class="smoke"/>
-        <g transform="translate(0 -30) scale(.8)">${ICON.flask()}</g></g>
-        <g transform="translate(0 46)"><rect x="-58" y="-13" width="116" height="26" rx="13" fill="url(#hubC)" stroke="${OC}" stroke-width="2.6"/><text y="5" text-anchor="middle" class="thub" style="font-size:13px">Forschung ${dc}/${RES.length}</text></g></g>`;
-      return `<g>${paths}</g>` + tops + nodes + hub + `<g class="rover">${over}</g>`;
-    }
-    return { name: 'Waben-Insel', bg, fg, pos, box: [-760, -700, 1480, 1420], start: { x: -10, y: -20, z: .66 } };
-  })();
+      const C0 = R.caps(S, M0), C1 = R.caps(S1, M1), f = n => fmt(n, n < 100 ? 1 : 0);
+      if (r.vine) return `Weinberge: ${f(C0.vine)} → ${f(C1.vine)} kg/s`;
+      if (r.press) return `Kelterhaus: ${f(C0.press)} → ${f(C1.press)} kg/s`;
+      if (r.spd) return `Gärkeller: ${f(C0.ferm)} → ${f(C1.ferm)} Fl./s`;
+      if (r.lag) return `Versand: ${f(C0.ship)} → ${f(C1.ship)} Fl./s`;
+      if (r.dem) return `Nachfrage: ${f(C0.dem)} → ${f(C1.dem)} Fl./s`;
+    } catch (e) {}
+    return '';
+  }
 
-  // ----- Karte: Kamera, Antippen, Detailkarte, Liste -----
-  const V = VC;
-  let sel = null, cam = null, prev = null, sig = '', mapEl = null, svg = null, anim = null, hintOff = false, drawn = '';
-  const view = 'karte'; // nur noch die Insel, die Liste ist weg (21.12.2026)
+  // ----- Anordnung: Blätter nebeneinander, Eltern mittig darüber; d = Stufe ab 1 (unten) -----
+  function layoutTree(b) {
+    const L = {};
+    if (b === 'exp') { // Schlange: Reihe 1 links -> rechts, Reihe 2 rechts -> links …
+      EXP_ORDER.forEach((id, i) => { const row = Math.floor(i / 2), first = i % 2 === 0; L[id] = { d: row + 1, lane: (row % 2 === 0) === first ? -0.5 : 0.5 }; });
+      return L;
+    }
+    let next = 0;
+    const visit = (id, d) => {
+      const ks = (KIDS[id] || []).filter(k => RM[k].br === b);
+      if (!ks.length) { L[id] = { d, lane: next++ }; return L[id].lane; }
+      const ls = ks.map(k => visit(k, d + 1));
+      L[id] = { d, lane: (Math.min(...ls) + Math.max(...ls)) / 2 };
+      return L[id].lane;
+    };
+    byBr(b).filter(r => !(r.pre || []).some(p => RM[p] && RM[p].br === b)).forEach(r => { if (!L[r.id]) visit(r.id, 1); });
+    for (const r of byBr(b)) if (!L[r.id]) L[r.id] = { d: 1, lane: next++ };
+    return L;
+  }
+  // ----- Welt: sechs Hänge in drei Reihen (oben die späten Äste, unten der Anfang am Labor) -----
+  const ROW_H = 260, GAP = 16, X0 = 10, Y0 = 10, HR = 15, LODZ = 1.2;
+  const ROWS = [[['auto', 170], ['exp', 190]], [['tech', 190], ['sales', 170]], [['vine', 140], ['cellar', 220]]];
+  const SLOPE = {}, SPLIT = [];
+  ROWS.forEach((row, ri) => {
+    let x = X0; const y = Y0 + ri * ROW_H;
+    row.forEach(([b, w], k) => { SLOPE[b] = { x: x + GAP / 2, y: y + GAP / 2, w: w - GAP, h: ROW_H - GAP }; x += w; if (k === 0) SPLIT.push([x, y, y + ROW_H]); });
+  });
+  const ISL = { x: -4, y: -4, w: 388, h: Y0 + 3 * ROW_H + 76 };
+  const LAB = [X0 + 180, Y0 + 3 * ROW_H + 40];
+  const P = {}, SIGN = {};
+  for (const b of BR_ORDER) {
+    const s = SLOPE[b], L = layoutTree(b), ids = Object.keys(L); if (!ids.length) continue;
+    const maxD = Math.max(...ids.map(id => L[id].d));
+    const ls = ids.map(id => L[id].lane), lmin = Math.min(...ls), lmax = Math.max(...ls), span = lmax - lmin, mid = (lmin + lmax) / 2;
+    const sx = span > 0 ? Math.min(66, (s.w - 46) / span) : 0;
+    const bottom = s.y + s.h - 46, top = s.y + 30;
+    const sy = maxD > 1 ? Math.min(80, (bottom - top) / (maxD - 1)) : 0;
+    for (const id of ids) P[id] = [s.x + s.w / 2 + (L[id].lane - mid) * sx, bottom - (L[id].d - 1) * sy];
+    SIGN[b] = [s.x + s.w / 2, s.y + s.h + GAP / 2]; // Wegweiser auf dem Weg unter dem Hang
+  }
+  const rOf = r => CROWN[r.br] === r.id ? HR * 1.22 : HR;
+  const EDGES = [];
+  for (const b of BR_ORDER) {
+    if (b === 'exp') { EXP_ORDER.forEach((id, i) => EDGES.push({ from: i ? EXP_ORDER[i - 1] : null, to: id })); continue; }
+    for (const r of byBr(b)) { const pre = (r.pre || []).filter(p => RM[p] && RM[p].br === b); if (pre.length) pre.forEach(p => EDGES.push({ from: p, to: r.id })); else EDGES.push({ from: null, to: r.id }); }
+  }
+
+  // ----- Zeichnen -----
+  const hexS = R0 => Array.from({ length: 6 }, (_, k) => { const a = (60 * k - 90) * Math.PI / 180; return r1(R0 * Math.cos(a)) + ',' + r1(R0 * Math.sin(a)); }).join(' ');
+  const cv = document.createElement('canvas').getContext('2d');
+  const tw = (s, px) => { cv.font = `900 ${px}px "Nunito Sans", system-ui, sans-serif`; return cv.measureText(s).width; };
+  const shortN = id => SHORT[id] || RM[id].n;
+  const flTxt = n => fmt(n) + ' Fl.';
+  const label = (t, y, cls) => `<text y="${y}" text-anchor="middle" class="${cls}">${esc(t)}</text>`;
+  // Preisschild unter dem Namen: Die grüne Füllung zeigt den Fortschritt (Geld, Flaschen oder Weinberge)
+  function pill(r, st, y) {
+    const ok = st === 'ready', t = r.w ? (ok ? 'Gratis!' : flTxt(r.make)) : eur(cost(r));
+    const w = Math.max(40, tw(t, 10.5) + 15), h = 17, sw = 1.8, iw = w - 2 * sw, ih = h - 2 * sw;
+    const kind = st !== 'open' ? '' : (r.w || (r.needPlots && !needOk(r))) ? 'n' : 'm';
+    const pc = kind === 'm' ? Math.min(1, S.money / Math.max(1, cost(r))) : kind === 'n' ? needPct(r) : 0;
+    const bar = kind ? `<rect data-pb="${r.id}" data-pk="${kind}" data-pw="${r1(iw)}" data-ph="${r1(ih)}" x="${r1(-iw / 2)}" y="${r1(-ih / 2)}" width="${r1(pc > .01 ? Math.max(ih, iw * pc) : 0)}" height="${r1(ih)}" rx="${r1(ih / 2)}" fill="#9fdc72"/>` : '';
+    return `<g transform="translate(0 ${y})"><rect x="${r1(-w / 2)}" y="${-h / 2}" width="${r1(w)}" height="${h}" rx="${h / 2}" fill="${ok ? '#ffd23f' : '#fff'}" stroke="${OC}" stroke-width="${sw}"/>${bar}<text y="3.8" text-anchor="middle" class="rpl">${esc(t)}</text></g>`;
+  }
+  const checkBadge = (x, y, rr) => `<g transform="translate(${r1(x)} ${r1(y)})"><circle r="${rr}" fill="#3fb34f" stroke="${OC}" stroke-width="${r1(rr * .24)}"/><path d="M${r1(-rr * .45)} 0l${r1(rr * .3)} ${r1(rr * .32)} ${r1(rr * .55)} ${r1(-rr * .62)}" fill="none" stroke="#fff" stroke-width="${r1(rr * .3)}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  // Ranke vom Vorgänger a zum Nachfolger b
+  function anchors(a, b) {
+    const B = P[b], rb = RM[b];
+    if (!a) { const s = SIGN[rb.br]; return [[s[0], s[1] - 10], [B[0], B[1] + rOf(rb)]]; }
+    const A = P[a], ra = RM[a];
+    if (Math.abs(A[1] - B[1]) < 2) { const dir = Math.sign(B[0] - A[0]); return [[A[0] + dir * rOf(ra) * .9, A[1]], [B[0] - dir * rOf(rb) * .9, B[1]]]; }
+    return [[A[0], A[1] - rOf(ra)], [B[0], B[1] + rOf(rb)]];
+  }
+  const bez = (p0, p3, t) => { const my = (p0[1] + p3[1]) / 2, p1 = [p0[0], my], p2 = [p3[0], my], u = 1 - t;
+    return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]; };
+  function edgeSvg(e, st) {
+    const [a, b] = anchors(e.from, e.to);
+    const flat = Math.abs(a[1] - b[1]) < 2, my = (a[1] + b[1]) / 2;
+    const d = flat ? `M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}` : `M${r1(a[0])} ${r1(a[1])}C${r1(a[0])} ${r1(my)} ${r1(b[0])} ${r1(my)} ${r1(b[0])} ${r1(b[1])}`;
+    const fromOk = !e.from || st[e.from] === 'done';
+    const at = t => flat ? [a[0] + (b[0] - a[0]) * t, a[1]] : bez(a, b, t);
+    if (fromOk && st[e.to] === 'done') { // lebendige Ranke mit Blättern
+      let leaves = '';
+      [0.34, 0.68].forEach((t, i) => { const p = at(t), q = at(t + .02), ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI + (i ? 55 : -55);
+        leaves += `<path transform="translate(${r1(p[0])} ${r1(p[1])}) rotate(${r1(ang)})" d="M0 0q5 -3.2 9.5 0q-4.5 3.2 -9.5 0z" fill="#6cc24a" stroke="#2f5f1c" stroke-width="1.1"/>`; });
+      return `<path d="${d}" fill="none" stroke="#2f5f1c" stroke-width="5.4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#5cb23f" stroke-width="3" stroke-linecap="round"/>${leaves}`;
+    }
+    if (fromOk && st[e.to] !== 'fog') { // als Nächstes dran: gestrichelt mit kleinem Pfeil
+      const p = at(.5), q = at(.53), ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
+      return `<path d="${d}" fill="none" stroke="#a88f63" stroke-width="2.4" stroke-dasharray="4.5 4" stroke-linecap="round"/><path transform="translate(${r1(p[0])} ${r1(p[1])}) rotate(${r1(ang)})" d="M-3 -3.4L1.6 0L-3 3.4" fill="none" stroke="#7d6640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    return `<path d="${d}" fill="none" stroke="#bba985" stroke-width="2" stroke-dasharray="1.4 4.6" stroke-linecap="round" opacity=".85"/>`;
+  }
+  function nodeSvg(r, st, isSel) {
+    const s = st[r.id], B = BR[r.br], rr = rOf(r), crown = CROWN[r.br] === r.id, [x, y] = P[r.id];
+    const lk = s === 'locked', fog = s === 'fog', k = r1(rr * .64 / 16);
+    let g = `<circle r="${r1(rr + 7)}" fill="transparent"/>`; // größere Tippfläche
+    if (isSel) g += `<polygon points="${hexS(rr + 6.5)}" fill="#fff" stroke="${OC}" stroke-width="2"/>`;
+    if (fog) {
+      g += `<polygon points="${hexS(rr)}" fill="rgba(255,255,255,.5)" stroke="${B.d}" stroke-width="1.6" stroke-dasharray="3.2 2.6"/>`;
+      if (crown) g += `<polygon points="${hexS(rr + 3.2)}" fill="none" stroke="#e0ac1e" stroke-width="1.8" stroke-dasharray="3.2 2.6"/><g transform="scale(${k})" opacity=".42">${iconFor(r)}</g>`;
+      else g += `<text y="5.4" text-anchor="middle" class="rqm" style="fill:${B.d}">?</text>`;
+    } else {
+      if (!lk) g += `<polygon points="${hexS(rr)}" fill="${OC}" transform="translate(0 2.6)"/>`;
+      if (s === 'ready') g += `<polygon points="${hexS(rr + 4.6)}" fill="none" stroke="#ffd23f" stroke-width="4"/>`;
+      if (crown) g += `<polygon points="${hexS(rr + 3)}" fill="#ffe27a" stroke="${OC}" stroke-width="1.8"/>`;
+      g += `<polygon points="${hexS(rr)}" fill="${s === 'done' ? B.c : lk ? '#f1eadb' : '#fff'}" stroke="${lk ? '#a99a80' : OC}" stroke-width="2"/>`;
+      if (!lk && s !== 'done') g += `<polygon points="${hexS(rr - 2.8)}" fill="none" stroke="${B.c}" stroke-width="3"/>`;
+      g += `<g transform="scale(${k})"${lk ? ' class="ic"' : ''}>${iconFor(r)}</g>`;
+      if (s === 'done') g += checkBadge(rr * .78, -rr * .8, 5.4);
+      if (lk) g += `<g transform="translate(${r1(rr * .76)} ${r1(-rr * .74)}) scale(.37)">${ICON.lock()}</g>`;
+      if (r.neu && s !== 'done') g += `<g transform="translate(${r1(-rr * .82)} ${r1(-rr * .86)})"><rect x="-10" y="-5.5" width="20" height="11" rx="5.5" fill="#e53a2f" stroke="#fff" stroke-width="1.3"/><text y="3" text-anchor="middle" class="rneu">NEU</text></g>`;
+    }
+    // Name und Preis nur hineingezoomt; sie bleiben auf dem Bildschirm immer gleich groß (.lb)
+    let lb = '';
+    if (!fog) {
+      const nm = shortN(r.id);
+      if (lk) lb = label(nm, 13, 'rlb lk') + label(r.w ? 'Sorte fehlt noch' : 'Erst: ' + (r.pre || []).filter(p => !S.up[p]).map(shortN).join(', '), 25, 'rlb lk2');
+      else lb = label(nm, 13, 'rlb') + (s === 'done' ? '' : pill(r, s, 25));
+    }
+    return `<g class="rn ${s}${isSel ? ' sel' : ''}" data-rn="${r.id}" transform="translate(${r1(x)} ${r1(y)})" style="--t:translate(${r1(x)}px,${r1(y)}px)" role="button" tabindex="0" aria-label="${esc(fog && !crown ? 'Unbekannte Forschung' : r.n)}"><g class="nb">${g}</g>${lb ? `<g transform="translate(0 ${r1(rr)})"><g class="lb">${lb}</g></g>` : ''}</g>`;
+  }
+  // Wegweiser unter jedem Hang: Name, Fortschritt und wie viele Forschungen gerade gehen
+  function signSvg(b, st) {
+    const B = BR[b], l = byBr(b); if (!l.length) return '';
+    const d = l.filter(r => st[r.id] === 'done').length, rd = l.filter(r => st[r.id] === 'ready').length;
+    const t = `${B.n} ${d}/${l.length}`, w = tw(t, 12) + 34, h = 23, [x, y] = SIGN[b];
+    let s = `<rect x="${r1(-w / 2)}" y="${r1(-h / 2 + 2.4)}" width="${r1(w)}" height="${h}" rx="7" fill="${OC}"/><rect x="${r1(-w / 2)}" y="${-h / 2}" width="${r1(w)}" height="${h}" rx="7" fill="${B.c}" stroke="${OC}" stroke-width="2.2"/>
+      <g transform="translate(${r1(-w / 2 + 12)} 0) scale(.5)">${ICON[B.ic]()}</g><text x="9" y="4.3" text-anchor="middle" class="rsg">${esc(t)}</text>`;
+    if (rd) s += `<g transform="translate(${r1(w / 2)} ${-h / 2})"><circle r="9" fill="#ffd23f" stroke="${OC}" stroke-width="2"/><text y="4" text-anchor="middle" class="rsgn">${rd}</text></g>`;
+    return `<g class="rsign" data-rs="${b}" transform="translate(${r1(x)} ${r1(y)})" role="button" tabindex="0" aria-label="${esc(B.n)}: ${d} von ${l.length} erforscht"><g class="sg">${s}</g></g>`;
+  }
+  let bgCache = '';
+  function bg() {
+    if (bgCache) return bgCache;
+    const PAT = `<pattern id="rp-wave" width="64" height="40" patternUnits="userSpaceOnUse"><path d="M6 14q5 -4 10 0t10 0M38 32q5 -4 10 0t10 0" fill="none" stroke="#bfe6fb" stroke-width="2.2" stroke-linecap="round"/></pattern>
+      <pattern id="rp-vine" width="16" height="13" patternUnits="userSpaceOnUse"><path d="M0 10.5h16" stroke="#b4de98" stroke-width="2.2"/><circle cx="4" cy="8.6" r="1.8" fill="#a2d484"/><circle cx="12" cy="8.6" r="1.8" fill="#a2d484"/></pattern>
+      <pattern id="rp-cellar" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 .5h24M0 7.5h24M8 .5v7M20 7.5v7" stroke="#e7b3c1" stroke-width="1.3" fill="none"/></pattern>
+      <pattern id="rp-tech" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 .5h16M.5 0v16" stroke="#b5d3f3" stroke-width="1.2"/></pattern>
+      <pattern id="rp-sales" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.6" fill="#f8d78f"/><circle cx="11" cy="11" r="2.6" fill="#f8d78f"/></pattern>
+      <pattern id="rp-auto" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 2h12" stroke="#a5e0d6" stroke-width="2.4"/></pattern>
+      <pattern id="rp-exp" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.6" fill="#cfb8f2"/><circle cx="10" cy="10" r="1.6" fill="#cfb8f2"/></pattern>`;
+    const island = `<rect x="${ISL.x}" y="${ISL.y}" width="${ISL.w}" height="${ISL.h}" rx="46" fill="#f3dca2" stroke="${OC}" stroke-width="3"/>
+      <rect x="${ISL.x + 9}" y="${ISL.y + 9}" width="${ISL.w - 18}" height="${ISL.h - 18}" rx="38" fill="#93d468"/>`;
+    const roadsD = [`M18 ${Y0 + ROW_H}H362`, `M18 ${Y0 + 2 * ROW_H}H362`, `M40 ${Y0 + 3 * ROW_H}H340`, `M${LAB[0]} ${Y0 + 3 * ROW_H}V${LAB[1] - 16}`,
+      ...SPLIT.map(([x, a, b2], i) => `M${x} ${i ? a : a + 18}V${b2}`)];
+    const roads = roadsD.map(d => `<path d="${d}" stroke="${OC}" stroke-width="12" stroke-linecap="round" fill="none"/>`).join('') +
+      roadsD.map(d => `<path d="${d}" stroke="#f1e2bd" stroke-width="8" stroke-linecap="round" fill="none"/>`).join('');
+    const slopes = BR_ORDER.map(b => { const s = SLOPE[b], B = BR[b];
+      return `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="16" fill="${B.l}"/><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="16" fill="url(#rp-${b})"/>
+        <rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="16" fill="none" stroke="${B.d}" stroke-opacity=".55" stroke-width="2"/>`; }).join('');
+    const lab = `<g transform="translate(${LAB[0]} ${LAB[1]})"><polygon points="${hexS(21)}" fill="${OC}" transform="translate(0 3)"/><polygon points="${hexS(21)}" fill="#fff3c4" stroke="${OC}" stroke-width="2.4"/>
+      <g transform="scale(.82)">${ICON.flask()}</g><g transform="translate(25 0)"><g class="sg"><text y="4" class="rlab">Labor</text></g></g></g>`;
+    return (bgCache = `<defs>${PAT}</defs><rect x="-1400" y="-1400" width="3200" height="3800" fill="#7cc8f2"/><rect x="-1400" y="-1400" width="3200" height="3800" fill="url(#rp-wave)"/>${island}${roads}${slopes}${lab}`);
+  }
+  function fg(st, selId) {
+    let s = EDGES.map(e => edgeSvg(e, st)).join('') + BR_ORDER.map(b => signSvg(b, st)).join('');
+    for (const r of RES) if (P[r.id] && r.id !== selId) s += nodeSvg(r, st, false);
+    if (selId && P[selId]) s += nodeSvg(RM[selId], st, true); // gewähltes Feld zuletzt, damit nichts darüber liegt
+    return s;
+  }
+
+  // ----- Rahmen: Zeile oben, Karte, Knöpfe unten, halbe Seite -----
+  const OL = OC;
+  const chev = `<svg viewBox="-10 -10 20 20" width="15" height="15" aria-hidden="true"><path d="M-3 -7l7 7-7 7" fill="none" stroke="${OL}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const allSvg = `<svg viewBox="-10 -10 20 20" width="18" height="18" aria-hidden="true"><path d="M-8 -3v-5h5M8 -3v-5h-5M-8 3v5h5M8 3v5h-5" fill="none" stroke="${OL}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const coinSvg = `<svg viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true"><circle r="10" fill="#f2b21c" stroke="${OL}" stroke-width="2.2"/><text y="4.6" text-anchor="middle" style="font:900 12.5px 'Nunito Sans',sans-serif" fill="#7a4b00">€</text></svg>`;
+  const lockSvg = `<svg viewBox="-17 -17 34 34" width="22" height="22" aria-hidden="true">${ICON.lock()}</svg>`;
+  const trendSvg = `<svg viewBox="-10 -10 20 20" width="15" height="15" aria-hidden="true"><path d="M-7 4l5-5 3 3 6-6M2 -4h5v5" fill="none" stroke="#2f7d1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const bottleSvg = w => `<svg viewBox="-17 -17 34 34" width="26" height="26" aria-hidden="true">${ICON.bottle(W[w].col)}</svg>`;
+  const grapeSvg = `<svg viewBox="-17 -17 34 34" width="26" height="26" aria-hidden="true">${ICON.grapes()}</svg>`;
+  // erster noch fehlender Vorgänger, den man schon sehen kann (für „Braucht: …“)
+  function firstOpen(r, seen = new Set()) {
+    for (const p of (r.pre || [])) {
+      if (S.up[p] || seen.has(p)) continue; seen.add(p);
+      if (rstate(RM[p]) !== 'fog') return p;
+      const q = firstOpen(RM[p], seen); if (q) return q;
+    }
+    return null;
+  }
+  function missTxt(r) {
+    const n = R.resNeed(S, r);
+    if (r.w) return `Noch ${fmt(Math.max(0, n.need - n.have))} Flaschen ${W[r.w].n}`;
+    if (r.needPlots && !n.ok) { const k = Math.max(0, n.need - n.have); return `Noch ${k} ${k === 1 ? 'Weinberg' : 'Weinberge'} nötig`; }
+    return `Noch ${eur(Math.max(0, cost(r) - S.money))} nötig`;
+  }
+  function needRows(r) { // Fortschritt bei Flaschen oder Weinbergen
+    const n = R.resNeed(S, r), pc = Math.floor((n.need ? Math.min(1, n.have / n.need) : 1) * 100);
+    const what = r.w ? `Flaschen ${esc(W[r.w].n)}` : 'Weinberge';
+    return `<div class="rprice">${r.w ? bottleSvg(r.w) : grapeSvg}<b id="rdt">${fmt(Math.min(n.have, n.need))} / ${fmt(n.need)}</b> ${what}<span class="rmiss" id="rdp">${pc} %</span></div><div class="rbar"><i id="rdb" style="width:${pc}%"></i></div>`;
+  }
+  function detHtml(r) {
+    const st = rstate(r), B = BR[r.br], crown = CROWN[r.br] === r.id, hide = st === 'fog' && !crown, c = cost(r);
+    const eff = hide ? ['Noch ein Geheimnis'] : effParts(r), vn = hide ? '' : vnTxt(r);
+    const desc = hide ? 'Liegt noch im Nebel. Erforsche erst die Forschungen davor.' : sentence(r), story = hide ? '' : (STORY[r.id] || '');
+    let chip, need = '', price = '', btn;
+    const moneyRow = (extra = '') => `<div class="rprice">${coinSvg}Preis <b>${eur(c)}</b>${extra}</div>`;
+    if (st === 'done') {
+      chip = '<span class="rchip2 ok">Erforscht ✓</span>';
+      btn = '<button type="button" class="rbig off" disabled>✓ Erforscht</button>';
+    } else if (st === 'fog' || st === 'locked') {
+      chip = `<span class="rchip2 lk">${st === 'fog' ? 'Noch weit weg' : 'Gesperrt'}</span>`;
+      if (r.w) {
+        need = `<button type="button" class="rneed" data-map="wines">${lockSvg}<span>Braucht: <b>${esc(W[r.w].n)}</b> im Weinkontor</span>${chev}</button>`;
+        price = `<div class="rprice">${bottleSvg(r.w)}Preis <b>${fmt(r.make)}</b> Flaschen ${esc(W[r.w].n)}</div>`;
+        btn = `<button type="button" class="rbig off" disabled>Erst ${esc(W[r.w].n)} freischalten</button>`;
+      } else {
+        const go = firstOpen(r), miss = (r.pre || []).filter(p => !S.up[p]);
+        if (go) need = `<button type="button" class="rneed" data-rgo="${go}">${lockSvg}<span>Braucht: <b>${esc(miss.map(p => RM[p].n).join(', '))}</b></span>${chev}</button>`;
+        price = moneyRow();
+        btn = `<button type="button" class="rbig off" disabled>Noch gesperrt</button>`;
+      }
+    } else if (st === 'ready') {
+      chip = '<span class="rchip2 go">Jetzt möglich</span>';
+      price = r.w ? `<div class="rprice">${bottleSvg(r.w)}Preis <b>${fmt(r.make)}</b> Flaschen ${esc(W[r.w].n)}<span class="rhave">geschafft ✓</span></div>`
+        : moneyRow(`<span class="rhave">du hast <span id="rdh">${eur(S.money)}</span> ✓</span>`);
+      btn = `<button type="button" class="rbig" data-act="res:${r.id}" data-cost="${r.w ? 0 : c}">${r.w ? 'Kostenlos freischalten' : 'Erforschen · ' + eur(c)}</button>`;
+    } else if (r.w || (r.needPlots && !needOk(r))) {
+      chip = `<span class="rchip2 wait">${r.w ? 'Flaschen fehlen' : 'Weinberge fehlen'}</span>`;
+      price = needRows(r) + (r.w ? '' : moneyRow());
+      btn = `<button type="button" class="rbig off" disabled id="rdm">${missTxt(r)}</button>`;
+    } else {
+      chip = '<span class="rchip2 wait">Noch zu teuer</span>';
+      price = moneyRow(`<span class="rmiss">du hast <span id="rdh">${eur(S.money)}</span></span>`);
+      btn = `<button type="button" class="rbig off" disabled id="rdm">${missTxt(r)}</button>`;
+    }
+    const icon = hide ? `<text y="7" text-anchor="middle" class="rqm" style="fill:${B.d};font-size:22px">?</text>` : iconFor(r);
+    return `<div class="rdgrab"></div><button type="button" class="rdx" data-rx aria-label="Schließen"></button>
+      <div class="rdhead"><span class="rdci" style="background:${B.l}"><svg viewBox="-17 -17 34 34" aria-hidden="true">${icon}</svg>${r.neu && st !== 'done' && !hide ? '<span class="rdneu">NEU</span>' : ''}</span>
+        <div><h3>${esc(hide ? 'Geheime Forschung' : r.n)}</h3><div class="rdchips"><span class="rchip2" style="background:${B.c};color:#fff">${B.n}</span>${chip}</div></div></div>
+      <div class="rdeff${eff[0].length > 16 ? ' long' : ''}">${esc(eff[0])}</div>${eff.slice(1).map(e => `<div class="rdeff2">${esc(e)}</div>`).join('')}
+      ${vn ? `<div class="rdvn">${trendSvg}<span id="rdv">${esc(vn)}</span></div>` : ''}
+      ${desc ? `<p class="rddesc">${esc(desc)}</p>` : ''}${story ? `<p class="rdstory">„${esc(story)}“</p>` : ''}
+      ${need}${price}${btn}`;
+  }
+
+  // ----- Karte: Kamera, Antippen, halbe Seite -----
+  let det = null, detCover = 0, cam = null, prev = null, sig = '', pEl = null, mapEl = null, svg = null, dimEl = null, detEl = null, anim = null;
+  let lodOn = null, lastIz = '', wasVis = false, closeT = 0, nextId = null, vnT = 0, openedAt = -1e9, tapT = null;
+  const view = 'karte'; // nur noch die Insel (seit 21.12.2026)
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Am Anfang (Tutorial läuft, Hofschild fehlt) zeigt die Karte immer das Hofschild
-  const curSel = () => (!S.up.schild && S.tut >= 0) ? 'schild' : (sel && RM[sel] ? sel : tipNode());
+  // Tutorial: Solange es läuft und das Hofschild fehlt, öffnet die Forschung direkt beim Hofschild
+  const tutSchild = () => !S.up.schild && S.tut >= 0;
 
   function skeleton() {
-    const p = $('p-res');
-    if (p.querySelector('#rmap')) return;
-    const home = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-9 0L0-8 9 0M-6-2v9h12v-9" fill="none" stroke="#2a1a0a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-    p.innerHTML = `<div class="rhead"><p class="sub">Einmalige Verbesserungen für dein ganzes Weingut. Jedes Feld öffnet den Weg zu den nächsten.</p>
-      <div class="rtools"><span class="ct" id="rprog"></span></div></div>
-      <div class="rmap" id="rmap"><svg id="rsvg" role="group" aria-label="Forschungs-Insel"><g id="rbg"></g><g id="rfg"></g></svg>
-        <div class="rzoom"><button type="button" data-rz="in" aria-label="Hineinzoomen">+</button><button type="button" data-rz="out" aria-label="Herauszoomen">−</button><button type="button" data-rz="home" aria-label="Zurück zur Mitte">${home}</button></div>
-        <div class="rhint" id="rhint">Wischen zum Umsehen · Tippen für Details</div>
-        <div class="rlegend"><span><i style="background:#48a93b"></i>Erforscht</span><span><i style="background:#ffd23f"></i>Jetzt möglich</span><span><i style="background:#fffaf0"></i>Fehlt noch was</span><span><i style="background:#c9d8b4"></i>Gesperrt</span></div></div>
-      <div class="rcard" id="rcard"></div>
-      <div class="rlist" id="rlist" hidden></div>`;
-    mapEl = $('rmap'); svg = $('rsvg'); sig = '';
-    $('rbg').innerHTML = V.bg();
+    pEl = $('p-res');
+    if (pEl.querySelector('#rmap')) return;
+    pEl.innerHTML = `<div class="rsub"><span id="rprog"></span><span class="rcash"><i>€</i><span id="rcash"></span></span></div>
+      <div class="rmap rm2" id="rmap"><svg id="rsvg" role="group" aria-label="Forschungs-Insel mit sechs Hängen"><g id="rbg"></g><g id="rfg"></g></svg>
+        <div class="rz2"><button type="button" data-rz="in" aria-label="Hineinzoomen">+</button><button type="button" data-rz="out" aria-label="Herauszoomen">−</button></div></div>
+      <div class="rtb2"><button type="button" data-rb="all">${allSvg}Alles zeigen</button><button type="button" class="gold" data-rb="next"><span id="rnxt">Jetzt möglich</span><b id="rnn">0</b>${chev}</button></div>
+      <div class="rdim" id="rdim" hidden></div><section class="rdet" id="rdet" role="dialog" aria-label="Forschung" hidden></section>`;
+    mapEl = $('rmap'); svg = $('rsvg'); dimEl = $('rdim'); detEl = $('rdet'); sig = '';
+    $('rbg').innerHTML = bg();
     events();
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => camApply()).observe(mapEl);
   }
 
-  // ----- Kamera über die viewBox, wie bei der großen Karte -----
-  const rect = () => { const r = mapEl.getBoundingClientRect(); return { w: r.width, h: r.height, l: r.left, t: r.top }; };
-  function clampCam() {
-    const { w, h } = rect(), box = V.box, zmin = Math.min(w / box[2], h / box[3]) * .9;
-    cam.z = Math.max(zmin, Math.min(1.9, cam.z));
-    const hw = w / 2 / cam.z, hh = h / 2 / cam.z;
-    const x0 = box[0] + hw, x1 = box[0] + box[2] - hw, y0 = box[1] + hh, y1 = box[1] + box[3] - hh;
-    cam.x = x0 > x1 ? box[0] + box[2] / 2 : Math.max(x0, Math.min(x1, cam.x));
-    cam.y = y0 > y1 ? box[1] + box[3] / 2 : Math.max(y0, Math.min(y1, cam.y));
+  // ----- Kamera über die viewBox -----
+  const BOX = [ISL.x - 22, ISL.y - 22, ISL.w + 44, ISL.h + 44];
+  let rc = null, rcT = 0; // gemessene Kartengröße, höchstens alle 0,3 s neu (nie bei jeder Fingerbewegung)
+  const rect = fresh => {
+    const now = performance.now();
+    if (fresh || !rc || now - rcT > 300) { const r = svg.getBoundingClientRect(); rc = { w: r.width, h: r.height, l: r.left, t: r.top }; rcT = now; }
+    return rc;
+  };
+  const fitZ = (w, h) => Math.min(w / (ISL.w + 16), h / (ISL.h + 16));
+  function clampCam(w, h) {
+    cam.z = Math.max(fitZ(w, h) * .92, Math.min(2.6, cam.z));
+    const hw = w / 2 / cam.z, hh = h / 2 / cam.z, padB = det ? detCover / cam.z : 0;
+    const x0 = BOX[0] + hw, x1 = BOX[0] + BOX[2] - hw, y0 = BOX[1] + hh, y1 = BOX[1] + BOX[3] + padB - hh;
+    cam.x = x0 > x1 ? BOX[0] + BOX[2] / 2 : Math.max(x0, Math.min(x1, cam.x));
+    cam.y = y0 > y1 ? BOX[1] + (BOX[3] + padB) / 2 : Math.max(y0, Math.min(y1, cam.y));
   }
   function camApply() {
     if (!mapEl) return;
-    const { w, h } = rect(); if (w < 10 || h < 10) return;
-    if (!cam) { cam = { ...V.start }; if (w < 420) cam.z = V.start.z * Math.max(.8, w / 420); }
-    clampCam();
+    const { w, h, l, t } = rect(); if (w < 10 || h < 10) return;
+    if (!cam) cam = { x: ISL.x + ISL.w / 2, y: ISL.y + ISL.h / 2, z: fitZ(w, h) };
+    clampCam(w, h);
     svg.setAttribute('viewBox', `${r1(cam.x - w / 2 / cam.z)} ${r1(cam.y - h / 2 / cam.z)} ${r1(w / cam.z)} ${r1(h / cam.z)}`);
+    const iz = (1 / cam.z).toFixed(3);
+    if (iz !== lastIz) { lastIz = iz; svg.style.setProperty('--iz', iz); svg.style.setProperty('--sz', (1 / Math.max(cam.z, .75)).toFixed(3)); }
+    const lod = cam.z >= LODZ; if (lod !== lodOn) { lodOn = lod; mapEl.classList.toggle('lod', lod); }
+    if (det && P[det]) { // Lichtkegel auf das gewählte Feld
+      const pr = pEl.getBoundingClientRect(), [x, y] = P[det];
+      const sx = l - pr.left + (x - cam.x) * cam.z + w / 2, sy = t - pr.top + (y - cam.y) * cam.z + h / 2;
+      const rad = (rOf(RM[det]) + 9) * cam.z * (lod ? 1 : 1.16) + 3;
+      dimEl.style.background = `radial-gradient(circle at ${r1(sx)}px ${r1(sy)}px, rgba(20,12,5,0) ${r1(rad)}px, rgba(20,12,5,.5) ${r1(rad + 6)}px)`;
+    }
   }
   function camTo(x, y, z) {
     if (!cam) return;
+    cancelAnimationFrame(anim);
     if (reduce()) { cam.x = x; cam.y = y; if (z) cam.z = z; camApply(); return; }
-    const a = { ...cam }, t0 = performance.now(); cancelAnimationFrame(anim);
+    const a = { ...cam }, t0 = performance.now();
     const f = now => { const k = Math.min(1, (now - t0) / 380), e = 1 - Math.pow(1 - k, 3); cam.x = a.x + (x - a.x) * e; cam.y = a.y + (y - a.y) * e; if (z) cam.z = a.z + (z - a.z) * e; camApply(); if (k < 1) anim = requestAnimationFrame(f); };
     anim = requestAnimationFrame(f);
   }
+  function showAll() { const { w, h } = rect(); camTo(ISL.x + ISL.w / 2, ISL.y + ISL.h / 2, fitZ(w, h)); }
+  function showSlope(b) {
+    const s = SLOPE[b]; if (!s) return;
+    const { w, h } = rect(); camTo(s.x + s.w / 2, s.y + s.h / 2 + 6, Math.min(2.2, w / (s.w + 34), h / (s.h + 46)));
+  }
 
   // Fingerabdruck des Zustands: Nur wenn er sich ändert, wird die Insel neu gezeichnet.
-  // Fortschrittsbalken und Zahlen laufen ohne Neuzeichnen mit (progress), damit die Animationen ruhig weiterlaufen.
   function stateSig() {
-    let s = S.runs + '|' + curSel() + '|' + view + '|' + ((S.perk && S.perk.genoss) || 0) + '|' + R.plotMax(S) + '|';
+    let s = S.runs + '|' + det + '|' + ((S.perk && S.perk.genoss) || 0) + '|' + R.plotMax(S) + '|' + S.barrels.length + '|';
     for (const r of RES) s += rstate(r)[0];
     return s;
   }
-  const setT = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  const setT = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
   function progress() {
-    const p = $('p-res'), r = RM[curSel()];
-    p.querySelectorAll('[data-pb]').forEach(el => { const q = RM[el.dataset.pb], w = q ? String(r1((+el.dataset.pw || 46) * needPct(q))) : ''; if (q && el.getAttribute('width') !== w) el.setAttribute('width', w); });
-    p.querySelectorAll('[data-lt]').forEach(el => { const q = RM[el.dataset.lt]; if (q) setT(el, needTxt(q)); });
-    if (!r) return;
-    const b = $('rpb'), t = $('rpt'), m = $('rmiss');
-    if (b) { const w = r1(needPct(r) * 100) + '%'; if (b.style.width !== w) b.style.width = w; }
-    if (t) setT(t, needTxt(r));
-    if (m) setT(m, eur(Math.max(0, cost(r) - S.money)));
+    setT($('rcash'), eur(S.money));
+    $('rfg').querySelectorAll('[data-pb]').forEach(el => {
+      const q = RM[el.dataset.pb]; if (!q) return;
+      const pc = el.dataset.pk === 'm' ? Math.min(1, S.money / Math.max(1, cost(q))) : needPct(q);
+      const w = String(r1(pc > .01 ? Math.max(+el.dataset.ph, +el.dataset.pw * pc) : 0));
+      if (el.getAttribute('width') !== w) el.setAttribute('width', w);
+    });
+    if (!det || detEl.hidden) return;
+    const r = RM[det];
+    setT($('rdh'), eur(S.money));
+    const m = $('rdm'); if (m) setT(m, missTxt(r));
+    const b = $('rdb');
+    if (b) { const n = R.resNeed(S, r), pc = Math.floor((n.need ? Math.min(1, n.have / n.need) : 1) * 100);
+      setT($('rdt'), `${fmt(Math.min(n.have, n.need))} / ${fmt(n.need)}`); setT($('rdp'), pc + ' %'); const w = pc + '%'; if (b.style.width !== w) b.style.width = w; }
+    const now = performance.now(); // vorher -> nachher ändert sich, wenn Stationen wachsen: höchstens einmal pro Sekunde neu rechnen
+    if (now - vnT > 1000) { vnT = now; const v = $('rdv'); if (v) setT(v, vnTxt(r)); }
   }
-
-  function draw() {
-    const st = {}; for (const r of RES) st[r.id] = rstate(r);
-    $('rfg').innerHTML = V.fg(curSel());
+  function draw(st) {
+    $('rfg').innerHTML = fg(st, det);
     const fresh = [];
     for (const r of RES) {
+      if (!prev || !P[r.id]) continue;
+      const a = prev[r.id], b = st[r.id];
+      if (a === b) continue;
       const el = svg.querySelector(`[data-rn="${r.id}"]`); if (!el) continue;
-      el.style.setProperty('--t', el.getAttribute('transform').replace(/translate\(([^ ]+) ([^)]+)\)/, 'translate($1px,$2px)'));
-      if (!prev) continue;
-      if (prev[r.id] !== st[r.id] && (prev[r.id] === 'fog' || prev[r.id] === 'locked') && st[r.id] !== 'fog') el.classList.add('appear');
-      if (prev[r.id] && prev[r.id] !== 'done' && st[r.id] === 'done') { el.classList.add('pop'); fresh.push(r.id); }
+      if ((a === 'fog' || a === 'locked') && b !== 'fog') el.classList.add('appear');
+      if (a !== 'done' && b === 'done') { el.classList.add('pop'); fresh.push(r.id); }
     }
     prev = st;
     if (!reduce()) fresh.forEach(sparks);
+    return fresh;
   }
   function sparks(id) {
-    const p = V.pos[id]; if (!p) return;
+    const p = P[id]; if (!p) return;
     const cols = ['#ffd23f', '#e53a2f', '#3fae2a', '#3b86d8', '#8a57d6'];
-    let h = ''; for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, d = 50 + (k % 3) * 18; h += `<circle class="spark" cx="${r1(p[0])}" cy="${r1(p[1])}" r="${4 + k % 3}" fill="${cols[k % 5]}" stroke="#2a1a0a" stroke-width="1.5" style="--dx:${r1(Math.cos(a) * d)}px;--dy:${r1(Math.sin(a) * d)}px"/>`; }
+    let h = ''; for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, d = 26 + (k % 3) * 10; h += `<circle class="spark" cx="${r1(p[0])}" cy="${r1(p[1])}" r="${2.4 + k % 3}" fill="${cols[k % 5]}" stroke="#2a1a0a" stroke-width="1" style="--dx:${r1(Math.cos(a) * d)}px;--dy:${r1(Math.sin(a) * d)}px"/>`; }
     $('rfg').insertAdjacentHTML('beforeend', `<g>${h}</g>`);
-  }
-
-  function card() {
-    const id = curSel(), r = RM[id], el = $('rcard');
-    if (!r) { el.innerHTML = '<p class="sub" style="grid-column:1/-1;margin:0">Alles erforscht! Mit dem nächsten Weingut fängt die Forschung von vorne an.</p>'; return; }
-    const st = rstate(r), b = BR[r.br], c = cost(r);
-    const bar = () => `<div class="bar"><i id="rpb" style="width:${r1(needPct(r) * 100)}%"></i></div><span id="rpt">${needTxt(r)}</span>`;
-    let rq = '', btn = '';
-    if (st === 'done') btn = '<button class="btn" disabled>✓ Erforscht</button>';
-    else if (st === 'fog') { rq = 'Liegt noch in den Wolken. Erforsche erst die Felder davor.'; btn = '<button class="btn" disabled>Noch gesperrt</button>'; }
-    else if (st === 'locked') {
-      rq = r.w ? `Erst ${W[r.w].n} im Weinkontor freischalten.` : `Erst erforschen: ${(r.pre || []).filter(p => !S.up[p]).map(p => RM[p].n).join(', ')}.`;
-      btn = '<button class="btn" disabled>Noch gesperrt</button>';
-    } else if (r.w) {
-      rq = `Kostet kein Geld: Fülle in diesem Weingut ${fmt(r.make)} Flaschen ${W[r.w].n} ab.` + bar();
-      btn = `<button class="btn gold" data-act="res:${r.id}" ${st === 'ready' ? '' : 'disabled'}>${st === 'ready' ? 'Kostenlos freischalten' : 'Noch nicht genug Flaschen'}</button>`;
-    } else if (!needOk(r)) {
-      rq = `Braucht erst ${r.needPlots} Weinberge.` + bar();
-      btn = `<button class="btn gold" disabled>Erforschen · ${eur(c)}</button>`;
-    } else {
-      rq = S.money < c ? `Dir fehlen noch <b id="rmiss">${eur(c - S.money)}</b>.` : 'Du hast genug Geld.';
-      btn = `<button class="btn gold" data-act="res:${r.id}" data-cost="${c}">Erforschen · ${eur(c)}</button>`;
-    }
-    const plots = r.plots ? ` <span class="ct">(${S.up[r.id] ? 'erschlossen' : 'danach ' + (Math.max(R.plotMax(S), r.needPlots || 0) + r.plots) + ' Weinberge möglich'})</span>` : '';
-    el.innerHTML = `<span class="ci" style="background:${st === 'done' ? b.c : b.l}" aria-hidden="true"><svg viewBox="-17 -17 34 34">${iconFor(r)}</svg></span>
-      <div><h3>${esc(r.n)} <span class="rchip" style="background:${b.c}">${b.n}</span>${r.neu && st !== 'done' ? ' <span class="rchip neu">NEU</span>' : ''}</h3>
-      <div class="fx">${esc(r.txt)}${plots}</div></div>
-      <div class="rq">${rq}</div>${btn}`;
-    el.querySelector('[data-cost]') && (el.querySelector('[data-cost]').disabled = S.money < c);
-  }
-
-  function list() {
-    $('rlist').innerHTML = BR_ORDER.map(b => `<h3 class="rlh">${BR[b].n}</h3>` + RES.filter(r => r.br === b).map(r => {
-      const st = rstate(r), c = cost(r);
-      const name = `<div><b>${esc(r.n)}</b><span>${esc(r.txt)}`;
-      if (st === 'done') return `<div class="r done">${name}</span></div><em>Erledigt</em></div>`;
-      if (st === 'fog' || st === 'locked') {
-        const why = r.w ? `Erst ${W[r.w].n} freischalten` : `Erst: ${(r.pre || []).filter(p => !S.up[p]).map(p => RM[p].n).join(', ')}`;
-        return `<div class="r lock">${name} · ${why}</span></div><em>Gesperrt</em></div>`;
-      }
-      if (r.w) return `<div class="r">${name} · <span data-lt="${r.id}">${needTxt(r)}</span></span></div><button class="btn" data-act="res:${r.id}" ${st === 'ready' ? '' : 'disabled'}>Kostenlos</button></div>`;
-      if (!needOk(r)) return `<div class="r">${name} · <span data-lt="${r.id}">${needTxt(r)}</span></span></div><button class="btn" disabled>${eur(c)}</button></div>`;
-      return `<div class="r">${name}</span></div><button class="btn" data-act="res:${r.id}" data-cost="${c}">${eur(c)}</button></div>`;
-    }).join('')).join('');
   }
 
   function render() {
     skeleton();
-    const isMap = view === 'karte';
-    mapEl.hidden = !isMap; $('rcard').hidden = !isMap; $('rlist').hidden = isMap;
-    $('p-res').querySelectorAll('[data-rview]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rview === view));
-    const nr = RES.filter(r => !S.up[r.id] && rstate(r) === 'ready').length;
-    setT($('rprog'), `${doneCount()} von ${RES.length} erforscht` + (nr ? ` · ${nr} möglich` : ''));
+    const vis = !!pEl.getClientRects().length;
+    let moveNow = false;
+    if (vis && !wasVis) { // Feld gerade geöffnet: ohne halbe Seite, im Tutorial direkt beim Hofschild
+      rc = null;
+      det = tutSchild() ? 'schild' : null; detCover = 0; sig = ''; moveNow = !!det;
+    }
+    wasVis = vis;
+    const st = {}; let nr = 0, dn = 0;
+    for (const r of RES) { const s = rstate(r); st[r.id] = s; if (s === 'ready') nr++; if (s === 'done') dn++; }
+    setT($('rprog'), `${dn} von ${RES.length} erforscht`);
+    setT($('rnxt'), nr ? 'Jetzt möglich' : 'Nächstes Ziel'); setT($('rnn'), String(nr)); $('rnn').hidden = !nr;
     const s = stateSig();
-    if (s === sig) { progress(); return; } // nichts Neues: Insel bleibt stehen, Animationen laufen weiter
+    if (s === sig) { progress(); return; } // nichts Neues: Insel bleibt stehen
     sig = s;
-    if (isMap) { draw(); card(); camApply(); } else { list(); prev = null; }
+    const fresh = draw(st);
+    dimEl.hidden = detEl.hidden = !det;
+    if (det) {
+      detEl.innerHTML = detHtml(RM[det]);
+      // Gerade erforscht: kurz zeigen, dann die halbe Seite schließen
+      if (fresh.includes(det)) { clearTimeout(closeT); const id = det; closeT = setTimeout(() => { if (det === id) closeDet(); }, 1100); }
+    }
+    progress();
+    if (vis) { if (det) placeDet(moveNow); else camApply(); }
+  }
+  // Wie weit die halbe Seite die Karte verdeckt (ohne Transformation gemessen, auch während sie hochfährt)
+  function measureCover() {
+    const mb = mapEl.offsetTop + mapEl.offsetHeight, dt = pEl.clientHeight - detEl.offsetHeight;
+    detCover = Math.max(0, mb - dt);
+  }
+  function placeDet(move) {
+    measureCover();
+    detEl.classList.toggle('scr', detEl.scrollHeight > detEl.clientHeight + 2); // nur wenn sie zu lang ist, darf sie scrollen
+    if (!cam) camApply();
+    if (move && cam && P[det]) {
+      const { h } = rect(), z = Math.max(cam.z, 1.45), [x, y] = P[det], free = Math.max(0, h - detCover);
+      const ty = Math.max(free * .46, Math.min((rOf(RM[det]) + 6) * z, free / 2)); // Feld mitten in den freien Teil über der halben Seite, nie oben abgeschnitten
+      camTo(x, y - (ty - h / 2) / z, z);
+    } else camApply();
+  }
+  function openDet(id, move = true) {
+    if (!RM[id] || !P[id]) return;
+    clearTimeout(closeT);
+    det = id; sig = ''; openedAt = performance.now(); render();
+    placeDet(move);
+    const b = detEl.querySelector('.rbig:not([disabled]), .rdx'); if (b && document.activeElement && pEl.contains(document.activeElement)) b.focus({ preventScroll: true });
+  }
+  function closeDet() {
+    if (!det) return;
+    clearTimeout(closeT);
+    det = null; detCover = 0; sig = ''; render();
+    if (cam) { const c = { ...cam }, { w, h } = rect(); clampCam(w, h); const t = { ...cam }; Object.assign(cam, c); camTo(t.x, t.y, t.z); }
+  }
+  function nextReady() {
+    const ready = RES.filter(r => P[r.id] && rstate(r) === 'ready').sort((a, b) => (a.w ? 0 : cost(a)) - (b.w ? 0 : cost(b)));
+    if (!ready.length) { const t = tipNode(); if (t) openDet(t, true); return; }
+    const i = ready.findIndex(r => r.id === nextId), r = ready[(i + 1) % ready.length];
+    nextId = r.id; openDet(r.id, true);
   }
 
   // Jede Sekunde ein paar Mal: nur neu zeichnen, wenn sich etwas geändert hat
   let visT = -1e9, visV = false;
   function tick() {
     if (!mapEl) return;
-    const now = performance.now(); if (now - visT > 700) { visT = now; visV = !!$('p-res').getClientRects().length; }
+    const now = performance.now(); if (now - visT > 700) { visT = now; visV = !!pEl.getClientRects().length; if (!visV && wasVis) { wasVis = false; } }
     if (!visV) return;
-    if (stateSig() !== sig) { if (!pointerDown) render(); return; } // nicht mitten im Antippen neu zeichnen
+    if (!wasVis || stateSig() !== sig) { if (!pointerDown) render(); return; } // nicht mitten im Antippen neu zeichnen
     progress();
-  }
-
-  function select(id, move) {
-    sel = id; sig = ''; render();
-    if (move && V.pos[id] && cam) {
-      const [x, y] = V.pos[id], { w, h } = rect(), sx = (x - cam.x) * cam.z, sy = (y - cam.y) * cam.z;
-      if (Math.abs(sx) > w * .32 || Math.abs(sy) > h * .3) camTo(x, y + 20);
-    }
-    // Liegt der Knopf der Karte unter dem Bildrand (am Handy im Forschungs-Feld), sanft hinscrollen
-    const b = move && $('rcard').querySelector('.btn');
-    if (b && b.getBoundingClientRect().bottom > innerHeight - 8) $('rcard').scrollIntoView({ block: 'nearest', behavior: reduce() ? 'auto' : 'smooth' });
   }
 
   function events() {
     const ptrs = new Map(); let moved = false, start = null, pinch = null;
     mapEl.addEventListener('pointerdown', e => {
-      if (e.target.closest('.rzoom')) return;
-      try { mapEl.setPointerCapture(e.pointerId); } catch (err) {} ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-      if (ptrs.size === 1) { moved = false; start = { x: e.clientX, y: e.clientY, cx: cam ? cam.x : 0, cy: cam ? cam.y : 0, tgt: e.target.closest('[data-rn],[data-rt]') }; }
+      if (e.target.closest('.rz2')) return;
+      try { mapEl.setPointerCapture(e.pointerId); } catch (err) {}
+      ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      if (ptrs.size === 1) { rect(true); moved = false; start = { x: e.clientX, y: e.clientY, cx: cam ? cam.x : 0, cy: cam ? cam.y : 0, tgt: e.target.closest('[data-rn],[data-rs]') }; }
       if (ptrs.size === 2 && cam) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: cam.z }; moved = true; }
       cancelAnimationFrame(anim);
     });
@@ -3160,36 +3495,67 @@ const RESUI = (() => {
       if (ptrs.size === 2 && pinch) {
         const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = rect();
         const mx = (a[0] + b[0]) / 2 - r.l, my = (a[1] + b[1]) / 2 - r.t, wx = cam.x + (mx - r.w / 2) / cam.z, wy = cam.y + (my - r.h / 2) / cam.z;
-        cam.z = pinch.z * d / pinch.d; clampCam(); cam.x = wx - (mx - r.w / 2) / cam.z; cam.y = wy - (my - r.h / 2) / cam.z; camApply(); return;
+        cam.z = pinch.z * d / pinch.d; clampCam(r.w, r.h); cam.x = wx - (mx - r.w / 2) / cam.z; cam.y = wy - (my - r.h / 2) / cam.z; camApply(); return;
       }
       if (!start) return;
       const dx = e.clientX - start.x, dy = e.clientY - start.y;
-      if (!moved && Math.hypot(dx, dy) > 7) { moved = true; mapEl.classList.add('drag'); if (!hintOff) { hintOff = true; $('rhint').style.opacity = 0; } }
+      if (!moved && Math.hypot(dx, dy) > 10) { moved = true; mapEl.classList.add('drag'); } // Antippen zählt nur bei kleiner Fingerbewegung
       if (moved) { cam.x = start.cx - dx / cam.z; cam.y = start.cy - dy / cam.z; camApply(); }
     });
     const up = e => {
       if (!ptrs.has(e.pointerId)) return;
       ptrs.delete(e.pointerId);
       if (ptrs.size < 2) pinch = null;
-      if (ptrs.size === 0) { mapEl.classList.remove('drag'); if (!moved && start && start.tgt && e.type === 'pointerup') select(start.tgt.dataset.rn || start.tgt.dataset.rt, true); start = null; }
+      if (ptrs.size === 0) {
+        mapEl.classList.remove('drag');
+        // Antippen wirkt erst beim Klick danach: So landet dieser Klick nie auf der halben Seite, die sich gerade öffnet
+        if (!moved && start && start.tgt && e.type === 'pointerup') { tapT = start.tgt; setTimeout(fireTap, 350); }
+        start = null;
+      }
     };
     mapEl.addEventListener('pointerup', up); mapEl.addEventListener('pointercancel', up);
-    // Mausrad scrollt die Seite; mit Strg (oder zwei Fingern am Trackpad) wird gezoomt
+    function fireTap() { const t = tapT; tapT = null; if (!t) return; if (t.dataset.rn) openDet(t.dataset.rn, true); else if (t.dataset.rs) showSlope(t.dataset.rs); }
+    mapEl.addEventListener('click', fireTap);
+    // Ein Klick, der kurz nach dem Öffnen auf der halben Seite oder dem dunklen Rand landet, zählt nicht (kein Kauf aus Versehen)
+    pEl.addEventListener('click', e => { if (performance.now() - openedAt < 450 && e.target.closest('.rdet,.rdim')) { e.stopPropagation(); e.preventDefault(); } }, true);
+    // Mausrad scrollt nicht weg; mit Strg (oder zwei Fingern am Trackpad) wird gezoomt
     mapEl.addEventListener('wheel', e => {
-      if (!(e.ctrlKey || e.metaKey) || !cam) return;
-      e.preventDefault(); const r = rect(), mx = e.clientX - r.l, my = e.clientY - r.t, wx = cam.x + (mx - r.w / 2) / cam.z, wy = cam.y + (my - r.h / 2) / cam.z;
-      cam.z *= Math.exp(-e.deltaY * .0015); clampCam(); cam.x = wx - (mx - r.w / 2) / cam.z; cam.y = wy - (my - r.h / 2) / cam.z; camApply();
+      if (!cam) return;
+      e.preventDefault(); const r = rect();
+      if (!(e.ctrlKey || e.metaKey)) { // Touchpad oder Mausrad ohne Strg: Karte verschieben
+        const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? r.h : 1;
+        cam.x += e.deltaX * k / cam.z; cam.y += e.deltaY * k / cam.z; clampCam(r.w, r.h); camApply(); return;
+      }
+      const mx = e.clientX - r.l, my = e.clientY - r.t, wx = cam.x + (mx - r.w / 2) / cam.z, wy = cam.y + (my - r.h / 2) / cam.z;
+      cam.z *= Math.exp(-e.deltaY * .0015); clampCam(r.w, r.h); cam.x = wx - (mx - r.w / 2) / cam.z; cam.y = wy - (my - r.h / 2) / cam.z; camApply();
     }, { passive: false });
-    mapEl.addEventListener('keydown', e => { const n = e.target.closest && e.target.closest('[data-rn]'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); select(n.dataset.rn, true); } });
-    mapEl.querySelector('.rzoom').addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b || !cam) return;
-      if (b.dataset.rz === 'home') { sel = null; sig = ''; render(); camTo(V.start.x, V.start.y, V.start.z); }
-      else camTo(cam.x, cam.y, cam.z * (b.dataset.rz === 'in' ? 1.35 : 1 / 1.35));
+    mapEl.addEventListener('keydown', e => {
+      const n = e.target.closest && e.target.closest('[data-rn],[data-rs]');
+      if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); if (n.dataset.rn) openDet(n.dataset.rn, true); else showSlope(n.dataset.rs); }
     });
+    // Knöpfe: Zoom, Alles zeigen, Jetzt möglich, halbe Seite schließen, „Braucht“ springt zur Forschung davor
+    pEl.addEventListener('click', e => {
+      const b = e.target.closest('[data-rz],[data-rb],[data-rx],[data-rgo],.rdim');
+      if (!b) return;
+      if (b.dataset.rz && cam) camTo(cam.x, cam.y, cam.z * (b.dataset.rz === 'in' ? 1.45 : 1 / 1.45));
+      else if (b.dataset.rb === 'all') showAll();
+      else if (b.dataset.rb === 'next') nextReady();
+      else if (b.dataset.rgo) openDet(b.dataset.rgo, true);
+      else closeDet(); // X oder Tippen daneben
+    });
+    // Nach unten wischen schließt die halbe Seite
+    let drag = null;
+    detEl.addEventListener('pointerdown', e => { if (e.target.closest('button') || detEl.scrollTop > 0) return; drag = { y: e.clientY, id: e.pointerId, dy: 0 }; });
+    detEl.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; drag.dy = Math.max(0, e.clientY - drag.y); detEl.style.transform = drag.dy > 4 ? `translateY(${r1(drag.dy)}px)` : ''; });
+    const end = () => { if (!drag) return; const dy = drag.dy; drag = null; detEl.style.transform = ''; if (dy > 70) closeDet(); };
+    detEl.addEventListener('pointerup', end); detEl.addEventListener('pointercancel', end);
+    // Escape schließt zuerst die halbe Seite, erst danach das ganze Feld
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && det && visV) { e.stopImmediatePropagation(); closeDet(); } }, true);
   }
 
   return { render, tick };
 })();
+
 function renderRes() { RESUI.render(); }
 // ---------- Verkaufsstellen ----------
 const SHOP_LOOK = {
@@ -3497,7 +3863,7 @@ const TUTK = [
   { k: 'money', h: 'Geld verdienen', scene: 'out', go: () => ({ el: kq('.kres') }), x: 'Dein Wein verkauft sich von selbst. Hier siehst du Kasse und Gewinn pro Sekunde.' },
   { k: 'res', h: 'Forschung', sh: ['res'], x: 'Forschung bringt dauerhafte Verbesserungen. Fang mit dem Hofschild an: 30 % mehr Kundschaft.',
     done: () => !!S.up.schild,
-    go: viaSheet(['res'], () => barEl('res'), 'Tippe unten in der Leiste auf „Forschung“.', () => vis(q1('#p-res [data-act="res:schild"]')?.closest('.rcard, .r')) || kq('#p-res [data-act="res:schild"]'), () => need(R.resCost(S, R.RES[0])), true) },
+    go: viaSheet(['res'], () => barEl('res'), 'Tippe unten in der Leiste auf „Forschung“.', () => vis(q1('#p-res [data-act="res:schild"]')?.closest('.rcard, .r')) || kq('#p-res [data-act="res:schild"]') || kq('#p-res [data-rn="schild"]'), () => need(R.resCost(S, R.RES[0])), true) },
   { k: 'vine', h: 'Pflege deinen Weinberg', sh: ['plot'], x: 'Gepflegte Weinberge liefern mehr Trauben. Tippe auf deinen Weinberg und dann auf „Pflegen“.',
     done: () => S.plots.some(p => p.lv > 0),
     go: viaSheet(['plot'], () => q1('#mapsvg [data-map="plot:0"]'), 'Tippe auf deinen Weinberg.', () => kq('#sheet [data-act^="plv:"]'), () => need(R.plotLvCost(S, sheet ? sheet.i || 0 : 0))) },
@@ -6278,6 +6644,7 @@ function renderSheet() {
   if (sheet && sheet.k === 'plot' && !S.plots[sheet.i]) sheet = null;
   if (sheet && sheet.k === 'barrel' && !S.barrels[sheet.i]) sheet = null;
   if (sheet && sheet.k === 'sort' && !(sheet.t === 'p' ? S.plots : S.barrels)[sheet.i]) sheet = null;
+  sh.classList.toggle('rsh', !!sheet && sheet.k === 'res'); // Forschung: Karte füllt das Feld (22.12.2026)
   if (!sheet || effView() !== 'karte') {
     returnPanel(); sheet = null;
     sh.hidden = bd.hidden = true; return;
