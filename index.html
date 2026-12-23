@@ -349,17 +349,14 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 @keyframes rk-spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
 @media (prefers-reduced-motion:reduce){.rmap .halo,.rmap .flow,.rmap .selring,.rmap .rn.ready .ic,.rmap .rn.pop,.rmap .rn.appear,.rmap .spark{animation:none!important}}
 @container (max-width:350px){.rlegend{font-size:9.5px;gap:2px 5px;padding:3px 4px}.rlegend span{gap:3px}.rlegend i{width:9px;height:9px;border-width:1.5px}.rhint{font-size:10.5px;padding:4px 9px}}
-/* ---------- Forschung neu (22.12.2026): Insel mit sechs Hängen, halbe Seite beim Antippen ---------- */
-.karte #sheet.rsh{height:94vh;height:94dvh;max-height:94vh;max-height:94dvh}
+/* ---------- Forschung als eigene Karte (22.12.2026): Labor in der Mitte, sechs Wege, Wolken über dem, was noch nicht dran ist ---------- */
+.karte #sheet.rsh:not([hidden]){left:0;right:0;top:0;bottom:0;transform:none;width:auto;height:100%;max-height:none;border-radius:0;box-shadow:none}
+.karte #sheet.rsh .sheet-h{display:none}
 .karte #sheet.rsh #sheet-b{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0}
 .karte #sheet.rsh #p-res{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
-#p-res .rsub{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px 8px;font:700 14px/1.2 "Nunito Sans",system-ui,sans-serif;color:#7a6048}
 #p-res .rcash{display:inline-flex;align-items:center;gap:6px;background:#2a1a0a;color:#fff;border-radius:99px;padding:4px 12px 4px 5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 #p-res .rcash i{width:20px;height:20px;border-radius:50%;background:#f2b21c;border:2px solid #fff3c4;display:grid;place-items:center;font:900 11px/1 "Nunito Sans",sans-serif;color:#7a4b00;font-style:normal;box-sizing:border-box}
-#p-res .rmap.rm2{flex:1;min-height:0;height:auto;margin:0 12px;border-radius:22px;background:#7cc8f2}
-#p-res .rz2{position:absolute;right:9px;bottom:9px;display:flex;flex-direction:column;gap:8px}
 #p-res .rz2 button{width:42px;height:42px;padding:0;border-radius:12px;background:#fff;border:2.5px solid #2a1a0a;box-shadow:0 3px 0 #2a1a0a;display:grid;place-items:center;font:900 23px/1 "Nunito Sans",sans-serif;color:#2a1a0a;cursor:pointer}
-#p-res .rtb2{flex:none;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
 #p-res .rtb2 button{flex:1;min-width:0;height:48px;border-radius:14px;border:3px solid #2a1a0a;box-shadow:0 4px 0 #2a1a0a;background:#fff;color:#2a1a0a;font:900 15px/1 "Nunito Sans",sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:0 8px;cursor:pointer}
 #p-res .rtb2 button svg{flex:none}
 #p-res .rtb2 .gold{background:#ffd23f}
@@ -383,6 +380,34 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 .rm2 .rqm{font:900 15.5px "Nunito Sans",sans-serif;opacity:.75}
 .rm2 .rneu{font:900 7px "Nunito Sans",sans-serif;fill:#fff;letter-spacing:.03em}
 .rm2 .rn:focus-visible .nb{filter:drop-shadow(0 0 3px #3b86d8)}
+/* Die Karte füllt den ganzen Bildschirm; Zeile oben und Knöpfe unten liegen darüber */
+#p-res .rmap.rm3{position:absolute;inset:0;height:auto;margin:0;border:0;border-radius:0;background:#a9dcf7}
+#p-res .rtop{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 10px 10px;pointer-events:none;background:linear-gradient(rgba(42,26,10,.28),rgba(42,26,10,0))}
+#p-res .rtop>*{pointer-events:auto}
+#p-res .rback{flex:none;height:42px;min-height:0;padding:0 14px 0 11px;border-radius:14px;border:3px solid #2a1a0a;box-shadow:0 3px 0 #2a1a0a;background:#fff;color:#2a1a0a;font:900 15px/1 "Nunito Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#p-res .rback:active{transform:translateY(2px);box-shadow:0 1px 0 #2a1a0a}
+#p-res .rprog{flex:0 1 auto;min-width:0;margin:0 auto;padding:6px 11px;border-radius:99px;background:rgba(42,26,10,.62);text-align:center;font:900 13px/1.15 "Nunito Sans",system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p-res .rtop .rcash{flex:none;height:34px;box-sizing:border-box;border:2.5px solid #fff3c4;font-size:14.5px}
+#p-res .rz2{position:absolute;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;gap:8px}
+#p-res .rz2 button{width:44px;height:44px;padding:0;border-radius:13px;background:#fff;border:2.5px solid #2a1a0a;box-shadow:0 3px 0 #2a1a0a;display:grid;place-items:center;font:900 24px/1 "Nunito Sans",sans-serif;color:#2a1a0a;cursor:pointer}
+#p-res .rtb2{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+#p-res .rtb2 button{pointer-events:auto}
+/* breiter Bildschirm (Computer): Knöpfe und halbe Seite mittig, nicht über die ganze Breite */
+@media (min-width:700px){#p-res .rtb2{max-width:600px;margin:0 auto}#p-res .rdet{max-width:620px;margin:0 auto;border-left:3px solid #2a1a0a;border-right:3px solid #2a1a0a}}
+#p-res .rhint{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;width:max-content;max-width:min(78%,420px);box-sizing:border-box;background:#2a1a0a;color:#fff;border:2.5px solid #fff3c4;border-radius:14px;padding:9px 14px;font:800 14px/1.3 "Nunito Sans",system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#p-res .rhint[hidden]{display:none}
+/* Vorfreude in der halben Seite: was danach auftaucht */
+#p-res .rdtease{margin:8px 0 0;display:flex;align-items:center;gap:8px;font:800 13.5px/1.25 "Nunito Sans",system-ui,sans-serif;color:#46627f}
+#p-res .rdtease svg{flex:none}
+#p-res .rdtease b{color:#2b3f57}
+/* Wolken ziehen weg, die Forschung darunter springt auf (einmal, keine endlose Animation) */
+.rm3 .rcl.go{transform-box:fill-box;transform-origin:center;animation:rcl-go .9s ease-out forwards;pointer-events:none}
+@keyframes rcl-go{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+.rm3 .rn.appear{animation-delay:.32s;animation-fill-mode:backwards}
+.rm3 [data-rc]{cursor:help}
+.rm3 .sgc{transform:scale(var(--sc,1))}
+.rm3.lod .sgc,.rm3:not(.lod) .sg{display:none}
+.rm3 .rlab{font:900 13px "Nunito Sans",sans-serif;fill:#2a1a0a;stroke:#fff;stroke-width:3.6px;stroke-linejoin:round;paint-order:stroke}
 /* halbe Seite von unten, die Karte dahinter wird abgedunkelt (Lichtkegel auf dem Feld) */
 #p-res .rdim{position:absolute;inset:0;z-index:5;background:rgba(20,12,5,.5)}
 #p-res .rdim[hidden],#p-res .rdet[hidden]{display:none}
@@ -444,8 +469,9 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 #p-res .rprice{margin:7px 0;font-size:14px}
 #p-res .rbar{margin:-2px 0 9px}
 #p-res .rbig{height:46px;font-size:16px}
+#p-res .rdtease{margin-top:5px;font-size:12.5px}
 }
-@media (prefers-reduced-motion:reduce){#p-res .rdet{animation:none}.rm2 .nb{transition:none}}
+@media (prefers-reduced-motion:reduce){#p-res .rdet{animation:none}.rm2 .nb{transition:none}.rm3 .rcl.go{animation:none;opacity:0}}
 .r.off{opacity:.55}
 
 .comp{background:var(--soft);border-radius:12px;padding:12px;display:grid;gap:8px;margin-bottom:10px}
@@ -2952,10 +2978,10 @@ const RESUI = (() => {
   };
   const iconFor = r => r.w ? ICON.bottle(W[r.w].col) : ICON[RES_ICON[r.id]]();
 
-  // ===== Forschungs-Insel neu (Valentin, 22.12.2026: „Ja, so umbauen“) =====
-  // Sechs Hänge, in jedem wächst eine Ranke von unten (billig) nach oben (teuer), ganz oben steht das Wahrzeichen.
-  // Antippen öffnet eine halbe Seite von unten: Effekt fett, vorher -> nachher, ein Satz, kurze Geschichte, Preis, Knopf.
-  // Die Karte steht dabei still. Herausgezoomt passt die ganze Insel aufs Handy, Namen und Preise kommen beim Hineinzoomen.
+  // ===== Forschung als eigene Karte (Valentin, 22.12.2026: „eine eigene Karte, in der Mitte startet man und dann links, rechts, oben, unten weiter“) =====
+  // Das Labor steht in der Mitte, sechs Wege führen nach außen: je teurer, desto weiter draußen.
+  // Was noch nicht dran ist, liegt unter Wolken. Ist der Weg dorthin frei, ziehen die Wolken weg und die Forschung taucht auf.
+  // Antippen öffnet die halbe Seite von unten: Effekt fett, vorher -> nachher, ein Satz, kurze Geschichte, Preis, Knopf.
   // Leistung: keine endlosen Animationen; Namen und Schilder bleiben per CSS-Variable gleich groß (kein Neuzeichnen beim Zoomen).
   const KIDS = {}; for (const r of RES) for (const p of (r.pre || [])) (KIDS[p] = KIDS[p] || []).push(r.id);
   const wIdx = id => WINES.findIndex(w => w.id === id);
@@ -3061,52 +3087,37 @@ const RESUI = (() => {
     return '';
   }
 
-  // ----- Anordnung: Blätter nebeneinander, Eltern mittig darüber; d = Stufe ab 1 (unten) -----
-  function layoutTree(b) {
-    const L = {};
-    if (b === 'exp') { // Schlange: Reihe 1 links -> rechts, Reihe 2 rechts -> links …
-      EXP_ORDER.forEach((id, i) => { const row = Math.floor(i / 2), first = i % 2 === 0; L[id] = { d: row + 1, lane: (row % 2 === 0) === first ? -0.5 : 0.5 }; });
-      return L;
-    }
-    let next = 0;
-    const visit = (id, d) => {
-      const ks = (KIDS[id] || []).filter(k => RM[k].br === b);
-      if (!ks.length) { L[id] = { d, lane: next++ }; return L[id].lane; }
-      const ls = ks.map(k => visit(k, d + 1));
-      L[id] = { d, lane: (Math.min(...ls) + Math.max(...ls)) / 2 };
-      return L[id].lane;
-    };
-    byBr(b).filter(r => !(r.pre || []).some(p => RM[p] && RM[p].br === b)).forEach(r => { if (!L[r.id]) visit(r.id, 1); });
-    for (const r of byBr(b)) if (!L[r.id]) L[r.id] = { d: 1, lane: next++ };
-    return L;
-  }
-  // ----- Welt: sechs Hänge in drei Reihen (oben die späten Äste, unten der Anfang am Labor) -----
-  const ROW_H = 260, GAP = 16, X0 = 10, Y0 = 10, HR = 15, LODZ = 1.2;
-  const ROWS = [[['auto', 170], ['exp', 190]], [['tech', 190], ['sales', 170]], [['vine', 140], ['cellar', 220]]];
-  const SLOPE = {}, SPLIT = [];
-  ROWS.forEach((row, ri) => {
-    let x = X0; const y = Y0 + ri * ROW_H;
-    row.forEach(([b, w], k) => { SLOPE[b] = { x: x + GAP / 2, y: y + GAP / 2, w: w - GAP, h: ROW_H - GAP }; x += w; if (k === 0) SPLIT.push([x, y, y + ROW_H]); });
-  });
-  const ISL = { x: -4, y: -4, w: 388, h: Y0 + 3 * ROW_H + 76 };
-  const LAB = [X0 + 180, Y0 + 3 * ROW_H + 40];
+  // ----- Anordnung: das Labor in der Mitte, sechs Wege führen nach außen -----
+  // (Valentin, 22.12.2026: „eine eigene Karte, in der Mitte startet man und dann so links, rechts, oben, unten weiter“)
+  // Je teurer eine Forschung, desto weiter draußen. Was noch nicht dran ist, liegt unter Wolken und taucht erst auf, wenn der Weg dorthin frei ist.
+  const HR = 21, LODZ = .66, D1 = 180, STEP = 112, RW = 660; // RW: Rand der runden Hochebene
+  const ARM = { vine: 0, sales: 60, tech: 120, cellar: 180, auto: 240, exp: 300 }; // Richtung in Grad: 0 = oben, im Uhrzeigersinn
+  // Platz jeder Forschung: [Stufe ab dem Labor, seitlich in Pixeln (+ = im Uhrzeigersinn)]
+  const SPOT = {
+    draht: [1, 0], schnitt: [2, -66], lese: [3, -84], lage: [2, 66], nord: [3, 80], fluss: [4, 96],
+    schild: [1, 0], etikett: [2, 10], somm: [3, -10], guide: [4, 8],
+    pneu: [1, -58], band: [2, -70], regal: [1, 58], logist: [2, 70],
+    kelter: [1, 0], barr: [2, 104], sensorik: [2.3, 0], temp: [2, -104], amph: [3, 156], barr2: [3, 52], oeno: [3, -104],
+    km: [1, 58], markt: [2, 70], leiter: [1, -58],
+    x_mt: [1, 58], x_df: [1, -58], x_sv: [2, -58], x_ri: [2, 58], x_gb: [3, 58], x_sb: [3, -58], x_sk: [4, -58], x_au: [4, 58]
+  };
+  const dirOf = b => { const a = (ARM[b] || 0) * Math.PI / 180; return { u: [Math.sin(a), -Math.cos(a)], v: [Math.cos(a), Math.sin(a)] }; };
+  const atArm = (b, d, o = 0) => { const { u, v } = dirOf(b); return [u[0] * d + v[0] * o, u[1] * d + v[1] * o]; };
   const P = {}, SIGN = {};
-  for (const b of BR_ORDER) {
-    const s = SLOPE[b], L = layoutTree(b), ids = Object.keys(L); if (!ids.length) continue;
-    const maxD = Math.max(...ids.map(id => L[id].d));
-    const ls = ids.map(id => L[id].lane), lmin = Math.min(...ls), lmax = Math.max(...ls), span = lmax - lmin, mid = (lmin + lmax) / 2;
-    const sx = span > 0 ? Math.min(66, (s.w - 46) / span) : 0;
-    const bottom = s.y + s.h - 46, top = s.y + 30;
-    const sy = maxD > 1 ? Math.min(80, (bottom - top) / (maxD - 1)) : 0;
-    for (const id of ids) P[id] = [s.x + s.w / 2 + (L[id].lane - mid) * sx, bottom - (L[id].d - 1) * sy];
-    SIGN[b] = [s.x + s.w / 2, s.y + s.h + GAP / 2]; // Wegweiser auf dem Weg unter dem Hang
-  }
-  const rOf = r => CROWN[r.br] === r.id ? HR * 1.22 : HR;
+  for (const r of RES) { const s = SPOT[r.id] || [1, 0]; P[r.id] = atArm(r.br, D1 + (s[0] - 1) * STEP, s[1]); }
+  const PLAZA = 96; // Platz rund um das Labor
+  for (const b of BR_ORDER) SIGN[b] = atArm(b, 92); // Wegweiser am Rand des Platzes, wo der Weg beginnt
+  // Namen stehen immer außen: oben bei den Wegen nach oben, sonst unten (so bleibt innen Platz für den Wegweiser)
+  const UP = {}; for (const b of BR_ORDER) UP[b] = dirOf(b).u[1] < -.2;
+  const rOf = r => CROWN[r.br] === r.id ? HR * 1.2 : HR;
   const EDGES = [];
   for (const b of BR_ORDER) {
     if (b === 'exp') { EXP_ORDER.forEach((id, i) => EDGES.push({ from: i ? EXP_ORDER[i - 1] : null, to: id })); continue; }
     for (const r of byBr(b)) { const pre = (r.pre || []).filter(p => RM[p] && RM[p].br === b); if (pre.length) pre.forEach(p => EDGES.push({ from: p, to: r.id })); else EDGES.push({ from: null, to: r.id }); }
   }
+  // Versteckt (unter Wolken): der Weg dorthin ist noch nicht frei, bei Erfahrung fehlt noch die Sorte
+  const hidden = s => s === 'fog' || s === 'locked';
+
 
   // ----- Zeichnen -----
   const hexS = R0 => Array.from({ length: 6 }, (_, k) => { const a = (60 * k - 90) * Math.PI / 180; return r1(R0 * Math.cos(a)) + ',' + r1(R0 * Math.sin(a)); }).join(' ');
@@ -3125,100 +3136,124 @@ const RESUI = (() => {
     return `<g transform="translate(0 ${y})"><rect x="${r1(-w / 2)}" y="${-h / 2}" width="${r1(w)}" height="${h}" rx="${h / 2}" fill="${ok ? '#ffd23f' : '#fff'}" stroke="${OC}" stroke-width="${sw}"/>${bar}<text y="3.8" text-anchor="middle" class="rpl">${esc(t)}</text></g>`;
   }
   const checkBadge = (x, y, rr) => `<g transform="translate(${r1(x)} ${r1(y)})"><circle r="${rr}" fill="#3fb34f" stroke="${OC}" stroke-width="${r1(rr * .24)}"/><path d="M${r1(-rr * .45)} 0l${r1(rr * .3)} ${r1(rr * .32)} ${r1(rr * .55)} ${r1(-rr * .62)}" fill="none" stroke="#fff" stroke-width="${r1(rr * .3)}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  // Ranke vom Vorgänger a zum Nachfolger b
-  function anchors(a, b) {
-    const B = P[b], rb = RM[b];
-    if (!a) { const s = SIGN[rb.br]; return [[s[0], s[1] - 10], [B[0], B[1] + rOf(rb)]]; }
-    const A = P[a], ra = RM[a];
-    if (Math.abs(A[1] - B[1]) < 2) { const dir = Math.sign(B[0] - A[0]); return [[A[0] + dir * rOf(ra) * .9, A[1]], [B[0] - dir * rOf(rb) * .9, B[1]]]; }
-    return [[A[0], A[1] - rOf(ra)], [B[0], B[1] + rOf(rb)]];
+  // ----- Wege: vom Wegweiser zu den ersten Forschungen, dann vom Vorgänger zum Nachfolger -----
+  // Erforscht = gepflasterter Weg. Als Nächstes dran = Trampelpfad; führt er in die Wolken, wartet dahinter noch etwas.
+  function edgePath(e) {
+    const rb = RM[e.to], { u } = dirOf(rb.br), A = e.from ? P[e.from] : SIGN[rb.br], B = P[e.to];
+    const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, ra = e.from ? rOf(RM[e.from]) : 4, rb2 = rOf(rb);
+    const a = [A[0] + dx / L * ra, A[1] + dy / L * ra], b = [B[0] - dx / L * rb2, B[1] - dy / L * rb2], k = L * .34;
+    if (Math.abs(dx * u[0] + dy * u[1]) < L * .5) { const m = [(a[0] + b[0]) / 2 + u[0] * 14, (a[1] + b[1]) / 2 + u[1] * 14]; return `M${r1(a[0])} ${r1(a[1])}Q${r1(m[0])} ${r1(m[1])} ${r1(b[0])} ${r1(b[1])}`; }
+    return `M${r1(a[0])} ${r1(a[1])}C${r1(a[0] + u[0] * k)} ${r1(a[1] + u[1] * k)} ${r1(b[0] - u[0] * k)} ${r1(b[1] - u[1] * k)} ${r1(b[0])} ${r1(b[1])}`;
   }
-  const bez = (p0, p3, t) => { const my = (p0[1] + p3[1]) / 2, p1 = [p0[0], my], p2 = [p3[0], my], u = 1 - t;
-    return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]; };
-  function edgeSvg(e, st) {
-    const [a, b] = anchors(e.from, e.to);
-    const flat = Math.abs(a[1] - b[1]) < 2, my = (a[1] + b[1]) / 2;
-    const d = flat ? `M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}` : `M${r1(a[0])} ${r1(a[1])}C${r1(a[0])} ${r1(my)} ${r1(b[0])} ${r1(my)} ${r1(b[0])} ${r1(b[1])}`;
-    const fromOk = !e.from || st[e.from] === 'done';
-    const at = t => flat ? [a[0] + (b[0] - a[0]) * t, a[1]] : bez(a, b, t);
-    if (fromOk && st[e.to] === 'done') { // lebendige Ranke mit Blättern
-      let leaves = '';
-      [0.34, 0.68].forEach((t, i) => { const p = at(t), q = at(t + .02), ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI + (i ? 55 : -55);
-        leaves += `<path transform="translate(${r1(p[0])} ${r1(p[1])}) rotate(${r1(ang)})" d="M0 0q5 -3.2 9.5 0q-4.5 3.2 -9.5 0z" fill="#6cc24a" stroke="#2f5f1c" stroke-width="1.1"/>`; });
-      return `<path d="${d}" fill="none" stroke="#2f5f1c" stroke-width="5.4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#5cb23f" stroke-width="3" stroke-linecap="round"/>${leaves}`;
+  function roads(st) {
+    let paved = '', trail = '';
+    for (const e of EDGES) {
+      if (e.from && hidden(st[e.from])) continue; // von Versteckten aus gibt es noch keinen Weg
+      if (st[e.to] === 'done') paved += edgePath(e); else trail += edgePath(e);
     }
-    if (fromOk && st[e.to] !== 'fog') { // als Nächstes dran: gestrichelt mit kleinem Pfeil
-      const p = at(.5), q = at(.53), ang = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
-      return `<path d="${d}" fill="none" stroke="#a88f63" stroke-width="2.4" stroke-dasharray="4.5 4" stroke-linecap="round"/><path transform="translate(${r1(p[0])} ${r1(p[1])}) rotate(${r1(ang)})" d="M-3 -3.4L1.6 0L-3 3.4" fill="none" stroke="#7d6640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
-    }
-    return `<path d="${d}" fill="none" stroke="#bba985" stroke-width="2" stroke-dasharray="1.4 4.6" stroke-linecap="round" opacity=".85"/>`;
+    return `<path d="${trail}" fill="none" stroke="#fff6dc" stroke-width="6.5" stroke-linecap="round" opacity=".55"/><path d="${trail}" fill="none" stroke="#8d6434" stroke-width="3.6" stroke-dasharray=".1 8.5" stroke-linecap="round"/>` +
+      `<path d="${paved}" fill="none" stroke="${OC}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="${paved}" fill="none" stroke="#f2d59c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="${paved}" fill="none" stroke="#e2bf7e" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>`;
   }
+  // Eine Forschung auf der Karte: runde Station mit Symbol, darunter Name und Preisschild
   function nodeSvg(r, st, isSel) {
     const s = st[r.id], B = BR[r.br], rr = rOf(r), crown = CROWN[r.br] === r.id, [x, y] = P[r.id];
-    const lk = s === 'locked', fog = s === 'fog', k = r1(rr * .64 / 16);
-    let g = `<circle r="${r1(rr + 7)}" fill="transparent"/>`; // größere Tippfläche
-    if (isSel) g += `<polygon points="${hexS(rr + 6.5)}" fill="#fff" stroke="${OC}" stroke-width="2"/>`;
-    if (fog) {
-      g += `<polygon points="${hexS(rr)}" fill="rgba(255,255,255,.5)" stroke="${B.d}" stroke-width="1.6" stroke-dasharray="3.2 2.6"/>`;
-      if (crown) g += `<polygon points="${hexS(rr + 3.2)}" fill="none" stroke="#e0ac1e" stroke-width="1.8" stroke-dasharray="3.2 2.6"/><g transform="scale(${k})" opacity=".42">${iconFor(r)}</g>`;
-      else g += `<text y="5.4" text-anchor="middle" class="rqm" style="fill:${B.d}">?</text>`;
-    } else {
-      if (!lk) g += `<polygon points="${hexS(rr)}" fill="${OC}" transform="translate(0 2.6)"/>`;
-      if (s === 'ready') g += `<polygon points="${hexS(rr + 4.6)}" fill="none" stroke="#ffd23f" stroke-width="4"/>`;
-      if (crown) g += `<polygon points="${hexS(rr + 3)}" fill="#ffe27a" stroke="${OC}" stroke-width="1.8"/>`;
-      g += `<polygon points="${hexS(rr)}" fill="${s === 'done' ? B.c : lk ? '#f1eadb' : '#fff'}" stroke="${lk ? '#a99a80' : OC}" stroke-width="2"/>`;
-      if (!lk && s !== 'done') g += `<polygon points="${hexS(rr - 2.8)}" fill="none" stroke="${B.c}" stroke-width="3"/>`;
-      g += `<g transform="scale(${k})"${lk ? ' class="ic"' : ''}>${iconFor(r)}</g>`;
-      if (s === 'done') g += checkBadge(rr * .78, -rr * .8, 5.4);
-      if (lk) g += `<g transform="translate(${r1(rr * .76)} ${r1(-rr * .74)}) scale(.37)">${ICON.lock()}</g>`;
-      if (r.neu && s !== 'done') g += `<g transform="translate(${r1(-rr * .82)} ${r1(-rr * .86)})"><rect x="-10" y="-5.5" width="20" height="11" rx="5.5" fill="#e53a2f" stroke="#fff" stroke-width="1.3"/><text y="3" text-anchor="middle" class="rneu">NEU</text></g>`;
-    }
+    const lk = s === 'locked', k = r1(rr * .64 / 16);
+    let g = `<circle r="${r1(rr + 9)}" fill="transparent"/>`; // größere Tippfläche
+    if (isSel) g += `<circle r="${r1(rr + 7.5)}" fill="#fff" stroke="${OC}" stroke-width="2.2"/>`;
+    g += `<circle r="${rr}" fill="${OC}" transform="translate(0 3)"/>`;
+    if (s === 'ready') g += `<circle r="${r1(rr + 5.2)}" fill="none" stroke="#ffd23f" stroke-width="4.6"/><circle r="${r1(rr + 7.6)}" fill="none" stroke="${OC}" stroke-width="1.4"/>`;
+    if (crown) g += `<circle r="${r1(rr + 3.6)}" fill="#ffe27a" stroke="${OC}" stroke-width="2"/>`;
+    g += `<circle r="${rr}" fill="${s === 'done' ? B.c : lk ? '#f1eadb' : '#fff'}" stroke="${lk ? '#a99a80' : OC}" stroke-width="2.4"/>`;
+    if (!lk && s !== 'done') g += `<circle r="${r1(rr - 3.4)}" fill="none" stroke="${B.c}" stroke-width="3.6"/>`;
+    g += `<g transform="scale(${k})"${lk ? ' class="ic"' : ''}>${iconFor(r)}</g>`;
+    if (s === 'done') g += checkBadge(rr * .74, -rr * .74, 6.4);
+    if (lk) g += `<g transform="translate(${r1(rr * .72)} ${r1(-rr * .72)}) scale(.42)">${ICON.lock()}</g>`;
+    if (r.neu && s !== 'done') g += `<g transform="translate(${r1(-rr * .8)} ${r1(-rr * .84)})"><rect x="-11.5" y="-6.5" width="23" height="13" rx="6.5" fill="#e53a2f" stroke="#fff" stroke-width="1.5"/><text y="3.4" text-anchor="middle" class="rneu">NEU</text></g>`;
     // Name und Preis nur hineingezoomt; sie bleiben auf dem Bildschirm immer gleich groß (.lb)
-    let lb = '';
-    if (!fog) {
-      const nm = shortN(r.id);
-      if (lk) lb = label(nm, 13, 'rlb lk') + label(r.w ? 'Sorte fehlt noch' : 'Erst: ' + (r.pre || []).filter(p => !S.up[p]).map(shortN).join(', '), 25, 'rlb lk2');
-      else lb = label(nm, 13, 'rlb') + (s === 'done' ? '' : pill(r, s, 25));
-    }
-    return `<g class="rn ${s}${isSel ? ' sel' : ''}" data-rn="${r.id}" transform="translate(${r1(x)} ${r1(y)})" style="--t:translate(${r1(x)}px,${r1(y)}px)" role="button" tabindex="0" aria-label="${esc(fog && !crown ? 'Unbekannte Forschung' : r.n)}"><g class="nb">${g}</g>${lb ? `<g transform="translate(0 ${r1(rr)})"><g class="lb">${lb}</g></g>` : ''}</g>`;
+    const nm = shortN(r.id), up = UP[r.br], y1 = up ? -4 : 13, y2 = up ? -23 : 25;
+    const lb = lk ? label(nm, y1, 'rlb lk') + label(r.w ? 'Sorte fehlt noch' : 'Erst: ' + (r.pre || []).filter(p => !S.up[p]).map(shortN).join(', '), up ? -19 : 25, 'rlb lk2')
+      : label(nm, y1, 'rlb') + (s === 'done' ? '' : pill(r, s, y2));
+    return `<g class="rn ${s}${isSel ? ' sel' : ''}" data-rn="${r.id}" transform="translate(${r1(x)} ${r1(y)})" style="--t:translate(${r1(x)}px,${r1(y)}px)" role="button" tabindex="0" aria-label="${esc(r.n)}"><g class="nb">${g}</g><g transform="translate(0 ${r1(up ? -rr - 3 : rr + 2)})"><g class="lb">${lb}</g></g></g>`;
   }
-  // Wegweiser unter jedem Hang: Name, Fortschritt und wie viele Forschungen gerade gehen
+  // Wegweiser am Anfang jedes Weges: Name, Fortschritt und wie viele Forschungen gerade gehen
   function signSvg(b, st) {
     const B = BR[b], l = byBr(b); if (!l.length) return '';
     const d = l.filter(r => st[r.id] === 'done').length, rd = l.filter(r => st[r.id] === 'ready').length;
-    const t = `${B.n} ${d}/${l.length}`, w = tw(t, 12) + 34, h = 23, [x, y] = SIGN[b];
+    const t = B.n, w = tw(t, 12) + 32, h = 23, [x, y] = SIGN[b];
     let s = `<rect x="${r1(-w / 2)}" y="${r1(-h / 2 + 2.4)}" width="${r1(w)}" height="${h}" rx="7" fill="${OC}"/><rect x="${r1(-w / 2)}" y="${-h / 2}" width="${r1(w)}" height="${h}" rx="7" fill="${B.c}" stroke="${OC}" stroke-width="2.2"/>
       <g transform="translate(${r1(-w / 2 + 12)} 0) scale(.5)">${ICON[B.ic]()}</g><text x="9" y="4.3" text-anchor="middle" class="rsg">${esc(t)}</text>`;
     if (rd) s += `<g transform="translate(${r1(w / 2)} ${-h / 2})"><circle r="9" fill="#ffd23f" stroke="${OC}" stroke-width="2"/><text y="4" text-anchor="middle" class="rsgn">${rd}</text></g>`;
-    return `<g class="rsign" data-rs="${b}" transform="translate(${r1(x)} ${r1(y)})" role="button" tabindex="0" aria-label="${esc(B.n)}: ${d} von ${l.length} erforscht"><g class="sg">${s}</g></g>`;
+    let c = `<circle r="16" fill="${OC}" transform="translate(0 2.6)"/><circle r="16" fill="${B.c}" stroke="${OC}" stroke-width="2.4"/><g transform="scale(.6)">${ICON[B.ic]()}</g>`;
+    if (rd) c += `<g transform="translate(13 -13)"><circle r="9" fill="#ffd23f" stroke="${OC}" stroke-width="2"/><text y="4" text-anchor="middle" class="rsgn">${rd}</text></g>`;
+    return `<g class="rsign" data-rs="${b}" transform="translate(${r1(x)} ${r1(y)})" role="button" tabindex="0" aria-label="${esc(B.n)}: ${d} von ${l.length} erforscht"><g class="sg">${s}</g><g class="sgc">${c}</g></g>`;
+  }
+  // ----- Wolken: Jede versteckte Forschung liegt unter einer Wolke (immer gleich geformt, Zufall aus dem Namen) -----
+  const seedOf = id => [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const CLB = [[-40, 8, 24], [-17, -7, 30], [13, -12, 28], [39, 3, 24], [9, 12, 30], [-22, 15, 22]];
+  function cloud(x, y, s, seed, cls = '') {
+    const rnd = rng(seed), fl = rnd() < .5 ? -1 : 1;
+    const cs = CLB.map(([cx, cy, cr]) => [cx * fl + (rnd() - .5) * 8, cy + (rnd() - .5) * 6, cr * (.9 + rnd() * .2)]);
+    const cir = cs.map(([cx, cy, cr]) => `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(cr)}"/>`).join('');
+    const sh = cs.filter(c => c[1] > 2).map(([cx, cy, cr]) => `<circle cx="${r1(cx)}" cy="${r1(cy + cr * .3)}" r="${r1(cr * .62)}"/>`).join('');
+    return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${r1(s)})"><g class="rcl${cls}"><g fill="#7189a8" stroke="#7189a8" stroke-width="5.5">${cir}</g><g fill="#fff">${cir}</g><g fill="#e4eef8">${sh}</g></g></g>`;
+  }
+  const cloudOf = (r, cls = '') => { const [x, y] = P[r.id], rnd = rng(seedOf(r.id) + 3); return cloud(x + (rnd() - .5) * 10, y + 4 + (rnd() - .5) * 8, .98 + rnd() * .14, seedOf(r.id), cls); };
+  // ----- Hintergrund: Himmel, runde Hochebene mit sechs Bezirken, Hecken, Bäume, Platz mit dem Labor -----
+  function segDist(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+  function treeSpots() {
+    const rnd = rng(1207), out = [], segs = [];
+    for (const e of EDGES) segs.push([e.from ? P[e.from] : SIGN[RM[e.to].br], P[e.to]]);
+    for (let gx = -RW; gx <= RW; gx += 58) for (let gy = -RW; gy <= RW; gy += 52) {
+      const p = [gx + (rnd() - .5) * 40, gy + (rnd() - .5) * 36], d0 = Math.hypot(p[0], p[1]);
+      if (d0 > RW - 34 || d0 < 150 || rnd() < .42) continue;
+      if (RES.some(r => Math.hypot(p[0] - P[r.id][0], p[1] - P[r.id][1]) < 74)) continue;
+      if (BR_ORDER.some(b => Math.hypot(p[0] - SIGN[b][0], p[1] - SIGN[b][1]) < 62)) continue;
+      if (segs.some(([a, b]) => segDist(p, a, b) < 24)) continue;
+      out.push([p[0], p[1], 10 + rnd() * 6, rnd()]);
+    }
+    return out;
+  }
+  function treeSvg([x, y, s, k]) {
+    const c = k < .33 ? ['#46a847', '#2f7f35', '#7ad05a'] : k < .66 ? ['#3e9a45', '#2a7031', '#6cc452'] : ['#5bb24a', '#3a8a36', '#8fda62'];
+    return `<ellipse cx="${r1(x + 3)}" cy="${r1(y + s * .75)}" rx="${r1(s * 1.05)}" ry="${r1(s * .45)}" fill="#2d6b25" opacity=".28"/><circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(s)}" fill="${c[0]}" stroke="${OC}" stroke-width="1.8"/>` +
+      `<circle cx="${r1(x - s * .3)}" cy="${r1(y - s * .3)}" r="${r1(s * .45)}" fill="${c[2]}"/>`;
+  }
+  function laborSvg() { // kleines Labor mit Glaskuppel, von vorne
+    return `<g class="rlabor"><ellipse cx="2" cy="31" rx="40" ry="8" fill="#5a4a2a" opacity=".25"/>
+      <rect x="-34" y="-4" width="68" height="34" rx="5" fill="#fff4e0" stroke="${OC}" stroke-width="2.6"/>
+      <rect x="-34" y="20" width="68" height="10" rx="3" fill="#cdb894" stroke="${OC}" stroke-width="2.2"/>
+      <path d="M-8 30v-15a8 8 0 0 1 16 0v15z" fill="#9a5a30" stroke="${OC}" stroke-width="2.2"/><circle cx="4" cy="23" r="1.5" fill="${OC}"/>
+      <circle cx="-21" cy="9" r="6.5" fill="#9fd8ff" stroke="${OC}" stroke-width="2.2"/><circle cx="21" cy="9" r="6.5" fill="#9fd8ff" stroke="${OC}" stroke-width="2.2"/>
+      <path d="M-29 -4a29 32 0 0 1 58 0z" fill="#9fd8ff" stroke="${OC}" stroke-width="2.6"/>
+      <path d="M-10 -4a10 32 0 0 1 20 0M-27 -14h54" fill="none" stroke="#5a8fb8" stroke-width="1.8"/>
+      <path d="M-19 -22q6 -8 16 -10" fill="none" stroke="#e9f7ff" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(0 -44) scale(.56)">${ICON.flask()}</g></g>`;
   }
   let bgCache = '';
   function bg() {
     if (bgCache) return bgCache;
-    const PAT = `<pattern id="rp-wave" width="64" height="40" patternUnits="userSpaceOnUse"><path d="M6 14q5 -4 10 0t10 0M38 32q5 -4 10 0t10 0" fill="none" stroke="#bfe6fb" stroke-width="2.2" stroke-linecap="round"/></pattern>
-      <pattern id="rp-vine" width="16" height="13" patternUnits="userSpaceOnUse"><path d="M0 10.5h16" stroke="#b4de98" stroke-width="2.2"/><circle cx="4" cy="8.6" r="1.8" fill="#a2d484"/><circle cx="12" cy="8.6" r="1.8" fill="#a2d484"/></pattern>
-      <pattern id="rp-cellar" width="24" height="14" patternUnits="userSpaceOnUse"><path d="M0 .5h24M0 7.5h24M8 .5v7M20 7.5v7" stroke="#e7b3c1" stroke-width="1.3" fill="none"/></pattern>
-      <pattern id="rp-tech" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 .5h16M.5 0v16" stroke="#b5d3f3" stroke-width="1.2"/></pattern>
-      <pattern id="rp-sales" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.6" fill="#f8d78f"/><circle cx="11" cy="11" r="2.6" fill="#f8d78f"/></pattern>
-      <pattern id="rp-auto" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 2h12" stroke="#a5e0d6" stroke-width="2.4"/></pattern>
-      <pattern id="rp-exp" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.6" fill="#cfb8f2"/><circle cx="10" cy="10" r="1.6" fill="#cfb8f2"/></pattern>`;
-    const island = `<rect x="${ISL.x}" y="${ISL.y}" width="${ISL.w}" height="${ISL.h}" rx="46" fill="#f3dca2" stroke="${OC}" stroke-width="3"/>
-      <rect x="${ISL.x + 9}" y="${ISL.y + 9}" width="${ISL.w - 18}" height="${ISL.h - 18}" rx="38" fill="#93d468"/>`;
-    const roadsD = [`M18 ${Y0 + ROW_H}H362`, `M18 ${Y0 + 2 * ROW_H}H362`, `M40 ${Y0 + 3 * ROW_H}H340`, `M${LAB[0]} ${Y0 + 3 * ROW_H}V${LAB[1] - 16}`,
-      ...SPLIT.map(([x, a, b2], i) => `M${x} ${i ? a : a + 18}V${b2}`)];
-    const roads = roadsD.map(d => `<path d="${d}" stroke="${OC}" stroke-width="12" stroke-linecap="round" fill="none"/>`).join('') +
-      roadsD.map(d => `<path d="${d}" stroke="#f1e2bd" stroke-width="8" stroke-linecap="round" fill="none"/>`).join('');
-    const slopes = BR_ORDER.map(b => { const s = SLOPE[b], B = BR[b];
-      return `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="16" fill="${B.l}"/><rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="16" fill="url(#rp-${b})"/>
-        <rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="16" fill="none" stroke="${B.d}" stroke-opacity=".55" stroke-width="2"/>`; }).join('');
-    const lab = `<g transform="translate(${LAB[0]} ${LAB[1]})"><polygon points="${hexS(21)}" fill="${OC}" transform="translate(0 3)"/><polygon points="${hexS(21)}" fill="#fff3c4" stroke="${OC}" stroke-width="2.4"/>
-      <g transform="scale(.82)">${ICON.flask()}</g><g transform="translate(25 0)"><g class="sg"><text y="4" class="rlab">Labor</text></g></g></g>`;
-    return (bgCache = `<defs>${PAT}</defs><rect x="-1400" y="-1400" width="3200" height="3800" fill="#7cc8f2"/><rect x="-1400" y="-1400" width="3200" height="3800" fill="url(#rp-wave)"/>${island}${roads}${slopes}${lab}`);
+    const PAT = `<pattern id="rq-g" width="54" height="46" patternUnits="userSpaceOnUse"><path d="M9 14l2.5-6 2.5 6M33 36l2.5-6 2.5 6M45 11l2-5 2 5" fill="none" stroke="#76bf4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></pattern>`;
+    const R0 = RW - 2, pt = (a, rr) => [rr * Math.sin(a * Math.PI / 180), -rr * Math.cos(a * Math.PI / 180)];
+    const wedges = BR_ORDER.map(b => { const [x0, y0] = pt(ARM[b] - 30, R0), [x1, y1] = pt(ARM[b] + 30, R0);
+      return `<path d="M0 0L${r1(x0)} ${r1(y0)}A${R0} ${R0} 0 0 1 ${r1(x1)} ${r1(y1)}Z" fill="${BR[b].l}" opacity=".5"/>`; }).join('');
+    const hedge = [30, 90, 150, 210, 270, 330].map(a => { const [x0, y0] = pt(a, 120), [x1, y1] = pt(a, RW - 26); return `M${r1(x0)} ${r1(y0)}L${r1(x1)} ${r1(y1)}`; }).join('');
+    const hedges = `<path d="${hedge}" stroke="${OC}" stroke-width="12" stroke-linecap="round" stroke-dasharray=".1 15" fill="none"/><path d="${hedge}" stroke="#4fa84a" stroke-width="9" stroke-linecap="round" stroke-dasharray=".1 15" fill="none"/>`;
+    const trees = treeSpots().map(treeSvg).join('');
+    const plaza = `<circle r="${PLAZA}" fill="#5a4a2a" opacity=".18" transform="translate(0 5)"/><circle r="${PLAZA}" fill="#eadbb7" stroke="${OC}" stroke-width="3"/><circle r="${PLAZA - 14}" fill="none" stroke="#cdb894" stroke-width="2.4" stroke-dasharray="8 7"/>`;
+    let ring = ''; const rnd = rng(77);
+    for (let k = 0; k < 30; k++) { const a = k * 12 + rnd() * 6, [x, y] = pt(a, RW + 46 + (k % 2) * 40 + rnd() * 20); ring += cloud(x, y, 1.7 + rnd() * .6, 900 + k); }
+    return (bgCache = `<defs>${PAT}</defs><rect x="-1900" y="-1900" width="3800" height="3800" fill="#a9dcf7"/>` +
+      `<circle r="${RW + 16}" fill="#c08a55" stroke="${OC}" stroke-width="3"/><circle r="${RW + 3}" fill="#8cd160"/>${wedges}<circle r="${RW}" fill="url(#rq-g)"/>${hedges}${trees}${plaza}` +
+      `<g transform="translate(0 2)">${laborSvg()}</g>${ring}`);
   }
-  function fg(st, selId) {
-    let s = EDGES.map(e => edgeSvg(e, st)).join('') + BR_ORDER.map(b => signSvg(b, st)).join('');
-    for (const r of RES) if (P[r.id] && r.id !== selId) s += nodeSvg(r, st, false);
-    if (selId && P[selId]) s += nodeSvg(RM[selId], st, true); // gewähltes Feld zuletzt, damit nichts darüber liegt
+  function fg(st, selId, gone) {
+    let s = roads(st);
+    for (const r of RES) if (hidden(st[r.id])) s += `<g data-rc="${r.id}">${cloudOf(r)}</g>`;
+    s += BR_ORDER.map(b => signSvg(b, st)).join('');
+    for (const r of RES) if (!hidden(st[r.id]) && r.id !== selId) s += nodeSvg(r, st, false);
+    for (const id of gone || []) if (RM[id]) s += cloudOf(RM[id], ' go'); // diese Wolken ziehen gerade weg (über der Forschung, die auftaucht)
+    if (selId && P[selId] && !hidden(st[selId])) s += nodeSvg(RM[selId], st, true); // gewähltes Feld zuletzt, damit nichts darüber liegt
     return s;
   }
 
@@ -3230,6 +3265,7 @@ const RESUI = (() => {
   const lockSvg = `<svg viewBox="-17 -17 34 34" width="22" height="22" aria-hidden="true">${ICON.lock()}</svg>`;
   const trendSvg = `<svg viewBox="-10 -10 20 20" width="15" height="15" aria-hidden="true"><path d="M-7 4l5-5 3 3 6-6M2 -4h5v5" fill="none" stroke="#2f7d1e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const bottleSvg = w => `<svg viewBox="-17 -17 34 34" width="26" height="26" aria-hidden="true">${ICON.bottle(W[w].col)}</svg>`;
+  const cloudSvg = `<svg viewBox="-20 -14 40 28" width="26" height="18" aria-hidden="true"><path d="M-12 9a7 7 0 0 1-1-14a9 9 0 0 1 17-4a7 7 0 0 1 9 6a6 6 0 0 1-1 12z" fill="#fff" stroke="#7189a8" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
   const grapeSvg = `<svg viewBox="-17 -17 34 34" width="26" height="26" aria-hidden="true">${ICON.grapes()}</svg>`;
   // erster noch fehlender Vorgänger, den man schon sehen kann (für „Braucht: …“)
   function firstOpen(r, seen = new Set()) {
@@ -3250,6 +3286,12 @@ const RESUI = (() => {
     const n = R.resNeed(S, r), pc = Math.floor((n.need ? Math.min(1, n.have / n.need) : 1) * 100);
     const what = r.w ? `Flaschen ${esc(W[r.w].n)}` : 'Weinberge';
     return `<div class="rprice">${r.w ? bottleSvg(r.w) : grapeSvg}<b id="rdt">${fmt(Math.min(n.have, n.need))} / ${fmt(n.need)}</b> ${what}<span class="rmiss" id="rdp">${pc} %</span></div><div class="rbar"><i id="rdb" style="width:${pc}%"></i></div>`;
+  }
+  // Wie viele Forschungen hinter dieser noch unter den Wolken warten
+  function teaser(r, st) {
+    if (st === 'done') return '';
+    const n = (KIDS[r.id] || []).filter(k => hidden(rstate(RM[k]))).length;
+    return n ? `<div class="rdtease">${cloudSvg}<span>Danach ${n === 1 ? 'taucht <b>1 neue Forschung</b>' : `tauchen <b>${n} neue Forschungen</b>`} auf</span></div>` : '';
   }
   function detHtml(r) {
     const st = rstate(r), B = BR[r.br], crown = CROWN[r.br] === r.id, hide = st === 'fog' && !crown, c = cost(r);
@@ -3293,7 +3335,7 @@ const RESUI = (() => {
       <div class="rdeff${eff[0].length > 16 ? ' long' : ''}">${esc(eff[0])}</div>${eff.slice(1).map(e => `<div class="rdeff2">${esc(e)}</div>`).join('')}
       ${vn ? `<div class="rdvn">${trendSvg}<span id="rdv">${esc(vn)}</span></div>` : ''}
       ${desc ? `<p class="rddesc">${esc(desc)}</p>` : ''}${story ? `<p class="rdstory">„${esc(story)}“</p>` : ''}
-      ${need}${price}${btn}`;
+      ${teaser(r, st)}${need}${price}${btn}`;
   }
 
   // ----- Karte: Kamera, Antippen, halbe Seite -----
@@ -3307,28 +3349,30 @@ const RESUI = (() => {
   function skeleton() {
     pEl = $('p-res');
     if (pEl.querySelector('#rmap')) return;
-    pEl.innerHTML = `<div class="rsub"><span id="rprog"></span><span class="rcash"><i>€</i><span id="rcash"></span></span></div>
-      <div class="rmap rm2" id="rmap"><svg id="rsvg" role="group" aria-label="Forschungs-Insel mit sechs Hängen"><g id="rbg"></g><g id="rfg"></g></svg>
-        <div class="rz2"><button type="button" data-rz="in" aria-label="Hineinzoomen">+</button><button type="button" data-rz="out" aria-label="Herauszoomen">−</button></div></div>
+    pEl.innerHTML = `<div class="rmap rm2 rm3" id="rmap"><svg id="rsvg" role="group" aria-label="Forschungs-Karte: das Labor in der Mitte, sechs Wege führen nach außen"><g id="rbg"></g><g id="rfg"></g></svg></div>
+      <div class="rtop"><button type="button" class="rback" data-act="sheetclose">‹ Zum Hof</button><span class="rprog" id="rprog"></span><span class="rcash"><i>€</i><span id="rcash"></span></span></div>
+      <div class="rz2"><button type="button" data-rz="in" aria-label="Hineinzoomen">+</button><button type="button" data-rz="out" aria-label="Herauszoomen">−</button></div>
       <div class="rtb2"><button type="button" data-rb="all">${allSvg}Alles zeigen</button><button type="button" class="gold" data-rb="next"><span id="rnxt">Jetzt möglich</span><b id="rnn">0</b>${chev}</button></div>
+      <div class="rhint" id="rhint" role="status" hidden></div>
       <div class="rdim" id="rdim" hidden></div><section class="rdet" id="rdet" role="dialog" aria-label="Forschung" hidden></section>`;
     mapEl = $('rmap'); svg = $('rsvg'); dimEl = $('rdim'); detEl = $('rdet'); sig = '';
     $('rbg').innerHTML = bg();
     events();
-    if (typeof ResizeObserver === 'function') new ResizeObserver(() => camApply()).observe(mapEl);
+    if (typeof ResizeObserver === 'function') new ResizeObserver(() => { rc = null; camApply(); }).observe(mapEl);
   }
 
   // ----- Kamera über die viewBox -----
-  const BOX = [ISL.x - 22, ISL.y - 22, ISL.w + 44, ISL.h + 44];
+  const BOX = [-RW - 150, -RW - 150, 2 * RW + 300, 2 * RW + 300], ZMIN = .34, ZMAX = 2.4;
   let rc = null, rcT = 0; // gemessene Kartengröße, höchstens alle 0,3 s neu (nie bei jeder Fingerbewegung)
   const rect = fresh => {
     const now = performance.now();
     if (fresh || !rc || now - rcT > 300) { const r = svg.getBoundingClientRect(); rc = { w: r.width, h: r.height, l: r.left, t: r.top }; rcT = now; }
     return rc;
   };
-  const fitZ = (w, h) => Math.min(w / (ISL.w + 16), h / (ISL.h + 16));
+  let TI = 64, BI = 76; // so viel verdecken die Zeile oben und die Knöpfe unten von der Karte
+  function insets() { const t = pEl.querySelector('.rtop'), b = pEl.querySelector('.rtb2'); if (t && t.offsetHeight) TI = t.offsetTop + t.offsetHeight; if (b && b.offsetHeight) BI = pEl.clientHeight - b.offsetTop; }
   function clampCam(w, h) {
-    cam.z = Math.max(fitZ(w, h) * .92, Math.min(2.6, cam.z));
+    cam.z = Math.max(ZMIN, Math.min(ZMAX, cam.z));
     const hw = w / 2 / cam.z, hh = h / 2 / cam.z, padB = det ? detCover / cam.z : 0;
     const x0 = BOX[0] + hw, x1 = BOX[0] + BOX[2] - hw, y0 = BOX[1] + hh, y1 = BOX[1] + BOX[3] + padB - hh;
     cam.x = x0 > x1 ? BOX[0] + BOX[2] / 2 : Math.max(x0, Math.min(x1, cam.x));
@@ -3337,11 +3381,11 @@ const RESUI = (() => {
   function camApply() {
     if (!mapEl) return;
     const { w, h, l, t } = rect(); if (w < 10 || h < 10) return;
-    if (!cam) cam = { x: ISL.x + ISL.w / 2, y: ISL.y + ISL.h / 2, z: fitZ(w, h) };
+    if (!cam) cam = { x: 0, y: 0, z: 1 };
     clampCam(w, h);
     svg.setAttribute('viewBox', `${r1(cam.x - w / 2 / cam.z)} ${r1(cam.y - h / 2 / cam.z)} ${r1(w / cam.z)} ${r1(h / cam.z)}`);
     const iz = (1 / cam.z).toFixed(3);
-    if (iz !== lastIz) { lastIz = iz; svg.style.setProperty('--iz', iz); svg.style.setProperty('--sz', (1 / Math.max(cam.z, .75)).toFixed(3)); }
+    if (iz !== lastIz) { lastIz = iz; svg.style.setProperty('--iz', iz); svg.style.setProperty('--sz', (1 / Math.max(cam.z, .75)).toFixed(3)); svg.style.setProperty('--sc', (1 / Math.max(cam.z, .62)).toFixed(3)); }
     const lod = cam.z >= LODZ; if (lod !== lodOn) { lodOn = lod; mapEl.classList.toggle('lod', lod); }
     if (det && P[det]) { // Lichtkegel auf das gewählte Feld
       const pr = pEl.getBoundingClientRect(), [x, y] = P[det];
@@ -3355,16 +3399,26 @@ const RESUI = (() => {
     cancelAnimationFrame(anim);
     if (reduce()) { cam.x = x; cam.y = y; if (z) cam.z = z; camApply(); return; }
     const a = { ...cam }, t0 = performance.now();
-    const f = now => { const k = Math.min(1, (now - t0) / 380), e = 1 - Math.pow(1 - k, 3); cam.x = a.x + (x - a.x) * e; cam.y = a.y + (y - a.y) * e; if (z) cam.z = a.z + (z - a.z) * e; camApply(); if (k < 1) anim = requestAnimationFrame(f); };
+    const f = now => { const k = Math.min(1, (now - t0) / 420), e = 1 - Math.pow(1 - k, 3); cam.x = a.x + (x - a.x) * e; cam.y = a.y + (y - a.y) * e; if (z) cam.z = a.z + (z - a.z) * e; camApply(); if (k < 1) anim = requestAnimationFrame(f); };
     anim = requestAnimationFrame(f);
   }
-  function showAll() { const { w, h } = rect(); camTo(ISL.x + ISL.w / 2, ISL.y + ISL.h / 2, fitZ(w, h)); }
-  function showSlope(b) {
-    const s = SLOPE[b]; if (!s) return;
-    const { w, h } = rect(); camTo(s.x + s.w / 2, s.y + s.h / 2 + 6, Math.min(2.2, w / (s.w + 34), h / (s.h + 46)));
+  // Einen Bereich der Welt zeigen (mit Rand), zwischen der Zeile oben und den Knöpfen unten
+  function fitBox([x0, y0, x1, y1], zmax = 1.4, animate = true) {
+    const { w, h } = rect(); if (w < 10) return; insets();
+    const hh = Math.max(120, h - TI - BI), z = Math.max(ZMIN, Math.min(zmax, w / (x1 - x0 + 40), hh / (y1 - y0 + 40)));
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 + (BI - TI) / 2 / z;
+    if (animate && cam) camTo(cx, cy, z); else { cam = { x: cx, y: cy, z }; camApply(); }
+  }
+  const boxOf = pts => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x - 60); x1 = Math.max(x1, x + 60); y0 = Math.min(y0, y - 70); y1 = Math.max(y1, y + 70); } return [x0, y0, x1, y1]; }; // mit Rand für Namen und Preise
+  // Alles zeigen = alles, was schon aufgedeckt ist, rund um das Labor (so startet man auch beim Öffnen)
+  function seenBox() { return boxOf([[-80, -60], [80, -60], [-80, 60], [80, 60], ...RES.filter(r => !hidden(rstate(r))).map(r => P[r.id])]); }
+  function showAll(animate = true) { fitBox(seenBox(), 1.25, animate); }
+  function showSlope(b) { // Wegweiser angetippt: diesen Weg zeigen, so weit er aufgedeckt ist
+    if (!SIGN[b]) return;
+    fitBox(boxOf([SIGN[b], ...byBr(b).filter(r => !hidden(rstate(r))).map(r => P[r.id])]), 1.7);
   }
 
-  // Fingerabdruck des Zustands: Nur wenn er sich ändert, wird die Insel neu gezeichnet.
+  // Fingerabdruck des Zustands: Nur wenn er sich ändert, wird die Karte neu gezeichnet.
   function stateSig() {
     let s = S.runs + '|' + det + '|' + ((S.perk && S.perk.genoss) || 0) + '|' + R.plotMax(S) + '|' + S.barrels.length + '|';
     for (const r of RES) s += rstate(r)[0];
@@ -3389,16 +3443,26 @@ const RESUI = (() => {
     const now = performance.now(); // vorher -> nachher ändert sich, wenn Stationen wachsen: höchstens einmal pro Sekunde neu rechnen
     if (now - vnT > 1000) { vnT = now; const v = $('rdv'); if (v) setT(v, vnTxt(r)); }
   }
-  function draw(st) {
-    $('rfg').innerHTML = fg(st, det);
+  // Was der Spieler schon gesehen hat. Neu Aufgedecktes bleibt unter der Wolke, bis die halbe Seite zu ist, dann ziehen die Wolken weg.
+  let seen = null, lastGone = [];
+  function draw(st, vis) {
+    const now = RES.filter(r => !hidden(st[r.id])).map(r => r.id);
+    if (!seen) seen = new Set(now);
+    for (const id of [...seen]) if (hidden(st[id])) seen.delete(id); // nach einem Neustart wieder verdeckt
+    const nu = now.filter(id => !seen.has(id));
+    let gone = [], vst = st;
+    if (nu.length) {
+      if (vis && !det) { gone = nu; nu.forEach(id => seen.add(id)); lastGone = nu; }
+      else { vst = { ...st }; for (const id of nu) vst[id] = 'fog'; }
+    }
+    $('rfg').innerHTML = fg(vst, det, reduce() ? [] : gone);
     const fresh = [];
     for (const r of RES) {
       if (!prev || !P[r.id]) continue;
       const a = prev[r.id], b = st[r.id];
-      if (a === b) continue;
       const el = svg.querySelector(`[data-rn="${r.id}"]`); if (!el) continue;
-      if ((a === 'fog' || a === 'locked') && b !== 'fog') el.classList.add('appear');
-      if (a !== 'done' && b === 'done') { el.classList.add('pop'); fresh.push(r.id); }
+      if (gone.includes(r.id)) el.classList.add('appear');
+      if (a !== b && a !== 'done' && b === 'done') { el.classList.add('pop'); fresh.push(r.id); }
     }
     prev = st;
     if (!reduce()) fresh.forEach(sparks);
@@ -3414,10 +3478,10 @@ const RESUI = (() => {
   function render() {
     skeleton();
     const vis = !!pEl.getClientRects().length;
-    let moveNow = false;
+    let moveNow = false, openFit = false;
     if (vis && !wasVis) { // Feld gerade geöffnet: ohne halbe Seite, im Tutorial direkt beim Hofschild
       rc = null;
-      det = tutSchild() ? 'schild' : null; detCover = 0; sig = ''; moveNow = !!det;
+      det = tutSchild() ? 'schild' : null; detCover = 0; sig = ''; moveNow = !!det; openFit = !det;
     }
     wasVis = vis;
     const st = {}; let nr = 0, dn = 0;
@@ -3425,9 +3489,9 @@ const RESUI = (() => {
     setT($('rprog'), `${dn} von ${RES.length} erforscht`);
     setT($('rnxt'), nr ? 'Jetzt möglich' : 'Nächstes Ziel'); setT($('rnn'), String(nr)); $('rnn').hidden = !nr;
     const s = stateSig();
-    if (s === sig) { progress(); return; } // nichts Neues: Insel bleibt stehen
+    if (s === sig) { progress(); return; } // nichts Neues: Karte bleibt stehen
     sig = s;
-    const fresh = draw(st);
+    const fresh = draw(st, vis);
     dimEl.hidden = detEl.hidden = !det;
     if (det) {
       detEl.innerHTML = detHtml(RM[det]);
@@ -3435,7 +3499,7 @@ const RESUI = (() => {
       if (fresh.includes(det)) { clearTimeout(closeT); const id = det; closeT = setTimeout(() => { if (det === id) closeDet(); }, 1100); }
     }
     progress();
-    if (vis) { if (det) placeDet(moveNow); else camApply(); }
+    if (vis) { if (det) placeDet(moveNow); else if (openFit) showAll(false); else camApply(); }
   }
   // Wie weit die halbe Seite die Karte verdeckt (ohne Transformation gemessen, auch während sie hochfährt)
   function measureCover() {
@@ -3447,14 +3511,16 @@ const RESUI = (() => {
     detEl.classList.toggle('scr', detEl.scrollHeight > detEl.clientHeight + 2); // nur wenn sie zu lang ist, darf sie scrollen
     if (!cam) camApply();
     if (move && cam && P[det]) {
-      const { h } = rect(), z = Math.max(cam.z, 1.45), [x, y] = P[det], free = Math.max(0, h - detCover);
-      const ty = Math.max(free * .46, Math.min((rOf(RM[det]) + 6) * z, free / 2)); // Feld mitten in den freien Teil über der halben Seite, nie oben abgeschnitten
+      insets();
+      const { h } = rect(), z = Math.max(cam.z, 1.3), [x, y] = P[det], free = Math.max(0, h - detCover - TI);
+      const ty = TI + Math.max(free * .46, Math.min((rOf(RM[det]) + 9) * z, free / 2)); // Feld mitten in den freien Teil über der halben Seite, nie oben abgeschnitten
       camTo(x, y - (ty - h / 2) / z, z);
     } else camApply();
   }
   function openDet(id, move = true) {
     if (!RM[id] || !P[id]) return;
     clearTimeout(closeT);
+    if (seen) seen.add(id);
     det = id; sig = ''; openedAt = performance.now(); render();
     placeDet(move);
     const b = detEl.querySelector('.rbig:not([disabled]), .rdx'); if (b && document.activeElement && pEl.contains(document.activeElement)) b.focus({ preventScroll: true });
@@ -3462,7 +3528,9 @@ const RESUI = (() => {
   function closeDet() {
     if (!det) return;
     clearTimeout(closeT);
+    const was = det; lastGone = [];
     det = null; detCover = 0; sig = ''; render();
+    if (lastGone.length && P[was]) { fitBox(boxOf([P[was], ...lastGone.map(id => P[id])]), 1.25); lastGone = []; return; } // neu Aufgetauchtes zeigen
     if (cam) { const c = { ...cam }, { w, h } = rect(); clampCam(w, h); const t = { ...cam }; Object.assign(cam, c); camTo(t.x, t.y, t.z); }
   }
   function nextReady() {
@@ -3470,6 +3538,28 @@ const RESUI = (() => {
     if (!ready.length) { const t = tipNode(); if (t) openDet(t, true); return; }
     const i = ready.findIndex(r => r.id === nextId), r = ready[(i + 1) % ready.length];
     nextId = r.id; openDet(r.id, true);
+  }
+
+  // Wolke angetippt: kurz sagen, über welche Forschung der Weg dorthin führt
+  function visAnc(r, seen2 = new Set()) {
+    for (const p of (r.pre || [])) {
+      if (S.up[p] || seen2.has(p)) continue; seen2.add(p);
+      if (!hidden(rstate(RM[p]))) return p;
+      const q = visAnc(RM[p], seen2); if (q) return q;
+    }
+    return null;
+  }
+  let hintT = 0;
+  function hint(msg) {
+    const el = $('rhint'); if (!el || !msg) return;
+    el.textContent = msg; el.hidden = false;
+    clearTimeout(hintT); hintT = setTimeout(() => { el.hidden = true; }, 2800);
+  }
+  function cloudTip(id) {
+    const r = RM[id]; if (!r) return;
+    if (r.w) { hint(`Noch unter den Wolken: Schalte erst ${W[r.w].n} im Weinkontor frei.`); return; }
+    const go = visAnc(r);
+    hint(go ? `Noch unter den Wolken: Der Weg dorthin führt über „${RM[go].n}“.` : 'Noch unter den Wolken.');
   }
 
   // Jede Sekunde ein paar Mal: nur neu zeichnen, wenn sich etwas geändert hat
@@ -3488,7 +3578,7 @@ const RESUI = (() => {
       if (e.target.closest('.rz2')) return;
       try { mapEl.setPointerCapture(e.pointerId); } catch (err) {}
       ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-      if (ptrs.size === 1) { rect(true); moved = false; start = { x: e.clientX, y: e.clientY, cx: cam ? cam.x : 0, cy: cam ? cam.y : 0, tgt: e.target.closest('[data-rn],[data-rs]') }; }
+      if (ptrs.size === 1) { rect(true); moved = false; start = { x: e.clientX, y: e.clientY, cx: cam ? cam.x : 0, cy: cam ? cam.y : 0, tgt: e.target.closest('[data-rn],[data-rs],[data-rc]') }; }
       if (ptrs.size === 2 && cam) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: cam.z }; moved = true; }
       cancelAnimationFrame(anim);
     });
@@ -3517,7 +3607,7 @@ const RESUI = (() => {
       }
     };
     mapEl.addEventListener('pointerup', up); mapEl.addEventListener('pointercancel', up);
-    function fireTap() { const t = tapT; tapT = null; if (!t) return; if (t.dataset.rn) openDet(t.dataset.rn, true); else if (t.dataset.rs) showSlope(t.dataset.rs); }
+    function fireTap() { const t = tapT; tapT = null; if (!t) return; if (t.dataset.rn) openDet(t.dataset.rn, true); else if (t.dataset.rs) showSlope(t.dataset.rs); else if (t.dataset.rc) cloudTip(t.dataset.rc); }
     mapEl.addEventListener('click', fireTap);
     // Ein Klick, der kurz nach dem Öffnen auf der halben Seite oder dem dunklen Rand landet, zählt nicht (kein Kauf aus Versehen)
     pEl.addEventListener('click', e => { if (performance.now() - openedAt < 450 && e.target.closest('.rdet,.rdim')) { e.stopPropagation(); e.preventDefault(); } }, true);
