@@ -511,7 +511,18 @@ body.karte{overflow:hidden}
 .karte #map{display:block;position:fixed;inset:0;z-index:1;background:#5db552;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;cursor:grab}
 .karte #map.incellar{background:#1c120d}
 #map svg{display:block;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
-#map #mapsvg{position:absolute;left:-50%;top:-50%;width:200%;height:200%;will-change:transform}
+/* ---------- Ebenen der Karte (23.12.2026): Figuren bewegen sich, ohne dass die Karte neu gemalt wird ---------- */
+#mapw{position:absolute;left:-50%;top:-50%;width:200%;height:200%;will-change:transform;--z:1}
+#map #mapsvg,#map #maptop{position:absolute;left:0;top:0;width:100%;height:100%}
+#mapmv,#mapkut{position:absolute;left:0;top:0;width:0;height:0}
+#mapmv{pointer-events:none}
+#maptop{pointer-events:none;will-change:transform}#maptop>*{pointer-events:auto}
+.mvs,.mvc,.mvci,#map svg.mvf{position:absolute}
+.mvs{will-change:transform;contain:layout style}.mvs.mring{will-change:opacity}.mvs.smk,.mvs.mbub{will-change:transform,opacity}
+#map svg.mvf{will-change:transform;pointer-events:none;overflow:hidden}
+#map .mvs>svg{overflow:visible}
+.mvc{overflow:hidden}
+#mapsvg.mess .wgz,#mapsvg.mess .wgh,#mapsvg.mess .kut,#mapsvg.mess .kd,#mapsvg.mess .mring,#mapsvg.mess .kbub{display:inline!important}
 .kgrade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(140% 95% at 50% 45%,transparent 62%,rgba(10,40,10,.16))}
 .incellar .kgrade{background:radial-gradient(120% 90% at 50% 45%,transparent 48%,rgba(0,0,0,.5))}
 /* Bedienleiste über der Karte */
@@ -612,15 +623,16 @@ body.karte{overflow:hidden}
 #map .mbd.on .mbdi,#map .kready .mbdi{animation:mpulse 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes mpulse{to{transform:scale(1.12)}}
 #map .poor{opacity:.6}
-#map .mring{display:none;fill:#e53a2f;fill-opacity:.14;stroke:#e53a2f;stroke-width:4;stroke-dasharray:12 8}
+#map .mring{display:none}
+#map .mringf{fill:#e53a2f;fill-opacity:.2;stroke:#e53a2f;stroke-width:4;stroke-dasharray:12 8}
 #map .mring.on{display:inline;animation:mring 1s ease-in-out infinite alternate}
-@keyframes mring{from{stroke-opacity:.45;fill-opacity:.06}to{stroke-opacity:1;fill-opacity:.2}}
+@keyframes mring{from{opacity:.4}to{opacity:1}}
 /* Bewegung auf der Karte */
 .smk{animation:smk 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
 .smk+.smk{animation-delay:-1.3s}
-@keyframes smk{from{transform:translateY(0) scale(.6);opacity:.9}to{transform:translateY(-30px) scale(1.6);opacity:0}}
+@keyframes smk{from{transform:translateY(0) scale(.6);opacity:.9}to{transform:translateY(calc(var(--z,1)*-30px)) scale(1.6);opacity:0}}
 .mbub{animation:mbub 1.9s ease-in infinite;transform-box:fill-box}.mbub:nth-child(2){animation-delay:-.6s}.mbub:nth-child(3){animation-delay:-1.2s}
-@keyframes mbub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-22px);opacity:0}}
+@keyframes mbub{from{transform:translateY(0);opacity:.9}to{transform:translateY(calc(var(--z,1)*-22px));opacity:0}}
 .mtrac{animation:mtrac 11s linear infinite}
 @keyframes mtrac{0%{transform:translate(-96px,48px);opacity:0}6%{opacity:1}90%{opacity:1}100%{transform:translate(96px,-48px);opacity:0}}
 .mtruck{animation:mtruck 16s linear infinite}
@@ -663,15 +675,15 @@ body.karte{overflow:hidden}
 @keyframes kutmz{from{transform:none;opacity:1}70%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){.kut *,.kkut,.kutpop,.kutpop i{animation:none!important}.kutpop{transform:translate(-50%,-50%)}.kutpop i{display:none}}
 .mwalk{animation:mwalk 9s ease-in-out infinite alternate}
-@keyframes mwalk{to{transform:translate(44px,22px)}}
+@keyframes mwalk{to{transform:translate(calc(var(--z,1)*44px),calc(var(--z,1)*22px))}}
 .duck{animation:duck 10s ease-in-out infinite alternate}
-@keyframes duck{to{transform:translate(40px,8px)}}
+@keyframes duck{to{transform:translate(calc(var(--z,1)*40px),calc(var(--z,1)*8px))}}
 .sheep{animation:sheep 6s ease-in-out infinite alternate}
-@keyframes sheep{to{transform:translate(8px,4px)}}
+@keyframes sheep{to{transform:translate(calc(var(--z,1)*8px),calc(var(--z,1)*4px))}}
 .kflow{animation:kflow 6s linear infinite}
-@keyframes kflow{to{stroke-dashoffset:-80}}
+@keyframes kflow{to{transform:translate(calc(var(--z,1)*var(--dx)),calc(var(--z,1)*var(--dy)))}}
 .rduck{animation:rduck 16s ease-in-out infinite alternate}
-@keyframes rduck{to{transform:translate(-72px,36px)}}
+@keyframes rduck{to{transform:translate(calc(var(--z,1)*-72px),calc(var(--z,1)*36px))}}
 #map .klk{fill:#9a8270;stroke:#2b1a10;stroke-width:2}
 .mp,.mf,.ms,.mv{animation-play-state:paused}
 #map.on-press .mp,#map.on-ferm .mf,#map.on-ship .ms,#map.on-vine .mv{animation-play-state:running}
@@ -1278,7 +1290,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     <div class="stat"><small>Renommee</small><b id="ren">0</b></div>
   </div>
 </header>
-<section class="map" id="map" aria-label="Karte deines Weinguts. Wischen zum Umsehen, tippe auf ein Gebäude, um es zu öffnen."><svg id="mapsvg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet"></svg>
+<section class="map" id="map" aria-label="Karte deines Weinguts. Wischen zum Umsehen, tippe auf ein Gebäude, um es zu öffnen."><div id="mapw"><svg id="mapsvg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet"></svg><div id="mapmv" aria-hidden="true"></div><svg id="maptop" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet"></svg><div id="mapkut"></div></div>
   <div class="kgrade" aria-hidden="true"></div>
   <div class="mapui">
     <div class="kres">
@@ -3810,17 +3822,17 @@ function renderComp() {
 function updateComp() {
   if (!$('cpts') || !compW) return;
   const sc = R.score(S, compW), sg = n => (n >= 0 ? '+' : '−') + Math.abs(n);
-  $('cpts').textContent = sc.total;
-  $('cparts').textContent = `Grundwert ${sc.base} · Fassqualität ${sg(sc.fass)} · Pflege ${sg(sc.pflege)} · Forschung ${sg(sc.forschung)} · Team ${sg(sc.team)}`;
+  setTxt($('cpts'), sc.total);
+  setTxt($('cparts'), `Grundwert ${sc.base} · Fassqualität ${sg(sc.fass)} · Pflege ${sg(sc.pflege)} · Forschung ${sg(sc.forschung)} · Team ${sg(sc.team)}`);
   for (const c of R.COMPS) {
     if (!$('cb-' + c.id)) continue;
     const ch = R.chances(S, c.id, compW), run = S.comps[c.id];
     ch.forEach((p, i) => { $('c' + i + '-' + c.id).style.width = (p * 100) + '%'; });
-    $('cc-' + c.id).textContent = `Chancen: keine ${pct(ch[0])} · Bronze ${pct(ch[1])} · Silber ${pct(ch[2])} · Gold ${pct(ch[3])}`;
+    setTxt($('cc-' + c.id), `Chancen: keine ${pct(ch[0])} · Bronze ${pct(ch[1])} · Silber ${pct(ch[2])} · Gold ${pct(ch[3])}`);
     const why = R.canEnter(S, c.id, compW), b = $('cb-' + c.id);
     b.disabled = !!why;
-    b.textContent = run ? 'Läuft …' : `Einreichen · ${eur(R.entryFee(S, c.id, compW))}`;
-    $('cs-' + c.id).textContent = run ? `Jury verkostet ${R.W[run.w].n}, noch ${dur(Math.max(0, run.t))}` : why && why !== 'Zu wenig Geld' ? why : '';
+    setTxt(b, run ? 'Läuft …' : `Einreichen · ${eur(R.entryFee(S, c.id, compW))}`);
+    setTxt($('cs-' + c.id), run ? `Jury verkostet ${R.W[run.w].n}, noch ${dur(Math.max(0, run.t))}` : why && why !== 'Zu wenig Geld' ? why : '');
   }
 }
 
@@ -3938,9 +3950,9 @@ function updateQuests() {
   if (qKey(L) !== questKey) return renderQuests();
   for (const q of L) {
     $('qb-' + q.id).style.width = Math.min(100, R.questVal(S, q) / q.g * 100) + '%';
-    $('qv-' + q.id).textContent = qProg(q);
+    setTxt($('qv-' + q.id), qProg(q));
     const w = $('qw-' + q.id), rw = eur(R.questReward(S, q));
-    w.textContent = R.questDone(S, q) ? 'Abholen: ' + rw : 'Belohnung ' + rw;
+    setTxt(w, R.questDone(S, q) ? 'Abholen: ' + rw : 'Belohnung ' + rw);
   }
   trUpdate();
 }
@@ -4167,7 +4179,7 @@ function tutFrame() {
     // Fehlt das Ziel nur kurz (Karte wird neu gezeichnet), bleibt die Markierung, wo sie ist
     if (el) tutSeen = now;
     else if (tutTarget && now - tutSeen < 600 && !st.free) { requestAnimationFrame(tutFrame); return; }
-    const onMap = !!(el && el.closest && el.closest('#mapsvg'));
+    const onMap = !!(el && el.closest && el.closest('#mapw'));
     // Karte: hüpfende Teile anhalten. Knöpfe und Felder: Rahmen direkt am Knopf, er scrollt dann ohne Verzögerung mit.
     tutMark(onMap && !st.free ? el : null, el && !onMap && !st.free ? el : null);
     if (el && !st.free) {
@@ -4263,8 +4275,8 @@ function updateAuto() {
   if (!$('b-now')) return;
   const p = R.autoPlan(S), B = S.boss;
   const iv = R.bossIv(S), wait = iv >= 2 && p.ch && !p.why ? `Nächster Zug in ${Math.max(1, Math.ceil(iv - B.t))} s · ` : '';
-  $('b-now').textContent = !B.on ? 'Pausiert' : wait + (p.ab ? AB_NOW[p.k] : !p.k ? p.why : `Engpass: ${R.ST_NAME[p.k]} · ${p.saving ? p.why : p.ch ? `als Nächstes: ${p.ch.txt.split(',')[0].replace(/ (gepflegt|ausgebaut|gekauft|eröffnet|gestartet).*/, '')} für ${eur(p.ch.c)}` : p.why}${p.why && !p.saving && p.ch ? ` (${p.why.charAt(0).toLowerCase() + p.why.slice(1)})` : ''}`);
-  $('b-log').innerHTML = B.log.length ? B.log.map(l => `<li><small>vor ${dur(Math.max(0, S.t - l.t))}</small> ${l.txt}</li>`).join('') : '<li class="ct">Noch nichts. Sobald genug Geld da ist, legt er los.</li>';
+  setTxt($('b-now'), !B.on ? 'Pausiert' : wait + (p.ab ? AB_NOW[p.k] : !p.k ? p.why : `Engpass: ${R.ST_NAME[p.k]} · ${p.saving ? p.why : p.ch ? `als Nächstes: ${p.ch.txt.split(',')[0].replace(/ (gepflegt|ausgebaut|gekauft|eröffnet|gestartet).*/, '')} für ${eur(p.ch.c)}` : p.why}${p.why && !p.saving && p.ch ? ` (${p.why.charAt(0).toLowerCase() + p.why.slice(1)})` : ''}`));
+  const bl = B.log.length ? B.log.map(l => `<li><small>vor ${dur(Math.max(0, S.t - l.t))}</small> ${l.txt}</li>`).join('') : '<li class="ct">Noch nichts. Sobald genug Geld da ist, legt er los.</li>'; if ($('b-log')._h !== bl) $('b-log').innerHTML = $('b-log')._h = bl;
 }
 
 // ---------- Neustart ----------
@@ -4308,46 +4320,47 @@ function renderAll() {
 
 // ---------- Laufende Anzeige ----------
 const STATUS = { wait: 'Wartet auf Most', run: 'Gärt', out: 'Fertig' };
+const setTxt = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
 function update() {
   M = R.mul(S);
   const f = R.flow, C = R.caps(S, M);
-  $('money').textContent = eur(S.money);
-  $('inc').textContent = eur(inc);
-  $('ren').textContent = S.ren ? `${S.ren} (+${Math.round((R.renMul(S.ren) - 1) * 100)} %)` : '0';
+  setTxt($('money'), eur(S.money));
+  setTxt($('inc'), eur(inc));
+  setTxt($('ren'), S.ren ? `${S.ren} (+${Math.round((R.renMul(S.ren) - 1) * 100)} %)` : '0');
   // Kette
   const st = { vine: [C.vine, f.pick, 'kg/s'], press: [C.press, f.press, 'kg/s'], ferm: [C.ferm, S.barrels.filter(b => b.st === 'run').length / S.barrels.length * C.ferm, 'Fl./s'], ship: [C.ship, f.sold, 'Fl./s'], dem: [C.dem, f.sold, 'Fl./s'] };
   const bn = Object.keys(st).reduce((a, b) => st[a][0] <= st[b][0] ? a : b);
   lastBn = bn;
   for (const k in st) {
-    $('cv-' + k).textContent = fmt(st[k][0], 1) + ' ' + st[k][2];
+    setTxt($('cv-' + k), fmt(st[k][0], 1) + ' ' + st[k][2]);
     $('cu-' + k).style.width = Math.min(100, st[k][1] / Math.max(st[k][0], 1e-9) * 100) + '%';
     $('ch-' + k).classList.toggle('bn', k === bn);
   }
   $('pp-vine').classList.toggle('picking', f.pick > 0.01);
   const waiting = !S.up.km && S.barrels.some(b => b.st === 'out');
   $('pt-ferm').classList.toggle('ping', waiting);
-  if (waiting) $('cv-ferm').textContent = 'Abfüllen!';
+  if (waiting) setTxt($('cv-ferm'), 'Abfüllen!');
   // Weinberg
   if ($('gtxt')) {
     const g = Object.values(S.grapes).reduce((a, b) => a + b, 0), gc = R.grapeCap(S, M);
-    $('gtxt').textContent = `${fmt(g)} von ${fmt(gc)} kg`;
+    setTxt($('gtxt'), `${fmt(g)} von ${fmt(gc)} kg`);
     $('gbar').style.width = Math.min(100, g / gc * 100) + '%';
-    $('gwarn').textContent = f.gFull ? 'Voll: Das Kelterhaus kommt nicht hinterher, deine Leute warten.' : '';
+    setTxt($('gwarn'), f.gFull ? 'Voll: Das Kelterhaus kommt nicht hinterher, deine Leute warten.' : '');
   }
   if ($('kuse')) {
     const mc = R.mustCap(S, M), m = Object.values(S.must).reduce((a, b) => a + b, 0);
-    $('kuse').textContent = pct(Math.min(1, f.press / R.pressCap(S, M)));
-    $('mtxt').textContent = `${fmt(m)} von ${fmt(mc)} l`;
+    setTxt($('kuse'), pct(Math.min(1, f.press / R.pressCap(S, M))));
+    setTxt($('mtxt'), `${fmt(m)} von ${fmt(mc)} l`);
     $('mbar').innerHTML = stackBar(S.must, mc);
-    $('mwarn').textContent = m >= mc * 0.98 ? (S.barrels.some(b => b.st === 'out') && !S.up.km ? 'Mosttank voll: Im Gärkeller wartet fertiger Wein aufs Abfüllen.' : 'Mosttank voll: Der Gärkeller kommt nicht hinterher.') : '';
-    if (f.juice > 0.01) $('mwarn').textContent = 'Most einer Sorte ohne Gärgefäß wird günstig als Traubensaft verkauft. Wähle die Sorte in einem Gefäß, um Wein daraus zu machen.';
-    $('mlist').textContent = Object.keys(S.must).filter(k => S.must[k] >= 1).map(k => `${R.W[k].n} ${fmt(S.must[k])} l`).join(' · ');
+    setTxt($('mwarn'), m >= mc * 0.98 ? (S.barrels.some(b => b.st === 'out') && !S.up.km ? 'Mosttank voll: Im Gärkeller wartet fertiger Wein aufs Abfüllen.' : 'Mosttank voll: Der Gärkeller kommt nicht hinterher.') : '');
+    if (f.juice > 0.01) setTxt($('mwarn'), 'Most einer Sorte ohne Gärgefäß wird günstig als Traubensaft verkauft. Wähle die Sorte in einem Gefäß, um Wein daraus zu machen.');
+    setTxt($('mlist'), Object.keys(S.must).filter(k => S.must[k] >= 1).map(k => `${R.W[k].n} ${fmt(S.must[k])} l`).join(' · '));
   }
   if ($('ltxt')) {
     const lc = R.lagCap(S, M), s = R.stockTotal(S);
-    $('ltxt').textContent = `${fmt(s)} von ${fmt(lc)} Flaschen · Versand gerade ${fmt(f.sold, 1)} Fl./s`;
+    setTxt($('ltxt'), `${fmt(s)} von ${fmt(lc)} Flaschen · Versand gerade ${fmt(f.sold, 1)} Fl./s`);
     $('lbar').innerHTML = stackBar(S.stock, lc);
-    $('lwarn').textContent = f.lFull ? 'Das Lager ist voll: Fertiger Wein bleibt in den Gefäßen stehen.' : '';
+    setTxt($('lwarn'), f.lFull ? 'Das Lager ist voll: Fertiger Wein bleibt in den Gefäßen stehen.' : '');
   }
   // Gärkeller
   S.barrels.forEach((b, i) => {
@@ -4359,26 +4372,26 @@ function update() {
     $('bc' + i).hidden = !ready;
     $('fa' + i).classList.toggle('ready', ready);
     const free = R.lagCap(S, M) - R.stockTotal(S);
-    $('bs' + i).textContent = b.st === 'run' ? `Gärt · ${pct(b.pr)}` : b.st === 'out' ? (free < 1 ? 'Wartet auf Platz im Lager' : S.up.km ? 'Wird abgefüllt' : 'Fertig: Abfüllen') : STATUS.wait;
+    setTxt($('bs' + i), b.st === 'run' ? `Gärt · ${pct(b.pr)}` : b.st === 'out' ? (free < 1 ? 'Wartet auf Platz im Lager' : S.up.km ? 'Wird abgefüllt' : 'Fertig: Abfüllen') : STATUS.wait);
   });
   // Weine
   for (const w of R.WINES) {
     if (!S.unl[w.id] || !$('st-' + w.id)) continue;
     const id = w.id, pr = R.prodRate(S, id, M), de = R.demand(S, id, M), md = R.medal(S, id);
-    $('st-' + id).textContent = fmt(S.stock[id]) + ' Fl.';
-    $('pr-' + id).textContent = fmt(pr, 1) + ' Fl./s';
-    $('de-' + id).textContent = fmt(de, 1) + ' Fl./s';
-    $('de2-' + id).textContent = fmt(de, 1) + ' Fl./s';
-    $('pp-' + id).textContent = eur(R.unitPrice(S, id, M));
+    setTxt($('st-' + id), fmt(S.stock[id]) + ' Fl.');
+    setTxt($('pr-' + id), fmt(pr, 1) + ' Fl./s');
+    setTxt($('de-' + id), fmt(de, 1) + ' Fl./s');
+    setTxt($('de2-' + id), fmt(de, 1) + ' Fl./s');
+    setTxt($('pp-' + id), eur(R.unitPrice(S, id, M)));
     const mx = Math.max(pr, de, 1e-9);
     $('bp-' + id).style.width = (pr / mx * 100) + '%';
     $('bd-' + id).style.width = (de / mx * 100) + '%';
     const mEl = $('md-' + id);
-    mEl.className = md ? 'medal m-' + md.n : 'medal'; mEl.textContent = md ? md.n + ' · ' + md.c.s : '';
+    mEl.className = md ? 'medal m-' + md.n : 'medal'; setTxt(mEl, md ? md.n + ' · ' + md.c.s : '');
     const sl = $('pf-' + id), auto = S.auto[id] && S.up.markt;
     sl.disabled = auto;
     if (auto || document.activeElement !== sl) sl.value = S.pf[id];
-    $('pv-' + id).textContent = Math.round(S.pf[id] * 100) + ' %';
+    setTxt($('pv-' + id), Math.round(S.pf[id] * 100) + ' %');
     const hasPlot = S.plots.some(p => p.w === id), hasB = S.barrels.some(b => b.w === id);
     const sup = grapeRate(id), need = fermNeed(id);
     let hint = !hasPlot ? `Kein Weinberg baut ${w.n} an. Wähle die Rebsorte bei einem Weinberg aus.`
@@ -4389,37 +4402,37 @@ function update() {
       : de > pr * 1.15 ? 'Die Nachfrage ist größer als deine Produktion: Ein höherer Preis lohnt sich.'
       : 'Produktion und Nachfrage sind im Gleichgewicht.';
     hint += md ? ` ${md.n} bei der ${md.c.n}: Preis +${Math.round((md.m - 1) * 100)} %.` : '';
-    $('hi-' + id).textContent = hint;
+    setTxt($('hi-' + id), hint);
   }
-  document.querySelectorAll('[data-cost]').forEach(b => { b.disabled = S.money < +b.dataset.cost; });
+  document.querySelectorAll('[data-cost]').forEach(b => { const d = S.money < +b.dataset.cost; if (b.disabled !== d) b.disabled = d; });
   RESUI.tick();
-  document.querySelectorAll('[data-rp]').forEach(b => { b.disabled = S.rp < +b.dataset.rp; });
+  document.querySelectorAll('[data-rp]').forEach(b => { const d = S.rp < +b.dataset.rp; if (b.disabled !== d) b.disabled = d; });
   updateComp();
   updateAuto();
   updateQuests();
   tutStep();
-  if ($('appt')) $('appt').textContent = `Neue Bewerbungen in ${dur(Math.max(0, S.appT))}`;
+  if ($('appt')) setTxt($('appt'), `Neue Bewerbungen in ${dur(Math.max(0, S.appT))}`);
   if ($('demf')) {
-    $('demf').textContent = '×' + fmt(M.dem, 2);
-    $('prif').textContent = '+' + Math.round((R.shopPri(S) - 1) * 100) + ' %';
-    $('soldnow').textContent = fmt(f.sold, 1) + ' Fl./s';
+    setTxt($('demf'), '×' + fmt(M.dem, 2));
+    setTxt($('prif'), '+' + Math.round((R.shopPri(S) - 1) * 100) + ' %');
+    setTxt($('soldnow'), fmt(f.sold, 1) + ' Fl./s');
     let wsum = 0; for (const x of R.SHOPS) wsum += R.shopPower(S, x.id) * x.pri;
     for (const x of R.SHOPS) {
       const el = $('ss-' + x.id); if (!el) continue;
       const sh = R.shopShare(S, x.id), rs = R.shopPower(S, x.id) * x.pri / wsum;
-      el.textContent = `Verkauft ${fmt(f.sold * sh, 1)} Fl./s · ${pct(sh)} aller Flaschen · ${eur(f.rev * rs)}/s`;
+      setTxt(el, `Verkauft ${fmt(f.sold * sh, 1)} Fl./s · ${pct(sh)} aller Flaschen · ${eur(f.rev * rs)}/s`);
     }
   }
   $('pp-shop').classList.toggle('selling', f.sold > 0.01);
   if ($('rgain')) {
     const g = R.renGain(S);
-    $('rgain').textContent = '+' + (g + R.renBonus(S)); $('rtot').textContent = eur(S.total);
-    $('rnext').textContent = `Nächster Renommee-Punkt bei ${eur(R.renNext(S))} Gesamtumsatz.`;
+    setTxt($('rgain'), '+' + (g + R.renBonus(S))); setTxt($('rtot'), eur(S.total));
+    setTxt($('rnext'), `Nächster Renommee-Punkt bei ${eur(R.renNext(S))} Gesamtumsatz.`);
   }
   const fb = $('festbtn');
-  if (S.festT > 0) { fb.disabled = true; fb.textContent = 'Fest läuft'; $('festinfo').textContent = `Weinfest! Noch ${dur(S.festT)}`; }
-  else if (S.festCd > 0) { fb.disabled = true; fb.textContent = 'Aufräumen …'; $('festinfo').textContent = `Nächstes Weinfest in ${dur(S.festCd)}`; }
-  else { fb.disabled = false; fb.textContent = 'Weinfest feiern'; $('festinfo').textContent = 'Weinfest: doppelte Nachfrage und doppeltes Gärtempo'; }
+  if (S.festT > 0) { fb.disabled = true; setTxt(fb, 'Fest läuft'); setTxt($('festinfo'), `Weinfest! Noch ${dur(S.festT)}`); }
+  else if (S.festCd > 0) { fb.disabled = true; setTxt(fb, 'Aufräumen …'); setTxt($('festinfo'), `Nächstes Weinfest in ${dur(S.festCd)}`); }
+  else { fb.disabled = false; setTxt(fb, 'Weinfest feiern'); setTxt($('festinfo'), 'Weinfest: doppelte Nachfrage und doppeltes Gärtempo'); }
   fyTick(f);
   updateScene();
   updateMap(st, bn, f, waiting);
@@ -5509,6 +5522,7 @@ function wegZiel(w, b) {
   if (w.t === 0 || w.t >= home) { const hw = w.t - home; w.b = b; w.nb = null; if (hw >= 0) w.t = 2 * wegDur(w) + w.wb + hw; }
   else w.nb = b;
 }
+for (const id in WEGE) WEGE[id].b0 = WEGE[id].b;
 const WEG_MQ = matchMedia('(prefers-reduced-motion: reduce)'), wegStill = () => WEG_MQ.matches;
 let wegGs = [];
 // Wird vom Taktgeber (kartenTakt) 30 mal pro Sekunde aufgerufen: dt = vergangene Zeit, v = sichtbarer Ausschnitt
@@ -5523,13 +5537,13 @@ function wegStep(dt, v) {
     else if (!still && w.t < home) w.t = Math.min(home, w.t + dt); // Runde zu Ende fahren, dann am Start warten
   }
   if (mapScene !== 'cellar') {
-    if (!wegGs.length || !wegGs[0].isConnected) wegGs = [...document.querySelectorAll('#mapsvg [data-weg]')];
+    if (!wegGs.length || !wegGs[0].isConnected) wegGs = [...document.querySelectorAll('#mapmv [data-weg]')];
     for (const g of wegGs) {
-      const w = WEGE[g.dataset.weg], st = wegState(g.dataset.weg), tr = wegT(st);
+      const w = WEGE[g.dataset.weg], st = wegState(g.dataset.weg);
       // Nicht im Bild: nur die Uhr läuft, gezeichnet wird erst, wenn die Figur wieder ins Bild kommt
       const [px, py] = P(w.a[0], w.a[1]);
       if (v && !taktIn(v, { x: px + st.dx - 70, y: py + st.dy - 60, width: 140, height: 80 })) continue;
-      if (g.getAttribute('transform') !== tr) g.setAttribute('transform', tr);
+      mvOrt(g, st.dx, st.dy);
       g.classList.toggle('zur', st.back); g.classList.toggle('wgo', st.go);
     }
   }
@@ -5676,15 +5690,15 @@ function kutSchilder(st) {
 }
 function kutZeig() {
   if (mapScene === 'cellar') return;
-  if (!kutGs.length || !kutGs[0].isConnected) kutGs = [...document.querySelectorAll('#mapsvg [data-kut]')];
+  if (!kutGs.length || !kutGs[0].isConnected) kutGs = [...document.querySelectorAll('#mapmv [data-kut],#mapkut [data-kut]')];
   const st = KUT.on ? kutOrt() : null;
   kutSchilder(st);
   for (const g of kutGs) {
     const oben = g.dataset.kut === 'oben', da = !!st && !(oben && KUT.hit);
     const cl = da ? `kut da k${KUT_DIR[st.d][0]}${st.go && !wegStill() ? ' wgo' : ''}` : 'kut';
-    if (g.getAttribute('class') !== cl) g.setAttribute('class', cl);
+    if (g._cl !== cl) { g._cl = cl; g.setAttribute('class', 'mvs ' + cl); if (!oben) mvZeig(g, da); }
     if (!da) continue;
-    g.setAttribute('transform', wegT({ dx: (st.i - st.j) * TWH, dy: (st.i + st.j) * THH }));
+    mvOrt(g, (st.i - st.j) * TWH, (st.i + st.j) * THH);
     const o = String(r1(st.o)); if (g.style.opacity !== o) g.style.opacity = o;
   }
 }
@@ -5774,7 +5788,7 @@ function kutsche() {
 // Antippen: Geschenk abholen, Betrag steigt auf, die Kutsche fährt flott davon
 function kutTipp() {
   if (!kutOffen()) return;
-  const g = document.querySelector('#mapsvg [data-kut="oben"]'), r = g && g.getBoundingClientRect(), m = $('map').getBoundingClientRect();
+  const g = document.querySelector('#mapkut [data-kut="oben"]'), r = g && g.getBoundingClientRect(), m = $('map').getBoundingClientRect();
   const got = R.kutGift(S); if (!got) return;
   KUT.hit = true; kutZeig();
   const el = document.createElement('div'), geld = got.k === 'geld';
@@ -5799,7 +5813,7 @@ function kutHud() {
 function kutHin() {
   if (!kutOffen()) return;
   setScene('out'); if (sheet) closeSheet();
-  const g = document.querySelector('#mapsvg [data-kut="oben"]'); kutZeig();
+  const g = document.querySelector('#mapkut [data-kut="oben"]'); kutZeig();
   if (g) tutLook(g);
 }
 function vehicles() {
@@ -5978,7 +5992,7 @@ function drawOut() {
   OB.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
   const [vx, vy] = P(6, 0.3, 30);
   TOP.push(stTag(vx, vy - 10, 'vine', 'Weinberge', IC.vine, '#5a9a3a', 'vinelist', 'Weinberge öffnen'));
-  return `${bg}<g opacity="${ST.shadow.o}">${SH.join('')}</g>${RING.join('')}${OB.map(o => o[1]).join('')}<g pointer-events="none">${FX.join('')}</g><g id="ktop">${TOP.join('')}</g>${kut}`;
+  return `${bg}<g opacity="${ST.shadow.o}">${SH.join('')}</g>${RING.join('')}${OB.map(o => o[1]).join('')}<g pointer-events="none">${FX.join('')}</g>${kut}<!--oben--><g id="ktop">${TOP.join('')}</g>`;
 }
 
 // ---------- Drinnen: die Keller-Karte ----------
@@ -6179,7 +6193,236 @@ function drawCellar() {
         <text x="${r1(x)}" y="${r1(y + 2)}" text-anchor="middle" style="font:800 30px Fraunces,Georgia,serif;fill:#ecb94a">+</text>${priceTag(x, y + 28, 'Neues Gefäß')}</g>`;
     else s += tile(ci - 0.7, cj - 0.7, 1.4, 1.4, 'none', 'stroke="#fff" stroke-opacity=".12" stroke-width="1.5" stroke-dasharray="5 5"');
   }
-  return s + top;
+  return s + '<!--oben-->' + top;
+}
+// ---------- Ebenen der Karte (Valentin, 23.12.2026: „es ist leicht laggy, bitte optimieren“, Hofkarte) ----------
+// Früher lag alles in einem einzigen SVG. Sobald sich mehr als eine Handvoll Teile bewegte, malte das iPhone 30-mal pro Sekunde
+// die ganze Karte neu. Jetzt liegen übereinander:
+//   #mapsvg  Boden, Häuser, Bäume: steht still und wird nur neu gemalt, wenn sich etwas ändert
+//   #mapmv   jede Figur, Wolke und Blase als eigenes kleines Bild (.mvs), das der Browser nur verschiebt, ohne zu malen.
+//            Was auf der Karte davor steht, liegt als Kopie (.mvf) darüber, damit alles richtig verdeckt bleibt
+//   #maptop  Schilder und Knöpfe,  #mapkut  Glocke und Tippfläche der Kutsche
+// Alle vier stecken in #mapw. Beim Wischen und Zoomen bewegt sich nur #mapw.
+// Gezeichnet wird weiter wie immer in drawOut() und drawCellar(): mvBau() nimmt die beweglichen Teile danach heraus.
+// Maße in Karten-Einheiten, --z rechnet sie in Bildpunkte um (gesetzt in camApply).
+const MV_SEL = '.kflow,.mring,.rduck,.duck,.sheep,.mwalk,.smk,.mbub,[data-weg],[data-kut]';
+const MV_WEG = { mwalk: [44, 22], duck: [40, 8], sheep: [8, 4], rduck: [-72, 36], smk: [0, -30], mbub: [0, -22] }; // wie weit sie sich bewegen (wie im CSS)
+const MV_ID = [1, 0, 0, 1, 0, 0], mvMul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+let mvBoxen = new WeakMap(), mvMats = new WeakMap(), mvUnits = [];
+const mvPx = n => `calc(var(--z)*${r1(n)}px)`;
+// Lage eines Teils im SVG, aus den transform-Angaben gerechnet (ohne getScreenCTM, das ist am iPhone langsam und ungenau)
+function mvMat(el, svg) {
+  if (!el || el === svg) return MV_ID;
+  let m = mvMats.get(el);
+  if (!m) {
+    m = mvMat(el.parentNode, svg);
+    const t = el.hasAttribute('transform') && !el.matches(MV_SEL) && el.transform.baseVal.consolidate();
+    if (t) { const q = t.matrix; m = mvMul(m, [q.a, q.b, q.c, q.d, q.e, q.f]); }
+    mvMats.set(el, m);
+  }
+  return m;
+}
+function mvBox(el, svg) {
+  let r = mvBoxen.get(el);
+  if (r === undefined) {
+    r = null;
+    try {
+      const b = el.getBBox();
+      if (b.width || b.height) {
+        const m = mvMat(el, svg), X = [], Y = [];
+        for (const [x, y] of [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]) { X.push(m[0] * x + m[2] * y + m[4]); Y.push(m[1] * x + m[3] * y + m[5]); }
+        r = { x: Math.min(...X), y: Math.min(...Y) }; r.width = Math.max(...X) - r.x; r.height = Math.max(...Y) - r.y;
+      }
+    } catch (e) {}
+    mvBoxen.set(el, r);
+  }
+  return r;
+}
+const mvPad = (b, p) => ({ x: b.x - p, y: b.y - p, width: b.width + 2 * p, height: b.height + 2 * p });
+const mvEcken = (b, dx = 0, dy = 0) => [[b.x + dx, b.y + dy], [b.x + b.width + dx, b.y + dy], [b.x + b.width + dx, b.y + b.height + dy], [b.x + dx, b.y + b.height + dy]];
+const mvRahmen = P0 => { const X = P0.map(p => p[0]), Y = P0.map(p => p[1]), x = Math.min(...X), y = Math.min(...Y); return { x, y, width: Math.max(...X) - x, height: Math.max(...Y) - y }; };
+// Berührt ein Rechteck die Fläche (konvexes Vieleck), in der sich eine Figur bewegt?
+function mvTrifft(b, H) {
+  const E = mvEcken(b), A = [[1, 0], [0, 1]];
+  H.forEach((p, i) => { const q = H[(i + 1) % H.length]; A.push([p[1] - q[1], q[0] - p[0]]); });
+  return A.every(([ax, ay]) => {
+    let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+    for (const [x, y] of E) { const d = x * ax + y * ay; a0 = Math.min(a0, d); a1 = Math.max(a1, d); }
+    for (const [x, y] of H) { const d = x * ax + y * ay; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }
+    return a1 > b0 && b1 > a0;
+  });
+}
+const mvSauber = el => { for (const e of [el, ...el.querySelectorAll('*')]) for (const a of ['id', 'role', 'tabindex', 'aria-label', 'data-act', 'data-map']) e.removeAttribute(a); return el; };
+// Hülle eines Teils: die Gruppen darüber (Farbe, Strichstärke, Durchsichtigkeit), ohne deren übrigen Inhalt
+function mvHuelle(el, svg, inhalt) {
+  for (let p = el.parentNode; p && p !== svg; p = p.parentNode) { const c = mvSauber(p.cloneNode(false)); c.append(...inhalt); inhalt = [c]; }
+  return inhalt;
+}
+function mvSvg(box, inhalt, cls) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', `${r1(box.x)} ${r1(box.y)} ${r1(box.width)} ${r1(box.height)}`); s.setAttribute('preserveAspectRatio', 'none');
+  if (cls) s.setAttribute('class', cls);
+  s.append(...inhalt);
+  return s;
+}
+function mvSetz(el, b) { el.style.left = mvPx(b.x); el.style.top = mvPx(b.y); el.style.width = mvPx(b.width); el.style.height = mvPx(b.height); }
+// Ein Bild genau auf ganze Bildpunkte legen, sonst sieht es neben der Karte unscharf aus. Der Ausschnitt gleicht den Rest aus.
+let mvSicht = { x: 0, y: 0, z: 1 };
+function mvLege(el) {
+  const { x, y, z } = mvSicht, B = el._B, d = devicePixelRatio || 1;
+  const l = Math.floor((B.x - x) * z * d) / d, t = Math.floor((B.y - y) * z * d) / d;
+  const w = Math.ceil((B.x + B.width - x) * z * d) / d - l, h = Math.ceil((B.y + B.height - y) * z * d) / d - t;
+  Object.assign(el.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' });
+  const s = el.tagName === 'svg' ? el : el._svg;
+  if (s) s.setAttribute('viewBox', `${(x + l / z).toFixed(3)} ${(y + t / z).toFixed(3)} ${(w / z).toFixed(3)} ${(h / z).toFixed(3)}`);
+  if (el._pts) el.style.clipPath = `polygon(nonzero,${el._pts.map(([a, b]) => `${((a - x) * z - l).toFixed(1)}px ${((b - y) * z - t).toFixed(1)}px`).join(',')})`;
+}
+function mvLegen() { for (const u of mvUnits) { for (const el of u.L) mvLege(el); if (u.f) mvLege(u.f); } }
+const mvOrt = (el, dx, dy) => { const t = `translate3d(${mvPx(dx)},${mvPx(dy)},0)`; if (el._t !== t) { el._t = t; el.style.transform = t; } };
+// Alles, was auf der Karte vor der Figur steht und ihren Weg berührt, als Kopie darüberlegen (auf den Weg zugeschnitten)
+function mvFolge(u) {
+  if (u.f !== undefined) return;
+  u.f = null;
+  const svg = $('mapsvg'); let out = [];
+  for (let n = u.anker; n !== svg; n = n.parentNode) {
+    const p = n.parentNode; if (!p) return;
+    for (let s = n.nextSibling; s; s = s.nextSibling) {
+      if (s.nodeType !== 1 || s.tagName === 'defs' || s.id === 'mplotbuy' || (s.classList.contains('mb') && s.querySelectorAll('*').length <= 1)) continue;
+      const b = mvBox(s, svg);
+      if (b && u.H.some(H => mvTrifft(mvPad(b, 2), H))) out.push(mvSauber(s.cloneNode(true)));
+    }
+    if (out.length && p !== svg) { const c = mvSauber(p.cloneNode(false)); c.append(...out); out = [c]; }
+  }
+  if (!out.length) return;
+  const B = mvRahmen(u.H.flat()), s = mvSvg(B, out, 'mvf');
+  // Zuschnitt: mehrere Flächen hintereinander, mit Hin- und Rückweg zum ersten Punkt verbunden
+  const o = u.H[0][0], pts = u.H.flatMap((H, i) => i ? [...H, H[0], o] : [...H, o]);
+  s._B = B; s._pts = pts; mvLege(s);
+  u.el.append(s); u.f = s;
+}
+function mvFolgeWeg(u) { if (u.f) u.f.remove(); u.f = undefined; }
+// Weg einer Figur in ihre Fläche umrechnen
+function mvFlaeche(M, k, b, svg) {
+  if (k === 'weg') {
+    const w = WEGE[M.dataset.weg], [ax, ay] = P(...w.a), Z = [w.b, w.b0 || w.b, w.nb].filter(Boolean).map(q => { const [x, y] = P(...q); return [x - ax, y - ay]; });
+    return [hull([[0, 0], ...Z].flatMap(([dx, dy]) => mvEcken(b, dx, dy)))];
+  }
+  if (k === 'kut') { const Q = KUT_WEG.map(([i, j]) => [(i - j) * TWH, (i + j) * THH]); return [0, 1].map(q => hull([...mvEcken(b, ...Q[q]), ...mvEcken(b, ...Q[q + 1])])); }
+  const [dx, dy] = MV_WEG[k] || [0, 0];
+  return [hull([...mvEcken(b), ...mvEcken(b, dx, dy)])];
+}
+// Bewegliche Teile aus einem Stück der Karte herausnehmen. vor = Ebene, vor der die neuen einsortiert werden (sonst ans Ende)
+function mvHeraus(wo, vor) {
+  const svg = $('mapsvg'), mv = $('mapmv'), kut = $('mapkut'), neu = [];
+  const M0 = [...wo.querySelectorAll(MV_SEL)];
+  if (!M0.length) return neu;
+  svg.classList.add('mess'); // beim Messen auch das zeigen, was gerade versteckt ist
+  const kind = M => M.dataset.weg ? 'weg' : M.dataset.kut ? 'kut' : MV_SEL.split(',').map(x => x.slice(1)).find(c => M.classList.contains(c));
+  const L = M0.map(M => ({ M, k: kind(M), b: mvBox(M, svg), delay: getComputedStyle(M).animationDelay }));
+  // Alles, was die Kopien brauchen, in einem Rutsch messen, bevor etwas umgebaut wird (sonst rechnet der Browser jedes Mal neu)
+  for (const M of M0) for (let n = M; n !== svg; n = n.parentNode) for (let q = n.nextElementSibling; q && !mvBoxen.has(q); q = q.nextElementSibling) mvBox(q, svg);
+  svg.classList.remove('mess');
+  for (const { M, k, b, delay } of L) {
+    if (!b) { M.remove(); continue; }
+    const oben = M.dataset.kut === 'oben';
+    // Geschwister gleicher Art (Rauch, Blasen, Schafe) teilen sich eine Ebene
+    let u = neu[neu.length - 1];
+    const prev = M.previousSibling;
+    if (!u || oben || u.k !== k || k === 'mring' || (k === 'weg' && !(/^ppl/.test(M.dataset.weg) && u.ppl)) || prev !== u.anker) {
+      u = { k, H: [], L: [], anker: document.createComment(''), el: document.createElement('div') };
+      const kb = M.closest('.kb'); u.el.className = 'mvu' + (kb ? ' kb' : ''); if (kb) u.kb = kb.id;
+      M.before(u.anker); if (oben) kut.append(u.el); else mv.insertBefore(u.el, vor || null); neu.push(u);
+    }
+    if (/^ppl/.test(M.dataset.weg || '')) u.ppl = true;
+    if (k === 'kflow' && u.kfl) { // alle Striche im Fluss auf ein Bild, der zeitliche Versatz steckt im Strichmuster
+      u.kfl(M, delay); M.remove(); continue;
+    }
+    const d = document.createElement('div'), cl = M.getAttribute('class') || '';
+    let B = mvPad(b, k === 'mring' ? 4 : 3), C;
+    d.className = 'mvs ' + cl; if (M.id) d.id = M.id;
+    d.style.animationDelay = delay;
+    if (k === 'kflow') {
+      // Strömung: die Striche liegen auf einem längeren Weg und werden um genau ein Muster (80) weitergeschoben
+      const linie = (M, delay) => {
+        const n = M.getTotalLength(), a = M.getPointAtLength(0), e = M.getPointAtLength(n), ux = (e.x - a.x) / n, uy = (e.y - a.y) / n, w = 3;
+        const c = M.cloneNode(false); c.removeAttribute('class'); c.removeAttribute('style');
+        c.setAttribute('d', `M${r1(a.x - ux * 80)} ${r1(a.y - uy * 80)}L${r1(e.x)} ${r1(e.y)}`);
+        c.setAttribute('stroke-dashoffset', r1(parseFloat(delay) / 6 * 80));
+        const g = mvPad(mvRahmen([[a.x - ux * 80, a.y - uy * 80], [e.x, e.y]]), w);
+        u.H.push(hull([[a.x - w * 2, a.y - w], [a.x + w, a.y - w], [e.x + w * 2, e.y + w], [e.x - w * 2, e.y + w]]));
+        u.strom = mvRahmen([[a.x, a.y], [e.x, e.y], ...(u.strom ? mvEcken(u.strom) : [])]);
+        return { c, g, ux, uy };
+      };
+      const f = linie(M, delay); C = f.c; B = f.g;
+      d.style.setProperty('--dx', r1(f.ux * 80) + 'px'); d.style.setProperty('--dy', r1(f.uy * 80) + 'px'); d.style.animationDelay = '0s';
+      u.kfl = (M, delay) => { const f = linie(M, delay); d._svg.append(f.c); B = mvRahmen([...mvEcken(B), ...mvEcken(f.g)]); mvSetz(d, B); d._svg.setAttribute('viewBox', `${r1(B.x)} ${r1(B.y)} ${r1(B.width)} ${r1(B.height)}`); };
+    } else {
+      C = M.cloneNode(true);
+      if (k !== 'smk' && k !== 'mbub') C.removeAttribute('transform');
+      const F = mvFlaeche(M, k, k === 'smk' ? mvPad(b, 3 + b.width * 0.3) : B, svg);
+      u.H = u.H.length && F.length === 1 && u.H.length === 1 ? [hull([...u.H[0], ...F[0]])] : F;
+    }
+    C.removeAttribute('class'); C.removeAttribute('style'); C.removeAttribute('id');
+    if (k === 'mring') C.setAttribute('class', 'mringf');
+    if (M.dataset.weg) { d.dataset.weg = M.dataset.weg; C.removeAttribute('data-weg'); }
+    if (M.dataset.kut) { d.dataset.kut = M.dataset.kut; C.removeAttribute('data-kut'); }
+    d.append(d._svg = mvSvg(B, mvHuelle(M, svg, [C])));
+    if (k === 'kflow') mvSetz(d, B); else { d._B = B; u.L.push(d); }
+    d._bb = b; d._u = u; u.el.append(d);
+    M.remove();
+  }
+  for (const u of neu) {
+    if (u.strom) { // Fluss: am Rand der Welt abschneiden
+      const s = mvPad(u.strom, 4), box = document.createElement('div'); box.className = 'mvc'; box._B = s; u.L.push(box);
+      const inn = document.createElement('div'); inn.className = 'mvci'; inn.style.left = mvPx(-s.x); inn.style.top = mvPx(-s.y);
+      inn.append(...u.el.children); box.append(inn); u.el.prepend(box);
+    }
+    for (const el of u.L) mvLege(el);
+    if (u.k !== 'mring' && u.k !== 'kut') mvFolge(u);
+  }
+  return neu;
+}
+// Karte ganz neu aufbauen. mvRoh = Text jedes Teils, wie ihn drawOut geliefert hat, mvTeil = das Teil dazu auf der Karte
+let mvRoh = [], mvTeil = [], mvSz = '';
+const mvText = el => el.dataset && el.dataset.weg ? 'weg' + el.dataset.weg : el.outerHTML;
+function mvBau() {
+  const svg = $('mapsvg');
+  mvBoxen = new WeakMap(); mvMats = new WeakMap(); mvUnits = [];
+  $('mapmv').textContent = ''; $('mapkut').textContent = '';
+  mvTeil = [...svg.children]; mvRoh = mvTeil.map(mvText); mvSz = mapScene;
+  mvUnits = mvHeraus(svg); wegGs = []; kutGs = [];
+}
+// Hat sich nur wenig geändert (z. B. ein Weinberg wurde gepflegt), nur diese Teile austauschen. So bleibt die übrige Karte unberührt.
+function mvTausch(html) {
+  if (mvSz !== mapScene || !mvRoh.length) return false;
+  const t = document.createElement('template'); t.innerHTML = '<svg>' + html + '</svg>';
+  const N = [...t.content.firstChild.children]; if (N.length !== mvRoh.length) return false;
+  const T = N.map(mvText), D = []; for (let i = 0; i < T.length; i++) if (T[i] !== mvRoh[i]) D.push(i);
+  if (D.length > 12 || D.some(i => !mvTeil[i].isConnected || N[i].matches(MV_SEL) || N[i].tagName === 'defs')) return false;
+  const svg = $('mapsvg'), Bx = []; let i0;
+  for (const i of D) {
+    const alt = mvTeil[i], neu = N[i]; Bx.push([alt, mvBox(alt, svg)]);
+    // Wo saßen die Figuren dieses Teils? Dorthin kommen die neuen
+    i0 = mvUnits.findIndex(u => alt.contains(u.anker));
+    const weg = mvUnits.filter(u => alt.contains(u.anker));
+    alt.after(neu);
+    if (i0 < 0) i0 = mvUnits.findIndex(u => neu.compareDocumentPosition(u.anker) & Node.DOCUMENT_POSITION_FOLLOWING);
+    if (i0 < 0) i0 = mvUnits.length;
+    const vor = mvUnits.slice(i0).find(u => !weg.includes(u) && u.el.parentNode === $('mapmv'));
+    alt.remove(); for (const u of weg) u.el.remove();
+    mvUnits = mvUnits.filter(u => !weg.includes(u));
+    mvTeil[i] = neu; mvRoh[i] = T[i]; Bx.push([neu, mvBox(neu, svg)]);
+    mvUnits.splice(i0, 0, ...mvHeraus(neu, vor && vor.el));
+  }
+  // Kopien erneuern, in denen ein ausgetauschtes Teil vorkommt
+  for (const u of mvUnits) if (u.f !== undefined && Bx.some(([, b]) => b && u.H.some(H => mvTrifft(mvPad(b, 2), H)))) { mvFolgeWeg(u); mvFolge(u); }
+  wegGs = []; kutGs = [];
+  return true;
+}
+// Engpass-Ring und Kutsche: Die Kopien davor braucht es nur, solange sie zu sehen sind
+function mvZeig(el, an) {
+  const u = el && el._u; if (!u || !!u.an === an) return;
+  u.an = an; if (an) mvFolge(u); else mvFolgeWeg(u);
 }
 // ---------- Taktgeber: alles, was sich auf der Karte bewegt (Valentin, 21.12.2026: „ruckelt, Handy wird sehr warm“) ----------
 // Bewegungen auf der Karte laufen mit 30 Bildern pro Sekunde statt mit 60 bis 120. Große Flächen (Fluss, roter Engpass-Ring)
@@ -6187,7 +6430,7 @@ function drawCellar() {
 // Was gerade nicht im Bild ist, steht still (merkt niemand, spart aber viel Malen am Handy).
 // Die Endlos-Animationen aus dem CSS stellt der Taktgeber selbst weiter. Jede hat eine feste Uhr (Name und Ort auf der Karte),
 // darum laufen sie nach dem Neuzeichnen der Karte nahtlos weiter, statt vorne anzufangen.
-const TAKT = { fps: 30, slowFps: 12, slow: { kflow: 1, mring: 1 }, clk: new Map(), own: new WeakMap(), list: [], at: -1e9, last: 0, acc: 0, accS: 0 };
+const TAKT = { fps: 30, slowFps: 12, slow: { kflow: 1, mring: 1 }, clk: new Map(), nat: new Map(), own: new WeakMap(), list: [], at: -1e9, last: 0, acc: 0, accS: 0 };
 function taktBox(el) { if (!el.getBBox) return null; try { const b = el.getBBox(); return b.width || b.height ? b : null; } catch (e) { return null; } }
 function taktKey(a, el, b) {
   return a.animationName + '@' + (el.id || (b ? Math.round(b.x) + ',' + Math.round(b.y) : '') || el.getAttribute('class') || el.tagName);
@@ -6216,9 +6459,15 @@ function taktHolen() {
     let o = TAKT.own.get(a);
     if (!o) {
       const el = a.effect.target; if (!el || !el.closest || !el.closest('#map')) continue;
+      if (el._bb) { // eigene Ebene: läuft ohne Neumalen, nach einem Neuzeichnen an derselben Stelle weiter
+        o = { a, el, nat: true, bb: el._bb, pad: 40 + Math.max(...(MV_WEG[el._u.k] || [0]).map(Math.abs)), key: a.animationName + '@' + Math.round(el._bb.x) + ',' + Math.round(el._bb.y), an: null };
+        TAKT.own.set(a, o); a.pause();
+        const c = TAKT.nat.get(o.key); if (c) a.currentTime = c.t + (c.an ? performance.now() - c.at : 0);
+        out.push(o); continue;
+      }
       // Knöpfe über der Karte, die nur wachsen oder blinken (transform/opacity), bewegt der Browser selbst ohne Neumalen: die bleiben
-      if (!el.closest('#mapsvg') && taktBillig(a)) continue;
-      const bb = el.closest('#mapsvg') && !el.closest('[data-weg],[data-kut]') ? taktBox(el) : null; // laufende Figuren: Ort ändert sich
+      if (!el.closest('#mapw') && taktBillig(a)) continue;
+      const bb = el.closest('#mapw') && !el.closest('[data-weg],[data-kut]') ? taktBox(el) : null; // laufende Figuren: Ort ändert sich
       o = { a, key: taktKey(a, el, bb), el, bb, pad: 40 + (bb ? taktWeit(a) : 0), slow: !!TAKT.slow[a.animationName] };
       TAKT.own.set(a, o); a.pause();
       const c = TAKT.clk.get(o.key);
@@ -6226,7 +6475,13 @@ function taktHolen() {
     }
     out.push(o);
   }
-  TAKT.list = out; TAKT.at = performance.now();
+  const v = taktSicht(), t = performance.now();
+  for (const o of out) if (o.nat) {
+    const an = taktIn(v, o.bb, o.pad) && taktLauf(o.el);
+    if (an !== o.an) { o.an = an; if (an) o.a.play(); else o.a.pause(); }
+    TAKT.nat.set(o.key, { t: o.a.currentTime || 0, at: t, an });
+  }
+  TAKT.list = out.filter(o => !o.nat); TAKT.at = t;
 }
 // Wie die CSS-Regeln: .mv nur beim Lesen, .ms beim Verkaufen, .mp beim Keltern, .mf beim Gären
 function taktLauf(el) {
@@ -6252,12 +6507,13 @@ function kartenTakt(now) {
   if (typeof wegStep === 'function') { wegStep(df, v); kutFahrt(df); }
 }
 let mapNorm = '';
+const mvRing = () => { for (const k in BN_NAME) { const g = $('mring-' + k); if (g) { const on = k === lastBn; g.classList.toggle('on', on); mvZeig(g, on); } } };
 function renderMap() {
   const t = kstilNow();
   if (ST !== KSTY[t]) ST = KSTY[t];
   document.body.classList.remove('kA', 'kB', 'kC'); document.body.classList.add('k' + t);
   const html = mapScene === 'cellar' ? drawCellar() : drawOut(), norm = mapScene + '|' + html.replace(/<g class="wg[^"]*" data-weg="([^"]+)" transform="[^"]*"/g, '<g data-weg="$1"');
-  if (norm !== mapNorm) { mapNorm = norm; $('mapsvg').innerHTML = html; kutZeig(); taktHolen(); }
+  if (norm !== mapNorm) { mapNorm = norm; const [un, ob] = html.split('<!--oben-->'); if (!mvTausch(un)) { $('mapsvg').innerHTML = un; mvBau(); } if ($('maptop')._h !== ob) $('maptop').innerHTML = $('maptop')._h = ob; kutZeig(); wegStep(0); mvRing(); taktHolen(); }
   $('map').classList.toggle('incellar', mapScene === 'cellar');
   $('mapcol').hidden = mapScene !== 'cellar' || !!S.up.km;
 }
@@ -6283,24 +6539,24 @@ function hudTrade(qe, o) {
   if (key !== hudQuest) {
     hudQuest = key;
     qe.classList.remove('ok'); qe.classList.add('trd');
-    $('kq-t').textContent = (o.run ? 'Liefern: ' : 'Händler will ') + `${fmt(o.g)} ${wn(o.w)}`;
+    setTxt($('kq-t'), (o.run ? 'Liefern: ' : 'Händler will ') + `${fmt(o.g)} ${wn(o.w)}`);
     setTimeout(() => { qe.dataset.map = 'quests'; delete qe.dataset.act; }, 0);
   }
-  $('kq-s').textContent = o.run ? `${fmt(Math.floor(o.got))} von ${fmt(o.g)} geliefert · noch ${trMs(o.t)}` : `Zahlt ${eur(o.pay)} · noch ${trMs(o.t)} · Tippen zum Ansehen`;
+  setTxt($('kq-s'), o.run ? `${fmt(Math.floor(o.got))} von ${fmt(o.g)} geliefert · noch ${trMs(o.t)}` : `Zahlt ${eur(o.pay)} · noch ${trMs(o.t)} · Tippen zum Ansehen`);
   $('kq-b').style.width = (o.run ? Math.min(100, o.got / o.g * 100) : Math.max(0, o.t / R.TR_OFFER * 100)) + '%';
 }
 const mmss = t => { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 function updateHud() {
   kutHud();
-  $('k-money').textContent = eur(S.money);
-  $('k-inc').textContent = '+' + eur(inc) + '/s';
-  $('k-ren').textContent = 'Renommee ' + (S.ren ? `${S.ren} (+${Math.round((R.renMul(S.ren) - 1) * 100)} %)` : '0');
+  setTxt($('k-money'), eur(S.money));
+  setTxt($('k-inc'), '+' + eur(inc) + '/s');
+  setTxt($('k-ren'), 'Renommee ' + (S.ren ? `${S.ren} (+${Math.round((R.renMul(S.ren) - 1) * 100)} %)` : '0'));
   const fb = $('kfest');
   fb.disabled = S.festT > 0 || S.festCd > 0;
   fb.classList.toggle('on', S.festT > 0);
   fb.classList.toggle('ready', !fb.disabled);
-  $('k-festt').textContent = S.festT > 0 ? mmss(S.festT) : S.festCd > 0 ? mmss(S.festCd) : 'Feiern!';
-  fb.setAttribute('aria-label', S.festT > 0 ? `Weinfest läuft, noch ${dur(S.festT)}` : S.festCd > 0 ? `Nächstes Weinfest in ${dur(S.festCd)}` : 'Weinfest feiern: doppelte Nachfrage und doppeltes Gärtempo');
+  setTxt($('k-festt'), S.festT > 0 ? mmss(S.festT) : S.festCd > 0 ? mmss(S.festCd) : 'Feiern!');
+  const fl = (S.festT > 0 ? `Weinfest läuft, noch ${dur(S.festT)}` : S.festCd > 0 ? `Nächstes Weinfest in ${dur(S.festCd)}` : 'Weinfest feiern: doppelte Nachfrage und doppeltes Gärtempo'); if (fb.getAttribute('aria-label') !== fl) fb.setAttribute('aria-label', fl);
   // Auftrag: ein erledigter zuerst (Tippen holt die Belohnung), sonst der erste offene
   const L = R.questList(S), q = L.find(x => R.questDone(S, x)) || L[0], qe = $('kquest');
   // Ein wartender oder laufender Händler kommt nach einem erledigten Auftrag, aber vor den offenen
@@ -6313,11 +6569,11 @@ function updateHud() {
       hudQuest = key;
       qe.classList.remove('trd');
       qe.classList.toggle('ok', ok);
-      $('kq-t').textContent = (ok ? 'Geschafft: ' : '') + qText(q);
+      setTxt($('kq-t'), (ok ? 'Geschafft: ' : '') + qText(q));
       // erst nach dem laufenden Antippen umschalten, sonst würde ein Tippen gleich zwei Dinge auslösen
       setTimeout(() => { if (ok) { qe.dataset.act = 'quest:' + q.id; delete qe.dataset.map; } else { qe.dataset.map = 'quests'; delete qe.dataset.act; } }, 0);
     }
-    $('kq-s').textContent = ok ? 'Tippen zum Abholen: ' + eur(R.questReward(S, q)) : qProg(q) + ' · Belohnung ' + eur(R.questReward(S, q));
+    setTxt($('kq-s'), ok ? 'Tippen zum Abholen: ' + eur(R.questReward(S, q)) : qProg(q) + ' · Belohnung ' + eur(R.questReward(S, q)));
     $('kq-b').style.width = Math.min(100, R.questVal(S, q) / q.g * 100) + '%';
   }
   // Punkte an der Leiste zeigen dasselbe wie die Hinweise an den Gebäuden (im Keller bleibt der letzte Stand)
@@ -6327,7 +6583,12 @@ function updateHud() {
 // ---------- Kamera: wischen und zoomen ----------
 const WORLD = { out: () => ({ x0: 20, y0: -40, w: (OUT_N * TWH + 60) * 2 - 40, h: 150 + OUT_N * 2 * THH + 120 }), cellar: () => ({ x0: 0, y0: 0, w: (CELL_N * TWH + 60) * 2, h: 170 + CELL_N * 2 * THH + 80 }) };
 const cam = {};
-function mapRect() { const r = $('map').getBoundingClientRect(); return { w: r.width || 360, h: r.height || 500, l: r.left, t: r.top }; }
+let mapR = null, mapRT = 0;
+function mapRect() {
+  const now = performance.now();
+  if (!mapR || now - mapRT > 1000) { const r = $('map').getBoundingClientRect(); if (!r.width) return { w: 360, h: 500, l: 0, t: 0 }; mapR = { w: r.width, h: r.height, l: r.left, t: r.top }; mapRT = now; }
+  return mapR;
+}
 function camInit(sc) {
   const W = WORLD[sc](), r = mapRect();
   if (sc === 'out') {
@@ -6357,32 +6618,50 @@ function camApply() {
   if (shownView !== 'karte') return;
   if (!cam[mapScene]) camInit(mapScene);
   camClamp();
-  const c = cam[mapScene], r = mapRect(), h = c.w * r.h / r.w, f = 1 + 2 * MAPM, svg = $('mapsvg');
-  svg.setAttribute('viewBox', `${(c.cx - c.w * f / 2).toFixed(1)} ${(c.cy - h * f / 2).toFixed(1)} ${(c.w * f).toFixed(1)} ${(h * f).toFixed(1)}`);
-  svg.style.transform = '';
+  const c = cam[mapScene], r = mapRect(), h = c.w * r.h / r.w, f = 1 + 2 * MAPM, w = $('mapw'), z = r.w / c.w;
+  const x0 = c.cx - c.w * f / 2, y0 = c.cy - h * f / 2, vb = `${x0.toFixed(3)} ${y0.toFixed(3)} ${(c.w * f).toFixed(3)} ${(h * f).toFixed(3)}`;
+  clearTimeout(camRuheT);
+  if (w._vb !== vb) {
+    w._vb = vb; $('mapsvg').setAttribute('viewBox', vb); $('maptop').setAttribute('viewBox', vb);
+    w.style.setProperty('--z', z.toFixed(4));
+    mvSicht = { x: x0, y: y0, z }; mvLegen();
+  }
+  w.style.transform = '';
   camBase = { cx: c.cx, cy: c.cy, w: c.w, sc: mapScene, rw: r.w, rh: r.h };
 }
+// Verschieben und Zoomen ohne Neumalen. Erst wenn der Rand ins Bild käme oder das Bild zu unscharf würde, malt camApply neu.
 function camPan() {
   if (shownView !== 'karte') return;
   const c = cam[mapScene]; if (!c) return;
   camClamp();
   const b = camBase, r = mapRect();
-  if (!b || b.sc !== mapScene || Math.abs(b.w - c.w) > 1e-6 || b.rw !== r.w || b.rh !== r.h) return camApply();
-  const k = r.w / c.w, tx = (b.cx - c.cx) * k, ty = (b.cy - c.cy) * k;
-  if (Math.abs(tx) > r.w * MAPM * 0.85 || Math.abs(ty) > r.h * MAPM * 0.85) return camApply();
-  $('mapsvg').style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
+  if (!b || b.sc !== mapScene || b.rw !== r.w || b.rh !== r.h) return camApply();
+  const k = r.w / c.w, s = b.w / c.w, tx = (b.cx - c.cx) * k, ty = (b.cy - c.cy) * k, rand = (s * (0.5 + MAPM) - 0.5) * 0.94;
+  if (s > 2.2 || Math.abs(tx) > r.w * rand || Math.abs(ty) > r.h * rand) return camApply();
+  const d = devicePixelRatio || 1, q = v => (Math.round(v * d) / d).toFixed(2); // auf ganze Bildpunkte, damit nichts flimmert
+  $('mapw').style.transform = `translate(${q(tx)}px,${q(ty)}px)` + (Math.abs(s - 1) > 1e-4 ? ` scale(${s.toFixed(4)})` : '');
 }
+// Nach dem Loslassen: scharf nachmalen, wenn gezoomt wurde, und wieder Rand schaffen, wenn weit gewischt wurde.
+// Nach kleinem Wischen passiert nichts, der Rand reicht noch.
+function camRuhe(ms) {
+  clearTimeout(camRuheT);
+  camRuheT = setTimeout(() => {
+    const c = cam[mapScene], b = camBase; if (!c || !b || ptrN()) return;
+    if (Math.abs(b.w / c.w - 1) > 1e-4 || Math.abs(b.cx - c.cx) > c.w * 0.16 || Math.abs(b.cy - c.cy) > c.w * b.rh / b.rw * 0.16) camApply();
+  }, ms);
+}
+let ptrN = () => 0;
 function camZoom(f, px, py) {
   const c = cam[mapScene], r = mapRect();
   if (px === undefined) { px = r.w / 2; py = r.h / 2; }
   const k = c.w / r.w, wx = c.cx - c.w / 2 + px * k, wy = c.cy - c.w * r.h / r.w / 2 + py * k;
   c.w *= f; const k2 = c.w / r.w;
   c.cx = wx - px * k2 + c.w / 2; c.cy = wy - py * k2 + c.w * r.h / r.w / 2;
-  camApply();
+  camPan(); camRuhe(220);
 }
 {
   const ptr = new Map(); let moved = 0, last = null, pinch = 0;
-  const mp = $('map');
+  const mp = $('map'); ptrN = () => ptr.size;
   mp.addEventListener('pointerdown', e => {
     if (e.target.closest('.mapui')) return;
     clearTimeout(camRuheT); mapTouchT = performance.now();
@@ -6412,13 +6691,13 @@ function camZoom(f, px, py) {
     if (!ptr.delete(e.pointerId)) return;
     last = null; pinch = 0; mapTouchT = performance.now();
     // In der ersten Pause nach dem Wischen neu malen, damit beim nächsten Wischen wieder rundherum Rand da ist
-    if (!ptr.size) { clearTimeout(camRuheT); camRuheT = setTimeout(() => { if (!ptr.size && $('mapsvg').style.transform) camApply(); }, 700); }
+    if (!ptr.size) camRuhe(camBase && cam[mapScene] && Math.abs(camBase.w / cam[mapScene].w - 1) > 1e-4 ? 220 : 700);
   };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   // Nach dem Wischen kein Antippen auslösen
   mp.addEventListener('click', e => { if (moved > 10 && !e.target.closest('.mapui')) { e.stopPropagation(); e.preventDefault(); } moved = 0; }, true);
-  mp.addEventListener('wheel', e => { e.preventDefault(); const r = mapRect(); if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.shiftKey && e.deltaMode === 0 && Math.abs(e.deltaY) >= 40) camZoom(Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), e.clientX - r.l, e.clientY - r.t); else { const c = cam[mapScene], k = c.w / r.w; c.cx += e.deltaX * k; c.cy += e.deltaY * k; camApply(); } }, { passive: false });
-  addEventListener('resize', () => camApply());
+  mp.addEventListener('wheel', e => { e.preventDefault(); const r = mapRect(); if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.shiftKey && e.deltaMode === 0 && Math.abs(e.deltaY) >= 40) camZoom(Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), e.clientX - r.l, e.clientY - r.t); else { const c = cam[mapScene], k = c.w / r.w; c.cx += e.deltaX * k; c.cy += e.deltaY * k; camPan(); camRuhe(500); } }, { passive: false });
+  addEventListener('resize', () => { mapR = null; camApply(); });
 }
 
 // ---------- Felder unten ----------
@@ -6932,46 +7211,46 @@ function fyTick(f) {
   const k = sheet.k;
   if (k === 'shop') {
     const h = $('fys-hero'); if (h) h.classList.toggle('selling', f.sold > 0.01);
-    const sd = $('fys-dem'); if (sd) { sd.textContent = '×' + fmt(M.dem, M.dem < 100 ? 2 : 0); $('fys-pri').textContent = fyNb('+' + Math.round((R.shopPri(S) - 1) * 100) + ' %'); $('fys-now').textContent = fyNb(fmt(f.sold, f.sold < 100 ? 1 : 0) + ' Fl./s'); }
+    const sd = $('fys-dem'); if (sd) { setTxt(sd, '×' + fmt(M.dem, M.dem < 100 ? 2 : 0)); setTxt($('fys-pri'), fyNb('+' + Math.round((R.shopPri(S) - 1) * 100) + ' %')); setTxt($('fys-now'), fyNb(fmt(f.sold, f.sold < 100 ? 1 : 0) + ' Fl./s')); }
     const id = fyShopSel(), el = $('fys-sold');
     if (el && S.shops[id] !== undefined) {
       let wsum = 0; for (const x of R.SHOPS) wsum += R.shopPower(S, x.id) * x.pri;
       const sh = R.shopShare(S, id), rs = R.shopPower(S, id) * R.SHOPS.find(x => x.id === id).pri / wsum;
-      el.textContent = fyNb(fmt(f.sold * sh, f.sold * sh < 100 ? 1 : 0) + ' Fl./s'); $('fys-share').textContent = fyNb(pct(sh)); $('fys-rev').textContent = fyNb(eur(f.rev * rs)) + '/s';
+      setTxt(el, fyNb(fmt(f.sold * sh, f.sold * sh < 100 ? 1 : 0) + ' Fl./s')); setTxt($('fys-share'), fyNb(pct(sh))); setTxt($('fys-rev'), fyNb(eur(f.rev * rs)) + '/s');
     }
   } else if (k === 'comp') {
     if (!$('fyc-pts') || !compW) return;
     const id = compW, sc = R.score(S, id), sg = n => (n >= 0 ? '+' : '−') + Math.abs(n);
-    $('fyc-pts').textContent = sc.total;
+    setTxt($('fyc-pts'), sc.total);
     const parts = [['Grundwert', sc.base, 0], ['Fass', sc.fass, 1], ['Pflege', sc.pflege, 1], ['Forschung', sc.forschung, 1], ['Team', sc.team, 1]].map(([t, v, s]) => `<span${s && v > 0 ? ' class="up"' : ''}>${t} <b>${s ? sg(v) : v}</b></span>`).join('');
     const pe = $('fyc-parts'); if (pe.dataset.v !== parts) { pe.dataset.v = parts; pe.innerHTML = parts; }
     const st = S.stock[id] || 0;
-    $('fyc-stock').textContent = `Im Lager ${fmt(st)} Fl. · die Jury braucht ${R.SAMPLE}`;
+    setTxt($('fyc-stock'), `Im Lager ${fmt(st)} Fl. · die Jury braucht ${R.SAMPLE}`);
     $('fyc-stock').classList.toggle('fywarn', st < R.SAMPLE);
     const cid = (($('fyc-b') || {}).dataset || {}).act; if (!cid) return;
     const c = cid.split(':')[1], ch = R.chances(S, c, id), run = S.comps[c];
-    let top = 0; ch.forEach((p, i) => { $('fyc-c' + i).textContent = pct(p); if (p > ch[top]) top = i; });
+    let top = 0; ch.forEach((p, i) => { setTxt($('fyc-c' + i), pct(p)); if (p > ch[top]) top = i; });
     for (let i = 0; i < 4; i++) $('fyc-k' + i).classList.toggle('fyhi', i === top);
     const why = R.canEnter(S, c, id), b = $('fyc-b');
     b.disabled = !!why;
-    $('fyc-fee').textContent = eur(R.entryFee(S, c, id));
-    $('fyc-why').textContent = run ? 'Jury verkostet noch' : why || `Kostet ${R.SAMPLE} Flaschen aus dem Lager`;
+    setTxt($('fyc-fee'), eur(R.entryFee(S, c, id)));
+    setTxt($('fyc-why'), run ? 'Jury verkostet noch' : why || `Kostet ${R.SAMPLE} Flaschen aus dem Lager`);
     const rb = $('fyc-run'); rb.hidden = !run;
-    if (run) { $('fyc-rt').textContent = `Die Jury verkostet ${R.W[run.w].n}, noch ${dur(Math.max(0, run.t))}`; $('fyc-rb').style.width = Math.min(100, (1 - run.t / R.CM[c].dur) * 100) + '%'; }
+    if (run) { setTxt($('fyc-rt'), `Die Jury verkostet ${R.W[run.w].n}, noch ${dur(Math.max(0, run.t))}`); $('fyc-rb').style.width = Math.min(100, (1 - run.t / R.CM[c].dur) * 100) + '%'; }
   } else if (k === 'quests') {
     const L = R.questList(S);
     if (qKey(L) !== fyQK) { renderSheet(); return; }
     for (const q of L) {
       const b = $('fyq-b-' + q.id); if (!b) continue;
       b.style.width = Math.min(100, R.questVal(S, q) / q.g * 100) + '%';
-      $('fyq-v-' + q.id).textContent = qProg(q);
+      setTxt($('fyq-v-' + q.id), qProg(q));
     }
     const el = $('fyt-s');
     if (el && S.tr) {
       const T = S.tr, o = T.o;
-      if (!o) el.textContent = `Der nächste meldet sich in etwa ${trMs(T.t)}.`;
-      else if (!o.run) el.textContent = `Das ist das Doppelte vom normalen Preis. Nimmst du an, gehen deine Flaschen zuerst an ihn. Angebot gilt noch ${trMs(o.t)}.`;
-      else { el.textContent = `${fmt(Math.floor(o.got))} von ${fmt(o.g)} geliefert · noch ${trMs(o.t)}`; $('fyt-b').style.width = Math.min(100, o.got / o.g * 100) + '%'; }
+      if (!o) setTxt(el, `Der nächste meldet sich in etwa ${trMs(T.t)}.`);
+      else if (!o.run) setTxt(el, `Das ist das Doppelte vom normalen Preis. Nimmst du an, gehen deine Flaschen zuerst an ihn. Angebot gilt noch ${trMs(o.t)}.`);
+      else { setTxt(el, `${fmt(Math.floor(o.got))} von ${fmt(o.g)} geliefert · noch ${trMs(o.t)}`); $('fyt-b').style.width = Math.min(100, o.got / o.g * 100) + '%'; }
     }
   } else if (k === 'auto') {
     for (const s of R.AUTO_ST) { const t = $('fyst-' + s); if (t) t.classList.toggle('bn', s === lastBn); }
@@ -7047,12 +7326,12 @@ function updateMap(st, bn, f, waiting) {
   const tg = $('scene').style.getPropertyValue('--grape') || '#4b1838';
   if (mp.dataset.tg !== tg) { mp.dataset.tg = tg; mp.style.setProperty('--tg', tg); }
   for (const k in st) {
-    const v = $('mv-' + k), vt = fmt(st[k][0], 1) + ' ' + st[k][2]; if (v && v.textContent !== vt) v.textContent = vt;
+    const v = $('mv-' + k), vt = fmt(st[k][0], 1) + ' ' + st[k][2]; if (v && v.textContent !== vt) setTxt(v, vt);
     const b = $('mbn-' + k); if (b) b.classList.toggle('on', k === bn);
-    const rg = $('mring-' + k); if (rg) rg.classList.toggle('on', k === bn);
-  }
+    }
+  if (mp.dataset.bn !== bn || !$('mring-' + bn)?.classList.contains('on')) { mp.dataset.bn = bn; mvRing(); }
   bnShow(bn);
-  const badge = (k, txt) => { const g = $('mbd-' + k); if (!g) return; g.classList.toggle('on', !!txt); if (txt && $('mbt-' + k).textContent !== txt) $('mbt-' + k).textContent = txt; };
+  const badge = (k, txt) => { const g = $('mbd-' + k); if (!g) return; g.classList.toggle('on', !!txt); if (txt && $('mbt-' + k).textContent !== txt) setTxt($('mbt-' + k), txt); };
   badge('ferm', waiting ? 'Abfüllen!' : '');
   const can = (pan, sel) => !!$(pan).querySelector(sel + ':not(:disabled)');
   badge('wines', can('p-wines', '[data-act^="unl:"]') ? 'Neue Sorte!' : '');
@@ -7064,12 +7343,12 @@ function updateMap(st, bn, f, waiting) {
   S.barrels.forEach((b, k) => {
     const p = b.st === 'wait' ? 0 : b.st === 'out' ? 1 : Math.min(1, b.pr), ready = b.st === 'out' && !S.up.km;
     const bar = $('kbp' + k);
-    if (bar) { bar.setAttribute('width', (48 * p).toFixed(1)); $('kbc' + k).style.display = ready ? '' : 'none'; $('ks' + k).classList.toggle('run', b.st === 'run'); }
+    if (bar) { bar.setAttribute('width', (48 * p).toFixed(1)); $('kbc' + k).style.display = ready ? '' : 'none'; $('ks' + k).classList.toggle('run', b.st === 'run'); for (const u of mvUnits) if (u.kb === 'ks' + k) u.el.classList.toggle('run', b.st === 'run'); }
     const q = $('kbq' + k); if (q) q.style[q.dataset.dir ? 'height' : 'width'] = p * 100 + '%';
     const dbtn = $('kbd' + k); if (dbtn) dbtn.hidden = !ready;
     fxTick(b, k, p);
     const s = $('kbs' + k);
-    if (s) s.textContent = b.st === 'run' ? `Gärt · ${pct(b.pr)}` : b.st === 'out' ? (free < 1 ? 'Wartet auf Platz im Lager' : S.up.km ? 'Wird abgefüllt' : 'Fertig: Abfüllen') : STATUS.wait;
+    if (s) setTxt(s, b.st === 'run' ? `Gärt · ${pct(b.pr)}` : b.st === 'out' ? (free < 1 ? 'Wartet auf Platz im Lager' : S.up.km ? 'Wird abgefüllt' : 'Fertig: Abfüllen') : STATUS.wait);
   });
   updateHud();
 }
