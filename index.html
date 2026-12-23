@@ -630,6 +630,38 @@ body.karte{overflow:hidden}
 .wg .wgz,.wg.zur .wgh{display:none}.wg.zur .wgz{display:inline}
 .wg.wgo .wgb{animation:wgbob .42s ease-in-out infinite alternate}
 @keyframes wgbob{to{transform:translateY(-1.6px)}}
+/* Überraschungs-Kutsche */
+.kut{display:none}.kut.da{display:inline}
+.kut .kd{display:none}.kut.kim .dim,.kut.kip .dip,.kut.kjm .djm,.kut.kjp .djp{display:inline}
+.kul{transform-box:fill-box;transform-origin:50% 0}
+.wgo .kul.ka{animation:kula .34s ease-in-out infinite alternate}.wgo .kul.kb{animation:kulb .34s ease-in-out infinite alternate}
+@keyframes kula{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes kulb{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+.wgo .kur{animation:kur 1.5s linear infinite}
+@keyframes kur{to{transform:rotate(360deg)}}
+.kut.da .kuh{animation:kuh .8s ease-in-out infinite alternate}
+@keyframes kuh{to{transform:translateY(-7px)}}
+.kub{transform-box:fill-box;transform-origin:50% 0}.kut.da .kub{animation:kub .5s ease-in-out infinite alternate}
+@keyframes kub{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.kug{transform-box:fill-box;transform-origin:50% 50%}.kut.da .kug{animation:kug 1.5s ease-in-out infinite}
+.kut.da .kug.g1{animation-delay:-.5s}.kut.da .kug.g2{animation-delay:-1s}
+@keyframes kug{0%,100%{transform:scale(.25);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+/* Schilder machen Platz, wenn die Kutsche dahinter fährt */
+#ktop>g{transition:opacity .25s}#ktop>g.kutw{opacity:.12}
+.kkut{position:absolute;left:10px;top:calc(env(safe-area-inset-top) + 164px);display:flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 6px;font-weight:900;font-size:14.5px;white-space:nowrap;background:#ffd54a;color:#2a1a0a;border:3px solid #2a1a0a;border-radius:20px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.kkut[hidden]{display:none}#map .kkut svg{width:24px;height:24px;flex:none}
+.kkut:not(.ernte){transform-origin:0 50%;animation:kkut .7s ease-in-out infinite alternate}.kkut.ernte{background:#8fe05a;pointer-events:none}
+@keyframes kkut{to{transform:scale(1.05)}}
+.incellar .kkut{top:calc(env(safe-area-inset-top) + 218px)}
+.kutpop{position:absolute;z-index:3;width:max-content;max-width:min(88vw,330px);margin:0;transform:translate(-50%,-50%);pointer-events:none;text-align:center;color:#fff;animation:kutpop 2.6s ease-out both}
+.kutpop b{display:block;font:800 31px/1.1 Fraunces,Georgia,serif;color:#ffd54a;-webkit-text-stroke:6px #2a1a0a;paint-order:stroke fill}
+.kutpop small{display:inline-block;margin-top:6px;padding:4px 11px;border-radius:12px;background:#2a1a0a;font-size:13px;font-weight:800}
+.kutpop.ernte b{color:#a6f06a}
+.kutpop i{position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-7px;border-radius:50%;background:#ffd54a;border:2px solid #8a5a10;animation:kutmz 1s cubic-bezier(.2,.7,.4,1) both}
+.kutpop.ernte i{background:#8a3fb0;border-color:#3f1a55}
+@keyframes kutpop{0%{transform:translate(-50%,-30%) scale(.4);opacity:0}12%{transform:translate(-50%,-55%) scale(1.12);opacity:1}20%{transform:translate(-50%,-55%) scale(1)}75%{transform:translate(-50%,-85%);opacity:1}100%{transform:translate(-50%,-115%);opacity:0}}
+@keyframes kutmz{from{transform:none;opacity:1}70%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.kut *,.kkut,.kutpop,.kutpop i{animation:none!important}.kutpop{transform:translate(-50%,-50%)}.kutpop i{display:none}}
 .mwalk{animation:mwalk 9s ease-in-out infinite alternate}
 @keyframes mwalk{to{transform:translate(44px,22px)}}
 .duck{animation:duck 10s ease-in-out infinite alternate}
@@ -1261,6 +1293,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     </div>
     <div class="kcell"><button id="mapback" data-act="mapout">‹ Nach draußen</button><button id="mapcol" data-act="colall" hidden>Alle abfüllen</button></div>
     <button class="bnpill" id="mapbn" data-act="gobn" aria-label="Zum Engpass"></button>
+    <button class="kkut" id="kkut" data-act="kutsee" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="1.500" fill="#e8364f" stroke="#2a1a0a" stroke-width="2"/><rect x="2" y="7" width="20" height="5" rx="1.500" fill="#ff6a7c" stroke="#2a1a0a" stroke-width="2"/><path d="M12 7v14" stroke="#fff3c4" stroke-width="3"/><path d="M12 7c-6 0-6-5-3-5 2 0 3 3 3 5 0-2 1-5 3-5 3 0 3 5-3 5z" fill="#fff3c4" stroke="#2a1a0a" stroke-width="1.600"/></svg><span id="kkut-t"></span></button>
     <button class="kquest" id="kquest" data-map="quests" hidden><span class="qi"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="19" rx="3" fill="#fff" stroke="#2a1a0a" stroke-width="2"/><path d="M8 9l2 2 4-4M8 15h8" stroke="#2a1a0a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="qt"><b id="kq-t"></b><small id="kq-s"></small><span class="qb"><i id="kq-b"></i></span></span></button>
     <button class="kfest" id="kfest" data-act="fest" aria-label="Weinfest feiern"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M8 5h7q0 9-3.5 9.5Q8 14 8 5z" fill="#ffe0ec" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><path d="M17 5h7q0 9-3.5 9.5Q17 14 17 5z" fill="#ffe0ec" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 14.5V24M8 25h7M20.5 14.5V24M17 25h7" stroke="#2a1a0a" stroke-width="2" stroke-linecap="round"/><path d="M8.6 7.5h5.8M17.6 7.5h5.8" stroke="#c8264a" stroke-width="2.4"/></svg><small id="k-festt"></small></button>
     <nav class="kbar" aria-label="Weingut verwalten">
@@ -1738,7 +1771,8 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       staff: [], apps: null, appT: 0, slots: 2, sid: 0, perk: {},
       boss: { on: true, st: { vine: true, press: true, ferm: true, ship: true, dem: true }, share: 0.5, save: true, log: [], n: 0, t: 0, ab: {} },
       qc: { col: 0, sold: 0, earn: 0, fest: 0, trade: 0, kin: 0 }, qd: {}, qb: {}, qe: 0, tut: 0, tutV: 2, tutL: 'f',
-      blv: 1, tr: { o: null, t: TR_FIRST, done: 0, last: null }, offT: 0
+      blv: 1, tr: { o: null, t: TR_FIRST, done: 0, last: null }, offT: 0,
+      kut: { t: KUT_FIRST, b: 0, n: 0 }
     };
     if (keep) {
       for (const k of ['total', 'ren', 'rp', 'renBase', 'sold', 'awards', 'clog', 'perk', 'sid']) S[k] = keep[k];
@@ -1902,6 +1936,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     const fx = staffFx(S);
     m.dem *= 1 + fx.dem; m.pri *= 1 + fx.pri; m.vine *= 1 + fx.vine; m.spd *= 1 + fx.spd;
     if (S.festT > 0) { m.dem *= 2; m.spd *= 2; }
+    if (S.kut && S.kut.b > 0) for (const k of ['vine', 'press', 'spd', 'lag', 'dem']) m[k] *= 2; // Doppelte Ernte aus der Kutsche: die ganze Kette, sonst bremst der Engpass
     return m;
   }
 
@@ -2122,6 +2157,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     S.appT -= dt; if (S.appT <= 0) refreshApps(S);
     if (S.festT > 0) S.festT = Math.max(0, S.festT - dt);
     if (S.festCd > 0) S.festCd = Math.max(0, S.festCd - dt);
+    kutStep(S, dt, rev);
     S.t += dt;
     if (S.up.leiter && S.boss && S.boss.on && !offline) {
       // Solange man weg ist, baut er nichts aus (Valentin, 22.12.2026).
@@ -2382,7 +2418,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   const trOpen = S => !!S.unl.df;
   // So viele Flaschen dieser Sorte werden gerade pro Sekunde abgefüllt (gemessen, über 30 Sekunden geglättet).
   // Das berücksichtigt alles, was bremst: Weinberge, Kelterhaus, Gefäße und ein volles Lager.
-  const trRate = (S, id) => (S.festT > 0 ? 0.5 : 1) * (flow.bw[id] || 0);
+  const trRate = (S, id) => (S.festT > 0 || (S.kut && S.kut.b > 0) ? 0.5 : 1) * (flow.bw[id] || 0);
   function trNew(S, M, r) {
     r = r || Math.random;
     const ws = Object.keys(S.unl).map(id => [id, trRate(S, id)]).filter(x => x[1] > 0.01).sort((a, b) => W[b[0]].i - W[a[0]].i);
@@ -2423,6 +2459,30 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   }
   function trAccept(S) { const o = S.tr && S.tr.o; if (!o || o.run) return false; o.run = true; o.t = TR_TIME; return true; }
   function trDecline(S) { if (!S.tr || !S.tr.o || S.tr.o.run) return false; S.tr.o = null; S.tr.t = TR_PAUSE; return true; }
+
+  // ---------- Überraschungs-Kutsche ----------
+  // S.kut: t = Sekunden bis zur nächsten Kutsche (zählt nur, solange man spielt), b = Rest der doppelten Ernte, n = abgeholte Geschenke.
+  // Geschenk: zur Hälfte Geld (KUT_GELD Sekunden Gewinn), sonst KUT_ERNTE Sekunden doppelte Ernte. Zusammen etwa ein Zehntel mehr
+  // Geld für den, der jede erwischt. Mehr soll es nicht werden (Balancing vom 22.12.2026).
+  const KUT_FIRST = 90, KUT_PAUSE = 240, KUT_ZUF = 120, KUT_WEG = 150, KUT_GELD = 30, KUT_ERNTE = 30, KUT_MIN = 25;
+  let kutInc = 0, kutIncT = 0; // Gewinn pro Sekunde, über eine Minute geglättet
+  function kutStep(S, dt, rev) {
+    const K = S.kut; if (!K || dt <= 0) return;
+    if (K.b > 0) K.b = Math.max(0, K.b - dt);
+    else if (!offline) { kutIncT += dt; kutInc += (rev / dt - kutInc) * Math.min(1, dt / Math.min(60, kutIncT)); }
+    if (!offline && S.tut < 0 && K.t > 0) K.t = Math.max(0, K.t - dt);
+  }
+  const kutReady = S => !!S.kut && S.kut.t <= 0 && S.tut < 0 && kutIncT >= 20;
+  function kutGift(S, rnd) {
+    if (!kutReady(S)) return null;
+    const r = rnd || Math.random;
+    S.kut.t = KUT_PAUSE + r() * KUT_ZUF; S.kut.n++;
+    if (r() < 0.5) { S.kut.b = KUT_ERNTE; return { k: 'ernte', v: KUT_ERNTE }; }
+    const v = Math.max(KUT_MIN, nice(kutInc * KUT_GELD));
+    S.money += v; S.life += v; S.total += v;
+    return { k: 'geld', v };
+  }
+  function kutMiss(S) { if (kutReady(S)) S.kut.t = KUT_WEG; } // verpasst: sie kommt etwas früher wieder
 
   // Zeit, in der man weg ist. Sie zählt höchstens OFF_MAX am Stück (S.offT merkt sich, wie viel davon schon verbraucht ist),
   // danach ist Pause, bis man wiederkommt. Solange bringt das Weingut offPay(S) vom Ertrag, und der Werksleiter baut nichts aus.
@@ -2569,6 +2629,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     BOSS, BOSS_AB, bossLv, bossIv, bossNext, bossCost, bossAbLv, bossHas, bossOn, bossUp,
     QUESTS, questList, questVal, questDone, questReward, claimQuest, nice,
     TR_PROD, TR_TIME, TR_PAY, TR_OFFER, trOpen, trRate, trNew, trStep, trAccept, trDecline,
+    KUT_GELD, KUT_ERNTE, kutReady, kutGift, kutMiss,
     SHOPS, SM, SHOP_LV, shopPower, shopTotal, shopPri, shopShare, shopLvCost, nextShop, openShop, shopUp,
     renPotential, renGain, renBonus, renNext, prestige, perkLv, perkOpen, buyPerk, startMoney
   };
@@ -2585,7 +2646,7 @@ let bossN = -1, autoDirty = false, pointerDown = false;
 // Seit 21.12.2026 gibt es nur noch die Karte (Fabrik, Klassisch und die Listen sind weg)
 let lastBn = '', view = 'karte';
 
-let S, M, inc = 0, dirty = true, preAsk = false, wipeAsk = false, compW = null, fireAsk = null, appKey = '', wasFest = false, sceneKey = '';
+let S, M, inc = 0, dirty = true, preAsk = false, wipeAsk = false, compW = null, fireAsk = null, appKey = '', wasFest = 0, sceneKey = '';
 
 // ---------- Formatierung ----------
 const U = ['Mio.', 'Mrd.', 'Bio.', 'Brd.', 'Trio.', 'Trd.'];
@@ -4404,7 +4465,7 @@ function tick() {
   if ((S.apps || []).map(a => a.id).join() !== appKey) dirty = true;
   if (S.boss.n !== bossN) { bossN = S.boss.n; autoDirty = true; }
   if (autoDirty && !pointerDown && performance.now() - mapTouchT > 1500 && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) { autoDirty = false; dirty = true; }
-  const fest = S.festT > 0;
+  const fest = (S.festT > 0 ? 1 : 0) + (S.kut.b > 0 ? 2 : 0);
   if (fest !== wasFest) { wasFest = fest; dirty = true; }
   if (dirty) renderAll();
   update();
@@ -4477,6 +4538,8 @@ function act(a) {
   else if (k === 'knew') { openSheet('barrelnew'); return; }
   else if (k === 'mapout') { setScene('out'); return; }
   else if (k === 'gobn') { goBn(); return; }
+  else if (k === 'kut') { kutTipp(); return; }
+  else if (k === 'kutsee') { kutHin(); return; }
   else if (k === 'zoom') { if (cam[mapScene]) camZoom(v === 'in' ? 0.78 : 1.28); return; }
   else if (k === 'quest') ok = R.claimQuest(S, v) > 0;
   else if (k === 'trade') ok = v === 'ok' ? R.trAccept(S) : R.trDecline(S);
@@ -4655,7 +4718,7 @@ function shadow(points) {
 const shBox = (i, j, w, d, h, ex = []) => shadow([[i, j, 0], [i + w, j, 0], [i + w, j + d, 0], [i, j + d, 0], [i, j, h], [i + w, j, h], [i + w, j + d, h], [i, j + d, h], ...ex]);
 const shBlob = (i, j, r, h) => { const s = ST.sun, [x, y] = P(i + s.i * h * s.k * 0.5, j + s.j * h * s.k * 0.5); SH.push(ell(x, y, r * (1 + h * s.k * 0.5), r * 0.5 * (1 + h * s.k * 0.25), ST.shadow.c)); };
 // Bänder: 0 Weinberge links oben, 1 Gebäude rechts oben, 2 alles unterhalb der Querstraße. Fahrzeuge fahren zwischen den Bändern.
-const bandOf = (i, j) => j > 12.95 ? 2 : i > 12.4 ? 1 : 0;
+const bandOf = (i, j) => j > 12.95 ? (i < 11.7 ? 1.9 : 2) : i > 12.4 ? 1 : 0;
 const add = (depth, svg, band = 0) => OB.push([depth, svg, band]);
 const mBtn = (key, label) => `class="mb" data-map="${key}" role="button" tabindex="0" aria-label="${label}"`;
 const addB = (depth, svg, key, label, band) => add(depth, key ? `<g ${mBtn(key, label)}><g ${OL()}>${svg}</g></g>` : `<g ${OL()}>${svg}</g>`, band);
@@ -5109,10 +5172,10 @@ function wachsLaden(id, i, j, w, d, h, rh, lv) {
     const AL = wallL(ai, aj, aw, ad), AR = wallR(ai, aj, aw, ad);
     let s = wPult(ai, aj, aw, ad, zh, zl, rf, wall) + win(AR, 0.25, 0.75, 6, 13, { cross: false }) + poly(wq(AL, 0.2, 0.8, 0, 11), fc(ST.wood2, AL));
     if (t >= 3) { const [fx, fy] = P(ai + 0.14, aj + ad / 2, zh - 1); s += wFahne(fx, fy, 20); }
-    add(ai + aj + 1.4, `<g ${mBtn('shop', 'Verkaufsstellen öffnen')}><g ${OL()}>${s}</g></g>`, 2);
+    add(ai + aj + 1.4, `<g ${mBtn('shop', 'Verkaufsstellen öffnen')}><g ${OL()}>${s}</g></g>`, 1.9);
   }
   const ppl = t >= 3 ? [[1.42, 0.98], [1.7, 0.86], [1.98, 0.74], [2.26, 0.62]] : [[1.72, 0.8], [2.02, 0.68]];
-  ppl.forEach(([a, b], k) => add(i + a + j + d + b + 0.3, wKunde(i + a, j + d + b, SHIRTS[(k + id.length) % SHIRTS.length]), 2));
+  ppl.forEach(([a, b], k) => add(i + a + j + d + b + 0.3, wKunde(i + a, j + d + b, SHIRTS[(k + id.length) % SHIRTS.length]), 1.9));
 }
 // Gärkeller: Stufe = Durchschnitt der Gärgefäße
 function wKellerLv() { return S.barrels.length ? Math.floor(S.barrels.reduce((a, b) => a + b.lv, 0) / S.barrels.length) : 0; }
@@ -5329,13 +5392,13 @@ function shops() {
       s += `<path d="${dpath(poles.map((_, q) => [at(q, 0), at(q, 40)]))}" stroke="#d9a030" stroke-width="2.6"/>`;
       s += `<path d="${dpath([[at(0, 20), at(1, 20)], [at(0, 36), at(1, 36)], [at(1, 20), at(2, 20)], [at(1, 36), at(2, 36)], [at(0, 0), at(1, 36)]])}" stroke="#b9862a" stroke-width="1.8"/>`;
       s += box(i + w + 0.35, j + 0.3, 0.6, 0.3, 4, '#d8d0c0') + box(i + w + 0.35, j + 0.3, 0.6, 0.3, 4, '#c94a3a', 4);
-      addB(i + j + 2, s, 'shop', x.n + ' eröffnen', 2);
+      addB(i + j + 2, s, 'shop', x.n + ' eröffnen', 1.9);
       TOP.push(nameTag(tx, ty + 6, SHOP_SHORT[x.id], 'Eröffnen · ' + eur(x.c), 'shop', x.n + ' eröffnen', null, 'kbuy'));
       return;
     }
     shBox(i, j, w, d, h, [[i, j + d / 2, h + rh], [i + w, j + d / 2, h + rh]]);
     s = shopArt(x.id, i, j, w, d, h, rh, L, R_);
-    addB(i + j + 2, s, 'shop', x.n + ' öffnen', 2);
+    addB(i + j + 2, s, 'shop', x.n + ' öffnen', 1.9);
     wachsLaden(x.id, i, j, w, d, h, rh, lv);
     TOP.push(nameTag(tx, ty, SHOP_SHORT[x.id], 'Stufe ' + lv, 'shop', x.n + ' öffnen'));
   });
@@ -5357,7 +5420,7 @@ function hofHouse(key, name, i, j, o) {
   s += (o.body || (() => ''))(L, R_, i, j, w, d, h);
   s += roof(i, j, w, d, h, rh, o.roof, along, { wall: o.wall || ST.plaster, mid: o.mid || '', after: o.after || '', gable: o.gable || '' });
   s += (o.front || (() => ''))(L, R_, i, j, w, d, h);
-  addB(i + j + w / 2 + d / 2 + 1, s, key, name + ' öffnen', 2);
+  addB(i + j + w / 2 + d / 2 + 1, s, key, name + ' öffnen', i < 11.7 ? 1.9 : 2);
   const [tx, ty] = P(i + w / 2, j + d / 2, h + rh + 18);
   TOP.push(nameTag(tx, ty, name, null, key, name + ' öffnen', o.note));
 }
@@ -5401,11 +5464,11 @@ function nature() {
   { const [x, y] = P(3.2, 21);
     add(17, `<g><ellipse cx="${x}" cy="${y + 3}" rx="74" ry="35" fill="${dk(ST.grass, .14)}"/><ellipse cx="${x}" cy="${y}" rx="70" ry="32" fill="#d9c48a"/><ellipse cx="${x}" cy="${y + 1}" rx="62" ry="27" fill="${ST.water}"/><ellipse cx="${x - 12}" cy="${y - 6}" rx="30" ry="8" fill="${ST.waterHi}" opacity=".7"/><ellipse cx="${x + 22}" cy="${y + 8}" rx="14" ry="3" fill="${ST.waterHi}" opacity=".5"/>
       ${[0, 1].map(dd => `<g class="duck" style="animation-delay:-${dd * 5}s"><g transform="translate(${x - 30 + dd * 18} ${y + 4 - dd * 8})" ${OL()}><ellipse rx="6.5" ry="3.8" fill="#fff"/><circle cx="5" cy="-4" r="2.8" fill="#2f8a4f"/><path d="M7.4 -4 l3.4 1.2 l-3.4 1.2z" fill="#f2a93b"/></g></g>`).join('')}
-      <g stroke="${dk(ST.tree[0], .1)}" stroke-width="2" stroke-linecap="round"><path d="M${x + 55} ${y - 4} v-14 M${x + 59} ${y - 2} v-18 M${x + 63} ${y - 5} v-12"/></g>${dots([[x + 55, y - 18, 2], [x + 59, y - 20, 2]], '#8a5a33', NO)}</g>`, 2); }
+      <g stroke="${dk(ST.tree[0], .1)}" stroke-width="2" stroke-linecap="round"><path d="M${x + 55} ${y - 4} v-14 M${x + 59} ${y - 2} v-18 M${x + 63} ${y - 5} v-12"/></g>${dots([[x + 55, y - 18, 2], [x + 59, y - 20, 2]], '#8a5a33', NO)}</g>`, 1.9); }
   { let f = ''; const c = [[6.4, 19.4], [10.8, 19.4], [10.8, 23.2], [6.4, 23.2]];
     for (let k = 0; k < 4; k++) { const a = c[k], b = c[(k + 1) % 4], n = 6; for (let t = 0; t <= n; t++) { const [x, y] = P(a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n); f += `<rect x="${r1(x - 1.6)}" y="${r1(y - 12)}" width="3.2" height="12" fill="${ST.wood}"/>`; } const [x1, y1] = P(...a), [x2, y2] = P(...b); f += `<path d="M${r1(x1)} ${r1(y1 - 9)}L${r1(x2)} ${r1(y2 - 9)}M${r1(x1)} ${r1(y1 - 4)}L${r1(x2)} ${r1(y2 - 4)}" stroke="${lt(ST.wood, .15)}" stroke-width="1.8"/>`; }
     const sheep = [[7.6, 20.4], [9.4, 21], [8.2, 22.3], [9.9, 22.6]].map(([i, j], k) => { const [x, y] = P(i, j); shBlob(i, j, 9, 10); return `<g class="sheep" style="animation-delay:-${k * 1.7}s"><g transform="translate(${r1(x)} ${r1(y)})"><rect x="-6" y="-4" width="2.4" height="5" fill="#3a2a22"/><rect x="4" y="-4" width="2.4" height="5" fill="#3a2a22"/><path d="M-10 -8a5 5 0 0 1 6 -6a6 6 0 0 1 10 1a5 5 0 0 1 4 8a5 5 0 0 1 -6 4h-9a5 5 0 0 1 -5 -7z" fill="#fbf8f2"/><ellipse cx="-11" cy="-10" rx="4" ry="3.4" fill="#3a2a22"/></g></g>`; }).join('');
-    add(30, `<g ${OL()}>${f}${sheep}</g>`, 2); }
+    add(30, `<g ${OL()}>${f}${sheep}</g>`, 1.9); }
   [[11.6, 0.2, .9], [23.6, 6, 1], [23.4, 10.8, .8], [13.1, 23.5, 1], [0.4, 23, .9], [8, 23.6, 1.1], [23.6, 22.6, .9], [5.9, 11.25, .7], [3, 18.6, .8], [10.6, 18.6, .9], [13.1, 8.6, 1], [13.1, 10.7, .8], [22.6, 4.9, .9], [23.5, 13.4, .9], [23.6, 16.3, .8], [13.15, 21.3, .9], [14.4, 22.9, 1], [16.8, 23.4, .8], [19.6, 23.3, 1], [22.3, 23.5, .9]].forEach(([i, j, s]) => tree(i, j, s));
   [[0.2, 4, '#ff9de2'], [0.2, 8.5, '#ffd23f'], [13.2, 0.5, '#fff'], [23.3, 3.2, '#ff5d5d'], [13.1, 13.2, '#ffd23f'], [23.4, 15.5, '#ff9de2'], [13.15, 16.2, '#fff'], [6.5, 23.3, '#ffd23f'], [15.2, 5.9, '#ff5d5d'], [21.4, 10.8, '#ffd23f'], [13.3, 11.2, '#ff9de2']].filter(([i, j]) => !wBebaut(i, j)).forEach(([i, j, c]) => bush(i, j, c));
   [[11.55, 6.5], [11.55, 15.5], [12.85, 9.8], [12.85, 20.5], [15.2, 11.55], [21.5, 11.55], [8.5, 12.85], [3.5, 12.85], [16, 4.6], [16.05, 16.6]].forEach(([i, j]) => lantern(i, j));
@@ -5556,6 +5619,188 @@ function wegLeute(list) {
     SH.length = keep;
     add(23.9, wegG(id, hin, zur), 1.6);
   });
+}
+// ---------- Überraschungs-Kutsche (Valentin, 23.12.2026: „bitte mit Kutsche, das ist cooler als Ballon“) ----------
+// Alle paar Minuten fährt eine Kutsche über den Hof. Antippen bringt Geld oder kurz doppelte Ernte (R.kutGift).
+// Wann sie kommt, steht im Spielstand (S.kut). Wo sie gerade fährt, steht nur hier (KUT), darum springt beim Neuzeichnen nichts.
+// Weg: rechts auf der Querstraße herein, an der Kreuzung kurz anhalten, nach unten hinaus. Jede zweite Fahrt andersherum.
+const KUT = { on: false, s: 0, halt: 0, hit: false, n: 0, v: 0.8, wait: 6000 };
+const KUT_WEG = [[23.3, 12.5], [12.2, 12.5], [12.2, 23.2]];
+const kutWeg = () => KUT.n % 2 ? KUT_WEG.slice().reverse() : KUT_WEG;
+const kutLen = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+// Vier Fahrtrichtungen: Name, Schritt in i und j
+const KUT_DIR = [['im', -1, 0], ['ip', 1, 0], ['jm', 0, -1], ['jp', 0, 1]];
+function kutOrt() {
+  const [a, b, c] = kutWeg(), l1 = kutLen(a, b), l2 = kutLen(b, c);
+  const eins = KUT.s < l1 || (KUT.s === l1 && KUT.halt > KUT.wait / 2), p = eins ? a : b, q = eins ? b : c; // während der Pause biegt sie ab
+  const f = eins ? KUT.s / l1 : (KUT.s - l1) / l2, di = Math.sign(q[0] - p[0]), dj = Math.sign(q[1] - p[1]);
+  return { i: p[0] + (q[0] - p[0]) * f, j: p[1] + (q[1] - p[1]) * f, d: KUT_DIR.findIndex(x => x[1] === di && x[2] === dj),
+    o: Math.max(0, Math.min(1, KUT.s / 0.9, (l1 + l2 - KUT.s) / 0.9)), go: KUT.s !== l1 };
+}
+const kutOffen = () => KUT.on && !KUT.hit;
+// Wird vom Taktgeber 30 mal pro Sekunde aufgerufen (über wegStep)
+function kutFahrt(dt) {
+  if (!KUT.on) {
+    // Sie fährt erst los, wenn man die Karte wirklich sieht: kein Feld offen, nicht im Keller, kein Tutorial
+    if (!R.kutReady(S) || mapScene === 'cellar' || sheet || !$('tut').hidden) return;
+    Object.assign(KUT, { on: true, s: 0, halt: KUT.wait, hit: false });
+  } else if (!KUT.hit && !R.kutReady(S)) { KUT.on = false; kutZeig(); return; } // Neustart oder gelöschter Spielstand
+  const [a, b, c] = kutWeg(), l1 = kutLen(a, b), L = l1 + kutLen(b, c);
+  if (wegStill()) { // Bewegung reduzieren: sie steht eine Weile an der Kreuzung
+    if (KUT.s !== l1) { KUT.s = l1; KUT.halt = 40000; }
+    KUT.halt -= dt; if (KUT.hit || KUT.halt <= 0) KUT.s = L;
+  } else if (KUT.s === l1 && KUT.halt > 0 && !KUT.hit) KUT.halt -= dt;
+  else {
+    const vor = KUT.s; KUT.s += KUT.v * (KUT.hit ? 1.7 : 1) * dt / 1000;
+    if (vor < l1 && KUT.s >= l1 && !KUT.hit) KUT.s = l1;
+  }
+  if (KUT.s >= L) { if (!KUT.hit) R.kutMiss(S); KUT.on = false; KUT.n++; }
+  kutZeig();
+}
+let kutGs = [], kutTafeln = null;
+// Schilder, hinter denen die Kutsche gerade fährt, werden durchsichtig. Ihre Plätze werden nur nach dem Neuzeichnen einmal gelesen.
+function kutSchilder(st) {
+  const top = $('ktop'); if (!top) return;
+  if (!kutTafeln || kutTafeln.top !== top) {
+    if (!st) return;
+    kutTafeln = { top, l: [...top.children].map(el => {
+      const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(el.getAttribute('transform') || ''), b = m && el.getBBox();
+      return b && { el, x0: +m[1] + b.x, x1: +m[1] + b.x + b.width, y0: +m[2] + b.y, y1: +m[2] + b.y + b.height, w: false };
+    }).filter(Boolean) };
+  }
+  let x = 0, y = 0; if (st) [x, y] = P(st.i, st.j);
+  for (const t of kutTafeln.l) {
+    const w = !!st && t.x1 > x - 58 && t.x0 < x + 58 && t.y1 > y - 118 && t.y0 < y + 34;
+    if (w !== t.w) { t.w = w; t.el.classList.toggle('kutw', w); }
+  }
+}
+function kutZeig() {
+  if (mapScene === 'cellar') return;
+  if (!kutGs.length || !kutGs[0].isConnected) kutGs = [...document.querySelectorAll('#mapsvg [data-kut]')];
+  const st = KUT.on ? kutOrt() : null;
+  kutSchilder(st);
+  for (const g of kutGs) {
+    const oben = g.dataset.kut === 'oben', da = !!st && !(oben && KUT.hit);
+    const cl = da ? `kut da k${KUT_DIR[st.d][0]}${st.go && !wegStill() ? ' wgo' : ''}` : 'kut';
+    if (g.getAttribute('class') !== cl) g.setAttribute('class', cl);
+    if (!da) continue;
+    g.setAttribute('transform', wegT({ dx: (st.i - st.j) * TWH, dy: (st.i + st.j) * THH }));
+    const o = String(r1(st.o)); if (g.style.opacity !== o) g.style.opacity = o;
+  }
+}
+// Pferd von der Seite, Hufe bei y = 0, schaut nach +x (wird schräg auf die Straße gelegt)
+function kutPferd(c, fern) {
+  const c2 = dk(c, .22), bein = (x, k, f) => `<g class="kul ${k}"><path d="M${x - 2.2} -17h4.6l-.7 9l.3 5.4h-3.4l-.1 -5.4z" fill="${f}"/><rect x="${x - 1.9}" y="-3" width="4" height="3" fill="#4a3326"/></g>`;
+  return `<g>${bein(-8, 'kb', c2)}${bein(9.5, 'ka', c2)}
+    <path d="M-14 -22.5C-20 -23 -21.5 -14 -19.5 -7.5C-16.5 -10 -15.5 -15 -13 -18Z" fill="#f0c65a"/>
+    <path d="M-14 -20C-15 -25.5 -9 -26 -4 -24.6C0 -24 4 -24.4 7 -26C10 -29 12 -33.5 14 -36.5L15.2 -40.5L17.6 -37C20 -35.4 23.4 -32 25 -29.2C25.6 -27 23 -25.8 21.2 -26.8L17.6 -28.6C16.4 -25 15.4 -21 13.2 -17C11 -13.4 6 -13.6 2 -13.4C-3 -12.8 -6 -12.8 -9 -13.6C-13 -14.4 -14 -17 -14 -20Z" fill="${c}"/>
+    <path d="M14.4 -38.5C10 -37.5 6 -31.5 4.4 -25.4C7.6 -26 11.4 -30.5 14.8 -34.6Z" fill="#f0c65a"/>
+    ${bein(-10.5, 'ka', c)}${bein(7, 'kb', c)}
+    <path d="M9.4 -28.4Q14.6 -22 12.4 -16" fill="none" stroke="#a62748" stroke-width="2.8"/><path d="M11 -20.5H-13M-3 -24.4V-13.2" fill="none" stroke="#7a1a33" stroke-width="1.5"/>
+    <path d="M19 -35.6L18.4 -28.4M22.8 -31.4L20 -27.4" fill="none" stroke="#7a1a33" stroke-width="1.2"/><circle cx="18.6" cy="-32.6" r="1.1" fill="#2b1a10" ${NO}/>
+    ${fern ? '' : '<path d="M14.8 -39.5C11.5 -44 13.5 -49 17 -50C16 -46.5 19 -45 16.6 -39.5Z" fill="#e8364f"/>'}</g>`;
+}
+// Die Kutsche an der Stelle (0, 0) für eine Fahrtrichtung. a = nach vorne (Kacheln), b = zur Kamera hin, z = Höhe
+function kutBild([, di, dj]) {
+  const S0 = 0.75, li = dj ? 1 : 0, lj = di ? 1 : 0, vorn = di + dj > 0;
+  const Q = (a, b, z = 0) => P(di * (a - S0) + li * b, dj * (a - S0) + lj * b, z);
+  const seite = di ? 'left' : 'right', ende = di ? 'right' : 'left';
+  const mx = (di - dj) * TWH / TL, my = (di + dj) * THH / TL;
+  const flach = (a, b, z, inn) => { const [x, y] = Q(a, b, z); return `<g transform="matrix(${mx.toFixed(3)} ${my.toFixed(3)} 0 1 ${r1(x)} ${r1(y)})">${inn}</g>`; };
+  // Körper mit gewölbtem Umriss pr = [[a, z], ...] im Uhrzeigersinn, von b0 bis b1 breit
+  const area = q => q.reduce((s, p, k) => { const n = q[(k + 1) % q.length]; return s + p[0] * n[1] - n[0] * p[1]; }, 0);
+  const korpus = (pr, b0, b1, c) => {
+    const innen = Math.sign(area(pr.map(([a, z]) => Q(a, b1, z)))); let s = '';
+    pr.forEach((p, k) => {
+      const n = pr[(k + 1) % pr.length], q = [Q(p[0], b1, p[1]), Q(n[0], b1, n[1]), Q(n[0], b0, n[1]), Q(p[0], b0, p[1])];
+      if (Math.sign(area(q)) === innen) return; // zeigt von der Kamera weg
+      const flachheit = Math.abs(n[0] - p[0]) * TL / (Math.hypot((n[0] - p[0]) * TL, n[1] - p[1]) || 1);
+      s += poly(q, flachheit > .75 ? sh(c, 'top') : sh(c, ende), flachheit > .75 ? '' : `stroke-width=".5"`);
+    });
+    return s + poly(pr.map(([a, z]) => Q(a, b1, z)), sh(c, seite));
+  };
+  const GOLD = '#f2c23a', WEIN = '#b0284c';
+  const rad = (a, b, r) => flach(a, b, r, `<circle r="${r}" fill="${b > 0 ? '#5a3220' : '#3a2016'}"/><circle r="${r - 2.4}" fill="${b > 0 ? '#fff0c4' : '#7a5a3a'}" ${NO}/><g class="kur"><path d="M0 ${-r + 1.6}V${r - 1.6}M${-r + 1.6} 0H${r - 1.6}M${r1(-r * .6)} ${r1(-r * .6)}L${r1(r * .6)} ${r1(r * .6)}M${r1(r * .6)} ${r1(-r * .6)}L${r1(-r * .6)} ${r1(r * .6)}" stroke="#a8691c" stroke-width="1.7"/></g><circle r="2.5" fill="${GOLD}"/>`);
+  const B = 0.3;
+  const wagen = () => {
+    let s = rad(-0.42, -B, 10) + rad(0.5, -B, 7.5);
+    s += korpus([[-0.62, 9], [0.95, 9], [0.95, 12], [-0.62, 12]], -0.2, 0.2, '#7a4a28');
+    // Kabine: unten rund, nach oben breiter
+    s += korpus([[-0.36, 11], [-0.56, 17], [-0.63, 27], [-0.6, 42], [0.5, 42], [0.53, 27], [0.46, 17], [0.26, 11]], -B, B, WEIN);
+    const F = (a, z) => Q(a, B + .01, z), rund = (a0, a1, z0, z1) => { const m = (a0 + a1) / 2, w = (a1 - a0) / 2, q = [F(a0, z0)]; for (let k = 0; k <= 8; k++) { const t = Math.PI * k / 8; q.push(F(m - Math.cos(t) * w, z1 - 5 + Math.sin(t) * 5)); } return q.concat([F(a1, z0)]); };
+    s += `<path d="M${pts([F(-0.62, 25.5)])}L${pts([F(0.52, 25.5)])}" stroke="${GOLD}" stroke-width="2"/>`;
+    s += poly(rund(-0.24, 0.14, 13, 40), lt(WEIN, .14), `stroke="${GOLD}" stroke-width="1.6"`);
+    for (const [a0, a1] of [[-0.54, -0.31], [-0.18, 0.08], [0.21, 0.44]]) s += poly(rund(a0, a1, 28, 38.5), '#bfe9ff', `stroke="${GOLD}" stroke-width="1.5"`);
+    s += dots([[-0.085, 21.5], [-0.015, 21.5], [-0.05, 18.4]].map(([a, z]) => [...F(a, z), 1.7]), GOLD, NO);
+    { // Fenster an der sichtbaren Stirnseite
+      const ae = vorn ? 0.545 : -0.625, E = (b, z) => Q(ae, b, z);
+      s += poly([E(-0.17, 29), E(0.17, 29), E(0.17, 38), E(-0.17, 38)], '#a9d8f2', `stroke="${GOLD}" stroke-width="1.4"`);
+    }
+    // Dach mit goldener Kante, darauf das Geschenk
+    s += korpus([[-0.7, 41], [-0.7, 44], [0.6, 44], [0.6, 41]], -B - .06, B + .06, GOLD);
+    s += korpus([[-0.64, 44], [-0.46, 49], [0.36, 49], [0.54, 44]], -B, B, '#7a1a33');
+    const g0 = 49, g1 = 62;
+    s += korpus([[-0.25, g0], [-0.25, g1], [0.15, g1], [0.15, g0]], -0.18, 0.18, '#3fa9e8');
+    s += poly([Q(-0.09, .185, g0), Q(-0.01, .185, g0), Q(-0.01, .185, g1), Q(-0.09, .185, g1)], '#fff3c4', NO) + poly([Q(-0.09, .18, g1), Q(-0.01, .18, g1), Q(-0.01, -.18, g1), Q(-0.09, -.18, g1)], '#fff3c4', NO);
+    { const [x, y] = Q(-0.05, 0, g1); s += `<path d="M${r1(x)} ${r1(y)}c-10 -1 -10 -9 -4.500 -8.500c3 .3 4.500 5 4.500 8.500c0 -3.500 1.500 -8.200 4.500 -8.500c5.500 -.5 5.500 7.500 -4.500 8.500z" fill="#ffd54a"/>`; }
+    // Laterne vorne
+    { const [x, y] = Q(0.56, B, 31); s += `<rect x="${r1(x - 2.4)}" y="${r1(y - 4)}" width="4.8" height="7.500" rx="1.500" fill="#ffe88a"/><path d="M${r1(x - 3)} ${r1(y - 4)}h6l-3 -3z" fill="${GOLD}"/>`; }
+    return s + rad(-0.42, B + .03, 10) + rad(0.5, B + .03, 7.5);
+  };
+  const bock = () => {
+    const keep = SH.length, i = di * (0.8 - S0), j = dj * (0.8 - S0);
+    const s = korpus([[0.64, 12], [0.64, 24], [0.96, 24], [1.02, 12]], -0.24, 0.24, '#7a1a33') + person(i, j, '#2f5fa8', { z: 23, hat: '#2a2a3a' });
+    SH.length = keep; return s;
+  };
+  const pferde = () => {
+    const st = b => { const p = Q(0.95, b, 11), q = Q(1.98, b, 19); return `<path d="M${pts([p])}L${pts([q])}" stroke="#7a4a28" stroke-width="2.2" fill="none"/>`; };
+    const zuegel = b => { const p = Q(0.84, 0.05, 33), q = Q(2.2, b, 29), m = Q(1.5, b, 25); return `<path d="M${pts([p])}Q${pts([m])} ${pts([q])}" stroke="#4a2a1a" stroke-width="1" fill="none"/>`; };
+    return flach(1.68, -0.24, 0, kutPferd('#e4dccb', true)) + st(0) + flach(1.68, 0.2, 0, kutPferd('#fffaf0')) + zuegel(0.2);
+  };
+  const T = [Q(-0.7, -0.36), Q(2.2, -0.36), Q(2.2, 0.42), Q(-0.7, 0.42)];
+  return poly(T, '#000', 'opacity=".17" ' + NO) + `<g ${OL()}>${vorn ? wagen() + bock() + pferde() : pferde() + bock() + wagen()}</g>`;
+}
+let kutSvg = '';
+// Zwei Gruppen: die Kutsche selbst zwischen den Häusern, Glocke, Glitzern und Tippfläche ganz oben (gibt sie zurück, drawOut hängt sie als Letztes an)
+function kutsche() {
+  if (!kutSvg) kutSvg = KUT_DIR.map(d => `<g class="kd ${'d' + d[0]}">${kutBild(d)}</g>`).join('');
+  add(0, `<g class="kut" data-kut="wagen" pointer-events="none">${kutSvg}</g>`, 1.95);
+  const [x, y] = P(0, 0);
+  const stern = [[-46, -46, 1.5], [44, -52, 1.3], [-34, -8, 1.1], [50, -12, 1.4], [-20, -76, 1.1], [24, -84, 1.3]].map(([a, b, s], k) => `<g class="kug g${k % 3}">${kGlanz(x + a, y + b, s * 1.25).replace('#fff7cf', '#fff3a6').replace(NO, 'stroke="#c98a1a" stroke-width=".8"')}</g>`).join('');
+  return `<g class="kut" data-kut="oben"><g data-act="kut" role="button" tabindex="0" aria-label="Überraschungs-Kutsche: antippen und Geschenk abholen" class="mb"><rect x="${r1(x - 62)}" y="${r1(y - 122)}" width="124" height="146" rx="30" fill="#000" fill-opacity="0"/>${stern}
+    <g class="kuh"><g transform="translate(${r1(x)} ${r1(y - 98)})" stroke="#2a1a0a" stroke-width="2.200" stroke-linejoin="round"><path d="M-6 17l6 9l6 -9z" fill="#ffd54a"/><circle r="19" fill="#ffd54a"/><circle r="15" fill="#fffaf0" ${NO}/>
+    <g class="kub"><path d="M0 -11.500a2 2 0 0 1 2 2c4 1 5.500 4 5.500 7.500c0 4 1 5.500 2.500 7h-20c1.500 -1.500 2.500 -3 2.500 -7c0 -3.500 1.500 -6.500 5.500 -7.500a2 2 0 0 1 2 -2z" fill="#f2a922"/><path d="M-3 5.500a3 3 0 0 0 6 0z" fill="#c9741a"/></g></g></g></g></g>`;
+}
+// Antippen: Geschenk abholen, Betrag steigt auf, die Kutsche fährt flott davon
+function kutTipp() {
+  if (!kutOffen()) return;
+  const g = document.querySelector('#mapsvg [data-kut="oben"]'), r = g && g.getBoundingClientRect(), m = $('map').getBoundingClientRect();
+  const got = R.kutGift(S); if (!got) return;
+  KUT.hit = true; kutZeig();
+  const el = document.createElement('div'), geld = got.k === 'geld';
+  el.className = 'kutpop ' + got.k; el.setAttribute('role', 'status');
+  const x = r && r.width ? r.left + r.width / 2 - m.left : m.width / 2, y = r && r.height ? r.top + r.height / 2 - m.top : m.height / 2;
+  el.style.top = Math.max(230, Math.min(m.height - 230, y)) + 'px';
+  el.innerHTML = `<b>${geld ? '+' + eur(got.v) : 'Doppelte Ernte!'}</b><small>${geld ? 'Geschenk aus der Kutsche' : got.v + ' Sekunden alles doppelt so schnell'}</small>`
+    + Array.from({ length: 12 }, (_, k) => { const w = Math.PI * 2 * k / 12 + .2, d = 60 + (k * 37) % 45; return `<i aria-hidden="true" style="--x:${r1(Math.cos(w) * d)}px;--y:${r1(Math.sin(w) * d * .8 - 25)}px"></i>`; }).join('');
+  $('map').appendChild(el);
+  const hw = el.offsetWidth / 2 + 8; el.style.left = Math.max(hw, Math.min(m.width - hw, x)) + 'px'; // ganz im Bild halten
+  setTimeout(() => el.remove(), 2600);
+  dirty = true; save(); update();
+}
+// Knopf oben links: solange sie da ist, führt er zur Kutsche; bei doppelter Ernte zählt er herunter
+let kutPk = '';
+function kutHud() {
+  const b = S.kut ? S.kut.b : 0, el = $('kkut'), k = b > 0 ? 'b' + Math.ceil(b) : kutOffen() ? 'da' : '';
+  if (k === kutPk) return;
+  kutPk = k; el.hidden = !k; el.classList.toggle('ernte', b > 0);
+  if (k) $('kkut-t').textContent = b > 0 ? `Doppelte Ernte ${mmss(b)}` : 'Überraschung da! ›';
+}
+function kutHin() {
+  if (!kutOffen()) return;
+  setScene('out'); if (sheet) closeSheet();
+  const g = document.querySelector('#mapsvg [data-kut="oben"]'); kutZeig();
+  if (g) tutLook(g);
 }
 function vehicles() {
   wegTrac(); wegTruck();
@@ -5729,11 +5974,11 @@ function drawOut() {
   const bg = ground();
   for (let k = 0; k < R.MAXP_ALL; k++) vinePlot(k);
   RING.push(poly([P(0.4, 0.4), P(11, 0.4), P(11, 11), P(0.4, 11)], 'none', 'class="mring" id="mring-vine"')); MAPPOS.vine = P(6, 6);
-  kelterhaus(); lager(); gaerkeller(); shops(); hof(); nature(); landObjects(); vehicles();
+  kelterhaus(); lager(); gaerkeller(); shops(); hof(); nature(); landObjects(); vehicles(); const kut = kutsche();
   OB.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
   const [vx, vy] = P(6, 0.3, 30);
   TOP.push(stTag(vx, vy - 10, 'vine', 'Weinberge', IC.vine, '#5a9a3a', 'vinelist', 'Weinberge öffnen'));
-  return `${bg}<g opacity="${ST.shadow.o}">${SH.join('')}</g>${RING.join('')}${OB.map(o => o[1]).join('')}<g pointer-events="none">${FX.join('')}</g>${TOP.join('')}`;
+  return `${bg}<g opacity="${ST.shadow.o}">${SH.join('')}</g>${RING.join('')}${OB.map(o => o[1]).join('')}<g pointer-events="none">${FX.join('')}</g><g id="ktop">${TOP.join('')}</g>${kut}`;
 }
 
 // ---------- Drinnen: die Keller-Karte ----------
@@ -5973,7 +6218,7 @@ function taktHolen() {
       const el = a.effect.target; if (!el || !el.closest || !el.closest('#map')) continue;
       // Knöpfe über der Karte, die nur wachsen oder blinken (transform/opacity), bewegt der Browser selbst ohne Neumalen: die bleiben
       if (!el.closest('#mapsvg') && taktBillig(a)) continue;
-      const bb = el.closest('#mapsvg') && !el.closest('[data-weg]') ? taktBox(el) : null; // laufende Figuren: Ort ändert sich
+      const bb = el.closest('#mapsvg') && !el.closest('[data-weg],[data-kut]') ? taktBox(el) : null; // laufende Figuren: Ort ändert sich
       o = { a, key: taktKey(a, el, bb), el, bb, pad: 40 + (bb ? taktWeit(a) : 0), slow: !!TAKT.slow[a.animationName] };
       TAKT.own.set(a, o); a.pause();
       const c = TAKT.clk.get(o.key);
@@ -6004,7 +6249,7 @@ function kartenTakt(now) {
     if (!done.has(o.key)) { done.add(o.key); c += o.slow ? ds : df; TAKT.clk.set(o.key, c); } // gleiche Uhr nur einmal weiterstellen
     o.a.currentTime = c;
   }
-  if (typeof wegStep === 'function') wegStep(df, v);
+  if (typeof wegStep === 'function') { wegStep(df, v); kutFahrt(df); }
 }
 let mapNorm = '';
 function renderMap() {
@@ -6012,7 +6257,7 @@ function renderMap() {
   if (ST !== KSTY[t]) ST = KSTY[t];
   document.body.classList.remove('kA', 'kB', 'kC'); document.body.classList.add('k' + t);
   const html = mapScene === 'cellar' ? drawCellar() : drawOut(), norm = mapScene + '|' + html.replace(/<g class="wg[^"]*" data-weg="([^"]+)" transform="[^"]*"/g, '<g data-weg="$1"');
-  if (norm !== mapNorm) { mapNorm = norm; $('mapsvg').innerHTML = html; taktHolen(); }
+  if (norm !== mapNorm) { mapNorm = norm; $('mapsvg').innerHTML = html; kutZeig(); taktHolen(); }
   $('map').classList.toggle('incellar', mapScene === 'cellar');
   $('mapcol').hidden = mapScene !== 'cellar' || !!S.up.km;
 }
@@ -6046,6 +6291,7 @@ function hudTrade(qe, o) {
 }
 const mmss = t => { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 function updateHud() {
+  kutHud();
   $('k-money').textContent = eur(S.money);
   $('k-inc').textContent = '+' + eur(inc) + '/s';
   $('k-ren').textContent = 'Renommee ' + (S.ren ? `${S.ren} (+${Math.round((R.renMul(S.ren) - 1) * 100)} %)` : '0');
