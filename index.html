@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Rebenreich 2</title>
 <meta name="claude:search" content="Rebenreich ist ein Idle- und Tycoon-Spiel im Browser, in dem man ein kleines Weingut zu einem Weinimperium ausbaut. Eine frei wischbare Karte schräg von oben zeigt den ganzen Gutshof mit Weinbergen, Kelterhaus, begehbarem Gärkeller voller Fässer, Lager und Verkaufsstellen; man baut jede Station aus, eröffnet Verkaufsstellen vom Hofladen über Weinbar und Vinothek bis zum Sternerestaurant, wählt Rebsorten, setzt Preise, stellt Personal ein, forscht auf einer Forschungs-Insel und reicht Weine bei Prämierungen ein. Ein geführtes Tutorial erklärt am Anfang jede Station und den Engpass, Aufträge mit Belohnungen zeigen den nächsten Schritt. Ein Neustart mit dauerhaften Perks (Rebirth, Prestige) bringt Renommee, ein Werksleiter baut auf Wunsch die schwächste Station von selbst aus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -508,6 +508,8 @@ footer{max-width:1320px;margin:0 auto;padding:0 max(16px,3vw) 32px;color:var(--m
 #map,.sheet,.sheetbg{display:none}
 .karte #scene,.karte .chain,.karte .autos,.karte main,.karte header.top,body.karte>#quests,body.karte>footer{display:none}
 body.karte{overflow:hidden}
+/* Zwei Finger und Doppeltipp dürfen nie die ganze Seite vergrößern, nur die Karte (Valentin, 24.12.2026) */
+html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .karte #map{display:block;position:fixed;inset:0;z-index:1;background:#5db552;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;cursor:grab}
 .karte #map.incellar{background:#1c120d}
 #map svg{display:block;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
@@ -6599,10 +6601,12 @@ function camInit(sc) {
   }
   else { const w = Math.max(Math.min(W.w * 0.9, 620), W.h * r.w / r.h * 0.8); cam.cellar = { cx: W.x0 + W.w / 2, cy: W.y0 + W.h / 2 - 10, w }; }
 }
+// Engste und weiteste Ansicht
+function camW(w) { const W = WORLD[mapScene](), r = mapRect(); return Math.max(260, Math.min(w, Math.max(W.w, W.h * r.w / r.h) * 1.15)); }
 // Die Kamera merkt sich ihre Mitte, damit Drehen oder Größe ändern nichts verschiebt
 function camClamp() {
   const c = cam[mapScene], W = WORLD[mapScene](), r = mapRect();
-  c.w = Math.max(260, Math.min(c.w, Math.max(W.w, W.h * r.w / r.h) * 1.15));
+  c.w = camW(c.w);
   const h = c.w * r.h / r.w;
   // In alle Richtungen wischbar (Valentin, 21.12.2026): auch wenn die Welt in einer Richtung ganz aufs Bild passt.
   // Ihr Rand darf bis auf 30 % an den Bildrand heran, damit man unter den Bedienleisten oben und unten alles sieht.
@@ -6655,7 +6659,8 @@ function camZoom(f, px, py) {
   const c = cam[mapScene], r = mapRect();
   if (px === undefined) { px = r.w / 2; py = r.h / 2; }
   const k = c.w / r.w, wx = c.cx - c.w / 2 + px * k, wy = c.cy - c.w * r.h / r.w / 2 + py * k;
-  c.w *= f; const k2 = c.w / r.w;
+  // Am Anschlag nicht weiterrechnen, sonst rutscht das Bild beim Weiterziehen seitlich weg
+  c.w = camW(c.w * f); const k2 = c.w / r.w;
   c.cx = wx - px * k2 + c.w / 2; c.cy = wy - py * k2 + c.w * r.h / r.w / 2;
   camPan(); camRuhe(220);
 }
@@ -6665,6 +6670,9 @@ function camZoom(f, px, py) {
   mp.addEventListener('pointerdown', e => {
     if (e.target.closest('.mapui')) return;
     clearTimeout(camRuheT); mapTouchT = performance.now();
+    // Der erste Finger beginnt immer neu. Ging das Loslassen eines früheren verloren (Teil der Karte währenddessen getauscht,
+    // Mitteilung vom Handy), würde Wischen mit einem Finger sonst wie Zoomen wirken
+    if (e.isPrimary) ptr.clear();
     ptr.set(e.pointerId, [e.clientX, e.clientY]);
     if (ptr.size === 1) { moved = 0; }
     last = null; pinch = 0;
@@ -6694,6 +6702,12 @@ function camZoom(f, px, py) {
     if (!ptr.size) camRuhe(camBase && cam[mapScene] && Math.abs(camBase.w / cam[mapScene].w - 1) > 1e-4 ? 220 : 700);
   };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  const leer = () => { if (ptr.size) { ptr.clear(); last = null; pinch = 0; camRuhe(220); } };
+  addEventListener('blur', leer); document.addEventListener('visibilitychange', leer);
+  for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { if (!e.touches.length) leer(); });
+  // iPhone: Seitenzoom mit zwei Fingern oder Doppeltipp überall abschalten, die Karte zoomt selbst
+  for (const n of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(n, e => e.preventDefault(), { passive: false });
+  document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
   // Nach dem Wischen kein Antippen auslösen
   mp.addEventListener('click', e => { if (moved > 10 && !e.target.closest('.mapui')) { e.stopPropagation(); e.preventDefault(); } moved = 0; }, true);
   mp.addEventListener('wheel', e => { e.preventDefault(); const r = mapRect(); if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.shiftKey && e.deltaMode === 0 && Math.abs(e.deltaY) >= 40) camZoom(Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), e.clientX - r.l, e.clientY - r.t); else { const c = cam[mapScene], k = c.w / r.w; c.cx += e.deltaX * k; c.cy += e.deltaY * k; camPan(); camRuhe(500); } }, { passive: false });
