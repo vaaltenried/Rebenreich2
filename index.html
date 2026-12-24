@@ -15,6 +15,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
+/* Abstand unten (--sab). Als Home-Bildschirm-App meldet das iPhone hier 0, obwohl die runden Ecken und der Strich
+   unten etwas verdecken. Darum dort fest mindestens 28px, aber nur bei hohen Bildschirmen (iPhones mit runden Ecken) */
+:root{--sab:env(safe-area-inset-bottom,0px)}
+@media(max-aspect-ratio:10/18){html.homeapp{--sab:max(env(safe-area-inset-bottom,0px),28px)}}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
 button,select,input{font:inherit;color:inherit}
@@ -154,7 +158,7 @@ body.fab{--wine:#22303a}
 .tspot.none{outline:none}
 .tspot.none,.karte .tspot.none{outline:none!important;box-shadow:none!important;animation:none!important}
 .tspot.gone{display:none}
-.tut{position:fixed;z-index:41;left:50%;bottom:16px;transform:translateX(-50%);width:min(94vw,460px);background:var(--panel);color:var(--ink);border:2px solid var(--gold);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.tut{position:fixed;z-index:41;left:50%;bottom:calc(var(--sab) + 16px);transform:translateX(-50%);width:min(94vw,460px);background:var(--panel);color:var(--ink);border:2px solid var(--gold);border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .tut.up{bottom:auto;top:16px}
 .tut.mid{bottom:auto;top:50%;transform:translate(-50%,-50%)}
 .tut[hidden],.tspot[hidden]{display:none}
@@ -388,13 +392,13 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 #p-res .rback:active{transform:translateY(2px);box-shadow:0 1px 0 #2a1a0a}
 #p-res .rprog{flex:0 1 auto;min-width:0;margin:0 auto;padding:6px 11px;border-radius:99px;background:rgba(42,26,10,.62);text-align:center;font:900 13px/1.15 "Nunito Sans",system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #p-res .rtop .rcash{flex:none;height:34px;box-sizing:border-box;border:2.5px solid #fff3c4;font-size:14.5px}
-#p-res .rz2{position:absolute;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-direction:column;gap:8px}
+#p-res .rz2{position:absolute;right:10px;bottom:calc(84px + var(--sab));z-index:3;display:flex;flex-direction:column;gap:8px}
 #p-res .rz2 button{width:44px;height:44px;padding:0;border-radius:13px;background:#fff;border:2.5px solid #2a1a0a;box-shadow:0 3px 0 #2a1a0a;display:grid;place-items:center;font:900 24px/1 "Nunito Sans",sans-serif;color:#2a1a0a;cursor:pointer}
-#p-res .rtb2{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+#p-res .rtb2{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;padding:10px 12px calc(12px + var(--sab));pointer-events:none}
 #p-res .rtb2 button{pointer-events:auto}
 /* breiter Bildschirm (Computer): Knöpfe und halbe Seite mittig, nicht über die ganze Breite */
 @media (min-width:700px){#p-res .rtb2{max-width:600px;margin:0 auto}#p-res .rdet{max-width:620px;margin:0 auto;border-left:3px solid #2a1a0a;border-right:3px solid #2a1a0a}}
-#p-res .rhint{position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;width:max-content;max-width:min(78%,420px);box-sizing:border-box;background:#2a1a0a;color:#fff;border:2.5px solid #fff3c4;border-radius:14px;padding:9px 14px;font:800 14px/1.3 "Nunito Sans",system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+#p-res .rhint{position:absolute;left:50%;bottom:calc(84px + var(--sab));transform:translateX(-50%);z-index:4;width:max-content;max-width:min(78%,420px);box-sizing:border-box;background:#2a1a0a;color:#fff;border:2.5px solid #fff3c4;border-radius:14px;padding:9px 14px;font:800 14px/1.3 "Nunito Sans",system-ui,sans-serif;text-align:center;pointer-events:none;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 #p-res .rhint[hidden]{display:none}
 /* Vorfreude in der halben Seite: was danach auftaucht */
 #p-res .rdtease{margin:8px 0 0;display:flex;align-items:center;gap:8px;font:800 13.5px/1.25 "Nunito Sans",system-ui,sans-serif;color:#46627f}
@@ -411,7 +415,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 /* halbe Seite von unten, die Karte dahinter wird abgedunkelt (Lichtkegel auf dem Feld) */
 #p-res .rdim{position:absolute;inset:0;z-index:5;background:rgba(20,12,5,.5)}
 #p-res .rdim[hidden],#p-res .rdet[hidden]{display:none}
-#p-res .rdet{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:86%;overflow-y:auto;overscroll-behavior:contain;touch-action:none;box-sizing:border-box;background:#fffaf0;border-top:3px solid #2a1a0a;border-radius:26px 26px 0 0;box-shadow:0 -5px 0 rgba(42,26,10,.25);padding:8px 18px calc(16px + env(safe-area-inset-bottom));color:#2b1a10;font-family:"Nunito Sans",system-ui,sans-serif;animation:rd-up .28s cubic-bezier(.2,.9,.3,1.06)}
+#p-res .rdet{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:86%;overflow-y:auto;overscroll-behavior:contain;touch-action:none;box-sizing:border-box;background:#fffaf0;border-top:3px solid #2a1a0a;border-radius:26px 26px 0 0;box-shadow:0 -5px 0 rgba(42,26,10,.25);padding:8px 18px calc(16px + var(--sab));color:#2b1a10;font-family:"Nunito Sans",system-ui,sans-serif;animation:rd-up .28s cubic-bezier(.2,.9,.3,1.06)}
 #p-res .rdet.scr{touch-action:pan-y}
 @keyframes rd-up{from{transform:translateY(100%)}to{transform:none}}
 #p-res .rdgrab{width:46px;height:5px;border-radius:3px;background:#cdbd9f;margin:0 auto 10px}
@@ -452,7 +456,7 @@ select{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 #p-res .rbig.off,#p-res .rbig:disabled{background:#e9e1d1;color:#8b7d68;box-shadow:0 4px 0 #b8ab93;border-color:#b8ab93;cursor:default;transform:none}
 /* Kleine Handys (z. B. iPhone SE): halbe Seite enger, damit das Feld darüber sichtbar bleibt */
 @media (max-height:740px){
-#p-res .rdet{padding:6px 14px calc(12px + env(safe-area-inset-bottom))}
+#p-res .rdet{padding:6px 14px calc(12px + var(--sab))}
 #p-res .rdgrab{margin-bottom:6px}
 #p-res .rdx{width:36px;height:36px;top:10px;right:10px}
 #p-res .rdhead{grid-template-columns:46px minmax(0,1fr);gap:10px;padding-right:40px}
@@ -552,7 +556,7 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .bnpill b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#e53a2f;font-size:15px}
 .incellar .bnpill{top:calc(env(safe-area-inset-top) + 174px)}
 @keyframes kbn{to{transform:translateX(-50%) scale(1.05)}}
-.kquest{position:absolute;left:10px;right:80px;max-width:440px;bottom:calc(env(safe-area-inset-bottom) + 94px);display:flex;gap:10px;align-items:center;padding:8px 12px 9px 9px;text-align:left;background:#fffaf0;color:#2a1a0a;border:3px solid #2a1a0a;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.kquest{position:absolute;left:10px;right:80px;max-width:440px;bottom:calc(var(--sab) + 94px);display:flex;gap:10px;align-items:center;padding:8px 12px 9px 9px;text-align:left;background:#fffaf0;color:#2a1a0a;border:3px solid #2a1a0a;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .kquest[hidden]{display:none}
 .kquest .qi{width:34px;height:34px;flex:none;display:grid;place-items:center;background:#ffd54a;border:2.5px solid #2a1a0a;border-radius:10px}
 .kquest .qi svg{width:22px;height:22px}
@@ -566,7 +570,7 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .kquest.ok .qt small{color:#2f7a1a;font-weight:900}
 .kquest.trd{background:#ffeedd}.kquest.trd .qi{background:#ffae6b}.kquest.trd .qb i{background:linear-gradient(#ffbf73,#e8862f)}
 @keyframes kq{to{box-shadow:0 4px 0 rgba(0,0,0,.25),0 0 0 4px rgba(255,213,74,.75)}}
-.kfest{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom) + 94px);width:60px;height:60px;display:grid;place-items:center;padding:0;background:linear-gradient(#ff7ab0,#e0357a);border:3px solid #2a1a0a;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.45),0 3px 0 rgba(0,0,0,.3)}
+.kfest{position:absolute;right:10px;bottom:calc(var(--sab) + 94px);width:60px;height:60px;display:grid;place-items:center;padding:0;background:linear-gradient(#ff7ab0,#e0357a);border:3px solid #2a1a0a;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.45),0 3px 0 rgba(0,0,0,.3)}
 .kfest svg{width:32px;height:32px}
 .kfest small{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;white-space:nowrap;padding:1px 6px;border-radius:9px;background:#2a1a0a;color:#fff}
 .kfest:disabled{filter:saturate(.3) brightness(.95);cursor:default}
@@ -574,17 +578,17 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .kfest.on{filter:none;animation:kfon .6s ease-in-out infinite alternate}
 @keyframes kfr{to{box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.45),0 3px 0 rgba(0,0,0,.3),0 0 0 6px rgba(255,122,176,.5)}}
 @keyframes kfon{to{transform:rotate(-8deg) scale(1.06)}}
-.kbar{position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 12px),540px);bottom:calc(env(safe-area-inset-bottom) + 6px);display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.kbar{position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 12px),540px);bottom:calc(var(--sab) + 6px);display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .kbar button{height:76px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:0;background:linear-gradient(#b07a45,#8a5a30);border:3px solid #2a1606;border-radius:12px;box-shadow:inset 0 3px 0 rgba(255,255,255,.28),inset 0 -5px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.35);color:#fff;text-shadow:0 1px 0 #000,0 0 2px #000}
-.kbar svg{width:34px;height:34px;flex:none}
+#map .kbar svg{width:46px;height:46px;flex:none}
 .kbar span{font-size:11px;font-weight:900;letter-spacing:.01em;white-space:nowrap}
 .kdot{position:absolute;top:-7px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:#e53a2f;color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;padding:0 5px;border:2px solid #fff;text-shadow:none;animation:mpulse 1s ease-in-out infinite alternate}
 .kdot[hidden]{display:none}
 .kbtn:active,.kcell button:active,.kbar button:active,.kquest:active{transform:translateY(2px)}
 .kbar button:active{transform:translateY(2px)}
-.maphint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 166px);transform:translateX(-50%);margin:0;background:rgba(37,51,31,.88);color:#fff;font:800 12.5px "Nunito Sans",system-ui,sans-serif;padding:4px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.maphint{position:absolute;left:50%;bottom:calc(var(--sab) + 166px);transform:translateX(-50%);margin:0;background:rgba(37,51,31,.88);color:#fff;font:800 12.5px "Nunito Sans",system-ui,sans-serif;padding:4px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
 .moved .maphint,.incellar .maphint{display:none}
-.karte .toast{bottom:calc(env(safe-area-inset-bottom) + 172px)}
+.karte .toast{bottom:calc(var(--sab) + 172px)}
 /* Aufträge und Einstellungen im Feld unten */
 #sheet-b .quests{padding:0;max-width:none;display:block}
 #sheet-b .qh{display:none}
@@ -690,7 +694,7 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .mp,.mf,.ms,.mv{animation-play-state:paused}
 #map.on-press .mp,#map.on-ferm .mf,#map.on-ship .ms,#map.on-vine .mv{animation-play-state:running}
 @media(prefers-reduced-motion:reduce){#map *,.cellar *{animation:none!important}}
-@media(max-width:360px){.kbar span{font-size:10px}.kbar svg{width:30px;height:30px}.kpill{font-size:15px}.kpill.small{font-size:13px}}
+@media(max-width:360px){.kbar span{font-size:10px}#map .kbar svg{width:42px;height:42px}.kpill{font-size:15px}.kpill.small{font-size:13px}}
 @media(min-width:700px){.bnpill,.incellar .bnpill{top:calc(env(safe-area-inset-top) + 12px)}}
 /* Engpass-Anzeige A: vierte Zeile links unter Kasse, Gewinn und Renommee */
 #mapbn{left:10px;top:calc(env(safe-area-inset-top) + 121px);transform:none;height:31px;gap:7px;padding:0 11px 0 4px;font-size:14px;border:2.5px solid #5c0f0a;border-radius:12px;background:linear-gradient(#f0503f,#c9281e);box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.28),0 3px 0 rgba(0,0,0,.25);text-shadow:0 2px 0 rgba(0,0,0,.4);animation:bnA 1s ease-in-out infinite alternate}
@@ -705,7 +709,7 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .karte .sheet.inside{max-height:94vh}
 .sheet-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}
 .sheet-h b{font:800 20px/1.1 Fraunces,Georgia,serif}
-#sheet-b{overflow-y:auto;padding:14px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+#sheet-b{overflow-y:auto;padding:14px 16px calc(18px + var(--sab));overscroll-behavior:contain}
 /* ---------- Felder unten im Sommertag-Look (nur in der Karten-Ansicht) ---------- */
 /* Hell wie die Karte, auch im Dunkel-Modus des Handys; Fabrik und Klassisch bleiben unverändert */
 .karte .sheetbg:not([hidden]){background:rgba(18,26,10,.4)}
@@ -716,7 +720,7 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .karte #sheet .sheet-h .btn[data-act]{flex:none;width:42px;height:42px;min-height:0;padding:0;font-size:0;border-radius:50%;position:relative;background:linear-gradient(#ff6a5c,#e0362a);border:3px solid #2a1a0a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.3)}
 .karte #sheet .sheet-h .btn[data-act]::before,.karte #sheet .sheet-h .btn[data-act]::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:4.5px;border-radius:3px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.35);transform:translate(-50%,-50%) rotate(45deg)}
 .karte #sheet .sheet-h .btn[data-act]::after{transform:translate(-50%,-50%) rotate(-45deg)}
-.karte #sheet-b{padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+.karte #sheet-b{padding:14px 14px calc(18px + var(--sab))}
 /* Schrift: wie die Schilder auf der Karte */
 .karte #sheet :is(h2,h3){font-family:"Nunito Sans",system-ui,sans-serif;font-weight:900;color:#2b1a10;letter-spacing:.005em}
 .karte #sheet h3{font-size:18px;margin:18px 0 8px}
@@ -902,7 +906,7 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .karte #sheet :is(.fxcur,.fxtip){position:absolute;top:-10px;right:-4px;padding:2px 9px;border:2px solid #2a1a0a;border-radius:99px;font:900 12px/1.3 "Nunito Sans",system-ui,sans-serif;font-style:normal;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .karte #sheet .fxcur{background:#45a82a;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
 .karte #sheet .fxtip{background:linear-gradient(#ffe27a,#f2b01e);color:#2a1a0a}
-.karte #sheet .fxask{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));z-index:2;display:grid;gap:6px;margin:14px -14px calc(-18px - env(safe-area-inset-bottom));padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#fff6d6,#ffe9a6);border-top:3px solid #2a1a0a;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+.karte #sheet .fxask{position:sticky;bottom:calc(-18px - var(--sab));z-index:2;display:grid;gap:6px;margin:14px -14px calc(-18px - var(--sab));padding:12px 14px calc(14px + var(--sab));background:linear-gradient(#fff6d6,#ffe9a6);border-top:3px solid #2a1a0a;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
 .karte #sheet .fxask b{font:900 17px/1.2 "Nunito Sans",system-ui,sans-serif}
 .karte #sheet .fxask span{font-size:14px;color:#6b4a20}
 .karte #sheet .fxask-b{display:flex;gap:8px;margin-top:4px}
@@ -7326,6 +7330,7 @@ function applyView() {
   const ev = effView();
   shownView = ev;
   document.body.classList.toggle('fab', ev === 'fab');
+  document.documentElement.classList.toggle('homeapp', navigator.standalone === true); // iPhone: vom Home-Bildschirm gestartet
   document.body.classList.toggle('karte', ev === 'karte');
   if (ev !== 'karte') renderSheet(); else camApply();
 }
