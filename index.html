@@ -531,6 +531,13 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .mvc{overflow:hidden}
 #mapsvg.mess .wgz,#mapsvg.mess .wgh,#mapsvg.mess .kut,#mapsvg.mess .kd,#mapsvg.mess .mring,#mapsvg.mess .kbub{display:inline!important}
 .kgrade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(140% 95% at 50% 45%,transparent 62%,rgba(10,40,10,.16))}
+/* Tag und Abend: Abendlicht über der Karte, und das alte Bild, das beim Wechsel verblasst */
+#mapalt{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;will-change:opacity;transition:opacity 5s ease-in-out}
+#map #mapalt>svg:first-child{position:absolute;left:0;top:0;width:100%;height:100%}
+.kgrade::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 5s ease-in-out;background:radial-gradient(95% 60% at 0% 0%,rgba(255,190,96,.42),rgba(255,150,80,.14) 52%,transparent 78%),radial-gradient(130% 85% at 100% 100%,rgba(44,20,84,.42),transparent 66%)}
+.kE .kgrade::after{opacity:1}
+.incellar .kgrade::after{display:none}
+.karte.kE #map:not(.incellar){background:#7c9a44}
 .incellar .kgrade{background:radial-gradient(120% 90% at 50% 45%,transparent 48%,rgba(0,0,0,.5))}
 /* Bedienleiste über der Karte */
 .mapui{position:absolute;inset:0;pointer-events:none;font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.2}
@@ -4830,11 +4837,23 @@ const KSTY = {
     glass: '#ffcf6e', glassHi: '#fff1c4', lit: true, shut: '#5d7a3a', water: '#e7a66a', waterHi: '#ffd9a0',
     tree: ['#6f9a3c', '#41662a', '#b7c552'], treeKind: 'mixed', trunk: '#5a3422',
     cell: { wall: '#6a4a3e', wall2: '#523a32', floor: '#8a6650', floor2: '#7c5a46', lamp: '#ffd27a' }, tag: 'B'
+  },
+  E: { // Abend: goldenes Licht von links, lange Schatten, Laternen und Fenster leuchten. Umrisse und Formen wie Sommertag
+    bg: '#7c9a44', ol: { c: '#2f1520', w: 1.15 },
+    shade: { top: ['#ffcf8a', .26], left: ['#ff9a48', .26], right: ['#2b1c5c', .5], rl: ['#ff9440', .2], rr: ['#2b1c5c', .4], back: ['#2b1c5c', .55] },
+    sun: { i: 1, j: -0.5, k: 0.04 }, shadow: { c: '#2a1748', o: .4 },
+    grass: '#b4c04c', grass2: '#a9b645', edge: ['#7a4a2e', '#4e2c22'], path: '#e6b57a', pathE: '#a8713f', rut: '#cf9c60',
+    soil: '#9c5e3a', soilE: '#6f3d26', leaf: '#4f8c34', leafHi: '#a9c044', post: '#5a3422',
+    plaster: '#f6dfc0', timber: '#5a3220', stone: '#cfae84', sand: '#dcb985', wood: '#b06a3a', wood2: '#844628',
+    roofs: { red: '#cc4e38', slate: '#525c7c', brown: '#8a4b30', green: '#4d8a4c', blue: '#3f6fb4', gold: '#dd9a34', wine: '#92254a', teal: '#328a86', dark: '#383648' },
+    glass: '#ffdf6b', glassHi: '#fff1c4', lit: true, shut: '#4f7a3e', water: '#7d8fc4', waterHi: '#ffcf9a',
+    tree: ['#6a9038', '#3d5f2c', '#b9bf4c'], treeKind: 'round', trunk: '#5a3422',
+    cell: { wall: '#8a6a50', wall2: '#6f5440', floor: '#a88a6a', floor2: '#9a7c5e', lamp: '#ffe08a' }, tag: 'A'
   }
 };
-// Kartenstil: zuerst Sommertag (A). Abendsonne (B) ist vorbereitet, damit man später tagsüber A und abends B zeigen kann.
-const kstilNow = () => 'A';
-let ST = KSTY[kstilNow()];
+// Kartenstil: tagsüber Sommertag (A), abends Abend (E), siehe LICHT. Im Keller brennt immer dasselbe Licht. Abendsonne (B) ist ein alter Entwurf.
+const kstilNow = () => mapScene !== 'cellar' && LICHT.abend ? 'E' : 'A';
+let ST = KSTY.A;
 const sh = (c, f) => { const s = ST.shade[f]; return s ? mix(c, s[0], s[1]) : c; };
 const OL = () => ST.ol ? `stroke="${ST.ol.c}" stroke-width="${ST.ol.w}" stroke-linejoin="round"${ST.ol.o ? ` stroke-opacity="${ST.ol.o}"` : ''}` : '';
 const NO = 'stroke="none"';
@@ -4851,7 +4870,7 @@ const wtext = (F, u, v, txt, size, fill, weight = 900) => { const [x, y] = F(u, 
 const archPts = (F, u0, u1, v0, v1, o = 0) => { const uc = (u0 + u1) / 2, hw = (u1 - u0) / 2, rv = hw * F.len * 0.9; const a = [F(u0, v0, o)]; for (let k = 0; k <= 10; k++) { const t = Math.PI * k / 10; a.push(F(uc - Math.cos(t) * hw, v1 - rv + Math.sin(t) * rv, o)); } a.push(F(u1, v0, o)); return a; };
 
 // ---------- Ebenen: Schatten, Engpass-Ringe, Dinge (nach Tiefe), Licht, Schilder ----------
-let SH = [], OB = [], TOP = [], FX = [], RING = [];
+let SH = [], OB = [], TOP = [], FX = [], GL = [], RING = [];
 function hull(p) {
   p = p.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
@@ -4868,7 +4887,7 @@ const shBox = (i, j, w, d, h, ex = []) => shadow([[i, j, 0], [i + w, j, 0], [i +
 const shBlob = (i, j, r, h) => { const s = ST.sun, [x, y] = P(i + s.i * h * s.k * 0.5, j + s.j * h * s.k * 0.5); SH.push(ell(x, y, r * (1 + h * s.k * 0.5), r * 0.5 * (1 + h * s.k * 0.25), ST.shadow.c)); };
 // Bänder: 0 Weinberge links oben, 1 Gebäude rechts oben, 2 alles unterhalb der Querstraße. Fahrzeuge fahren zwischen den Bändern.
 const bandOf = (i, j) => j > 12.95 ? (i < 11.7 ? 1.9 : 2) : i > 12.4 ? 1 : 0;
-const add = (depth, svg, band = 0) => OB.push([depth, svg, band]);
+const add = (depth, svg, band = 0) => OB.push([depth, svg + (FX.length ? `<g pointer-events="none">${FX.splice(0).join('')}</g>` : ''), band]);
 const mBtn = (key, label) => `class="mb" data-map="${key}" role="button" tabindex="0" aria-label="${label}"`;
 const addB = (depth, svg, key, label, band) => add(depth, key ? `<g ${mBtn(key, label)}><g ${OL()}>${svg}</g></g>` : `<g ${OL()}>${svg}</g>`, band);
 
@@ -5118,7 +5137,7 @@ function awning(F, u0, u1, v, dep, cols, n = 6) {
 }
 function lantern(i, j) {
   const [x, y] = P(i, j); shBlob(i, j, 3, 30);
-  if (ST.lit) FX.push(ell(x, y - 30, 26, 20, 'url(#kglow)') + ell(x, y, 22, 9, 'url(#kglow)'));
+  if (ST.lit) FX.push(ell(x, y - 30, 26, 20, 'url(#kglow)') + ell(x, y - 31, 13, 13, 'url(#klamp)')), GL.push(ell(x, y + 1, 64, 32, 'url(#kpool)'));
   add(i + j, `<g ${OL()}><rect x="${r1(x - 1.4)}" y="${r1(y - 28)}" width="2.8" height="28" fill="#3a3a44"/><rect x="${r1(x - 4)}" y="${r1(y - 36)}" width="8" height="9" rx="2" fill="${ST.lit ? '#ffe08a' : '#fff6d6'}"/><path d="M${r1(x - 5)} ${r1(y - 36)}h10l-5 -4z" fill="#3a3a44"/></g>`, bandOf(i, j));
 }
 const wheel = (F, u, v, r) => { const [x, y] = F(u, v, 0.02); return `<g transform="matrix(${F.m[0].toFixed(3)} ${F.m[1].toFixed(3)} 0 1 ${r1(x)} ${r1(y)})"><circle r="${r}" fill="#2a2a2a"/><circle r="${r * .5}" fill="#e8c34a" ${NO}/><circle r="${r * .18}" fill="#2a2a2a" ${NO}/></g>`; };
@@ -5674,7 +5693,7 @@ function wegStep(dt, v) {
     else if (!still && w.t < home) w.t = Math.min(home, w.t + dt); // Runde zu Ende fahren, dann am Start warten
   }
   if (mapScene !== 'cellar') {
-    if (!wegGs.length || !wegGs[0].isConnected) wegGs = [...document.querySelectorAll('#mapmv [data-weg]')];
+    if (!wegGs.length || !wegGs[0].isConnected) wegGs = [...document.querySelectorAll('#mapmv [data-weg],#mapalt [data-weg]')];
     for (const g of wegGs) {
       const w = WEGE[g.dataset.weg], st = wegState(g.dataset.weg);
       // Nicht im Bild: nur die Uhr läuft, gezeichnet wird erst, wenn die Figur wieder ins Bild kommt
@@ -5827,7 +5846,7 @@ function kutSchilder(st) {
 }
 function kutZeig() {
   if (mapScene === 'cellar') return;
-  if (!kutGs.length || !kutGs[0].isConnected) kutGs = [...document.querySelectorAll('#mapmv [data-kut],#mapkut [data-kut]')];
+  if (!kutGs.length || !kutGs[0].isConnected) kutGs = [...document.querySelectorAll('#mapmv [data-kut],#mapkut [data-kut],#mapalt [data-kut]')];
   const st = KUT.on ? kutOrt() : null;
   kutSchilder(st);
   for (const g of kutGs) {
@@ -6348,7 +6367,9 @@ function ground() {
   let s = `<defs><pattern id="kchk" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="${iso}"><rect width="2" height="2" fill="${ST.grass}"/><rect width="1" height="1" fill="${ST.grass2}"/><rect x="1" y="1" width="1" height="1" fill="${ST.grass2}"/></pattern>
     <pattern id="kchk20" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="matrix(${TWH} ${THH} ${-TWH} ${THH} ${ISO.ox} ${ISO.oy - NORD_Z})"><rect width="2" height="2" fill="${ST.grass}"/><rect width="1" height="1" fill="${ST.grass2}"/><rect x="1" y="1" width="1" height="1" fill="${ST.grass2}"/></pattern>
     <pattern id="ktuft" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="${iso}"><path d="M.4 .6l.03 -.12M.45 .6l.06 -.1M1.6 2.1l.03 -.12M1.65 2.1l.06 -.1M2.5 1l.03 -.12M2.55 1l.06 -.1" stroke="${dk(ST.grass, .18)}" stroke-width=".035" stroke-linecap="round"/></pattern>
-    <radialGradient id="kglow"><stop offset="0" stop-color="#ffc46a" stop-opacity=".55"/><stop offset="1" stop-color="#ffc46a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="kglow"><stop offset="0" stop-color="#ffc95e" stop-opacity=".7"/><stop offset="1" stop-color="#ffc46a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="klamp"><stop offset="0" stop-color="#fff6cf"/><stop offset=".4" stop-color="#ffe39a" stop-opacity=".75"/><stop offset="1" stop-color="#ffc46a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="kpool"><stop offset="0" stop-color="#ffd67a" stop-opacity=".6"/><stop offset=".55" stop-color="#ffbe5e" stop-opacity=".25"/><stop offset="1" stop-color="#ffb450" stop-opacity="0"/></radialGradient>
 </defs>`;
   if (ST.tag === 'A') s += `<rect x="-3000" y="-3000" width="8000" height="8000" fill="${ST.bg}"/><rect x="-3000" y="-3000" width="8000" height="8000" fill="url(#ktuft)" opacity=".6"/>`;
   if (ST.tag === 'B') { s += `<rect x="-3000" y="-3000" width="8000" height="8000" fill="${ST.bg}"/>`; for (let k = -30; k < 60; k++) { const a = P(-30, k), b = P(60, k); s += `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}" stroke="${k % 2 ? '#5e4866' : '#4f5458'}" stroke-width="10" opacity=".6"/>`; } }
@@ -6368,7 +6389,7 @@ function ground() {
 }
 function drawOut() {
   ISO = { ox: OUT_N * TWH + 60, oy: 150 };
-  SH = []; OB = []; TOP = []; FX = []; RING = []; MAPPOS = {};
+  SH = []; OB = []; TOP = []; FX = []; GL = []; RING = []; MAPPOS = {};
   const bg = ground();
   for (let k = 0; k < R.MAXP_ALL; k++) vinePlot(k);
   RING.push(poly([P(0.4, 0.4), P(11, 0.4), P(11, 11), P(0.4, 11)], 'none', 'class="mring" id="mring-vine"')); MAPPOS.vine = P(6, 6);
@@ -6376,7 +6397,7 @@ function drawOut() {
   OB.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
   const [vx, vy] = P(6, 0.3, 30);
   TOP.push(stTag(vx, vy - 10, 'vine', 'Weinberge', IC.vine, '#5a9a3a', 'vinelist', 'Weinberge öffnen'));
-  return `${bg}<g opacity="${ST.shadow.o}">${SH.join('')}</g>${RING.join('')}${OB.map(o => o[1]).join('')}<g pointer-events="none">${FX.join('')}</g>${kut}<!--oben--><g id="ktop">${TOP.join('')}</g>`;
+  return `${bg}<g opacity="${ST.shadow.o}">${SH.join('')}</g>${GL.length ? `<g pointer-events="none">${GL.join('')}</g>` : ''}${RING.join('')}${OB.map(o => o[1]).join('')}<g pointer-events="none">${FX.join('')}</g>${kut}<!--oben--><g id="ktop">${TOP.join('')}</g>`;
 }
 
 // ---------- Drinnen: die Keller-Karte ----------
@@ -6661,7 +6682,7 @@ function mvLege(el) {
   if (s) s.setAttribute('viewBox', `${(x + l / z).toFixed(3)} ${(y + t / z).toFixed(3)} ${(w / z).toFixed(3)} ${(h / z).toFixed(3)}`);
   if (el._pts) el.style.clipPath = `polygon(nonzero,${el._pts.map(([a, b]) => `${((a - x) * z - l).toFixed(1)}px ${((b - y) * z - t).toFixed(1)}px`).join(',')})`;
 }
-function mvLegen() { for (const u of mvUnits) { for (const el of u.L) mvLege(el); if (u.f) mvLege(u.f); } }
+function mvLegen() { for (const u of LICHT.alt ? [...mvUnits, ...LICHT.alt.units] : mvUnits) { for (const el of u.L) mvLege(el); if (u.f) mvLege(u.f); } }
 const mvOrt = (el, dx, dy) => { const t = `translate3d(${mvPx(dx)},${mvPx(dy)},0)`; if (el._t !== t) { el._t = t; el.style.transform = t; } };
 // Alles, was auf der Karte vor der Figur steht und ihren Weg berührt, als Kopie darüberlegen (auf den Weg zugeschnitten)
 function mvFolge(u) {
@@ -6806,7 +6827,7 @@ function mvTausch(html) {
 }
 // Engpass-Ring und Kutsche: Die Kopien davor braucht es nur, solange sie zu sehen sind
 function mvZeig(el, an) {
-  const u = el && el._u; if (!u || !!u.an === an) return;
+  const u = el && el._u; if (!u || u.alt || !!u.an === an) return;
   u.an = an; if (an) mvFolge(u); else mvFolgeWeg(u);
 }
 // ---------- Taktgeber: alles, was sich auf der Karte bewegt (Valentin, 21.12.2026: „ruckelt, Handy wird sehr warm“) ----------
@@ -6891,12 +6912,44 @@ function kartenTakt(now) {
   }
   if (typeof wegStep === 'function') { wegStep(df, v); kutFahrt(df); }
 }
+// ---------- Tag und Abend (Valentin, 24.12.2026: „Abend und Tag sieht super aus bitte auch einbauen“) ----------
+// 7 Minuten Tag, 3 Minuten Abend, nach der Uhr des Handys. So sieht man auch bei kurzen Besuchen mal den einen, mal den anderen.
+// Beim Wechsel wird die Karte einmal im neuen Licht gemalt. Das alte Bild liegt als #mapalt darüber und verblasst langsam,
+// das kostet kein Neumalen. Figuren und Fahrzeuge laufen auf beiden Bildern gleich weiter.
+const LICHT = { runde: 10, tag: 7, blende: 5000, abend: null, alt: null };
+const lichtSoll = () => S.tut < 0 && Date.now() / 60000 % LICHT.runde >= LICHT.tag; // im Tutorial bleibt es Tag
+function lichtAltWeg() { if (!LICHT.alt) return; clearTimeout(LICHT.alt.t); LICHT.alt.el.remove(); LICHT.alt = null; wegGs = []; kutGs = []; }
+function lichtWechsel(abend) {
+  lichtAltWeg();
+  const svg = $('mapsvg'), alt = document.createElement('div'), s = svg.cloneNode(false);
+  alt.id = 'mapalt'; alt.setAttribute('aria-hidden', 'true'); s.removeAttribute('id');
+  s.append(...svg.childNodes); alt.append(s, ...$('mapmv').childNodes);
+  // Muster und Leuchten behalten ihre alten Farben, darum eigene Namen. Sonst gibt es keine Namen und keine Tippflächen doppelt
+  for (const e of alt.querySelectorAll('[fill^="url(#"]')) e.setAttribute('fill', e.getAttribute('fill').replace('#', '#alt-'));
+  for (const e of alt.querySelectorAll('[id]')) if (e.closest('defs')) e.id = 'alt-' + e.id; else e.removeAttribute('id');
+  for (const e of alt.querySelectorAll('[tabindex]')) e.removeAttribute('tabindex');
+  for (const u of mvUnits) u.alt = true;
+  $('mapw').insertBefore(alt, $('maptop'));
+  LICHT.alt = { el: alt, svg: s, units: mvUnits, t: setTimeout(lichtAltWeg, LICHT.blende + 300) };
+  LICHT.abend = abend; mapNorm = ''; mvRoh = [];
+  renderMap(); update();
+  alt.getBoundingClientRect(); alt.style.opacity = 0;
+}
+// Einmal pro Sekunde nachsehen. Gewechselt wird nur, wenn gerade niemand wischt und kein Feld offen ist
+function lichtTakt() {
+  if (LICHT.abend === null || shownView !== 'karte' || document.hidden || lichtSoll() === LICHT.abend) return;
+  if (mapScene === 'cellar') { LICHT.abend = lichtSoll(); return; } // im Keller sieht man es nicht, draußen ist es dann schon so weit
+  if (sheet || ptrN() || performance.now() - mapTouchT < 1500) return;
+  lichtWechsel(lichtSoll());
+}
 let mapNorm = '';
 const mvRing = () => { for (const k in BN_NAME) { const g = $('mring-' + k); if (g) { const on = k === lastBn; g.classList.toggle('on', on); mvZeig(g, on); } } };
 function renderMap() {
+  if (LICHT.abend === null) LICHT.abend = lichtSoll();
+  if (LICHT.alt && mapScene === 'cellar') lichtAltWeg();
   const t = kstilNow();
   if (ST !== KSTY[t]) ST = KSTY[t];
-  document.body.classList.remove('kA', 'kB', 'kC'); document.body.classList.add('k' + t);
+  document.body.classList.remove('kA', 'kB', 'kC', 'kE'); document.body.classList.add('k' + t);
   const html = mapScene === 'cellar' ? drawCellar() : drawOut(), norm = mapScene + '|' + html.replace(/<g class="wg[^"]*" data-weg="([^"]+)" transform="[^"]*"/g, '<g data-weg="$1"');
   if (norm !== mapNorm) { mapNorm = norm; const [un, ob] = html.split('<!--oben-->'); if (!mvTausch(un)) { $('mapsvg').innerHTML = un; mvBau(); } if ($('maptop')._h !== ob) $('maptop').innerHTML = $('maptop')._h = ob; kutZeig(); wegStep(0); mvRing(); taktHolen(); }
   $('map').classList.toggle('incellar', mapScene === 'cellar');
@@ -7013,7 +7066,7 @@ function camApply() {
   const x0 = c.cx - c.w * f / 2, y0 = c.cy - h * f / 2, vb = `${x0.toFixed(3)} ${y0.toFixed(3)} ${(c.w * f).toFixed(3)} ${(h * f).toFixed(3)}`;
   clearTimeout(camRuheT);
   if (w._vb !== vb) {
-    w._vb = vb; $('mapsvg').setAttribute('viewBox', vb); $('maptop').setAttribute('viewBox', vb);
+    w._vb = vb; $('mapsvg').setAttribute('viewBox', vb); $('maptop').setAttribute('viewBox', vb); if (LICHT.alt) LICHT.alt.svg.setAttribute('viewBox', vb);
     w.style.setProperty('--z', z.toFixed(4));
     mvSicht = { x: x0, y: y0, z }; mvLegen();
   }
@@ -7808,6 +7861,7 @@ function start(d) {
   window.claude?.hot?.snapshot?.(() => ({ S, key: KEY }));
   last = performance.now();
   setInterval(tick, 100);
+  setInterval(lichtTakt, 1000);
   requestAnimationFrame(tutFrame);
   requestAnimationFrame(kartenTakt);
 }
