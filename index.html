@@ -665,6 +665,27 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .kug{transform-box:fill-box;transform-origin:50% 50%}.kut.da .kug{animation:kug 1.5s ease-in-out infinite}
 .kut.da .kug.g1{animation-delay:-.5s}.kut.da .kug.g2{animation-delay:-1s}
 @keyframes kug{0%,100%{transform:scale(.25);opacity:.2}50%{transform:scale(1.15);opacity:1}}
+/* Weinfest auf dem Hof: alles Bewegte liegt auf eigenen Ebenen, bewegt werden nur translate, scale, rotate und opacity */
+.fdan,.fwip{transform-origin:50% 88%}
+.fdan.d0{animation:fdan 3.6s linear infinite}.fdan.d1{animation:fdan 4.2s linear infinite reverse}.fdan.d2{animation:fdan 3.9s linear infinite}
+@keyframes fdan{0%{transform:translate(calc(var(--z,1)*0px),calc(var(--z,1)*0px)) scaleX(1) rotate(-4deg)}10%{transform:translate(calc(var(--z,1)*4px),calc(var(--z,1)*-4px)) scaleX(1) rotate(4deg)}20%{transform:translate(calc(var(--z,1)*8px),calc(var(--z,1)*0px)) scaleX(1) rotate(-4deg)}30%{transform:translate(calc(var(--z,1)*9px),calc(var(--z,1)*-4px)) scaleX(1) rotate(4deg)}40%{transform:translate(calc(var(--z,1)*7px),calc(var(--z,1)*1px)) scaleX(1) rotate(-3deg)}45%{transform:translate(calc(var(--z,1)*5px),calc(var(--z,1)*-6px)) scaleX(1) rotate(0deg)}48%{transform:translate(calc(var(--z,1)*3px),calc(var(--z,1)*-6px)) scaleX(-1) rotate(0deg)}54%{transform:translate(calc(var(--z,1)*0px),calc(var(--z,1)*2px)) scaleX(-1) rotate(4deg)}64%{transform:translate(calc(var(--z,1)*-4px),calc(var(--z,1)*-3px)) scaleX(-1) rotate(-4deg)}74%{transform:translate(calc(var(--z,1)*-7px),calc(var(--z,1)*1px)) scaleX(-1) rotate(4deg)}84%{transform:translate(calc(var(--z,1)*-7px),calc(var(--z,1)*-4px)) scaleX(-1) rotate(-4deg)}94%{transform:translate(calc(var(--z,1)*-3px),calc(var(--z,1)*-1px)) scaleX(-1) rotate(3deg)}97%{transform:translate(calc(var(--z,1)*-2px),calc(var(--z,1)*-6px)) scaleX(-1) rotate(0deg)}100%{transform:translate(calc(var(--z,1)*0px),calc(var(--z,1)*0px)) scaleX(1) rotate(-4deg)}}
+.fdan.e0{animation:fhop .62s ease-in-out infinite alternate}.fdan.e1{animation:fhop .74s ease-in-out infinite alternate}
+@keyframes fhop{from{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(calc(var(--z,1)*-6px)) rotate(0)}to{transform:translateY(0) rotate(9deg)}}
+.fwip{animation:fwip .64s ease-in-out infinite alternate}
+@keyframes fwip{from{transform:rotate(-3.500deg)}to{transform:translateY(calc(var(--z,1)*-1.500px)) rotate(3.500deg)}}
+.flmp{animation:flmp 1.4s ease-in-out infinite}
+@keyframes flmp{0%,100%{opacity:1}50%{opacity:.45}}
+.fnot{animation:fnot 3.3s ease-out infinite}
+@keyframes fnot{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:1}60%{opacity:1}100%{transform:translate(calc(var(--z,1)*9px),calc(var(--z,1)*-40px)) scale(1.150) rotate(14deg);opacity:0}}
+.ffw{animation:ffw 3.3s ease-out infinite}
+@keyframes ffw{0%{transform:scale(.05);opacity:0}4%{opacity:1}26%{transform:scale(1);opacity:1}46%{transform:translateY(calc(var(--z,1)*7px)) scale(1.080);opacity:0}100%{transform:scale(1.080);opacity:0}}
+.wfpop{position:absolute;z-index:3;left:50%;top:67%;width:max-content;max-width:min(88vw,340px);transform:translate(-50%,-50%);pointer-events:none;text-align:center;color:#fff;animation:kutpop 3s ease-out both}
+.wfpop b{display:block;font:800 44px/1.1 Fraunces,Georgia,serif;color:#ff8fbc;-webkit-text-stroke:7px #2a1a0a;paint-order:stroke fill}
+.wfpop small{display:inline-block;margin-top:7px;padding:5px 12px;border-radius:12px;background:#2a1a0a;font-size:13px;font-weight:800}
+.wfpop i{position:absolute;left:50%;top:40%;width:9px;height:14px;margin:-7px;border-radius:2px;border:1.500px solid #2a1a0a;animation:wfkon 1.700s cubic-bezier(.15,.75,.35,1) both}
+@keyframes wfkon{0%{transform:none;opacity:1}55%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 70px)) rotate(calc(var(--r)*2));opacity:0}}
+@media(min-width:700px),(max-height:560px){.wfpop{top:22%}}
+@media(prefers-reduced-motion:reduce){.wfpop{animation:none!important}.wfpop i{display:none}}
 /* Schilder machen Platz, wenn die Kutsche dahinter fährt */
 #ktop>g{transition:opacity .25s}#ktop>g.kutw{opacity:.12}
 .kkut{position:absolute;left:10px;top:calc(env(safe-area-inset-top) + 164px);display:flex;align-items:center;gap:7px;height:38px;padding:0 13px 0 6px;font-weight:900;font-size:14.5px;white-space:nowrap;background:#ffd54a;color:#2a1a0a;border:3px solid #2a1a0a;border-radius:20px;box-shadow:0 3px 0 rgba(0,0,0,.3)}
@@ -4630,7 +4651,7 @@ function act(a) {
   else if (k === 'mkt') ok = R.marketing(S);
   else if (k === 'shopup') ok = R.shopUp(S, v);
   else if (k === 'shopopen') ok = R.openShop(S, v);
-  else if (k === 'fest') ok = R.fest(S);
+  else if (k === 'fest') { if (wfAn()) { wfHin(); return; } ok = R.fest(S); if (ok) wfStart(); }
   else if (k === 'enter') ok = R.enter(S, v, compW);
   else if (k === 'hire') ok = R.hire(S, +v);
   else if (k === 'train') ok = R.train(S, +v);
@@ -5439,6 +5460,7 @@ function gaerkeller() {
   S.barrels.slice(0, 4).forEach((b, k) => { s += standBarrel(i + 3.5 + (k % 2) * 0.55 + (k > 1 ? 0.4 : 0), j + d + 0.55 + (k > 1 ? 0.5 : 0), b.ty, R.W[b.w].col); });
   const [dx, dy] = P(i + w / 2, j + d, 50);
   s += `<g fill="#fff" opacity=".85" ${NO}><circle class="mbub mf" cx="${r1(dx - 14)}" cy="${r1(dy - 10)}" r="2.6"/><circle class="mbub mf" cx="${r1(dx + 4)}" cy="${r1(dy - 14)}" r="2.2"/><circle class="mbub mf" cx="${r1(dx + 16)}" cy="${r1(dy - 8)}" r="2.4"/></g>`;
+  s += wfTraufe(i, j, w, d, h, true);
   addB(i + j + w / 2 + d / 2 + 1.5, s, 'ferm', 'Gärkeller betreten', 1);
   const [gx, gy] = P(i + w / 2, j + d / 2); ring('ferm', gx, gy, 235, 118); MAPPOS.ferm = [gx, gy - 50];
   const [tx, ty] = P(i + w / 2, j + d / 2, h + rh + 34);
@@ -5547,7 +5569,7 @@ function hofHouse(key, name, i, j, o) {
   s += poly(wq(L, 0, 1, 0, 5), fc(ST.stone, L)) + poly(wq(R_, 0, 1, 0, 5), fc(ST.stone, R_));
   s += (o.body || (() => ''))(L, R_, i, j, w, d, h);
   s += roof(i, j, w, d, h, rh, o.roof, along, { wall: o.wall || ST.plaster, mid: o.mid || '', after: o.after || '', gable: o.gable || '' });
-  s += (o.front || (() => ''))(L, R_, i, j, w, d, h);
+  s += (o.front || (() => ''))(L, R_, i, j, w, d, h) + wfTraufe(i, j, w, d, h, along);
   addB(i + j + w / 2 + d / 2 + 1, s, key, name + ' öffnen', i < 11.7 ? 1.9 : 2);
   const [tx, ty] = P(i + w / 2, j + d / 2, h + rh + 18);
   TOP.push(nameTag(tx, ty, name, null, key, name + ' öffnen', o.note));
@@ -5597,7 +5619,7 @@ function nature() {
     for (let k = 0; k < 4; k++) { const a = c[k], b = c[(k + 1) % 4], n = 6; for (let t = 0; t <= n; t++) { const [x, y] = P(a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n); f += `<rect x="${r1(x - 1.6)}" y="${r1(y - 12)}" width="3.2" height="12" fill="${ST.wood}"/>`; } const [x1, y1] = P(...a), [x2, y2] = P(...b); f += `<path d="M${r1(x1)} ${r1(y1 - 9)}L${r1(x2)} ${r1(y2 - 9)}M${r1(x1)} ${r1(y1 - 4)}L${r1(x2)} ${r1(y2 - 4)}" stroke="${lt(ST.wood, .15)}" stroke-width="1.8"/>`; }
     const sheep = [[7.6, 20.4], [9.4, 21], [8.2, 22.3], [9.9, 22.6]].map(([i, j], k) => { const [x, y] = P(i, j); shBlob(i, j, 9, 10); return `<g class="sheep" style="animation-delay:-${k * 1.7}s"><g transform="translate(${r1(x)} ${r1(y)})"><rect x="-6" y="-4" width="2.4" height="5" fill="#3a2a22"/><rect x="4" y="-4" width="2.4" height="5" fill="#3a2a22"/><path d="M-10 -8a5 5 0 0 1 6 -6a6 6 0 0 1 10 1a5 5 0 0 1 4 8a5 5 0 0 1 -6 4h-9a5 5 0 0 1 -5 -7z" fill="#fbf8f2"/><ellipse cx="-11" cy="-10" rx="4" ry="3.4" fill="#3a2a22"/></g></g>`; }).join('');
     add(30, `<g ${OL()}>${f}${sheep}</g>`, 1.9); }
-  [[11.6, 0.2, .9], [23.6, 6, 1], [23.4, 10.8, .8], [13.1, 23.5, 1], [0.4, 23, .9], [8, 23.6, 1.1], [23.6, 22.6, .9], [5.9, 11.25, .7], [3, 18.6, .8], [10.6, 18.6, .9], [13.1, 8.6, 1], [13.1, 10.7, .8], [22.6, 4.9, .9], [23.5, 13.4, .9], [23.6, 16.3, .8], [13.15, 21.3, .9], [14.4, 22.9, 1], [16.8, 23.4, .8], [19.6, 23.3, 1], [22.3, 23.5, .9]].forEach(([i, j, s]) => tree(i, j, s));
+  [[11.6, 0.2, .9], [23.6, 6, 1], [23.4, 10.8, .8], [13.1, 23.5, 1], [0.4, 23, .9], [8, 23.6, 1.1], [23.6, 22.6, .9], [5.9, 11.25, .7], [3, 18.6, .8], [10.6, 18.6, .9], [13.1, 8.6, 1], [13.1, 10.7, .8], [22.6, 4.9, .9], [23.5, 13.4, .9], [23.6, 16.3, .8], [12.95, 22.3, .8], [14.1, 23.75, .8], [23.2, 21.3, .8], [20.75, 23.6, .9], [22.3, 23.5, .9]].forEach(([i, j, s]) => tree(i, j, s));
   [[0.2, 4, '#ff9de2'], [0.2, 8.5, '#ffd23f'], [13.2, 0.5, '#fff'], [23.3, 3.2, '#ff5d5d'], [13.1, 13.2, '#ffd23f'], [23.4, 15.5, '#ff9de2'], [13.15, 16.2, '#fff'], [6.5, 23.3, '#ffd23f'], [15.2, 5.9, '#ff5d5d'], [21.4, 10.8, '#ffd23f'], [13.3, 11.2, '#ff9de2']].filter(([i, j]) => !wBebaut(i, j)).forEach(([i, j, c]) => bush(i, j, c));
   [[11.55, 6.5], [11.55, 15.5], [12.85, 9.8], [12.85, 20.5], [15.2, 11.55], [21.5, 11.55], [8.5, 12.85], [3.5, 12.85], [16, 4.6], [16.05, 16.6]].forEach(([i, j]) => lantern(i, j));
 }
@@ -5964,6 +5986,220 @@ function kutHin() {
   const g = document.querySelector('#mapkut [data-kut="oben"]'); kutZeig();
   if (g) tutLook(g);
 }
+// ---------- Weinfest auf dem Hof (Valentin, 24.12.2026: „noch eine Sache von der Liste, such dir einfach was raus“) ----------
+// Solange S.festT läuft, stehen auf der Wiese vor Prämierungen, Werksleiter-Büro und Gutshaus Zelte, Bühne und Tanzfläche,
+// darüber Lichterketten, und die Häuser am Hof tragen Lichter an der Traufe. Sonst ist dort nichts zu sehen.
+// drawOut liefert immer gleich viele Teile (ohne Fest leere Gruppen). So tauscht mvTausch beim Start und am Ende nur wenige Teile.
+// Bewegt werden nur eigene Ebenen: .fdan tanzt, .fwip wippt, .fnot Noten, .flmp Lampen, .ffw Feuerwerk (nur abends, ST.lit).
+const wfAn = () => S.festT > 0;
+const WF_LAMPEN = ['#ffd23f', '#ff6f91', '#6fd3ff', '#8fe05a', '#ffa04a'];
+const WF_HAUT = ['#f3c49e', '#e8b088', '#c98a62'];
+// Ein Gast aus runden Teilen: Licht oben links, Schatten rechts. (x, y) = Füße, d = 1 schaut nach rechts, -1 nach links
+// o: rock (Rockfarbe), hut, bart, arm 'hoch' | 'glas' | 'hand' | 'brett', s = Größe
+function wfGast(x, y, hemd, haar, o = {}) {
+  const d = o.d || 1, haut = WF_HAUT[o.haut || 0], s = o.s || 1.1, D = c => mix(c, '#3a1f4a', .32), hose = o.hose || '#4a4a68';
+  const arm = (x1, y1, x2, y2, x3, y3) => `<path d="M${x1} ${y1}L${x2} ${y2}L${x3} ${y3}" fill="none" stroke="#2b1a10" stroke-width="3.8" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}L${x3} ${y3}" fill="none" stroke="${hemd}" stroke-width="2.200" stroke-linecap="round"/><circle cx="${x3}" cy="${y3}" r="1.500" fill="${haut}" stroke-width=".8"/>`;
+  let g = '';
+  // Beine oder Rock
+  if (o.rock) g += `<path d="M-1.800 -3v3M1.800 -3v3" stroke="${haut}" stroke-width="1.800"/><path d="M-2.600 -11.500Q-5.500 -6 -6 -3.200Q0 -.8 6 -3.200Q5.500 -6 2.600 -11.500Z" fill="${o.rock}"/><path d="M.8 -11.500H2.600Q5.500 -6 6 -3.200Q4 -2.300 2.200 -2.100Z" fill="${D(o.rock)}" ${NO}/><path d="M-5.300 -4.800Q0 -2.600 5.300 -4.800" stroke="#fff" stroke-opacity=".75" stroke-width=".9" fill="none"/>`;
+  else g += `<path d="M-3 -7.500H3L3.200 0H.7L0 -4.500L-.7 0H-3.200Z" fill="${hose}"/><path d="M1 -7.500H3L3.200 0H1.500Z" fill="${D(hose)}" ${NO}/>`;
+  // Arme hinter dem Körper
+  if (o.arm === 'hoch') g += arm(-2.6, -14, -6, -17, -6.4, -21.5);
+  // Oberkörper: Tonne mit Schatten und Licht
+  g += `<path d="M-3.600 -8.500Q-4.400 -14.500 -2.300 -16.200Q0 -17 2.300 -16.200Q4.400 -14.500 3.600 -8.500Q0 -7 -3.600 -8.500Z" fill="${hemd}"/><path d="M1.200 -16.500Q2 -16.400 2.300 -16.200Q4.400 -14.500 3.600 -8.500Q2.500 -8 1.400 -7.800Q2.600 -12 1.200 -16.500Z" fill="${D(hemd)}" ${NO}/><path d="M-2.400 -14.500Q-3 -12 -2.700 -10" stroke="${lt(hemd, .5)}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+  if (o.rock) g += `<path d="M-3.700 -9.600Q0 -8.200 3.700 -9.600" stroke="#fff6e0" stroke-width="1.300" fill="none"/>`;
+  // Kopf mit Haar
+  if (o.zopf) g += `<path d="M-3 -20q-3.200 2.500 -2.600 6" stroke="#2b1a10" stroke-width="3.200" fill="none" stroke-linecap="round"/><path d="M-3 -20q-3.200 2.500 -2.600 6" stroke="${haar}" stroke-width="1.900" fill="none" stroke-linecap="round"/>`;
+  g += `<circle cy="-19.800" r="3.900" fill="${haut}"/><path d="M1.300 -23.400A3.900 3.900 0 0 1 1.300 -16.200Q3 -19.800 1.300 -23.400Z" fill="${D(haut)}" opacity=".7" ${NO}/>`;
+  g += `<path d="M-3.900 -19.400Q-4.600 -24.800 0 -24.700Q4.600 -24.800 3.900 -19.900Q3 -22 .8 -22.300Q-2 -22.200 -2.500 -19.200Q-3 -17.800 -3.900 -19.400Z" fill="${haar}"/>`;
+  g += `<circle cx="1.100" cy="-19.600" r=".6" fill="#2b1a10" ${NO}/><circle cx="3" cy="-19.600" r=".5" fill="#2b1a10" ${NO}/><path d="M1 -17.900q1 .8 2 0" stroke="#8a3a2a" stroke-width=".7" fill="none"/>`;
+  if (o.bart) g += `<path d="M-.8 -18.300Q.5 -15 3.200 -16.600Q3.400 -17.800 2.600 -18Q1.400 -17.300 -.8 -18.300Z" fill="${haar}" stroke-width=".5"/>`;
+  if (o.hut) g += `<ellipse cy="-22.600" rx="5.800" ry="1.800" fill="${o.hut}"/><path d="M-3.400 -22.800Q-3 -27.400 0 -27.200Q3 -27.400 3.400 -22.800Q0 -21.600 -3.400 -22.800Z" fill="${o.hut}"/><path d="M-3.400 -23.300Q0 -22 3.400 -23.300" stroke="#c8264a" stroke-width="1.200" fill="none"/>`;
+  // Arme davor
+  if (o.arm === 'hoch') g += arm(2.6, -14, 6, -17, 6.6, -21.5);
+  else if (o.arm === 'glas') g += arm(-2.8, -14, -4.6, -11, -3.6, -8.5) + arm(2.6, -14, 5.6, -12, 7, -15.500) + `<path d="M5.300 -20.500h4q0 3.600 -2 3.900q-2 -.3 -2 -3.900z" fill="#f4fbff" stroke-width=".8"/><path d="M5.600 -19.300h3.400q-.3 2.300 -1.700 2.500q-1.400 -.2 -1.700 -2.500z" fill="${o.wein || '#a3224a'}" ${NO}/><path d="M7.300 -16.600v2.400" stroke="#dfeaf0" stroke-width="1"/>`;
+  else if (o.arm === 'hand') g += arm(2.4, -14.500, 5, -13.500, 7.5, -14.500) + arm(2.2, -11.500, 5, -10.500, 7.5, -12);
+  else if (o.arm !== 'brett') g += arm(-2.8, -14, -4.6, -11, -4, -8) + arm(2.8, -14, 4.8, -11, 4, -8);
+  return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${r1(s * d * 10) / 10} ${s})" stroke="#2b1a10" stroke-width="1" stroke-linejoin="round">${g}</g>`;
+}
+const wfSchatten = (x, y, rx = 7) => ell(x, y, rx, rx * .48, '#000', NO + ' opacity=".2"');
+// Zelt mit gestreiftem Spitzdach: Rückwände, Inhalt (innen), Stangen, Dach mit Zackenrand, Fahne
+function wfZelt(i, j, w, d, h, rh, A, B, innen, schild) {
+  shBox(i, j, w, d, h, [[i + w / 2, j + d / 2, h + rh]]);
+  const ov = .16, C = (a, b, z = h) => P(i - ov + (w + 2 * ov) * a, j - ov + (d + 2 * ov) * b, z), top = P(i + w / 2, j + d / 2, h + rh), n1 = Math.round(w * 4), n2 = Math.round(d * 4);
+  let s = tile(i, j, w, d, dk(ST.grass, .22), NO);
+  // Rückwände innen, im Schatten
+  const bw = (p, q, n) => { let r = ''; for (let k = 0; k < n; k++) { const a = p(k / n), b = p((k + 1) / n); r += poly([a, b, [b[0], b[1] - h], [a[0], a[1] - h]], mix(k % 2 ? A : B, '#4a2440', q), NO); } return r; };
+  s += bw(t => P(i + w * t, j), .42, n1) + bw(t => P(i, j + d * t), .3, n2);
+  const post = (a, b) => { const p = P(a, b), q = P(a, b, h); return kStab(`M${pts([p])}L${pts([q])}`, '#f3e4c4', 2); };
+  s += post(i, j) + post(i + w, j) + post(i, j + d) + innen + (ST.lit ? ell(...P(i + w / 2, j + d, h * .45), 40, 24, 'url(#kglow)', NO) : '') + post(i + w, j + d);
+  // Dach: zwei sichtbare Seiten aus Streifen, die zur Spitze laufen, vorne leicht durchhängend
+  const seite = (p, n, f) => {
+    let r = '', z = '';
+    for (let k = 0; k < n; k++) {
+      const a = p(k / n), b = p((k + 1) / n), c = sh(k % 2 ? A : B, f), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const biege = q => [(q[0] + top[0]) / 2, (q[1] + top[1]) / 2 + rh * .13];
+      r += `<path d="M${pts([a])}Q${pts([biege(a)])} ${pts([top])}Q${pts([biege(b)])} ${pts([b])}Z" fill="${c}" stroke-width=".5"/>`;
+      z += `<path d="M${pts([a])}V${r1(a[1] + 5)}Q${r1(m[0])} ${r1(m[1] + 11)} ${r1(b[0])} ${r1(b[1] + 5)}V${r1(b[1])}Z" fill="${sh(k % 2 ? B : A, f)}" stroke-width=".9"/>`;
+    }
+    return r + z;
+  };
+  const e0 = C(0, 1), e1 = C(1, 1), e2 = C(1, 0), bg = q => [(q[0] + top[0]) / 2, (q[1] + top[1]) / 2 + rh * .13];
+  s += seite(t => C(1, 1 - t), n2, 'rr') + seite(t => C(t, 1), n1, 'rl');
+  s += `<path d="M${pts([e0])}Q${pts([bg(e0)])} ${pts([top])}Q${pts([bg(e2)])} ${pts([e2])}M${pts([top])}Q${pts([bg(e1)])} ${pts([e1])}" fill="none"/>`;
+  s += wFahne(top[0], top[1] + 1, 17);
+  if (schild) { const L = wallL(i, j + ov, w, d), m = P(i + w / 2, j + d + ov, h - 9); s += `<g transform="matrix(${L.m[0].toFixed(3)} ${L.m[1].toFixed(3)} 0 1 ${r1(m[0])} ${r1(m[1])})"><rect x="${-schild.length * 3.6 - 6}" y="-7" width="${schild.length * 7.2 + 12}" height="13" rx="3" fill="#fff6e0"/><text y="3.500" text-anchor="middle" style="font:900 9.500px 'Nunito Sans',sans-serif" fill="#7a1a33" ${NO}>${schild}</text></g>`; }
+  return s;
+}
+// Theke mit Holzbrettern
+const wfTheke = (i, j, w, d, h, f) => box(i, j, w, d, h, f) + planks(wallL(i, j, w, d), 0, h, Math.round(w * 6)) + planks(wallR(i, j, w, d), 0, h, 3) + box(i - .05, j - .05, w + .1, d + .1, 2, lt(f, .3), h);
+const wfFlasche = (i, j, z, c) => { const [x, y] = P(i, j, z); return `<path d="M${r1(x - 2)} ${r1(y)}v-6q0 -1.500 1.200 -2.200v-3h1.600v3q1.200 .7 1.200 2.200v6z" fill="${c}" stroke-width=".8"/><rect x="${r1(x - 1.900)}" y="${r1(y - 5)}" width="3.800" height="2.800" fill="#fff6e0" ${NO}/>`; };
+const wfGlas = (i, j, z, c) => { const [x, y] = P(i, j, z); return `<path d="M${r1(x)} ${r1(y)}v-2.500M${r1(x - 1.300)} ${r1(y)}h2.600" stroke="#eef6fa" stroke-width="1"/><path d="M${r1(x - 1.800)} ${r1(y - 6)}h3.600q0 3.300 -1.800 3.600q-1.800 -.3 -1.800 -3.600z" fill="${c}" stroke-width=".7"/>`; };
+// Stehtisch: Fass mit weißer Decke, Glas und Brezel
+function wfTisch(i, j) {
+  const [x, y] = P(i, j); shBlob(i, j, 11, 18);
+  return `<path d="M${r1(x - 7)} ${r1(y - 15)}Q${r1(x - 9.500)} ${r1(y - 7)} ${r1(x - 7)} ${r1(y)}A7 3.500 0 0 0 ${r1(x + 7)} ${r1(y)}Q${r1(x + 9.500)} ${r1(y - 7)} ${r1(x + 7)} ${r1(y - 15)}Z" fill="${ST.wood}"/><path d="M${r1(x + 2)} ${r1(y + 3)}Q${r1(x + 5)} ${r1(y - 7)} ${r1(x + 2)} ${r1(y - 14)}L${r1(x + 7)} ${r1(y - 15)}Q${r1(x + 9.500)} ${r1(y - 7)} ${r1(x + 7)} ${r1(y)}Q${r1(x + 5)} ${r1(y + 3)} ${r1(x + 2)} ${r1(y + 3)}Z" fill="#3a1f4a" opacity=".26" ${NO}/><path d="M${r1(x - 8.400)} ${r1(y - 9)}A8 4 0 0 0 ${r1(x + 8.400)} ${r1(y - 9)}M${r1(x - 8)} ${r1(y - 4)}A8 4 0 0 0 ${r1(x + 8)} ${r1(y - 4)}" stroke="#4a3a34" stroke-width="1.500" fill="none"/>`
+    + `<path d="M${r1(x - 11)} ${r1(y - 17)}v3.500q2.700 3 5.500 3.500q2.700 1.800 5.500 1.600q2.700 .2 5.500 -1.600q2.700 -.5 5.500 -3.500v-3.500z" fill="#e4d8ea" stroke-width=".9"/>` + ell(x, y - 17, 11, 5.5, '#fffaf2')
+    + `<path d="M${r1(x + 3)} ${r1(y - 15)}c-3 -3 1 -4.500 1.500 -2c.5 -2.500 4.500 -1 1.500 2c-1 1 -2 1 -3 0z" fill="none" stroke="#a8581e" stroke-width="1.500"/>`
+    + `<g transform="translate(${r1(x)} ${r1(y)})">` + [[-4, -17, '#a3224a'], [-.5, -19, '#f2d25a']].map(([a, b, c]) => `<path d="M${a} ${b}v-2.500M${a - 1.3} ${b}h2.600" stroke="#cfdfe8" stroke-width="1"/><path d="M${a - 1.8} ${b - 6}h3.600q0 3.300 -1.800 3.600q-1.800 -.3 -1.800 -3.600z" fill="${c}" stroke-width=".7"/>`).join('') + '</g>';
+}
+// Lichterkette von a nach b, hängt um q durch: [Kabel, Lampen gerade, Lampen ungerade]
+function wfKette(a, b, q, n, k0 = 0, r = 2.3) {
+  const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 2 * q], at = t => [0, 1].map(z => (1 - t) ** 2 * a[z] + 2 * t * (1 - t) * c[z] + t * t * b[z]), L = ['', ''];
+  for (let k = 0; k < n; k++) {
+    const [x, y] = at((k + .5) / n), f = WF_LAMPEN[(k + k0) % WF_LAMPEN.length];
+    L[k % 2] += (ST.lit ? ell(x, y + 2.5, 11, 10, 'url(#kglow)', NO) : '') + `<path d="M${r1(x)} ${r1(y - .5)}v2" stroke="#3a2a2a" stroke-width="2"/>` + circ(x, y + 3, r, f, 'stroke-width=".9"') + circ(x - r * .3, y + 3 - r * .3, r * .38, '#fff', NO);
+  }
+  return [`<path d="M${pts([a])}Q${pts([c])} ${pts([b])}" fill="none" stroke="#3a2a2a" stroke-width="1.100"/>`, ...L];
+}
+// Wimpelkette
+function wfWimpel(a, b, q, n) {
+  const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 2 * q], at = t => [0, 1].map(z => (1 - t) ** 2 * a[z] + 2 * t * (1 - t) * c[z] + t * t * b[z]);
+  let s = `<path d="M${pts([a])}Q${pts([c])} ${pts([b])}" fill="none" stroke="#fff6e0" stroke-width="1.300"/>`;
+  for (let k = 0; k < n; k++) { const p = at((k + .14) / n), r = at((k + .86) / n); s += `<path d="M${pts([p])}L${pts([r])}L${r1((p[0] + r[0]) / 2)} ${r1((p[1] + r[1]) / 2 + 8.5)}Z" fill="${['#e8364f', '#fff6e0', '#ffc52e', '#3f9a55', '#3b86d8'][k % 5]}" stroke-width=".8"/>`; }
+  return s;
+}
+// Lichter an der Traufe eines Hauses (Häuser am Hof und Gärkeller), stehen still
+function wfTraufe(i, j, w, d, h, along) {
+  if (!wfAn()) return '';
+  const v = .24, a = along ? P(i - v, j + d + v, h) : P(i + w + v, j - v, h), b = P(i + w + v, j + d + v, h), n = Math.max(2, Math.round((along ? w : d) / 1.1));
+  let s = '';
+  for (let k = 0; k < n; k++) { const p = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; s += wfKette(p(k / n), p((k + 1) / n), 4, 4, k * 4, 2).join(''); }
+  return s;
+}
+// Musikanten auf der Bühne: Akkordeon, Tuba, Trompete
+function wfMusik(k, x, y) {
+  const m = [['#fff6e0', '#5a3422', { hut: '#3f7a45', hose: '#7a4a28', arm: 'brett' }], ['#fff6e0', '#c9c2b6', { hut: '#3f7a45', hose: '#7a4a28', bart: 1, arm: 'brett', d: -1 }], ['#fff6e0', '#d89a3a', { rock: '#3f7a45', zopf: 1, arm: 'brett' }]][k];
+  let g = wfGast(x, y, ...m.slice(0, 2), { ...m[2], s: 1.15 });
+  const hand = (a, b) => circ(x + a, y + b, 1.7, WF_HAUT[0], 'stroke-width=".8"');
+  if (k === 0) g += `<path d="M${r1(x - 9)} ${r1(y - 18)}l4 1.500v9l-4 1.500zM${r1(x + 9)} ${r1(y - 18)}l-4 1.500v9l4 1.500z" fill="#c8264a"/><path d="M${r1(x - 5)} ${r1(y - 16.500)}h10v9h-10z" fill="#f4ead8"/><path d="M${r1(x - 3)} ${r1(y - 16.500)}v9M${r1(x - 1)} ${r1(y - 16.500)}v9M${r1(x + 1)} ${r1(y - 16.500)}v9M${r1(x + 3)} ${r1(y - 16.500)}v9" stroke="#8a2a3a" stroke-width=".9"/>` + hand(-9.5, -12) + hand(9.5, -12);
+  if (k === 1) g += `<path d="M${r1(x - 2)} ${r1(y - 8)}q-6 -1 -5.500 -8" stroke="#2b1a10" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${r1(x - 2)} ${r1(y - 8)}q-6 -1 -5.500 -8" stroke="#f2b92c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${r1(x - 9.500)} ${r1(y - 16)}q-.5 -7 -5 -10h14q-4 3 -4.500 10z" fill="#f2b92c"/>` + ell(x - 7.5, y - 26, 7, 2.8, '#b8801a') + circ(x + 1, y - 10, 4.6, '#f2b92c') + circ(x + 1, y - 10, 2.2, '#b8801a') + hand(4, -11) + hand(-3, -8);
+  if (k === 2) g += `<path d="M${r1(x + 3)} ${r1(y - 20.500)}h10" stroke="#2b1a10" stroke-width="3.400"/><path d="M${r1(x + 3)} ${r1(y - 20.500)}h10" stroke="#ffd23f" stroke-width="1.800"/><path d="M${r1(x + 12)} ${r1(y - 21.500)}l5 -2.500v7l-5 -2.500z" fill="#ffd23f"/><rect x="${r1(x + 6)}" y="${r1(y - 20)}" width="4.500" height="3.500" rx="1.200" fill="#e0a020"/>` + hand(7, -18);
+  return g;
+}
+const wfNote = (x, y, k) => k % 2 ? `<path d="M${r1(x)} ${r1(y)}v-10l7 -2v10" fill="none" stroke-width="1.800"/><ellipse cx="${r1(x - 2)}" cy="${r1(y)}" rx="2.700" ry="2"/><ellipse cx="${r1(x + 5)}" cy="${r1(y - 2)}" rx="2.700" ry="2"/>` : `<path d="M${r1(x)} ${r1(y)}v-11q4 1 4.500 5" fill="none" stroke-width="1.800"/><ellipse cx="${r1(x - 2)}" cy="${r1(y)}" rx="2.700" ry="2"/>`;
+function weinfest() {
+  if (!wfAn()) { add(36.5, '<g class="wf"></g>', 2); add(38.5, '<g class="wf"></g>', 2); return; }
+  const auf = (list) => list.map(([i, j, ...r]) => { const [x, y] = P(i, j); return [i + j, wfSchatten(x, y) + (r[2] && r[2].wippt ? `<g class="fwip" style="animation-delay:-${((i * 7) % 1.3).toFixed(2)}s">${wfGast(x, y, ...r)}</g>` : wfGast(x, y, ...r))]; });
+  const tisch = list => list.map(([i, j]) => [i + j, wfTisch(i, j)]), folge = l => l.sort((a, b) => a[0] - b[0]).map(q => q[1]).join('');
+  // --- links: das Weinzelt, davor zwei Stehtische
+  { const i = 13.25, j = 20.55, w = 2, d = 1.35;
+    const wirt = P(i + 1.25, j + .5), innen = lyingBarrel(i + .1, j + .55, 6) + wfFlasche(i + .5, j + .12, 16, '#2f6a3a') + wfFlasche(i + .75, j + .12, 16, '#7a1a33') + wfGast(...wirt, '#c8264a', '#5a3422', { hut: '#7a1a33', arm: 'glas', wein: '#f2d25a' })
+      + wfTheke(i + .1, j + .85, 1.8, .34, 12, ST.wood) + [[.3, '#a3224a'], [.55, '#f2d25a'], [1.55, '#a3224a']].map(([a, c]) => wfGlas(i + a, j + 1.02, 14, c)).join('') + wfFlasche(i + 1, j + 1, 14, '#2f6a3a') + wfFlasche(i + 1.2, j + 1.05, 14, '#7a1a33');
+    const s = wfZelt(i, j, w, d, 36, 26, '#d8304c', '#fff6e8', innen, 'WEIN') + folge([
+      ...auf([[14.75, 22.3, '#3b86d8', '#3a2a22', { arm: 'glas', d: -1 }], [13.35, 22.75, '#8a5ac0', '#e0a83a', { rock: '#5a2f8a', zopf: 1, arm: 'glas', wein: '#f2d25a', wippt: 1 }], [14.2, 22.75, '#3f9a55', '#6a3a22', { arm: 'glas', d: -1, hut: '#8a5a30', haut: 1 }],
+        [14.45, 23.3, '#ffc52e', '#2a1a14', { rock: '#c8264a', arm: 'glas', haut: 2 }], [15.25, 22.95, '#e8733a', '#8a8078', { arm: 'glas', d: -1, bart: 1 }]]),
+      ...tisch([[13.8, 22.7], [14.85, 23.05]])]);
+    add(36.5, `<g class="wf" pointer-events="none"><g ${OL()}>${s}</g></g>`, 2);
+  }
+  // --- Mitte und rechts: Bühne, Tanzfläche, Brezelzelt, Stehtische
+  let s = '';
+  { const i = 16, j = 20.5, w = 2.3, d = .95, z = 7;
+    shBox(i, j, w, d, 62);
+    // Bühne mit Rückwand und gestreiftem Vordach
+    s += box(i, j, w, d, z, ST.wood2, 0, lt(ST.wood, .12)) + planks(wallL(i, j, w, d), 0, z, 12) + planks(wallR(i, j, w, d), 0, z, 5);
+    const wand = [P(i, j, z), P(i + w, j, z), P(i + w, j, 64), P(i, j, 64)]; s += poly(wand, mix('#7a1a33', '#3a1f4a', .2));
+    for (let k = 1; k < 9; k++) { const a = P(i + w * k / 9, j, z), b = P(i + w * k / 9, j, 63); s += ln(a, b, '#5a1026', 1.6); }
+    s += poly([P(i, j, z), P(i, j + d, z), P(i, j + d, 57), P(i, j, 64)], mix('#a62748', '#3a1f4a', .12));
+    const ort = k => P(i + .5 + k * .68, j + .55 + (k % 2) * .12, z);
+    // Schatten zuerst, dann die drei direkt hintereinander: so teilen sie sich eine Ebene davor
+    const wippe = [0, 1, 2].map(k => wfSchatten(...ort(k), 7)).join('') + [0, 1, 2].map(k => { const [x, y] = ort(k); return `<g class="fwip" style="animation-delay:-${[0, .2, .4][k]}s">${wfMusik(k, x, y)}</g>`; }).join('');
+    if (ST.lit) s += ell(...P(i + w / 2, j + d / 2, 26), 50, 34, 'url(#kglow)', NO);
+    s += wippe;
+    const p = P(i + w, j + d, z), q = P(i + w, j + d, 57); s += kStab(`M${pts([p])}L${pts([q])}`, '#f3e4c4', 2);
+    let dach = ''; const n = 10; for (let k = 0; k < n; k++) { const u0 = i - .1 + (w + .2) * k / n, u1 = i - .1 + (w + .2) * (k + 1) / n, c = k % 2 ? '#fff6e8' : '#3f9a55', a = P(u0, j + d + .12, 57), b = P(u1, j + d + .12, 57), m = (a[0] + b[0]) / 2; dach += poly([P(u0, j - .05, 67), P(u1, j - .05, 67), b, a], sh(c, 'rl'), 'stroke-width=".5"') + `<path d="M${pts([a])}v4Q${r1(m)} ${r1((a[1] + b[1]) / 2 + 10)} ${r1(b[0])} ${r1(b[1] + 4)}V${r1(b[1])}Z" fill="${sh(k % 2 ? '#3f9a55' : '#fff6e8', 'rl')}" stroke-width=".9"/>`; }
+    s += dach + poly([P(i + w + .1, j - .05, 67), P(i + w + .1, j + d + .12, 57), P(i + w + .1, j - .05, 57)], sh('#3f9a55', 'rr'));
+  }
+  { // Tanzfläche aus Holz
+    const i = 15.75, j = 21.85, w = 2.75, d = 1.7;
+    s += box(i, j, w, d, 3, ST.wood2, 0, lt(ST.wood, .3));
+    const seg = [], q = []; for (let k = 1; k < 9; k++) seg.push([P(i, j + d * k / 9, 3), P(i + w, j + d * k / 9, 3)]);
+    for (let k = 0; k < 9; k++) for (const o of [.22, .55, .87]) { const u = (o + k * .29) % 1; q.push([P(i + w * u, j + d * k / 9, 3), P(i + w * u, j + d * (k + 1) / 9, 3)]); }
+    s += `<path d="${dpath(seg)}" stroke="${dk(ST.wood, .1)}" stroke-width="1" ${''}/><path d="${dpath(q)}" stroke="${dk(ST.wood, .2)}" stroke-width=".9"/>`;
+    if (ST.lit) { const [x, y] = P(i + w / 2, j + d / 2); s += ell(x, y, 92, 46, 'url(#kglow)', NO); }
+  }
+  { const i = 18.95, j = 20.75, w = 1.35, d = 1.2;
+    const baeck = P(i + .75, j + .4), innen = wfGast(...baeck, '#fff6e0', '#d89a3a', { zopf: 1, rock: '#e8a020', hut: '#fff6e0' }) + wfTheke(i + .08, j + .75, 1.2, .32, 12, '#d9a05a')
+      + [.25, .55, .85, 1.12].map((a, k) => { const [x, y] = P(i + a, j + .92, 15); return `<g transform="translate(${r1(x)} ${r1(y)})">` + (k === 2 ? `<ellipse rx="5" ry="2.500" fill="#f2d9a0"/><circle cx="-1.500" cy="-.4" r=".9" fill="#c8264a" ${NO}/><circle cx="1.500" cy=".3" r=".9" fill="#7a4a28" ${NO}/>` : `<path d="M0 1.500c-4.500 -2.500 -1 -6 0 -2.500c1 -3.500 4.500 0 0 2.500z" fill="none" stroke="#2b1a10" stroke-width="2.600"/><path d="M0 1.500c-4.500 -2.500 -1 -6 0 -2.500c1 -3.500 4.500 0 0 2.500z" fill="none" stroke="#c9782e" stroke-width="1.500"/>`) + '</g>'; }).join('');
+    s += wfZelt(i, j, w, d, 34, 22, '#f0a828', '#fff6e8', innen, 'BREZELN');
+  }
+  s += folge([...auf([[19.05, 22.65, '#e8364f', '#2a1a14', { arm: 'glas', haut: 1 }], [19.95, 22.6, '#6fb8e8', '#c9782e', { rock: '#2f6fae', arm: 'glas', wein: '#f2d25a', d: -1, zopf: 1 }], [20.35, 22.25, '#fff6e0', '#4a3022', { d: -1, hose: '#7a4a28' }], [19.4, 23.35, '#8fc04a', '#e8c25a', { rock: '#4a7a2a', wippt: 1, arm: 'hoch' }]]), ...tisch([[19.5, 22.6]])]);
+  // hintere Masten und Ketten
+  const M = [[15.55, 21.75], [18.75, 21.7], [18.75, 23.8], [15.5, 23.8]], H = 64, kopf = k => P(M[k][0], M[k][1], H);
+  const mast = k => { const [x, y] = P(...M[k]), t = kopf(k); shBlob(M[k][0], M[k][1], 3, 60); return kStab(`M${pts([[x, y]])}L${pts([t])}`, '#d9a05a', 1.8) + circ(t[0], t[1] - 1, 3, '#ffd23f'); };
+  let kab = '', lamp = ['', '']; const kette = (a, b, q, n, k0) => { const [c, g, u] = wfKette(a, b, q, n, k0); kab += c; lamp[0] += g; lamp[1] += u; };
+  s += mast(0) + mast(1);
+  // Paare und einzelne Tänzer auf der Fläche
+  const paar = (i, j, a, b, k) => { const [x, y] = P(i, j, 3); return [i + j, `<g class="fdan d${k % 3}" style="animation-delay:-${(k * .9).toFixed(1)}s">${wfSchatten(x, y, 13)}<g ${OL()}>${wfGast(x - 7.500, y, ...a)}${wfGast(x + 7.500, y, ...b)}</g></g>`]; };
+  const solo = (i, j, a, k) => { const [x, y] = P(i, j, 3); return [i + j, `<g class="fdan e${k % 2}" style="animation-delay:-${(k * .37).toFixed(2)}s">${wfSchatten(x, y)}<g ${OL()}>${wfGast(x, y, ...a)}</g></g>`]; };
+  s += `<g>${folge([
+    paar(16.3, 22.3, ['#fff6e0', '#5a3422', { arm: 'hand', hose: '#7a4a28', hut: '#3f7a45' }], ['#e8364f', '#e0a83a', { rock: '#e8364f', arm: 'hand', d: -1, zopf: 1 }], 0),
+    paar(17.75, 22.35, ['#3b86d8', '#2a1a14', { arm: 'hand', haut: 2 }], ['#ffc52e', '#6a3a22', { rock: '#2f8a6a', arm: 'hand', d: -1 }], 1),
+    paar(17.0, 23.05, ['#7a3fb0', '#c9c2b6', { arm: 'hand', bart: 1 }], ['#ff8fb0', '#c9c2b6', { rock: '#a62748', arm: 'hand', d: -1 }], 2),
+    solo(17.05, 22.2, ['#8fc04a', '#c9782e', { arm: 'hoch', s: .85, hose: '#3b5a8a' }], 0),
+    solo(18.15, 23.1, ['#ff8a3a', '#3a2a22', { arm: 'hoch', haut: 1, rock: '#e8733a' }], 1),
+    solo(16.05, 23.2, ['#2aa198', '#e8c25a', { arm: 'hoch' }], 2)])}</g>`;
+  // vordere Masten, dann alle Ketten darüber
+  s += mast(3) + mast(2);
+  const spL = P(14.25, 21.22, 62), spR = P(19.62, 21.35, 56);
+  kette(kopf(0), kopf(1), 11, 9, 0); kette(kopf(1), kopf(2), 8, 7, 2); kette(kopf(3), kopf(2), 11, 9, 1); kette(kopf(0), kopf(3), 8, 7, 3);
+  kette(kopf(0), kopf(2), 15, 11, 4);
+  kab += wfWimpel(kopf(0), spL, 7, 6) + wfWimpel(kopf(1), spR, 5, 5);
+  s += `<g>${kab}</g>`;
+  s += `<g>${lamp[0]}</g><g class="flmp">${lamp[1]}</g>`; // jede zweite Lampe blinkt, die anderen stehen still in der Karte
+  // Noten steigen von der Bühne auf
+  s += `<g stroke="#fff" fill="#fff" style="paint-order:stroke">${[[16.3, 20.6, '#7a1a33'], [17.2, 20.6, '#2f6fae'], [18.1, 20.6, '#3f7a45']].map(([i, j, c], k) => { const [x, y] = P(i, j, 72); return `<g class="fnot" style="animation-delay:-${(k * 1.1).toFixed(1)}s"><g fill="#fff" stroke="#fff" stroke-width="3.500" stroke-linejoin="round">${wfNote(x, y, k).replace(/stroke-width="1.800"/, 'stroke-width="4.500"')}</g><g fill="${c}" stroke="${c}">${wfNote(x, y, k)}</g></g>`; }).join('')}</g>`;
+  // Abends: Feuerwerk über dem Platz
+  if (ST.lit) s += [[14.6, 20.6, 150, '#ffd23f', 34], [17.4, 21, 185, '#ff6f91', 42], [20, 21, 155, '#8fe0ff', 32]].map(([i, j, z, c, r], k) => {
+    const [x, y] = P(i, j, z); let g = ell(x, y, r, r, 'url(#kglow)', NO);
+    for (let q = 0; q < 14; q++) { const w = Math.PI * 2 * q / 14, a = Math.cos(w), b = Math.sin(w), l = q % 2 ? r : r * .72; g += `<path d="M${r1(x + a * l * .35)} ${r1(y + b * l * .35)}L${r1(x + a * l * .85)} ${r1(y + b * l * .85)}" stroke="${q % 2 ? c : '#fff3c4'}" stroke-width="2" stroke-linecap="round"/>` + circ(x + a * l, y + b * l, 2.2, q % 2 ? '#fff' : c, NO); }
+    return `<g class="ffw" style="animation-delay:-${(k * 1.1).toFixed(1)}s">${g}</g>`;
+  }).join('');
+  add(38.5, `<g class="wf" pointer-events="none"><g ${OL()}>${s}</g></g>`, 2);
+}
+// Kamera sanft zum Festplatz schieben. Beim Wischen bricht sie ab (tutPanN), nachgemalt wird erst am Ende.
+function wfHin() {
+  if (mapScene === 'cellar' || shownView !== 'karte') return;
+  if (sheet) closeSheet();
+  const c = cam.out; if (!c) return;
+  const m = mapRect(), [x, y] = P(17, 21.6, 20), x0 = c.cx, y0 = c.cy, w0 = c.w, w1 = Math.min(w0, Math.max(430, m.w)), t0 = performance.now(), D = wegStill() ? 0 : 650, n = ++tutPanN;
+  const y1 = y + (m.h > m.w ? w1 * .1 : 0); // am Handy etwas höher als die Mitte, unten liegt die Leiste
+  const f = now => {
+    if (n !== tutPanN) return;
+    const t = D ? Math.max(0, Math.min(1, (now - t0) / D)) : 1, e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+    c.cx = x0 + (x - x0) * e; c.cy = y0 + (y1 - y0) * e; c.w = w0 + (w1 - w0) * e;
+    if (t < 1) { camPan(); requestAnimationFrame(f); } else camApply();
+  };
+  requestAnimationFrame(f);
+}
+// Antippen von „Feiern!“: Fest beginnt, Kamera fährt hin, Konfetti. Läuft es schon, führt der Knopf nur hin.
+function wfStart() {
+  if (S.tut < 0) wfHin(); // im Tutorial führt das Tutorial die Kamera
+  const el = document.createElement('div'); el.className = 'wfpop'; el.setAttribute('role', 'status');
+  el.innerHTML = `<b>Weinfest!</b><small>${Math.round(S.festT)} Sekunden doppelt so viel Kundschaft<br>und doppelt so schnelle Gärung</small>`
+    + Array.from({ length: 26 }, (_, k) => { const w = Math.PI * 2 * k / 26, d = 90 + (k * 53) % 95; return `<i aria-hidden="true" style="--x:${r1(Math.cos(w) * d)}px;--y:${r1(Math.sin(w) * d * .8 - 40)}px;--r:${(k * 97) % 360 + 180}deg;background:${WF_LAMPEN[k % 5]}"></i>`; }).join('');
+  $('map').appendChild(el); setTimeout(() => el.remove(), 3000);
+}
 function vehicles() {
   wegTrac(); wegTruck();
 }
@@ -6136,7 +6372,7 @@ function drawOut() {
   const bg = ground();
   for (let k = 0; k < R.MAXP_ALL; k++) vinePlot(k);
   RING.push(poly([P(0.4, 0.4), P(11, 0.4), P(11, 11), P(0.4, 11)], 'none', 'class="mring" id="mring-vine"')); MAPPOS.vine = P(6, 6);
-  kelterhaus(); lager(); gaerkeller(); shops(); hof(); nature(); landObjects(); vehicles(); const kut = kutsche();
+  kelterhaus(); lager(); gaerkeller(); shops(); hof(); nature(); landObjects(); weinfest(); vehicles(); const kut = kutsche();
   OB.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
   const [vx, vy] = P(6, 0.3, 30);
   TOP.push(stTag(vx, vy - 10, 'vine', 'Weinberge', IC.vine, '#5a9a3a', 'vinelist', 'Weinberge öffnen'));
@@ -6353,8 +6589,8 @@ function drawCellar() {
 // Alle vier stecken in #mapw. Beim Wischen und Zoomen bewegt sich nur #mapw.
 // Gezeichnet wird weiter wie immer in drawOut() und drawCellar(): mvBau() nimmt die beweglichen Teile danach heraus.
 // Maße in Karten-Einheiten, --z rechnet sie in Bildpunkte um (gesetzt in camApply).
-const MV_SEL = '.kflow,.mring,.rduck,.duck,.sheep,.mwalk,.smk,.mbub,[data-weg],[data-kut]';
-const MV_WEG = { mwalk: [44, 22], duck: [40, 8], sheep: [8, 4], rduck: [-72, 36], smk: [0, -30], mbub: [0, -22] }; // wie weit sie sich bewegen (wie im CSS)
+const MV_SEL = '.kflow,.mring,.rduck,.duck,.sheep,.mwalk,.smk,.mbub,.fdan,.fwip,.fnot,.flmp,.ffw,[data-weg],[data-kut]';
+const MV_WEG = { mwalk: [44, 22], duck: [40, 8], sheep: [8, 4], rduck: [-72, 36], smk: [0, -30], mbub: [0, -22], fnot: [9, -40] }; // wie weit sie sich bewegen (wie im CSS)
 const MV_ID = [1, 0, 0, 1, 0, 0], mvMul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
 let mvBoxen = new WeakMap(), mvMats = new WeakMap(), mvUnits = [];
 const mvPx = n => `calc(var(--z)*${r1(n)}px)`;
@@ -6456,6 +6692,7 @@ function mvFlaeche(M, k, b, svg) {
     return [hull([[0, 0], ...Z].flatMap(([dx, dy]) => mvEcken(b, dx, dy)))];
   }
   if (k === 'kut') { const Q = KUT_WEG.map(([i, j]) => [(i - j) * TWH, (i + j) * THH]); return [0, 1].map(q => hull([...mvEcken(b, ...Q[q]), ...mvEcken(b, ...Q[q + 1])])); }
+  if (k === 'fdan' || k === 'fwip') b = mvPad(b, k === 'fdan' ? 9 : 3); // tanzt um seinen Platz herum
   const [dx, dy] = MV_WEG[k] || [0, 0];
   return [hull([...mvEcken(b), ...mvEcken(b, dx, dy)])];
 }
@@ -6700,11 +6937,11 @@ function updateHud() {
   setTxt($('k-inc'), '+' + eur(inc) + '/s');
   setTxt($('k-ren'), 'Renommee ' + (S.ren ? `${S.ren} (+${Math.round((R.renMul(S.ren) - 1) * 100)} %)` : '0'));
   const fb = $('kfest');
-  fb.disabled = S.festT > 0 || S.festCd > 0;
+  fb.disabled = !wfAn() && S.festCd > 0;
   fb.classList.toggle('on', S.festT > 0);
-  fb.classList.toggle('ready', !fb.disabled);
+  fb.classList.toggle('ready', !fb.disabled && !wfAn());
   setTxt($('k-festt'), S.festT > 0 ? mmss(S.festT) : S.festCd > 0 ? mmss(S.festCd) : 'Feiern!');
-  const fl = (S.festT > 0 ? `Weinfest läuft, noch ${dur(S.festT)}` : S.festCd > 0 ? `Nächstes Weinfest in ${dur(S.festCd)}` : 'Weinfest feiern: doppelte Nachfrage und doppeltes Gärtempo'); if (fb.getAttribute('aria-label') !== fl) fb.setAttribute('aria-label', fl);
+  const fl = (S.festT > 0 ? `Weinfest läuft, noch ${dur(S.festT)}. Tippen zum Hinsehen` : S.festCd > 0 ? `Nächstes Weinfest in ${dur(S.festCd)}` : 'Weinfest feiern: doppelte Nachfrage und doppeltes Gärtempo'); if (fb.getAttribute('aria-label') !== fl) fb.setAttribute('aria-label', fl);
   // Auftrag: ein erledigter zuerst (Tippen holt die Belohnung), sonst der erste offene
   const L = R.questList(S), q = L.find(x => R.questDone(S, x)) || L[0], qe = $('kquest');
   // Ein wartender oder laufender Händler kommt nach einem erledigten Auftrag, aber vor den offenen
