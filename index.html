@@ -1324,6 +1324,68 @@ body:has(#tut:not([hidden]):not(.away)) #mapbn{animation:none}
 .kdet h3{margin-bottom:6px}
 .krow{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:12px}
 @media(max-width:380px){.cellar{gap:5px;padding:10px 6px 14px}.cslot b{font-size:11px}.cslot small{font-size:10px}}
+/* ---------- Toskana: Ölmühle ---------- */
+.oelpop{position:absolute;width:0;height:0;z-index:3;pointer-events:none}
+.oelpop b{position:absolute;left:0;top:calc(var(--k)*-62px);transform:translateX(-50%);white-space:nowrap;font:900 17px/1 "Nunito Sans",system-ui,sans-serif;color:#fff;text-shadow:0 0 3px #1c2a08,0 2px 0 #1c2a08,0 0 5px #1c2a08;animation:oelt 1.2s ease-out both}
+.oelpop i{position:absolute;left:0;top:0;width:calc(var(--k)*6px);height:calc(var(--k)*7px);border-radius:50%;background:#5b3a6e;border:1px solid #2a1a0a;opacity:0;animation:oelf .55s cubic-bezier(.5,0,.9,.6) both}
+@keyframes oelt{0%{opacity:0;transform:translate(-50%,8px) scale(.7)}18%{opacity:1;transform:translate(-50%,0) scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+@keyframes oelf{0%{opacity:1;transform:translate(calc(var(--k)*var(--x)),calc(var(--k)*var(--y)))}85%{opacity:1}100%{opacity:0;transform:translate(calc(var(--k)*var(--x)*1.15),0)}}
+.karte #sheet .fyoel>svg{display:block;width:100%;height:auto}
+.karte #sheet .fyoel.zu>svg{filter:saturate(.35) brightness(1.05)}
+.karte #sheet .fyoelb{display:flex;gap:4px;margin-top:3px}
+.karte #sheet .fyoelb i{position:relative;flex:1;max-width:26px;height:20px;border:2px solid #2a1a0a;border-radius:9px;background:#eadcbf;overflow:hidden}
+.karte #sheet .fyoelb u{position:absolute;left:0;right:0;bottom:0;background:#a9bd5c}
+.karte #sheet .fyoelb .reif u{background:#6b3f80}
+.karte #sheet .fybar.fyo i{background:linear-gradient(#e6dc5a,#b3aa2c)}
+.karte #sheet .fyoelp{background:linear-gradient(#fffdf6,#f5e8cb);border:2.5px solid #2a1a0a;border-radius:16px;padding:10px 12px 12px;box-shadow:0 3px 0 rgba(42,26,10,.2)}
+.karte #sheet .fyoelp-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.karte #sheet .fyoelp-h small{font-weight:800;color:#7a6048}
+.karte #sheet .fyoelp-h b{font-size:20px;font-weight:900}
+.karte #sheet .fyoelp-h span{margin-left:auto;font-size:13px;font-weight:900;color:#a86a10}
+.karte #sheet .fyoelp-h span.gut{color:#2f7a1a}.karte #sheet .fyoelp-h span.schlecht{color:#b5301f}
+.karte #sheet .fyoelp svg{display:block;width:100%;height:74px;margin:4px 0 8px}
+@media(prefers-reduced-motion:reduce){.oelpop i{display:none}.oelpop b{animation-duration:.01s;animation-delay:0s}}
+/* ---------- Reise zwischen den Weingütern ---------- */
+.reisev{position:fixed;inset:0;z-index:60;overflow:hidden;background:#cfe9f2;animation:rvan .32s ease-out both;touch-action:none}
+.reisev.weg{animation:rvweg .4s ease-in both}
+@keyframes rvan{from{opacity:0}}
+@keyframes rvweg{to{opacity:0}}
+.reisev svg{display:block}
+.rv-h{position:absolute;inset:0;width:100%;height:100%}
+.rv-neu{animation:rvan 1.1s .55s ease-in-out both}
+.rv-s{position:absolute;left:0;right:0;bottom:0}
+.rv-l{position:absolute;left:0;top:0;will-change:transform;animation:rvf 2s .1s cubic-bezier(.45,.05,.4,1) both}
+.rv-l svg{width:100%;height:auto}
+.heim .rv-l{animation-direction:reverse;animation-timing-function:cubic-bezier(.6,0,.55,.95)}
+@keyframes rvf{from{transform:translate3d(var(--a),0,0)}to{transform:translate3d(var(--b),0,0)}}
+.rv-c{position:absolute;left:50%;transform:translateX(-50%)}
+.heim .rv-c{transform:translateX(-50%) scaleX(-1)}
+.rv-c svg{width:100%;height:auto}
+.rv-hop{animation:rvhop .24s ease-in-out infinite alternate}
+@keyframes rvhop{to{transform:translateY(-2.5px)}}
+.rv-rad{animation:rvrad .4s linear infinite}
+@keyframes rvrad{to{transform:rotate(360deg)}}
+.rv-t{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 13vh);text-align:center;color:#fff;animation:rvt .5s .15s cubic-bezier(.2,1.5,.5,1) both}
+.rv-t b{display:block;font:900 clamp(28px,8.4vw,46px)/1.1 "Fraunces",Georgia,serif;text-shadow:0 0 4px #2a1a0a,0 3px 0 #2a1a0a,0 0 10px rgba(42,26,10,.6)}
+.rv-t small{display:block;margin-top:10px;font:900 16px/1.3 "Nunito Sans",system-ui,sans-serif;text-shadow:0 0 3px #2a1a0a,0 1px 0 #2a1a0a,0 0 6px #2a1a0a}
+@keyframes rvt{from{opacity:0;transform:scale(.7)}}
+.kbtn.kreise{padding:0}
+.kbtn.kreise small{left:auto;right:-6px;transform:none}
+.kbtn.kreise>svg{width:30px;height:30px}
+.kbtn.kreise.zu>svg{filter:saturate(.25) opacity(.7)}
+.kreise .kr-l{position:absolute;right:-6px;top:-6px}.kreise .kr-l svg{width:18px;height:18px;display:block}
+.kreise .kr-n{position:absolute;right:-7px;top:-8px;width:19px;height:19px;border-radius:50%;background:#e8364f;border:2px solid #2a1a0a;color:#fff;font:900 13px/19px "Nunito Sans",system-ui,sans-serif;animation:krn 1s ease-in-out infinite alternate}
+@keyframes krn{to{transform:scale(1.22)}}
+.karte #sheet .fyort>svg{display:block;width:100%;height:auto;aspect-ratio:440/190}
+.karte #sheet .fyort.zu>svg{filter:saturate(.4) brightness(1.04)}
+.karte #sheet .fyreis{width:100%}
+@media(prefers-reduced-motion:reduce){.rv-l,.rv-hop,.rv-rad,.kreise .kr-n{animation:none!important}.rv-l{transform:translate3d(var(--b),0,0)}.heim .rv-l{transform:translate3d(var(--a),0,0)}.rv-neu{animation:none}.rv-t{animation:none}}
+.karte #sheet .fyorte{margin-bottom:12px;align-items:center;gap:10px}
+.karte #sheet .fyorte-i{flex:none;display:grid;place-items:center;width:50px;height:50px;border:2.5px solid #2a1a0a;border-radius:13px;background:linear-gradient(#fffaf0,#efe3c8)}
+.karte #sheet .fyorte-i svg{width:36px;height:36px;display:block}
+.karte #sheet .fyorte .btn{min-width:0}
+.kbtn.kreise[hidden]{display:none}
+.karte #sheet .fyoelp .fxbuy{width:100%}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6b1428">
@@ -1360,6 +1422,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       <button class="kbtn" data-map="settings" aria-label="Einstellungen"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="M14 3l2.2 2.6 3.3-.7.7 3.3L23 10.4l-1.4 3.1L23 16.6l-2.8 2.2-.7 3.3-3.3-.7L14 24l-2.2-2.6-3.3.7-.7-3.3L5 16.6l1.4-3.1L5 10.4l2.8-2.2.7-3.3 3.3.7z" fill="#fff" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="13.5" r="3.6" fill="#2a1a0a"/></svg></button>
       <button class="kbtn sm" data-act="zoom:in" aria-label="Näher heran">+</button>
       <button class="kbtn sm" data-act="zoom:out" aria-label="Weiter weg">−</button>
+      <button class="kbtn sm kreise" id="kreise" data-map="reise" hidden></button>
     </div>
     <div class="kcell"><button id="mapback" data-act="mapout">‹ Nach draußen</button><button id="mapcol" data-act="colall" hidden>Alle abfüllen</button></div>
     <button class="bnpill" id="mapbn" data-act="gobn" aria-label="Zum Engpass"></button>
@@ -1371,7 +1434,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       <button data-map="res"><svg aria-hidden="true" viewBox="0 0 34 34"><path d="M13 3h8M14 3v9L6 27q-1 3 2 3h18q3 0 2-3l-8-15V3" fill="#fff6dc" stroke="#2a1606" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 23h17l2 4q0 2-2 2H9q-2 0-1.5-2z" fill="#6fd06a" stroke="#2a1606" stroke-width="1.5"/><circle cx="15" cy="25" r="1.4" fill="#fff"/><circle cx="19" cy="26.5" r="1" fill="#fff"/></svg><span>Forschung</span><b class="kdot" id="kd-res" hidden>!</b></button>
       <button data-map="staff"><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="12" cy="11" r="5" fill="#fff6dc" stroke="#2a1606" stroke-width="2"/><path d="M3 28q0-9 9-9t9 9z" fill="#e04a3a" stroke="#2a1606" stroke-width="2" stroke-linejoin="round"/><circle cx="23" cy="10" r="4.4" fill="#fff6dc" stroke="#2a1606" stroke-width="2"/><path d="M19 18.5q2-1 4-1 8 0 8 9h-8" fill="#6fb0e0" stroke="#2a1606" stroke-width="2" stroke-linejoin="round"/></svg><span>Personal</span><b class="kdot" id="kd-staff" hidden>!</b></button>
       <button data-map="comp"><svg aria-hidden="true" viewBox="0 0 34 34"><path d="M10 4h14v7q0 8-7 8t-7-8z" fill="#ffd54a" stroke="#2a1606" stroke-width="2" stroke-linejoin="round"/><path d="M10 7H5q0 6 6 7M24 7h5q0 6-6 7" fill="none" stroke="#2a1606" stroke-width="2"/><path d="M15 19h4v5h-4zM10 24h14v5H10z" fill="#fff6dc" stroke="#2a1606" stroke-width="2" stroke-linejoin="round"/></svg><span>Prämierung</span></button>
-      <button data-map="pre"><svg aria-hidden="true" viewBox="0 0 34 34"><path d="M4 15L17 5l13 10" fill="none" stroke="#2a1606" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 14v15h20V14L17 6.5z" fill="#fff6dc" stroke="#2a1606" stroke-width="2" stroke-linejoin="round"/><path d="M14 29v-7h6v7" fill="#e04a3a" stroke="#2a1606" stroke-width="2"/><path d="M11 9l2-5 2 3 2-4 2 4 2-3 2 5z" fill="#ffd54a" stroke="#2a1606" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Gutshaus</span></button>
+      <button data-map="pre"><svg aria-hidden="true" viewBox="0 0 34 34"><path d="M4 15L17 5l13 10" fill="none" stroke="#2a1606" stroke-width="2.4" stroke-linejoin="round"/><path d="M7 14v15h20V14L17 6.5z" fill="#fff6dc" stroke="#2a1606" stroke-width="2" stroke-linejoin="round"/><path d="M14 29v-7h6v7" fill="#e04a3a" stroke="#2a1606" stroke-width="2"/><path d="M11 9l2-5 2 3 2-4 2 4 2-3 2 5z" fill="#ffd54a" stroke="#2a1606" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="k-haus">Gutshaus</span></button>
     </nav>
   </div>
   <p class="maphint">Wischen zum Umsehen · zwei Finger zum Zoomen</p>
@@ -1698,7 +1761,8 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   ];
   // Lieblingsfass je Sorte: Darin wird der Wein edler (FAV_Q)
   const FAV = { mt: 'gross', df: 'gross', sv: 'stahl', ri: 'stahl', gb: 'barr', sb: 'barr', sk: 'stahl', au: 'gross', ew: 'amph', tba: 'barr' };
-  WINES.forEach((w, i) => { w.fav = FAV[w.id]; w.i = i; w.d = 2.5 * w.b / w.t; w.grape = w.k === 'Rotwein' ? '#4b1838' : '#c9c45a'; });
+  const weinFertig = w => { w.d = 2.5 * w.b / w.t; w.grape = w.k === 'Rotwein' ? '#4b1838' : '#c9c45a'; };
+  WINES.forEach((w, i) => { w.fav = FAV[w.id]; w.i = i; weinFertig(w); });
   const W = Object.fromEntries(WINES.map(w => [w.id, w]));
   const LAST_WINE = WINES[WINES.length - 1].id;
 
@@ -1844,7 +1908,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     { n: 'Kirchdorf', ren: 25, txt: 'Eine Kirche mit Turmuhr, eine Dorflinde und drei neue Häuser.' },
     { n: 'Weinstadt', ren: 50, txt: 'Das ganze Dorf feiert, mit Maibaum und bunten Wimpeln.' }
   ], DORF_DEM = 0.05;
-  const dorfSt = S => DORF.filter(d => S.ren >= d.ren).length;
+  const dorfSt = S => S.reg === 'it' ? 0 : DORF.filter(d => S.ren >= d.ren).length; // das Dorf steht nur am deutschen Weingut
   const dorfDem = st => 1 + DORF_DEM * st;
 
   // ---------- Spielstand ----------
@@ -1860,12 +1924,16 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       boss: { on: true, st: { vine: true, press: true, ferm: true, ship: true, dem: true }, share: 0.5, save: true, log: [], n: 0, t: 0, ab: {} },
       qc: { col: 0, sold: 0, earn: 0, fest: 0, trade: 0, kin: 0 }, qd: {}, qb: {}, qe: 0, tut: 0, tutV: 2, tutL: 'f',
       blv: 1, tr: { o: null, t: TR_FIRST, done: 0, last: null }, offT: 0,
-      kut: { t: KUT_FIRST, b: 0, n: 0 }, haf: { t: HAF_FIRST, n: 0, o: null, last: null }
+      kut: { t: KUT_FIRST, b: 0, n: 0 }, haf: { t: HAF_FIRST, n: 0, o: null, last: null },
+      reg: 'de', alt: null, // Ort dieses Weinguts und Spielstand des anderen, siehe region und travel
+      oel: oelNeu() // Ölmühle, nur in der Toskana
     };
     if (keep) {
       for (const k of ['total', 'ren', 'rp', 'renBase', 'sold', 'awards', 'clog', 'perk', 'sid']) S[k] = keep[k];
       for (const k of ['qc', 'qd', 'qb', 'qe', 'tut', 'tutV', 'tutL']) if (keep[k] !== undefined) S[k] = keep[k];
       if (keep.haf) S.haf.n = keep.haf.n; // der Hafen bleibt beim Neustart stehen
+      if (keep.reg) S.reg = keep.reg;
+      if (keep.alt) S.alt = keep.alt; // das andere Weingut läuft beim Neustart einfach weiter
       if (keep.boss) S.boss = Object.assign({}, keep.boss, { log: [], t: 0 });
       S.runs = keep.runs + 1;
       const P = S.perk;
@@ -1917,6 +1985,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       if (S.unl[LAST_WINE]) S.goal = true;
       S.v = 2;
     }
+    if (S.alt) { S.alt.alt = null; fix(S.alt); S.alt.alt = null; }
     return S;
   }
 
@@ -2185,6 +2254,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   const bwAcc = {}; // abgefüllte Flaschen pro Sorte seit dem letzten Rechenschritt
 
   function step(S, dt) {
+    if (S.reg !== regNow) region(S.reg);
     const M = mul(S);
     // 1. Weinberg: Lese, solange in der Traubenannahme Platz ist
     let gTot = sum(S.grapes), picked = 0;
@@ -2267,6 +2337,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     if (S.festT > 0) S.festT = Math.max(0, S.festT - dt);
     if (S.festCd > 0) S.festCd = Math.max(0, S.festCd - dt);
     kutStep(S, dt, rev);
+    if (S.reg === 'it') oelStep(S, dt);
     S.t += dt;
     if (S.up.leiter && S.boss && S.boss.on && !offline) {
       // Solange man weg ist, baut er nichts aus (Valentin, 22.12.2026).
@@ -2290,6 +2361,8 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       for (const w of WINES) { const id = w.id, v = flow.bw[id] || 0; flow.bw[id] = v + ((bwAcc[id] || 0) / dt - v) * kb; bwAcc[id] = 0; }
       flow.gFull = gTot >= gc * 0.999; flow.lFull = stockTotal(S) >= lagCap(S, M) * 0.999;
     }
+    // Das andere Weingut rechnet einmal pro Sekunde mit (beim Wegsein kümmert sich simulate darum)
+    if (S.alt && !offline && (altT += dt) >= 1) { const a = altT; altT = 0; altLauf(S, a); }
     return rev;
   }
 
@@ -2523,7 +2596,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   }
   function questList(S) {
     const out = [];
-    for (const q of QUESTS) { if (!S.qd[q.id]) out.push(q); if (out.length >= 3) break; }
+    for (const q of QUESTS) { if (!S.qd[q.id] && !(q.id === 'q27' && S.reg === 'it')) out.push(q); if (out.length >= 3) break; } // q27: neu starten, das kennt man in der Toskana schon
     for (let n = S.qe; out.length < 3; n++) if (!S.qd['e' + n]) out.push(endless(n));
     for (const q of out) if (Q_COUNT[q.k] && S.qb[q.id] === undefined) S.qb[q.id] = S.qc[q.k];
     return out;
@@ -2628,7 +2701,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     { n: 'Steinkai', voll: 5, schiff: 'Segler', txt: 'Ein Kai aus Stein mit Kran und Lagerhaus. Jetzt kommen Segler.' },
     { n: 'Flusshafen', voll: 20, schiff: 'Raddampfer', txt: 'Mit Leuchtturm. Hier legen die großen Raddampfer an.' }
   ];
-  const hafSt = S => S.ren < HAF_REN ? 0 : HAFEN.filter(h => ((S.haf && S.haf.n) || 0) >= h.voll).length;
+  const hafSt = S => S.ren < HAF_REN || S.reg === 'it' ? 0 : HAFEN.filter(h => ((S.haf && S.haf.n) || 0) >= h.voll).length;
   function hafNew(S, M) {
     const ws = Object.keys(S.unl).map(id => [id, trRate(S, id)]).filter(x => x[1] > 0.01).sort((a, b) => W[b[0]].i - W[a[0]].i).slice(0, HAF_PAY.length);
     if (!ws.length) return false;
@@ -2692,6 +2765,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 
   // Zeit, in der man weg ist. Sie zählt höchstens OFF_MAX am Stück (S.offT merkt sich, wie viel davon schon verbraucht ist),
   // danach ist Pause, bis man wiederkommt. Solange bringt das Weingut offPay(S) vom Ertrag, und der Werksleiter baut nichts aus.
+  let simAlt = 0; // was das andere Weingut beim letzten simulate verdient hat
   function simulate(S, secs) {
     secs = Math.max(0, Math.min(secs, OFF_MAX - (S.offT || 0)));
     S.offT = (S.offT || 0) + secs;
@@ -2700,6 +2774,9 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     offline = true;
     try { while (left > 0) { const d = Math.min(chunk, left); rev += step(S, d); left -= d; } }
     finally { offline = false; }
+    // Für das andere Weingut zählt dieselbe Zeit
+    simAlt = 0;
+    if (S.alt) { teile(S, S.alt); const A = S.alt; offline = true; try { for (left = secs; left > 0;) { const d = Math.min(chunk, left); simAlt += step(A, d); left -= d; } } finally { offline = false; region(S.reg); } }
     return rev;
   }
 
@@ -2822,7 +2899,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     const got = renGain(S) + renBonus(S);
     return newState({
       total: S.total, ren: S.ren + got, rp: S.rp + got, renBase: renPotential(S), sold: S.sold,
-      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
+      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, reg: S.reg, alt: S.alt, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
     });
   }
   const perkLv = (S, id) => (S.perk && S.perk[id]) || 0;
@@ -2833,10 +2910,166 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     S.rp -= p.cost(l); S.perk[id] = l + 1;
     if (id === 'km') S.up.km = 1;
     if (id === 'markt' && !S.up.markt) { S.up.markt = 1; for (const k in S.unl) S.auto[k] = true; }
+    if (S.alt) teile(S, S.alt);
     return true;
   }
 
+  // ---------- Zweites Weingut: Toskana (Valentin, 25.12.2026: „Goldene Hügel“, „Beide laufen weiter“) ----------
+  // Beide Weingüter nutzen dieselben Regeln und dieselben Kennungen (mt, hof, q7 ...). S.reg sagt, wo man gerade ist ('de' oder 'it'),
+  // S.alt ist der komplette Spielstand des anderen Weinguts (null, solange man noch nie in der Toskana war).
+  // region(r) schreibt Namen, Preise und Texte des Ortes in die Tabellen oben (WINES, SHOPS, RES ...). So bleibt der übrige Code gleich.
+  // Gemeinsam sind Renommee, Verbesserungen aus dem Gutshaus und die Zahl der Neustarts (TEIL), alles andere hat jedes Weingut selbst.
+  const TOS_REN = 10, TEIL = ['ren', 'rp', 'perk', 'runs'];
+  const ORT = { de: { n: 'Deutschland', wo: 'in Deutschland', nach: 'nach Deutschland' }, it: { n: 'Toskana', wo: 'in der Toskana', nach: 'in die Toskana' } };
+  const IT = {
+    WINES: {
+      mt:  { n: 'Trebbiano',        k: 'Weißwein',    col: '#ead978', p: 8,   u: 0,    fav: 'stahl' },
+      df:  { n: 'Ciliegiolo',       k: 'Rotwein',     col: '#a3243f', p: 12,  u: 420,  fav: 'gross' },
+      sv:  { n: 'Vermentino',       k: 'Weißwein',    col: '#dfe08c', p: 17,  u: 5600, fav: 'stahl' },
+      ri:  { n: 'Vernaccia',        k: 'Weißwein',    col: '#efc64a', p: 24,  u: 7e4,  fav: 'gross' },
+      gb:  { n: 'Canaiolo',         k: 'Rotwein',     col: '#7a2a4c', p: 33,  u: 8.5e5, fav: 'barr' },
+      sb:  { n: 'Sangiovese',       k: 'Rotwein',     col: '#94182c', p: 44,  u: 1.1e7, fav: 'amph' },
+      sk:  { n: 'Spumante',         k: 'Sekt',        col: '#f6e6a4', p: 61,  u: 1.4e8, fav: 'stahl' },
+      au:  { n: 'Chianti Classico', k: 'Rotwein',     col: '#7d1330', p: 88,  u: 1.4e10, fav: 'gross' },
+      ew:  { n: 'Vin Santo',        k: 'edelsüß',     col: '#d98f2e', p: 162, u: 7e11, fav: 'barr' },
+      tba: { n: 'Brunello',         k: 'Rotwein',     col: '#5c0f22', p: 338, u: 4.2e13, fav: 'gross' }
+    },
+    SHOPS: {
+      hof:     { n: 'Alimentari',       c: 0,      txt: 'Der kleine Feinkostladen an der Piazza. Hier kauft das ganze Dorf ein.' },
+      strauss: { n: 'Mercato',          c: 3500,   txt: 'Marktstände mitten auf der Piazza. Zwischen Tomaten und Käse steht jetzt auch dein Wein.' },
+      bar:     { n: 'Pizzeria',         c: 8.5e4,  txt: 'Pizza aus dem Steinofen und dazu ein Glas von dir. Abends ist jeder Tisch besetzt.' },
+      vino:    { n: 'Enoteca',          c: 2.8e6,  txt: 'Weinhandlung mit Verkostung. Hier zahlt man gern für gute Flaschen.' },
+      online:  { n: 'Gelateria',        c: 1.1e8,  txt: 'Weineis und eine Flasche zum Mitnehmen. Riesiger Andrang, normale Preise.' },
+      sterne:  { n: 'Osteria',          c: 5.6e9,  txt: 'Die beste Küche der Gegend. Höchstpreise pro Flasche.' },
+      export:  { n: 'Grand Hotel',      c: 2.8e11, txt: 'Gäste aus aller Welt bestellen kistenweise und lassen sich den Wein nach Hause schicken.' }
+    },
+    COMPS: {
+      kreis: { n: 'Dorf-Weinprämierung',    s: 'Dorf' },
+      land:  { n: 'Toskana-Weinprämierung', s: 'Toskana' },
+      bund:  { n: 'Italien-Weinprämierung', s: 'Italien' }
+    },
+    RES: {
+      nord:  { n: 'Mohnwiese kaufen',        txt: 'Neues Land auf der Mohnwiese: Platz für 4 weitere Weinberge' },
+      fluss: { n: 'Sonnenhügel kaufen',     txt: 'Neues Land am Sonnenhügel: Platz für 4 weitere Weinberge' },
+      x_sv:  { n: 'Vermentino-Kenner' }, x_ri: { n: 'Vernaccia-Liebe' }, x_gb: { n: 'Canaiolo-Kunde' }, x_sb: { n: 'Sangiovese-Adel' },
+      x_sk:  { n: 'Spumante-Manufaktur' }, x_au: { n: 'Chianti-Meister' }
+    },
+    QUESTS: {
+      q7: { n: 'Schalte Ciliegiolo frei' }, q10: { n: 'Bau das Alimentari auf Stufe 3 aus' }, q14: { n: 'Eröffne den Mercato' }, q15: { n: 'Schalte Vermentino frei' },
+      q21: { n: 'Schalte Vernaccia frei' }, q22: { n: 'Eröffne eine Pizzeria' }, q24: { n: 'Schalte Canaiolo frei' }
+    },
+    TRADERS: ['Weinhandel Bianchi', 'Feinkost Rossi', 'Albergo Bellavista', 'Trattoria da Nonna', 'Weinhaus Ricci', 'Ristorante al Lago',
+      'Gastronomia Conti', 'Mercato Centrale', 'Enoteca Moretti', 'Bar Sport', 'Agriturismo Belli', 'Caffè Fiorentina'],
+    NAMES_F: ['Giulia', 'Chiara', 'Francesca', 'Sofia', 'Elena', 'Martina', 'Alessia', 'Ginevra', 'Bianca', 'Lucia', 'Serena', 'Aurora', 'Paola', 'Noemi'],
+    NAMES_M: ['Marco', 'Luca', 'Matteo', 'Lorenzo', 'Giovanni', 'Andrea', 'Paolo', 'Stefano', 'Davide', 'Pietro', 'Dario', 'Enzo', 'Nico', 'Leonardo'],
+    LAST: ['Rossi', 'Bianchi', 'Ricci', 'Conti', 'Moretti', 'Galli', 'Fabbri', 'Martini', 'Marini', 'Gallo', 'Costa', 'Fontana', 'Rinaldi', 'Ferri']
+  };
+  // Die deutschen Werte stehen oben in den Tabellen. Hier wird gemerkt, was die Toskana davon ändert, damit man zurückwechseln kann.
+  const TABELLEN = { WINES, SHOPS, COMPS, RES, QUESTS }, LISTEN = { TRADERS, NAMES_F, NAMES_M, LAST }, DE = {};
+  for (const t in TABELLEN) { DE[t] = {}; for (const x of TABELLEN[t]) if (IT[t][x.id]) { DE[t][x.id] = {}; for (const k in IT[t][x.id]) DE[t][x.id][k] = x[k]; } }
+  for (const l in LISTEN) DE[l] = LISTEN[l].slice();
+  const ORTE = { de: DE, it: IT };
+  // Messwerte (Verkauf, Abfüllung, Gewinn) gehören zum Weingut und wechseln mit
+  const MESS = {}, MESS0 = () => ({ f: { pick: 0, press: 0, bottle: 0, sold: 0, rev: 0, juice: 0, gFull: false, lFull: false, bwT: 0 }, bw: {}, acc: {}, ki: 0, kt: 0 });
+  let regNow = 'de';
+  function region(r) {
+    r = r === 'it' ? 'it' : 'de';
+    if (r === regNow) return;
+    const { bw, ...f } = flow; MESS[regNow] = { f, bw: { ...bw }, acc: { ...bwAcc }, ki: kutInc, kt: kutIncT };
+    const m = MESS[r] || MESS0();
+    Object.assign(flow, m.f); flow.bw = { ...m.bw }; for (const k in bwAcc) delete bwAcc[k]; Object.assign(bwAcc, m.acc); kutInc = m.ki; kutIncT = m.kt;
+    const O = ORTE[r];
+    for (const t in TABELLEN) for (const x of TABELLEN[t]) if (O[t][x.id]) Object.assign(x, O[t][x.id]);
+    for (const l in LISTEN) LISTEN[l].splice(0, LISTEN[l].length, ...O[l]);
+    WINES.forEach(weinFertig);
+    regNow = r;
+  }
+  const messWeg = () => { delete MESS.de; delete MESS.it; Object.assign(flow, MESS0().f); flow.bw = {}; for (const k in bwAcc) delete bwAcc[k]; kutInc = kutIncT = 0; }; // neuer Spielstand: alle Messwerte vergessen
+  // Gemeinsames vom Weingut S auf das Weingut A übertragen (Treuer Kellermeister und Marktgespür gelten sofort auch dort)
+  function teile(S, A) {
+    for (const k of TEIL) A[k] = S[k];
+    const P = S.perk || {};
+    if (P.km) A.up.km = 1;
+    if (P.markt && !A.up.markt) { A.up.markt = 1; for (const k in A.unl) A.auto[k] = true; }
+  }
+  const reiseOffen = S => !!S.alt || S.reg === 'it' || S.ren >= TOS_REN;
+  // Hinüberreisen. Gibt den Spielstand des anderen Weinguts zurück, der bisherige steckt darin als alt.
+  // Beim ersten Mal entsteht das neue Weingut, mit allem, was im Gutshaus schon gekauft ist.
+  function travel(S) {
+    if (!reiseOffen(S)) return null;
+    const nach = S.reg === 'it' ? 'de' : 'it';
+    let A = S.alt;
+    region(nach);
+    if (!A) A = newState({ total: 0, ren: S.ren, rp: S.rp, renBase: 0, sold: {}, awards: {}, clog: [], perk: S.perk, sid: 0, runs: S.runs - 1, reg: nach, tut: -1, tutV: 2, tutL: S.tutL });
+    teile(S, A);
+    S.alt = null; A.alt = S; A.offT = S.offT = 0;
+    return A;
+  }
+  // Das andere Weingut arbeitet weiter, wie beim Wegsein (offPay, der Werksleiter macht Pause). Gibt zurück, was es verdient hat.
+  function altLauf(S, dt) {
+    const A = S.alt; if (!A || dt <= 0) return 0;
+    teile(S, A);
+    const o0 = offline; let rev = 0;
+    region(A.reg); offline = true;
+    try { rev = step(A, dt); } finally { offline = o0; region(S.reg); }
+    return rev;
+  }
+  let altT = 0;
+  // Verdienst pro Sekunde des anderen Weinguts (geglättet), für die Anzeige
+  const altRev = S => (S.alt && MESS[S.alt.reg] ? MESS[S.alt.reg].f.rev : 0);
+
+
+  // ---------- Ölmühle in der Toskana (Valentin, 25.12.2026: „es sollen noch geile andere Sachen dazu kommen“) ----------
+  // Olivenbäume werden reif, der Spieler schüttelt sie, die Mühle presst daraus Öl, das Öl steht in Krügen, bis er es verkauft.
+  // Der Ölpreis geht laufend rauf und runter: Wer auf einen guten Preis wartet, verdient mehr. Sind die Krüge voll, steht die Mühle.
+  // S.oel: lv = Stufe (-1 = noch nicht gebaut), t = Reife je Baum in Sekunden, k = kg Oliven in der Mühle, l = Liter in den Krügen,
+  // z = Uhr für den Preis, n = Liter verkauft, h = Uhr des Erntehelfers.
+  // Ein Liter kostet OEL_WERT Sekunden Gewinn. Wer immer dran bleibt, verdient mit Öl zwischen 4 % (Stufe 0) und gut 20 % (Stufe 30) dazu.
+  const OEL_C0 = 25e3, OEL_F = 2.05, OEL_MAX = 30, OEL_REIF = 90, OEL_KG = 20, OEL_LKG = 0.2, OEL_WERT = 0.18, OEL_MIN = 4, OEL_HELFER = 10, OEL_STEINE = 20, OEL_GOLD = 30;
+  const oelNeu = () => ({ lv: -1, t: [], k: 0, l: 0, z: 0, n: 0, h: 0 });
+  const oelN = lv => lv < 0 ? 0 : Math.min(10, 4 + Math.floor(lv / 5)); // Bäume
+  const oelErtrag = lv => 1 + 0.03 * Math.max(0, lv);
+  const oelKg = lv => OEL_KG * oelErtrag(lv); // kg je Baum
+  const oelTempo = lv => oelN(lv) * oelKg(lv) / 45 * (lv >= OEL_STEINE ? 2 : 1); // kg Oliven pro Sekunde
+  const oelCap = lv => Math.round(oelN(lv) * oelKg(lv) * OEL_LKG * 13 / 10) * 10; // Liter in den Krügen, etwa 20 Minuten Ernte
+  const oelKost = S => OEL_C0 * Math.pow(OEL_F, S.oel.lv + 1);
+  const oelMarkt = z => 1 + 0.32 * Math.sin(z / 420 * 2 * Math.PI) + 0.18 * Math.sin(z / 157 * 2 * Math.PI + 1);
+  const oelPreis = (S, z = S.oel.z) => Math.max(OEL_MIN, kutInc * OEL_WERT) * oelMarkt(z) * (S.oel.lv >= OEL_GOLD ? 1.25 : 1);
+  const oelReif = (S, k) => k < oelN(S.oel.lv) && (S.oel.t[k] || 0) >= OEL_REIF;
+  function oelStep(S, dt) {
+    const O = S.oel; if (!O) return;
+    O.z += dt; if (O.lv < 0) return;
+    const n = oelN(O.lv);
+    for (let k = 0; k < n; k++) O.t[k] = Math.min(OEL_REIF, (O.t[k] || 0) + dt);
+    // Erntehelfer: schüttelt von selbst, schafft aber nur halb so viel wie jemand, der aufpasst
+    if (O.lv >= OEL_HELFER) for (O.h += dt; O.h >= 2 * OEL_REIF / n; O.h -= 2 * OEL_REIF / n) { let b = -1; for (let k = 0; k < n; k++) if (oelReif(S, k)) { b = k; break; } if (b >= 0) oelSchuettel(S, b); }
+    const kg = Math.max(0, Math.min(O.k, oelTempo(O.lv) * dt, (oelCap(O.lv) - O.l) / OEL_LKG));
+    O.k -= kg; O.l += kg * OEL_LKG; if (O.k < 1e-6) O.k = 0;
+  }
+  // Baum schütteln: gibt die kg zurück. Die Mühle nimmt höchstens zwei ganze Ernten auf Vorrat
+  function oelSchuettel(S, k) {
+    if (!oelReif(S, k)) return 0;
+    const O = S.oel, kg = oelKg(O.lv); if (O.k + kg > 2 * oelN(O.lv) * kg) return 0;
+    O.t[k] = 0; O.k += kg; return kg;
+  }
+  const oelVoll = S => S.oel.k + oelKg(S.oel.lv) > 2 * oelN(S.oel.lv) * oelKg(S.oel.lv);
+  const oelBereit = () => kutIncT >= 8; // der Preis hängt am Gewinn, den misst das Spiel nach dem Laden erst kurz
+  function oelVerkauf(S) {
+    const O = S.oel; if (!O || O.l < 1 || !oelBereit()) return 0;
+    const v = Math.max(1, Math.round(O.l * oelPreis(S)));
+    O.n += O.l; O.l = 0; S.money += v; S.life += v; S.total += v;
+    return v;
+  }
+  function oelBau(S) {
+    const O = S.oel; if (!O || S.reg !== 'it' || O.lv >= OEL_MAX) return false;
+    const c = oelKost(S); if (S.money < c) return false;
+    S.money -= c; O.lv++;
+    if (!O.lv) O.t = [OEL_REIF, OEL_REIF * .8, OEL_REIF * .5, OEL_REIF * .2]; // der erste Baum ist gleich reif
+    return true;
+  }
   G.Rebenreich = {
+    ORT, TOS_REN, region, messWeg, reiseOffen, travel, altLauf, altRev, simAlt: () => simAlt,
+    OEL: { MAX: OEL_MAX, REIF: OEL_REIF, HELFER: OEL_HELFER, STEINE: OEL_STEINE, GOLD: OEL_GOLD }, oelN, oelKg, oelCap, oelTempo, oelKost, oelMarkt, oelPreis, oelReif, oelVoll, oelBereit, oelSchuettel, oelVerkauf, oelBau,
     DORF, dorfSt, dorfDem, HAFEN, HAF_REN, HAF_PAY, HAF_TAKT, hafSt, hafLoad,
     WINES, W, TYPES, RES, COMPS, CM, MEDALS, SAMPLE, ROLES, TRAITS, PERKS, PM, MAX_SLOTS, SALARY,
     MAX_SHARE, MAXB, MAXP, FEST_T, FEST_CD, OFF_MAX, OFF_PAY, OFF_PERK, offPay, REN_BONUS, REN_CAP, REN_BONUS2, renMul, LAST_WINE, flow,
@@ -3102,9 +3335,65 @@ function renderWines() {
     </div>`; }).join('');
   if (next) h += `<div class="wine locked"><div class="wh"><span class="dot" style="--c:${next.col}"></span><b>${next.n}</b><small>${next.k}</small></div>
       <button class="btn gold" data-act="unl:${next.id}" data-cost="${next.u}">Rebsorte anpflanzen · ${eur(next.u)}</button></div>`;
-  if (rest > 0) h += `<p class="later">Noch ${rest} weitere Rebsorten warten, bis hin zur Trockenbeerenauslese.</p>`;
+  if (rest > 0) h += `<p class="later">Noch ${rest} weitere Rebsorten warten, bis hin ${inIt('zur Trockenbeerenauslese', 'zum Brunello')}.</p>`;
   $('p-wines').innerHTML = h;
 }
+
+// ---------- Texte und Farben der Toskana (die deutschen stehen an ihrem Platz, inIt wählt aus) ----------
+const inIt = (de, it) => S.reg === 'it' ? it : de;
+const IT_RES = {
+  SHORT: { nord: 'Mohnwiese', fluss: 'Sonnenhügel', x_mt: 'Trebbiano', x_df: 'Ciliegiolo', x_sv: 'Vermentino', x_ri: 'Vernaccia', x_gb: 'Canaiolo', x_sb: 'Sangiovese', x_sk: 'Spumante', x_au: 'Chianti Classico' },
+  DESC: {
+    x_df: 'Mit Ciliegiolo lernst du, deine Reben besser zu pflegen.',
+    x_sv: 'Vermentino bringt dir bei, die Gärung genau zu steuern.',
+    x_ri: 'Wer viel Vernaccia abfüllt, kennt die Kelter genau.',
+    x_gb: 'Viel Canaiolo heißt: Dein Lager läuft wie am Schnürchen.',
+    x_sb: 'Sangiovese macht dein Weingut berühmt für Rotwein.',
+    x_sk: 'Mit Spumante wird dein Hof zum Ort für jede Feier.',
+    x_au: 'Chianti Classico ist die Krönung der toskanischen Winzerkunst.'
+  },
+  STORY: {
+    amph: 'Schon die Etrusker machten hier Wein in Ton. Deine Amphoren sind nur weniger zerbrechlich.',
+    nord: 'Im Mai ist hier alles rot. Die Bienen waren zuerst da. Zum Glück teilen sie gern.',
+    fluss: 'Hier geht die Sonne als Letztes unter. Die Reben bekommen jeden Abend eine Extraportion.',
+    x_df: 'Ciliegiolo heißt kleine Kirsche. Seitdem sucht der Hund im Keller nach Kirschkernen.',
+    x_sv: 'Vermentino wächst am liebsten mit Blick aufs Meer. Ein Foto vom Strand im Keller tut es auch.',
+    x_ri: 'Schon die Päpste tranken Vernaccia. Dein Nachbar behauptet, er sei mit einem verwandt.',
+    x_gb: 'Canaiolo macht jeden Rotwein weicher. Den Lagerarbeiter leider nicht.',
+    x_sb: 'Er steht in jedem Lied, das hier gesungen wird. Meistens im Refrain und ziemlich laut.',
+    x_sk: 'Der Korken fliegt bis auf die Piazza. Der Bürgermeister duckt sich schon automatisch.',
+    x_au: 'Auf der Flasche ist ein schwarzer Hahn. Morgens kräht der echte zurück.'
+  }
+};
+const SHOP_LOOK_IT = {
+  hof:     { wall: '#f3cf8e', trim: '#a4562f', awn: '#3f8a4a', sign: '#2f6a38' },
+  strauss: { wall: '#f6e3bd', trim: '#8a5a33', awn: '#e0483a', sign: '#a8322a' },
+  bar:     { wall: '#e9a06a', trim: '#8f4526', awn: '#d8392f', sign: '#7a1a1f' },
+  vino:    { wall: '#e0b98a', trim: '#7a4a2a', awn: '#7a1a33', sign: '#5a1124' },
+  online:  { wall: '#fbe3dc', trim: '#c97a8a', awn: '#ef8fa8', sign: '#c2486a' },
+  sterne:  { wall: '#eec27c', trim: '#7a3f22', awn: '#2f6b4a', sign: '#1f4a3a' },
+  export:  { wall: '#f7ead0', trim: '#b08a4a', awn: '#2f5f9a', sign: '#23406e' }
+};
+const SHOP_KURZ_IT = { hof: 'Alimentari', strauss: 'Mercato', bar: 'Pizzeria', vino: 'Enoteca', online: 'Gelateria', sterne: 'Osteria', export: 'Grand Hotel' };
+const shopLook = id => inIt(SHOP_LOOK, SHOP_LOOK_IT)[id];
+// Beiwerk am Laden im großen Bild
+const IT_EXTRA = {
+  hof: `<g transform="translate(146 79)"><rect width="22" height="9" rx="1.500" fill="#a0703e"/><g fill="#e0483a"><circle cx="4" cy="-1" r="2.800"/><circle cx="10" cy="-2" r="2.800"/><circle cx="16" cy="-1" r="2.800"/></g></g><g transform="translate(70 57)"><path d="M2 0v5M9 0v7M16 0v5" stroke="#5a3c28" stroke-width="1"/><ellipse cx="2" cy="9" rx="2.600" ry="4.500" fill="#b5583c"/><ellipse cx="9" cy="11" rx="2.800" ry="4.500" fill="#f2d28a"/><ellipse cx="16" cy="9" rx="2.600" ry="4.500" fill="#b5583c"/></g>`,
+  strauss: `<g transform="translate(184 62)"><path d="M0 4H36L32 -6H4Z" fill="#e0483a"/><path d="M9 -6L7 4H14L15 -6ZM22 -6L22 4H29L28 -6Z" fill="#fff6e0"/><path d="M2 4V26M34 4V26" stroke="#8a5a33" stroke-width="2"/><rect x="1" y="14" width="34" height="5" fill="#a0703e"/><g><circle cx="7" cy="12" r="3" fill="#e0483a"/><circle cx="14" cy="12" r="3" fill="#7fae3c"/><circle cx="21" cy="12" r="3" fill="#ffd75a"/><circle cx="28" cy="12" r="3" fill="#5b3a6e"/></g></g>`,
+  bar: `<g transform="translate(196 60)"><path d="M0 28V12Q0 0 14 0T28 12V28Z" fill="#c9743f"/><path d="M6 28V18Q6 9 14 9T22 18V28Z" fill="#2b1a14"/><path d="M9 28Q8 21 12 18Q12 22 14 20Q14 15 17 13Q17 19 19 22Q20 26 19 28Z" fill="#ff9d3a"/></g><g transform="translate(44 74)"><ellipse cx="6" cy="0" rx="11" ry="3" fill="#8a5a33"/><path d="M6 0V13" stroke="#5a3c28" stroke-width="2"/><ellipse cx="6" cy="-2" rx="8" ry="2.600" fill="#f2c35a"/><circle cx="4" cy="-2.500" r="1.200" fill="#d8392f"/><circle cx="9" cy="-2" r="1.200" fill="#d8392f"/></g>`,
+  vino: `<g transform="translate(184 70)"><rect width="16" height="18" rx="6" fill="#8a5a33"/><rect y="4" width="16" height="2" fill="#2b1d16"/><rect y="12" width="16" height="2" fill="#2b1d16"/></g><g transform="translate(48 74)"><path d="M3 0h4v4q3 1.500 3 4v6H0v-6q0-2.500 3-4z" fill="#3f6b2a"/><path d="M-0.500 7h11v7.500h-11z" fill="#d9b06a"/></g>`,
+  online: `<g transform="translate(194 52)"><path d="M0 14h20l-10 24z" fill="#e0a45a"/><path d="M4 18l9 9M16 18l-8 9" stroke="#b5762f" stroke-width="1.200"/><circle cx="4" cy="10" r="7" fill="#ffc6d6"/><circle cx="16" cy="10" r="7" fill="#fff3c4"/><circle cx="10" cy="2" r="7" fill="#a8dcb0"/></g>`,
+  sterne: `<g fill="#3f6f38"><path d="M50 82q-6-24 3-34q9 10 3 34z"/><path d="M185 82q-6-24 3-34q9 10 3 34z"/></g><g fill="#c9743f"><path d="M46 80h14l-2 9H48z"/><path d="M181 80h14l-2 9H183z"/></g>`,
+  export: `<g fill="#fff"><rect x="66" y="8" width="108" height="3" opacity=".6"/></g><g transform="translate(200 76)"><path d="M0 12V2M22 12V2M0 2Q11 -8 22 2" stroke="#d9a93a" stroke-width="2" fill="none"/><rect y="9" width="22" height="3" fill="#d9a93a"/><rect x="3" y="1" width="8" height="8" rx="1" fill="#7a4a2a"/><rect x="12" y="3" width="8" height="6" rx="1" fill="#2f5f9a"/></g><g fill="#3f8a4a"><circle cx="53" cy="78" r="6"/><circle cx="187" cy="78" r="6"/></g>`
+};
+// Zeichen über der Tür in den runden Abzeichen
+const IT_SYM = {
+  hof: O => `<path d="M-9 -7L-2 -18Q7 -16 9 -7Z" fill="#ffd45a" ${O}/><circle cx="-1" cy="-10.500" r="1.700" fill="#c98a1f"/><circle cx="4" cy="-9.500" r="1.300" fill="#c98a1f"/><path d="M-9 -7H9V-4H-9Z" fill="#f2b53a" ${O}/>`,
+  strauss: O => `<path d="M-9.500 -12L-7 -18.500H7L9.500 -12Z" fill="#e0483a" ${O}/><path d="M-3.500 -18.500L-4.500 -12H0L0 -18.500Z" fill="#fff6e0"/><path d="M-8 -12V-4M8 -12V-4M-8 -7.500H8" stroke="#2a1a0a" stroke-width="2.200" stroke-linecap="round"/>`,
+  bar: O => `<path d="M-8.500 -15.500Q0 -20.500 8.500 -15.500L0 -3Z" fill="#ffc94f" ${O}/><path d="M-8.500 -15.500Q0 -20.500 8.500 -15.500L7 -13.200Q0 -17 -7 -13.200Z" fill="#d98a3f"/><circle cx="-2" cy="-12" r="1.900" fill="#d8392f"/><circle cx="2.500" cy="-10" r="1.700" fill="#d8392f"/>`,
+  online: O => `<path d="M-5.500 -11H5.500L0 -2.500Z" fill="#e0a45a" ${O}/><circle cx="-3.200" cy="-13.500" r="4" fill="#ffb3c8" ${O}/><circle cx="3.200" cy="-13.500" r="4" fill="#a8dcb0" ${O}/>`,
+  export: O => `<path d="M-8 -5.500Q-8 -14.500 0 -14.500T8 -5.500Z" fill="#ffd54a" ${O}/><path d="M-10 -4.500H10" stroke="#2a1a0a" stroke-width="2.600" stroke-linecap="round"/><circle cy="-16.500" r="2" fill="#ffd54a" stroke="#2a1a0a" stroke-width="1.600"/>`
+};
 
 // ---------- Forschung ----------
 // ---------- Forschung als Karte (Waben-Insel) ----------
@@ -3345,6 +3634,7 @@ const RESUI = (() => {
     return parts.every(p => /\d/.test(p)) ? parts : [r.txt];
   }
   function sentence(r) {
+    if (inIt(0, IT_RES.DESC[r.id])) return IT_RES.DESC[r.id];
     if (DESC[r.id]) return DESC[r.id];
     if (r.id === 'barr' || r.id === 'amph') { const t = R.TYPES[r.id]; return (t && t.txt ? t.txt + ' ' : '') + 'Du kaufst sie im Gärkeller.'; }
     return r.txt;
@@ -3407,7 +3697,7 @@ const RESUI = (() => {
   const hexS = R0 => Array.from({ length: 6 }, (_, k) => { const a = (60 * k - 90) * Math.PI / 180; return r1(R0 * Math.cos(a)) + ',' + r1(R0 * Math.sin(a)); }).join(' ');
   const cv = document.createElement('canvas').getContext('2d');
   const tw = (s, px) => { cv.font = `900 ${px}px "Nunito Sans", system-ui, sans-serif`; return cv.measureText(s).width; };
-  const shortN = id => SHORT[id] || RM[id].n;
+  const shortN = id => inIt('', IT_RES.SHORT[id]) || SHORT[id] || RM[id].n;
   const flTxt = n => fmt(n) + ' Fl.';
   const label = (t, y, cls) => `<text y="${y}" text-anchor="middle" class="${cls}">${esc(t)}</text>`;
   // Preisschild unter dem Namen: Die grüne Füllung zeigt den Fortschritt (Geld, Flaschen oder Weinberge)
@@ -3580,7 +3870,7 @@ const RESUI = (() => {
   function detHtml(r) {
     const st = rstate(r), B = BR[r.br], crown = CROWN[r.br] === r.id, hide = st === 'fog' && !crown, c = cost(r);
     const eff = hide ? ['Noch ein Geheimnis'] : effParts(r), vn = hide ? '' : vnTxt(r);
-    const desc = hide ? 'Liegt noch im Nebel. Erforsche erst die Forschungen davor.' : sentence(r), story = hide ? '' : (STORY[r.id] || '');
+    const desc = hide ? 'Liegt noch im Nebel. Erforsche erst die Forschungen davor.' : sentence(r), story = hide ? '' : (inIt('', IT_RES.STORY[r.id]) || STORY[r.id] || '');
     let chip, need = '', price = '', btn;
     const moneyRow = (extra = '') => `<div class="rprice">${coinSvg}Preis <b>${eur(c)}</b>${extra}</div>`;
     if (st === 'done') {
@@ -3704,7 +3994,7 @@ const RESUI = (() => {
 
   // Fingerabdruck des Zustands: Nur wenn er sich ändert, wird die Karte neu gezeichnet.
   function stateSig() {
-    let s = S.runs + '|' + det + '|' + ((S.perk && S.perk.genoss) || 0) + '|' + R.plotMax(S) + '|' + S.barrels.length + '|';
+    let s = S.reg + S.runs + '|' + det + '|' + ((S.perk && S.perk.genoss) || 0) + '|' + R.plotMax(S) + '|' + S.barrels.length + '|';
     for (const r of RES) s += rstate(r)[0];
     return s;
   }
@@ -3960,7 +4250,7 @@ function shopper(i, k, n, prop) {
   </g></g>`;
 }
 function shopSVG(x, lv, i) {
-  const L = SHOP_LOOK[x.id], id = x.id;
+  const L = shopLook(x.id), id = x.id;
   const bottles = (x0, y0) => [0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<rect x="${x0 + 3 + c * 6}" y="${y0 + 3 + r * 7}" width="3" height="6" rx="1" fill="${['#5a1124', '#c9c45a', '#7a1a33', '#e6d36b'][(c + r) % 4]}"/>`).join('')).join('');
   let extra = '', roof = `<rect x="56" y="14" width="128" height="6" fill="${L.trim}"/>`;
   if (id === 'hof') { roof = `<path d="M52 22 L120 2 L188 22Z" fill="${L.trim}"/>`; extra = `<g transform="translate(150 80)"><rect width="18" height="9" rx="1.5" fill="#a0703e"/><g fill="#5a1124"><circle cx="4" cy="-1" r="2.6"/><circle cx="9" cy="-2" r="2.6"/><circle cx="14" cy="-1" r="2.6"/></g></g>`; }
@@ -3970,7 +4260,8 @@ function shopSVG(x, lv, i) {
   if (id === 'online') { roof = `<path d="M56 20 Q120 4 184 20Z" fill="${L.trim}"/>`; extra = `<g fill="#c79a5b" stroke="#8a6a3a" stroke-width=".8"><rect x="186" y="78" width="12" height="10"/><rect x="198" y="80" width="10" height="8"/><rect x="190" y="70" width="10" height="8"/></g>`; }
   if (id === 'sterne') extra = `<g fill="#3d7a52"><circle cx="58" cy="80" r="6"/><circle cx="182" cy="80" r="6"/></g><g fill="#7a5230"><rect x="54" y="82" width="8" height="6"/><rect x="178" y="82" width="8" height="6"/></g>`;
   if (id === 'export') extra = `<rect x="196" y="84" width="44" height="20" fill="#4f8fb0"/><g transform="translate(200 70)"><path d="M0 14 H34 L30 22 H4Z" fill="#7a1a33"/><rect x="6" y="4" width="10" height="10" fill="#2f6f8f"/><rect x="17" y="6" width="10" height="8" fill="#ecb94a"/></g>`;
-  const label = SHORT[id] + (id === 'sterne' ? ' ★★★' : '');
+  if (S.reg === 'it') extra = IT_EXTRA[id] || '';
+  const label = inIt(SHORT, SHOP_KURZ_IT)[id] + (id === 'sterne' ? ' ★★★' : '');
   const n = Math.min(4, 1 + Math.floor(lv / 5)), prop = id === 'online' || id === 'export' ? 'box' : 'bottle';
   let people = ''; for (let k = 0; k < n; k++) people += shopper(i, k, n, prop);
   return `<svg class="vy shop" viewBox="0 0 240 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -4000,7 +4291,7 @@ function renderShops() {
       <div class="row sp"><b class="bn">${nx.n}</b></div><div class="bm">${nx.txt}</div>
       <div class="bm">Kundschaft ×${fmt(nx.p, 2)}${nx.pri > 1 ? ` · zahlt +${Math.round((nx.pri - 1) * 100)} %` : ''}</div>
       <button class="btn gold sm" data-act="shopopen:${nx.id}" data-cost="${nx.c}">Eröffnen · ${eur(nx.c)}</button></div>` : ''}</div>
-    ${later > 0 ? `<p class="later">Noch ${later} weitere Verkaufsstellen warten, bis hin zum Export nach Skandinavien.</p>` : ''}
+    ${later > 0 ? `<p class="later">Noch ${later} weitere Verkaufsstellen warten, bis hin zum ${inIt('Export nach Skandinavien', 'Grand Hotel')}.</p>` : ''}
     <h3>Werbung</h3>
     <div class="r"><div><b>Werbekampagne starten</b><span>Jede Kampagne: Kundschaft überall +15 % (bisher ${S.mkt})</span></div>
       <button class="btn" data-act="mkt" data-cost="${c}">${eur(c)}</button></div>
@@ -4493,9 +4784,11 @@ function updateAuto() {
 // ---------- Neustart ----------
 function renderPre() {
   const g = R.renGain(S), bonus = R.renBonus(S), have = R.WINES.filter(w => S.unl[w.id]).length;
-  $('p-pre').innerHTML = `<div class="goal"><b>Ziel dieses Weinguts:</b> Baue alle ${R.WINES.length} Rebsorten an, bis hin zur Trockenbeerenauslese. Belohnung: doppeltes Renommee beim Neustart.
+  const weg = R.reiseOffen(S), da = andere(S.reg);
+  $('p-pre').innerHTML = `<div class="r fyorte"><span class="fyorte-i">${REISE_I[weg ? da : 'it']}</span><div><b>Meine Weingüter</b><span>${!weg ? `Ab ${R.TOS_REN} Renommee kannst du ein zweites in der Toskana gründen.` : S.alt ? `Dein zweites Weingut ${R.ORT[da].wo} arbeitet weiter.` : 'In der Toskana wartet dein zweites Weingut.'}</span></div><button class="btn gold" data-map="reise">Ansehen</button></div>
+    <div class="goal"><b>Ziel dieses Weinguts:</b> Baue alle ${R.WINES.length} Rebsorten an, bis hin ${inIt('zur Trockenbeerenauslese', 'zum Brunello')}. Belohnung: doppeltes Renommee beim Neustart.
       <div class="meter"><i style="width:${have / R.WINES.length * 100}%"></i></div>${S.goal ? 'Geschafft! Dein nächster Neustart bringt doppeltes Renommee.' : `${have} von ${R.WINES.length} Rebsorten`}</div>
-    <p>Beim Neustart verkaufst du dein Weingut und fängst mit einem neuen an. Geld, Weinberge, Gefäße, Rebsorten, Personal und Forschung sind dann weg. Du behältst Renommee, Medaillen und alles aus dem Stammhaus. Jeder Renommee-Punkt, den du je bekommen hast, hebt alle Preise dauerhaft: die ersten ${R.REN_CAP} Punkte um je ${R.REN_BONUS * 100} %, jeder weitere um ${R.REN_BONUS2 * 100} %.</p>
+    <p>Beim Neustart verkaufst du dein Weingut und fängst mit einem neuen an. Geld, Weinberge, Gefäße, Rebsorten, Personal und Forschung sind dann weg. Du behältst Renommee, Medaillen und alles aus dem Stammhaus.${S.alt || S.reg === 'it' ? ` Dein Weingut ${R.ORT[da].wo} bleibt, wie es ist.` : ''} Jeder Renommee-Punkt, den du je bekommen hast, hebt alle Preise dauerhaft: die ersten ${R.REN_CAP} Punkte um je ${R.REN_BONUS * 100} %, jeder weitere um ${R.REN_BONUS2 * 100} %.</p>
     <div class="big"><div><small>Renommee gesamt</small><b>${S.ren}</b></div><div><small>Beim Neustart dazu</small><b id="rgain">+${g + bonus}</b></div><div><small>Gesamtumsatz</small><b id="rtot">${eur(S.total)}</b></div></div>
     <p class="ct" id="rnext"></p>
     <div class="row">${preAsk
@@ -4510,7 +4803,7 @@ function renderPre() {
         maxed ? '<em>Voll</em>' : !open ? `<em>Ab dem ${p.run}. Neustart</em>` : `<button class="btn" data-act="perk:${p.id}" data-rp="${p.cost(l)}">${p.cost(l)} Renommee</button>`}</div>`;
     }).join('')}</div>
     <h3>Ganz von vorne anfangen</h3>
-    <p class="sub">Löscht wirklich alles, auch Renommee, Medaillen und Stammhaus. Danach startest du wie beim allerersten Mal.</p>
+    <p class="sub">Löscht wirklich alles, auch Renommee, Medaillen und Stammhaus${S.alt || S.reg === 'it' ? ', und zwar an beiden Weingütern' : ''}. Danach startest du wie beim allerersten Mal.</p>
     <div class="row">${wipeAsk
       ? `<span>Alles löschen?</span><button class="btn gold" data-act="resetok">Ja, alles löschen</button><button class="btn ghost" data-act="resetno">Abbrechen</button>`
       : `<button class="btn ghost" data-act="reset">Spielstand komplett löschen</button>`}</div>`;
@@ -4524,7 +4817,7 @@ function renderAll() {
   drawScene();
   if (shownView === 'karte') { renderMap(); renderSheet(); }
   $('resetbox').innerHTML = wipeAsk
-    ? `<span>Alles löschen, auch Renommee und Stammhaus?</span><button class="btn gold sm" data-act="resetok">Ja, löschen</button><button class="btn ghost sm" data-act="resetno">Nein</button>`
+    ? `<span>Alles löschen, auch Renommee und Stammhaus${S.alt ? ' und beide Weingüter' : ''}?</span><button class="btn gold sm" data-act="resetok">Ja, löschen</button><button class="btn ghost sm" data-act="resetno">Nein</button>`
     : `<button class="btn ghost sm" data-act="reset">Spielstand komplett löschen</button>`;
   dirty = false;
 }
@@ -4650,15 +4943,16 @@ function update() {
 }
 
 // ---------- Schleife ----------
-let last = performance.now(), saveT = 0, trSeen, awayAcc = { all: 0, used: 0, got: 0 };
+let last = performance.now(), saveT = 0, trSeen, awayAcc = { all: 0, used: 0, got: 0, alt: 0 };
 // Meldung nach dem Wegsein: wie lange es gezählt hat und was das Weingut in der Zeit verdient hat
-function welcomeBack(used, got) {
+function welcomeBack(used, got, alt = 0) {
   const h = R.OFF_MAX / 3600;
   // Keine Prozentzahl nennen (Valentin, 22.12.2026). Wer schon einmal neu gestartet hat, bekommt den Tipp zur Nachtschicht.
-  const tip = (S.runs > 0 && R.perkLv(S, 'nacht') < R.PM.nacht.max) ? ' Mit der Nachtschicht im Gutshaus verdienst du beim Wegsein mehr.' : '';
-  toast(got > 0 ? `Willkommen zurück! In ${dur(used)} hat dein Weingut ${eur(got)} verdient.${S.up.leiter ? ' Dein Werksleiter hat solange Pause gemacht.' : ''}${tip}`
+  const tip = (S.runs > 0 && R.perkLv(S, 'nacht') < R.PM.nacht.max) ? ' Mit der Nachtschicht im Stammhaus verdienst du beim Wegsein mehr.' : '';
+  const auch = alt > 0 ? ` Dein Weingut ${R.ORT[S.alt.reg].wo} hat ${eur(alt)} verdient.` : '';
+  toast(got > 0 ? `Willkommen zurück! In ${dur(used)} hat dein Weingut ${S.alt ? R.ORT[S.reg].wo + ' ' : ''}${eur(got)} verdient.${auch}${S.up.leiter ? ' Dein Werksleiter hat solange Pause gemacht.' : ''}${tip}`
     : used < 1 ? `Willkommen zurück! Die ${h} Stunden, die beim Wegsein zählen, waren schon vorbei. Deshalb hat dein Weingut in der Zwischenzeit Pause gemacht.`
-    : 'Willkommen zurück! Ohne Kellermeister standen deine fertigen Gefäße still.');
+    : 'Willkommen zurück! Ohne Kellermeister standen deine fertigen Gefäße still.' + auch);
 }
 function tick() {
   const now = performance.now();
@@ -4666,13 +4960,13 @@ function tick() {
   // Weg ist man, wenn das Spiel nicht zu sehen ist oder lange kein Takt kam (Handy gesperrt, App im Hintergrund).
   // Dann gilt die Regel fürs Wegsein: 25 % vom Ertrag (mit Nachtschicht mehr), höchstens 8 Stunden am Stück, der Werksleiter macht Pause.
   if (dt > 30 || document.hidden) {
-    const m0 = S.money, o0 = S.offT || 0, r = R.simulate(S, dt);
+    const m0 = S.money, a0 = S.alt ? S.alt.money : 0, o0 = S.offT || 0, r = R.simulate(S, dt);
     if (dt > 0) inc = r / dt;
-    awayAcc.all += dt; awayAcc.used += (S.offT || 0) - o0; awayAcc.got += S.money - m0;
+    awayAcc.all += dt; awayAcc.used += (S.offT || 0) - o0; awayAcc.got += S.money - m0; if (S.alt) awayAcc.alt += S.alt.money - a0;
   }
   else {
-    if (awayAcc.all > 60) welcomeBack(awayAcc.used, awayAcc.got);
-    awayAcc.all = awayAcc.used = awayAcc.got = 0; S.offT = 0;
+    if (awayAcc.all > 60) welcomeBack(awayAcc.used, awayAcc.got, awayAcc.alt);
+    awayAcc.all = awayAcc.used = awayAcc.got = awayAcc.alt = 0; S.offT = 0;
     let rev = 0, left = dt;
     while (left > 0) { const d = Math.min(left, 0.25); rev += R.step(S, d); left -= d; }
     if (dt > 0) inc += (rev / dt - inc) * Math.min(1, dt / 2.5);
@@ -4686,7 +4980,7 @@ function tick() {
   const tl = S.tr && S.tr.last;
   if (trSeen === undefined) trSeen = tl ? tl.t : null;
   else if (tl && tl.t !== trSeen) { trSeen = tl.t; if (!R.bossOn(S, 'trade')) toast((tl.ok ? 'Bestellung geliefert! ' : '') + trLastText(tl)); }
-  hafMeld();
+  hafMeld(); reiseMeld();
   if ((S.apps || []).map(a => a.id).join() !== appKey) dirty = true;
   if (S.boss.n !== bossN) { bossN = S.boss.n; autoDirty = true; }
   if (autoDirty && !pointerDown && performance.now() - mapTouchT > 1500 && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) { autoDirty = false; dirty = true; }
@@ -4749,7 +5043,7 @@ function act(a) {
   else if (k === 'reset') { wipeAsk = true; ok = true; }
   else if (k === 'resetno') { wipeAsk = false; ok = true; }
   else if (k === 'resetok') {
-    wipeAsk = false; S = R.newState(); inc = 0; ok = true; sceneKey = ''; preAsk = false;
+    wipeAsk = false; R.region('de'); R.messWeg(); S = R.newState(); ortNeu(); ok = true;
     toast('Alles gelöscht. Dein neues Weingut wartet, viel Spaß!');
   }
   else if (k === 'toastok') { $('toast').hidden = true; return; }
@@ -4772,6 +5066,11 @@ function act(a) {
   else if (k === 'quest') ok = R.claimQuest(S, v) > 0;
   else if (k === 'trade') ok = v === 'ok' ? R.trAccept(S) : R.trDecline(S);
   else if (k === 'hafen') ok = R.hafLoad(S);
+  else if (k === 'reise') { reise(); return; }
+  else if (k === 'oels') { oelTipp(+v); return; }
+  else if (k === 'oelalle') { oelAlle(); return; }
+  else if (k === 'oelverk') { oelGeld(); return; }
+  else if (k === 'oelbau') { const neu = S.oel.lv < 0; ok = R.oelBau(S); if (ok && neu) toast('Deine Ölmühle steht! Tippe im Olivenhain auf die Bäume mit reifen Oliven, dann presst die Mühle daraus Öl.'); }
   else if (k === 'boss') {
     ok = R.bossUp(S);
     const b = ok && R.BOSS[R.bossLv(S) - 1];
@@ -4779,7 +5078,7 @@ function act(a) {
   }
   else if (k === 'tutnext') { S.tut++; tutStep(); save(); return; }
   else if (k === 'tutskip') { const b = q1('#tut [data-act="tutskip"]'); if (!tutSkipAsk) { tutSkipAsk = true; b.textContent = 'Wirklich beenden? Nochmal tippen'; b.classList.add('ask'); clearTimeout(tutSkipT); tutSkipT = setTimeout(tutSkipReset, 4000); return; } tutSkipReset(); S.tut = -1; tutStep(); save(); return; }
-  else if (k === 'tutrestart') { S.tut = 0; tutShown = -2; if (sheet) closeSheet(); if (shownView === 'karte') { setScene('out'); delete cam.out; camApply(); } tutStep(); scrollTo({ top: 0 }); return; }
+  else if (k === 'tutrestart') { if (S.reg === 'it') { closeSheet(); toast('Das Tutorial gibt es an deinem Weingut in Deutschland. Reise dafür zurück.'); return; } S.tut = 0; tutShown = -2; if (sheet) closeSheet(); if (shownView === 'karte') { setScene('out'); delete cam.out; camApply(); } tutStep(); scrollTo({ top: 0 }); return; }
   if (ok && sheet) {
     // Nach einem Kauf gleich das neue Stück zeigen
     if (k === 'plot' && sheet.k === 'plotbuy') sheet = { k: 'plot', i: S.plots.length - 1 };
@@ -4925,7 +5224,8 @@ const KSTY = {
   }
 };
 // Kartenstil: tagsüber Sommertag (A), abends Abend (E), siehe LICHT. Im Keller brennt immer dasselbe Licht. Abendsonne (B) ist ein alter Entwurf.
-const kstilNow = () => mapScene !== 'cellar' && LICHT.abend ? 'E' : 'A';
+// In der Toskana gelten draußen eigene Farben: T am Tag, U am Abend.
+const kstilNow = () => { const ab = LICHT.abend; return mapScene === 'cellar' ? 'A' : S.reg === 'it' ? (ab ? 'U' : 'T') : ab ? 'E' : 'A'; };
 let ST = KSTY.A;
 const sh = (c, f) => { const s = ST.shade[f]; return s ? mix(c, s[0], s[1]) : c; };
 const OL = () => ST.ol ? `stroke="${ST.ol.c}" stroke-width="${ST.ol.w}" stroke-linejoin="round"${ST.ol.o ? ` stroke-opacity="${ST.ol.o}"` : ''}` : '';
@@ -5112,12 +5412,12 @@ function person(i, j, shirt, o = {}) {
 // ---------- Weinberge ----------
 // Plätze 1 bis 16 im Hauptblock, 17 bis 20 auf dem Nordhang (erhöht), 21 bis 24 am Flussufer
 const OUT_N = 24, NORD_Z = 20;
-const PLOT_AT = k => k < R.MAXP ? [1 + (k % 4) * 2.5, 1 + Math.floor(k / 4) * 2.5] : k < R.MAXP + 4 ? [1 + (k - R.MAXP) * 2.5, -4.25] : [-2.65, 1 + (k - R.MAXP - 4) * 2.5];
+const PLOT_AT = k => S.reg === 'it' ? TOSK.plot(k) : k < R.MAXP ? [1 + (k % 4) * 2.5, 1 + Math.floor(k / 4) * 2.5] : k < R.MAXP + 4 ? [1 + (k - R.MAXP) * 2.5, -4.25] : [-2.65, 1 + (k - R.MAXP - 4) * 2.5];
 const AREA_OF = k => k < R.MAXP ? '' : k < R.MAXP + 4 ? 'nord' : 'fluss';
 function vinePlot(k) {
   const a = AREA_OF(k);
   if (a && !S.up[a]) return; // noch nicht erforscht: dort zeigt die Karte wildes Land mit Schild
-  ZOFF = a === 'nord' ? NORD_Z : 0;
+  ZOFF = S.reg === 'it' ? TOSK.hoehe(k) : a === 'nord' ? NORD_Z : 0;
   try { vinePlotAt(k); } finally { ZOFF = 0; }
 }
 function vinePlotAt(k) {
@@ -5316,7 +5616,7 @@ function wLkw(i, j) {
   return s;
 }
 // Zweite Lagerhalle: modern, Flachdach, Rolltor, Lampe
-function wHalle(i, j, w, d, h) {
+function wHalle(i, j, w, d, h, txt = 'LAGER 2', dach = ST.roofs.green) {
   shBox(i, j, w, d, h + 4);
   const L = wallL(i, j, w, d), R_ = wallR(i, j, w, d), c = '#e6ddd0';
   let s = box(i, j, w, d, h, c, 0, false) + poly(wq(L, 0, 1, 0, 4), fc(ST.stone, L)) + poly(wq(R_, 0, 1, 0, 4), fc(ST.stone, R_));
@@ -5324,8 +5624,8 @@ function wHalle(i, j, w, d, h) {
   s += poly(wq(L, 0.16, 0.84, 0, 22), fc('#7d8790', L)) + `<path d="${dpath([3, 6, 9, 12, 15, 18].map(v => [L(0.16, v), L(0.84, v)]))}" stroke="${fc('#5a6470', L)}" stroke-width="1"/>`;
   s += poly(wq(L, 0.12, 0.88, 22, 25), fc('#3f9a55', L));
   s += win(R_, 0.2, 0.42, 14, 22, { cross: false }) + win(R_, 0.58, 0.8, 14, 22, { cross: false });
-  s += flatRoof(i, j, w, d, h, ST.roofs.green);
-  s += poly(wq(R_, 0.25, 0.75, h - 9, h - 2), fc('#fff6e0', R_)) + wtext(R_, 0.5, h - 7.2, 'LAGER 2', 6.4, fc('#2f6a3f', R_));
+  s += flatRoof(i, j, w, d, h, dach);
+  s += poly(wq(R_, 0.25, 0.75, h - 9, h - 2), fc('#fff6e0', R_)) + wtext(R_, 0.5, h - 7.2, txt, txt.length > 7 ? 5.6 : 6.4, fc('#2f6a3f', R_));
   const [lx, ly] = L(0.5, 27, 0.1); s += `<path d="M${r1(lx)} ${r1(ly)}v-3" stroke="#3a3a44" stroke-width="1.4"/><path d="M${r1(lx - 4)} ${r1(ly + 1)}h8l-2 3h-4z" fill="#3a3a44"/>`;
   return s;
 }
@@ -5731,8 +6031,20 @@ const WEGE = {
   // Winzerdorf: über die Brücke, über den Marktplatz, auf der vorderen Dorfstraße (ohne run: gehen immer)
   dorf0: { a: [30.4, 12.45], b: [24.1, 12.45], v: 0.5, wa: 3000, wb: 2600, t: 4000 },
   dorf1: { a: [31.9, 11.3], b: [38.3, 11.3], v: 0.45, wa: 3500, wb: 3000, t: 0 },
-  dorf2: { a: [28.6, 20.55], b: [40.2, 20.55], v: 0.5, wa: 3000, wb: 3000, t: 9000 }
+  dorf2: { a: [28.6, 20.55], b: [40.2, 20.55], v: 0.5, wa: 3000, wb: 3000, t: 9000 },
+  // Toskana (h: Weg folgt der Höhe des Geländes): Traktor an den Terrassen, Ape zur Piazza, Kundschaft, Spaziergänger
+  itrac: { a: [12.25, 21.4], b: [12.25, 10.6], v: 0.55, wa: 2600, wb: 2600, run: 'on-vine', t: 0, h: 1 },
+  iape: { a: [29.98, 11.2], b: [29.98, 22.4], v: 1.1, wa: 2600, wb: 2400, run: 'on-ship', t: 0, h: 1 },
+  ppli0: { a: [24.3, 27.6], b: [24.3, 23.2], v: 0.45, wa: 1600, wb: 2200, run: 'on-ship', t: 0, h: 1 },
+  ppli1: { a: [24.6, 31.35], b: [18, 31.35], v: 0.5, wa: 1600, wb: 2200, run: 'on-ship', t: 9000, h: 1 },
+  ppli2: { a: [23.4, 24.8], b: [18, 24.8], v: 0.46, wa: 1600, wb: 2200, run: 'on-ship', t: 4000, h: 1 },
+  ppli3: { a: [24.8, 27.9], b: [18, 27.9], v: 0.53, wa: 1600, wb: 2200, run: 'on-ship', t: 17000, h: 1 },
+  itg0: { a: [5, 8.75], b: [13.6, 8.75], v: 0.4, wa: 4000, wb: 4000, t: 0, h: 1 },
+  itg1: { a: [18.4, 33.6], b: [28.4, 33.6], v: 0.45, wa: 3500, wb: 3000, t: 6000, h: 1 },
+  itg2: { a: [35.5, 14.9], b: [35.5, 23.4], v: 0.45, wa: 3000, wb: 3000, t: 12000, h: 1 },
+  itg3: { a: [26, 34.8], b: [19.6, 34.8], v: 0.38, wa: 5000, wb: 3000, t: 0, h: 1 }
 };
+const wegHoch = (w, i, j) => w.h ? TOSK.H(i, j) : 0;
 const wegDur = w => Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) / w.v * 1000;
 const wegEase = f => f * f * (3 - 2 * f);
 // Wo steht die Figur gerade? dx/dy = Verschiebung gegenüber dem Start, back = dreht zurück zum Start, go = bewegt sich
@@ -5744,7 +6056,8 @@ function wegState(id) {
   else if (t < 2 * D + w.wb) { f = 1 - wegEase((t - D - w.wb) / D); back = true; go = true; }
   else { f = 0; back = t < 2 * D + w.wb + w.wa / 2; }
   const di = (w.b[0] - w.a[0]) * f, dj = (w.b[1] - w.a[1]) * f;
-  return { dx: (di - dj) * TWH, dy: (di + dj) * THH, back, go, f };
+  const z = w.h ? TOSK.H(w.a[0] + di, w.a[1] + dj) - TOSK.H(...w.a) : 0;
+  return { dx: (di - dj) * TWH, dy: (di + dj) * THH - z, back, go, f };
 }
 const wegT = st => `translate(${r1(st.dx)} ${r1(st.dy)})`;
 // Neues Ziel (z. B. weil ein Laden dazukam): nur übernehmen, wenn die Figur am Start steht, sonst vormerken.
@@ -5772,9 +6085,10 @@ function wegStep(dt, v) {
   if (mapScene !== 'cellar') {
     if (!wegGs.length || !wegGs[0].isConnected) wegGs = [...document.querySelectorAll('#mapmv [data-weg],#mapalt [data-weg]')];
     for (const g of wegGs) {
-      const w = WEGE[g.dataset.weg], st = wegState(g.dataset.weg);
+      const w = WEGE[g.dataset.weg]; if (!!w.h !== (S.reg === 'it')) continue;
+      const st = wegState(g.dataset.weg);
       // Nicht im Bild: nur die Uhr läuft, gezeichnet wird erst, wenn die Figur wieder ins Bild kommt
-      const [px, py] = P(w.a[0], w.a[1]);
+      const [px, py] = P(w.a[0], w.a[1], wegHoch(w, ...w.a));
       if (v && !taktIn(v, { x: px + st.dx - 70, y: py + st.dy - 60, width: 140, height: 80 })) continue;
       mvOrt(g, st.dx, st.dy);
       g.classList.toggle('zur', st.back); g.classList.toggle('wgo', st.go);
@@ -5874,7 +6188,8 @@ function wegLeute(list) {
 const KUT = { on: false, s: 0, halt: 0, hit: false, n: 0, v: 0.8, wait: 6000 };
 const KUT_WEG = [[30.6, 12.5], [12.2, 12.5], [12.2, 23.2]]; // vom Marktplatz im Dorf über die Brücke
 // Solange es noch kein Dorf gibt, kommt sie wie früher vom rechten Rand des Hofs
-const kutWeg = () => { const w = R.dorfSt(S) ? KUT_WEG : [[23.3, 12.5], [12.2, 12.5], KUT_WEG[2]]; return KUT.n % 2 ? w.slice().reverse() : w; };
+const KUT_IT = [[30.55, 12.4], [30.55, 36.9], [14, 36.9]], kutZ = (i, j) => S.reg === 'it' ? TOSK.H(i, j) : 0;
+const kutWeg = () => { const w = S.reg === 'it' ? KUT_IT : R.dorfSt(S) ? KUT_WEG : [[23.3, 12.5], [12.2, 12.5], KUT_WEG[2]]; return KUT.n % 2 ? w.slice().reverse() : w; };
 const kutLen = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 // Vier Fahrtrichtungen: Name, Schritt in i und j
 const KUT_DIR = [['im', -1, 0], ['ip', 1, 0], ['jm', 0, -1], ['jp', 0, 1]];
@@ -5916,7 +6231,7 @@ function kutSchilder(st) {
       return b && { el, x0: +m[1] + b.x, x1: +m[1] + b.x + b.width, y0: +m[2] + b.y, y1: +m[2] + b.y + b.height, w: false };
     }).filter(Boolean) };
   }
-  let x = 0, y = 0; if (st) [x, y] = P(st.i, st.j);
+  let x = 0, y = 0; if (st) [x, y] = P(st.i, st.j, kutZ(st.i, st.j));
   for (const t of kutTafeln.l) {
     const w = !!st && t.x1 > x - 58 && t.x0 < x + 58 && t.y1 > y - 118 && t.y0 < y + 34;
     if (w !== t.w) { t.w = w; t.el.classList.toggle('kutw', w); }
@@ -5932,7 +6247,7 @@ function kutZeig() {
     const cl = da ? `kut da k${KUT_DIR[st.d][0]}${st.go && !wegStill() ? ' wgo' : ''}` : 'kut';
     if (g._cl !== cl) { g._cl = cl; g.setAttribute('class', 'mvs ' + cl); if (!oben) mvZeig(g, da); }
     if (!da) continue;
-    mvOrt(g, (st.i - st.j) * TWH, (st.i + st.j) * THH);
+    mvOrt(g, (st.i - st.j) * TWH, (st.i + st.j) * THH - kutZ(st.i, st.j));
     const o = String(r1(st.o)); if (g.style.opacity !== o) g.style.opacity = o;
   }
 }
@@ -6041,10 +6356,10 @@ function kutBild([, di, dj]) {
   const T = [Q(-0.7, -0.4), Q(2.2, -0.4), Q(2.2, 0.46), Q(-0.7, 0.46)];
   return poly(T, '#000', 'opacity=".17" ' + NO) + `<g ${OL()}>${vorn ? wagen() + bock() + pferde() : pferde() + bock() + wagen()}</g>`;
 }
-let kutSvg = '';
+let kutSvg = '', kutSvgR = '';
 // Zwei Gruppen: die Kutsche selbst zwischen den Häusern, Glocke, Glitzern und Tippfläche ganz oben (gibt sie zurück, drawOut hängt sie als Letztes an)
 function kutsche() {
-  if (!kutSvg) kutSvg = KUT_DIR.map(d => `<g class="kd ${'d' + d[0]}">${kutBild(d)}</g>`).join('');
+  if (kutSvgR !== S.reg) kutSvgR = S.reg, kutSvg = KUT_DIR.map(d => `<g class="kd ${'d' + d[0]}">${kutBild(d)}</g>`).join('');
   add(0, `<g class="kut" data-kut="wagen" pointer-events="none">${kutSvg}</g>`, 1.95);
   const [x, y] = P(0, 0);
   const stern = [[-46, -46, 1.5], [44, -52, 1.3], [-34, -8, 1.1], [50, -12, 1.4], [-20, -76, 1.1], [24, -84, 1.3]].map(([a, b, s], k) => `<g class="kug g${k % 3}">${kGlanz(x + a, y + b, s * 1.25).replace('#fff7cf', '#fff3a6').replace(NO, 'stroke="#c98a1a" stroke-width=".8"')}</g>`).join('');
@@ -6210,7 +6525,7 @@ function weinfest() {
   { const i = 13.25, j = 20.55, w = 2, d = 1.35;
     const wirt = P(i + 1.25, j + .5), innen = lyingBarrel(i + .1, j + .55, 6) + wfFlasche(i + .5, j + .12, 16, '#2f6a3a') + wfFlasche(i + .75, j + .12, 16, '#7a1a33') + wfGast(...wirt, '#c8264a', '#5a3422', { hut: '#7a1a33', arm: 'glas', wein: '#f2d25a' })
       + wfTheke(i + .1, j + .85, 1.8, .34, 12, ST.wood) + [[.3, '#a3224a'], [.55, '#f2d25a'], [1.55, '#a3224a']].map(([a, c]) => wfGlas(i + a, j + 1.02, 14, c)).join('') + wfFlasche(i + 1, j + 1, 14, '#2f6a3a') + wfFlasche(i + 1.2, j + 1.05, 14, '#7a1a33');
-    const s = wfZelt(i, j, w, d, 36, 26, '#d8304c', '#fff6e8', innen, 'WEIN') + folge([
+    const s = wfZelt(i, j, w, d, 36, 26, '#d8304c', '#fff6e8', innen, inIt('WEIN', 'VINO')) + folge([
       ...auf([[14.75, 22.3, '#3b86d8', '#3a2a22', { arm: 'glas', d: -1 }], [13.35, 22.75, '#8a5ac0', '#e0a83a', { rock: '#5a2f8a', zopf: 1, arm: 'glas', wein: '#f2d25a', wippt: 1 }], [14.2, 22.75, '#3f9a55', '#6a3a22', { arm: 'glas', d: -1, hut: '#8a5a30', haut: 1 }],
         [14.45, 23.3, '#ffc52e', '#2a1a14', { rock: '#c8264a', arm: 'glas', haut: 2 }], [15.25, 22.95, '#e8733a', '#8a8078', { arm: 'glas', d: -1, bart: 1 }]]),
       ...tisch([[13.8, 22.7], [14.85, 23.05]])]);
@@ -6245,7 +6560,7 @@ function weinfest() {
   { const i = 18.95, j = 20.75, w = 1.35, d = 1.2;
     const baeck = P(i + .75, j + .4), innen = wfGast(...baeck, '#fff6e0', '#d89a3a', { zopf: 1, rock: '#e8a020', hut: '#fff6e0' }) + wfTheke(i + .08, j + .75, 1.2, .32, 12, '#d9a05a')
       + [.25, .55, .85, 1.12].map((a, k) => { const [x, y] = P(i + a, j + .92, 15); return `<g transform="translate(${r1(x)} ${r1(y)})">` + (k === 2 ? `<ellipse rx="5" ry="2.500" fill="#f2d9a0"/><circle cx="-1.500" cy="-.4" r=".9" fill="#c8264a" ${NO}/><circle cx="1.500" cy=".3" r=".9" fill="#7a4a28" ${NO}/>` : `<path d="M0 1.500c-4.500 -2.500 -1 -6 0 -2.500c1 -3.500 4.500 0 0 2.500z" fill="none" stroke="#2b1a10" stroke-width="2.600"/><path d="M0 1.500c-4.500 -2.500 -1 -6 0 -2.500c1 -3.500 4.500 0 0 2.500z" fill="none" stroke="#c9782e" stroke-width="1.500"/>`) + '</g>'; }).join('');
-    s += wfZelt(i, j, w, d, 34, 22, '#f0a828', '#fff6e8', innen, 'BREZELN');
+    s += wfZelt(i, j, w, d, 34, 22, '#f0a828', '#fff6e8', innen, inIt('BREZELN', 'PANINI'));
   }
   s += folge([...auf([[19.05, 22.65, '#e8364f', '#2a1a14', { arm: 'glas', haut: 1 }], [19.95, 22.6, '#6fb8e8', '#c9782e', { rock: '#2f6fae', arm: 'glas', wein: '#f2d25a', d: -1, zopf: 1 }], [20.35, 22.25, '#fff6e0', '#4a3022', { d: -1, hose: '#7a4a28' }], [19.4, 23.35, '#8fc04a', '#e8c25a', { rock: '#4a7a2a', wippt: 1, arm: 'hoch' }]]), ...tisch([[19.5, 22.6]])]);
   // hintere Masten und Ketten
@@ -6286,7 +6601,7 @@ function wfHin() {
   if (mapScene === 'cellar' || shownView !== 'karte') return;
   if (sheet) closeSheet();
   const c = cam.out; if (!c) return;
-  const m = mapRect(), [x, y] = P(17, 21.6, 20), x0 = c.cx, y0 = c.cy, w0 = c.w, w1 = Math.min(w0, Math.max(430, m.w)), t0 = performance.now(), D = wegStill() ? 0 : 650, n = ++tutPanN;
+  const m = mapRect(), [x, y] = S.reg === 'it' ? TOSK.festOrt() : P(17, 21.6, 20), x0 = c.cx, y0 = c.cy, w0 = c.w, w1 = Math.min(w0, Math.max(430, m.w)), t0 = performance.now(), D = wegStill() ? 0 : 650, n = ++tutPanN;
   const y1 = y + (m.h > m.w ? w1 * .1 : 0); // am Handy etwas höher als die Mitte, unten liegt die Leiste
   const f = now => {
     if (n !== tutPanN) return;
@@ -6970,7 +7285,929 @@ function ground() {
   s += hafenBoden(R.hafSt(S));
   return s;
 }
+// ---------- Toskana: das zweite Weingut (Valentin, 25.12.2026: Entwurf „Goldene Hügel“) ----------
+// Farben: T = Toskana am Tag, U = Toskana am Abend. Umrisse, Formen und Schilder wie beim deutschen Weingut.
+KSTY.T = {
+  ...KSTY.A, bg: '#bccb5a', grass: '#c6d566', grass2: '#bece5e', edge: ['#b06a3e', '#8a4c2c'], path: '#f8ecd2', pathE: '#cfae7c', rut: '#e8d3a8',
+  shade: { top: ['#ffffff', .2], left: null, right: ['#3a1040', .25], rl: ['#ffffff', .06], rr: ['#3a1040', .2], back: ['#3a1040', .32] },
+  shadow: { c: '#3d3a10', o: .27 }, sun: { i: 1, j: -0.25, k: 0.018 },
+  soil: '#b9693f', soilE: '#8d4a2b', leaf: '#4b9a3c', leafHi: '#86c74a', post: '#7a5230', plaster: '#f7dca2', timber: '#7a4a2a', stone: '#dcc49c', sand: '#efdcb0',
+  wood: '#b9774a', wood2: '#8a5232', shut: '#4b8d68', tree: ['#5fae42', '#3f8537', '#97d058'], water: '#3dbbd9', waterHi: '#b6f1f6',
+  roofs: { ...KSTY.A.roofs, c1: '#e07a45', c2: '#d4653a', c3: '#e88f58', c4: '#c9593a' },
+  tk: { weizen: '#f6d468', weizenL: '#dba93a', stoppel: '#f0dfa4', stoppelL: '#d8bd78', acker: '#d49a63', ackerL: '#b2744a', wiese: '#a9c953', wiese2: '#cdd76a', reben: '#c9b06a', lav: '#cfc07a',
+    cyp: ['#3f7f43', '#28592f', '#6faa55'], oliv: ['#a9bd84', '#7f9963', '#cddbaa'], pin: ['#4f9a45', '#357035', '#83c25a'], hell: '#fff3b0', dunkel: '#5e5a12', lavC: ['#7a62bd', '#ab92e6'], sonn: ['#ffcf2e', '#7a4a22', '#6fa23c'], mohn: '#ec4b35', pflaster: '#e9d2a8', pflasterL: '#c9a878', meer: ['#a4efe4', '#6fdcdd', '#45c6dc', '#2cafd6', '#2399c8'] }
+};
+KSTY.U = {
+  ...KSTY.E, bg: '#a59a4a', grass: '#bcae4c', grass2: '#b3a546', path: '#f0d0a0', pathE: '#b07c4a', rut: '#dcb27e', edge: ['#94502e', '#643222'],
+  soil: '#9c5032', soilE: '#6c3222', leaf: '#5a8a34', leafHi: '#b0b845', plaster: '#f7cf92', stone: '#d6b184', sand: '#e6c593', shut: '#4a7058', tree: ['#7a9438', '#4a612c', '#c2bd4c'],
+  roofs: { ...KSTY.E.roofs, c1: '#d0683c', c2: '#c25432', c3: '#d87c48', c4: '#b24a32' },
+  tk: { weizen: '#f0b850', weizenL: '#c98a30', stoppel: '#eac888', stoppelL: '#c99c5c', acker: '#bd7a4c', ackerL: '#955438', wiese: '#a8a044', wiese2: '#c4b04e', reben: '#b9935a', lav: '#bb9a62',
+    cyp: ['#4a6b38', '#2c4530', '#93943f'], oliv: ['#a9a56c', '#75794f', '#dcc98a'], pin: ['#6a853c', '#40582f', '#b0ab48'], hell: '#ffc46a', dunkel: '#54283f', lavC: ['#6b4a9e', '#a87cc8'], sonn: ['#ffb82e', '#6a3a22', '#7f8a36'], mohn: '#e0452f', pflaster: '#dcb585', pflasterL: '#a87c58', meer: ['#ffd0a0', '#d9a8b0', '#a48fc0', '#7f7ab8', '#6668aa'] }
+};
+// Bausatz: Gelände mit Hügeln, Felder, Wege, Terrassen, Bäume und Häuser mit Ziegeldach
+const TOS = (() => {
+  const K = () => ST.tk;
+  const uv = (u, v) => [(u + v) / 2, (v - u) / 2];
+  const ss = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+  let hills = [], pads = [], terr = [], BO = ''; // BO: gesammelter Boden
+  // ----- Gelände: Hügel in Bildkoordinaten u (rechts) und v (nach vorn), ebene Bauplätze, Terrassen mit harter Kante
+  const Hn = (i, j) => { const u = i - j, v = i + j; let z = 0; for (const h of hills) { const d = Math.hypot((u - h[0]) / h[2], (v - h[1]) / h[3]); if (d < 1) z += h[4] * ss(1 - d); } return z; };
+  const Hs = (i, j) => { let z = Hn(i, j); for (const p of pads) { const d = Math.hypot(Math.max(p.i - i, 0, i - p.i - p.w), Math.max(p.j - j, 0, j - p.j - p.d)); if (d < p.f) z += (p.z - z) * ss(1 - d / p.f); } return z; };
+  const inT = (t, i, j) => i >= t.i && i <= t.i + t.w && j >= t.j && j <= t.j + t.d;
+  const H = (i, j) => { let z = null; for (const t of terr) if (inT(t, i, j)) z = z === null ? t.z : Math.max(z, t.z); return z === null ? Hs(i, j) : z; };
+  const tz = (z, f) => { const o = ZOFF; ZOFF = z; try { return f(); } finally { ZOFF = o; } };
+  const an = (i, j, f) => tz(H(i, j), f);
+  const Pz = (i, j, z) => [ISO.ox + (i - j) * TWH, ISO.oy + (i + j) * THH - z];
+  const G = (i, j, z = 0) => Pz(i, j, H(i, j) + z);
+  const Gs = (i, j, z = 0) => Pz(i, j, Hs(i, j) + z);
+  const D = (p, zu) => 'M' + p.map(q => r1(q[0]) + ' ' + r1(q[1])).join('L') + (zu ? 'Z' : '');
+  // geglättete Linie durch Punkte (offen oder geschlossen)
+  function glatt(p, zu, n = 7) {
+    const o = [], N = p.length, g = k => zu ? p[(k + N) % N] : p[Math.max(0, Math.min(N - 1, k))];
+    for (let k = 0; k < (zu ? N : N - 1); k++) { const a = g(k - 1), b = g(k), c = g(k + 1), d = g(k + 2); for (let q = 0; q < n; q++) { const t = q / n, t2 = t * t, t3 = t2 * t; o.push([0, 1].map(x => .5 * (2 * b[x] + (c[x] - a[x]) * t + (2 * a[x] - 5 * b[x] + 4 * c[x] - d[x]) * t2 + (3 * b[x] - a[x] - 3 * c[x] + d[x]) * t3))); } }
+    if (!zu) o.push(p[N - 1]); return o;
+  }
+  const drin = (p, x, y) => { let r = false; for (let a = 0, b = p.length - 1; a < p.length; b = a++) { const [xa, ya] = p[a], [xb, yb] = p[b]; if (ya > y !== yb > y && x < (xb - xa) * (y - ya) / (yb - ya) + xa) r = !r; } return r; };
+  // Höhenlicht: Flächen, die heller oder dunkler als t sind, als glatte Umrisse (Marching Squares auf einem u/v-Raster)
+  function licht(F0, F1) {
+    const du = .7, dv = 1.4, nx = Math.ceil((F1[0] - F0[0]) / du) + 1, ny = Math.ceil((F1[1] - F0[1]) / dv) + 1, B = [];
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { const [i, j] = uv(F0[0] + x * du, F0[1] + y * dv), e = .3; B.push((Hs(i + e, j) - Hs(i - e, j)) / (2 * e) - .45 * (Hs(i, j + e) - Hs(i, j - e)) / (2 * e)); }
+    const flaeche = f => {
+      const val = (x, y) => x < 0 || y < 0 || x >= nx || y >= ny ? -.01 : f(B[y * nx + x]), nxt = new Map();
+      const T = { 1: ['lt'], 2: ['tr'], 3: ['lr'], 4: ['rb'], 5: ['lt', 'rb'], 6: ['tb'], 7: ['lb'], 8: ['bl'], 9: ['bt'], 10: ['tr', 'bl'], 11: ['br'], 12: ['rl'], 13: ['rt'], 14: ['tl'] };
+      for (let y = -1; y < ny; y++) for (let x = -1; x < nx; x++) {
+        const a = val(x, y), b = val(x + 1, y), c = val(x + 1, y + 1), d = val(x, y + 1), code = (a > 0) + 2 * (b > 0) + 4 * (c > 0) + 8 * (d > 0); if (!T[code]) continue;
+        const e = { t: ['h' + x + ',' + y, x + a / (a - b), y], b: ['h' + x + ',' + (y + 1), x + d / (d - c), y + 1], l: ['v' + x + ',' + y, x, y + a / (a - d)], r: ['v' + (x + 1) + ',' + y, x + 1, y + b / (b - c)] };
+        for (const s of T[code]) nxt.set(e[s[0]][0], [e[s[1]][0], e[s[0]][1], e[s[0]][2]]);
+      }
+      let out = '';
+      while (nxt.size) { const [k0] = nxt.keys(); let k = k0; const ring = []; while (nxt.has(k)) { const [n, x, y] = nxt.get(k); nxt.delete(k); ring.push(Gs(...uv(F0[0] + x * du, F0[1] + y * dv))); k = n; } if (ring.length > 5) out += D(ring, true); }
+      return out;
+    };
+    const q = ST.lit ? [.17, .075] : [.13, .066];
+    return [2.2, 5.2, 9].map(t => `<path d="${flaeche(b => b - t)}" fill="${K().hell}" opacity="${q[0]}" fill-rule="evenodd"/>`).join('') + [1.6, 3, 4.6, 6.6, 9, 12].map(t => `<path d="${flaeche(b => -b - t)}" fill="${K().dunkel}" opacity="${q[1]}" fill-rule="evenodd"/>`).join('');
+  }
+  // ----- Felder: glatte Umrisse aus u/v-Punkten, mit Reihen in Richtung a (Grad)
+  function feld(art, p, o = {}) {
+    const Q = glatt(p.map(([u, v]) => uv(u, v)), true), k = K(), base = { weizen: k.weizen, stoppel: k.stoppel, acker: k.acker, wiese: k.wiese, wiese2: k.wiese2, reben: k.reben, lav: k.lav, sonn: k.sonn[2], oliv: k.wiese2 }[art];
+    const fein = []; for (let n = 0; n < Q.length; n++) { const a = Q[n], b = Q[(n + 1) % Q.length], m = Math.max(1, Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1]) / .6)); for (let t = 0; t < m; t++) fein.push([a[0] + (b[0] - a[0]) * t / m, a[1] + (b[1] - a[1]) * t / m]); }
+    let s = `<path d="${D(fein.map(q => Gs(...q)), true)}" fill="${base}" stroke="${dk(base, .22)}" stroke-width="1.6" stroke-linejoin="round"/>`;
+    const sp = o.s || { weizen: .55, stoppel: .8, acker: .42, reben: .72, lav: .62, sonn: .6 }[art];
+    if (sp) {
+      const al = (o.a || 0) * Math.PI / 180, dx = Math.cos(al), dy = Math.sin(al), pr = fein.map(([x, y]) => [x * dx + y * dy, -x * dy + y * dx]), lo = c => Math.min(...pr.map(q => q[c])), hi = c => Math.max(...pr.map(q => q[c]));
+      const L = []; for (let n = lo(1) + sp * .7; n < hi(1); n += sp) { let c = null; for (let t = lo(0); t <= hi(0) + .3; t += .3) { const x = t * dx - n * dy, y = t * dy + n * dx, ok = drin(fein, x, y) && drin(fein, x + .25 * dx, y + .25 * dy) && drin(fein, x - .25 * dx, y - .25 * dy); if (ok) (c = c || []).push(Gs(x, y)); if ((!ok || t + .3 > hi(0) + .3) && c) { if (c.length > 2) L.push(c); c = null; } } }
+      const d = L.map(l => D(l)).join(''), hoch = z => L.map(l => D(l.map(([x, y]) => [x, y - z]))).join(''), Z = (d, c, w, ex = '') => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" ${ex}/>`;
+      if (art === 'weizen') s += Z(d, k.weizenL, 2, 'opacity=".55"') + Z(hoch(3), lt(k.weizen, .45), 1.6, 'stroke-dasharray="7 9" opacity=".8"');
+      if (art === 'stoppel') s += Z(d, k.stoppelL, 1.8, 'opacity=".7"');
+      if (art === 'acker') s += Z(d, k.ackerL, 2.4, 'opacity=".6"');
+      if (art === 'reben') s += Z(hoch(-2), dk(k.reben, .3), 7, 'opacity=".45"') + Z(hoch(3), dk(ST.leaf, .22), 9.5) + Z(hoch(5), ST.leaf, 8, 'stroke-dasharray="0 6.5"') + Z(hoch(7.5), ST.leafHi, 4.2, 'stroke-dasharray="0 9"');
+      if (art === 'lav') s += Z(hoch(-2), dk(k.lav, .35), 6, 'opacity=".4"') + Z(hoch(2), k.lavC[0], 8.5) + Z(hoch(4.5), k.lavC[1], 6.6, 'stroke-dasharray="0 6"') + Z(hoch(6), lt(k.lavC[1], .45), 2, 'stroke-dasharray="0 7"');
+      if (art === 'sonn') s += Z(hoch(2), dk(k.sonn[2], .3), 8) + Z(hoch(5), lt(k.sonn[2], .12), 6.5, 'stroke-dasharray="0 7"') + Z(hoch(9), k.sonn[0], 7.4, 'stroke-dasharray="0 10.5"') + Z(hoch(9), k.sonn[1], 3, 'stroke-dasharray="0 10.5"');
+    }
+    if (o.mohn) { const c = []; for (let q = 0, n = 0; n < o.mohn && q < 4000; q++) { const a = fein[Math.floor(q * 7.31) % fein.length], b = fein[Math.floor(q * 3.77 + 11) % fein.length], t = (q * .618) % 1, [x, y] = Gs(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t); for (const [dx, dy, g] of [[0, 0, 2.5], [6, 2, 2.1], [-5, 3, 2.2], [2, 6, 2]]) c.push([x + dx, y + dy - 2, g + (q % 3) * .3]); n++; } s += dots(c, k.mohn, NO) + dots(c.filter((_, q) => q % 5 === 0).map(([x, y]) => [x + 9, y + 4, 1.5]), '#fff', NO + ' opacity=".9"'); }
+    BO += s;
+  }
+  // ----- Weg: geglättete Mittellinie, Breite w. Gibt die Punkte zurück, damit Zypressen daran stehen können
+  function weg(p, w = 1, o = {}) {
+    const m = glatt(p.map(q => o.ij ? q : uv(...q)), false, 9), L = [], Rr = [], r1_ = [], r2 = [];
+    m.forEach((q, k) => { const a = m[Math.max(0, k - 1)], b = m[Math.min(m.length - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, z = (f, A) => A.push(Gs(q[0] + nx * w * f, q[1] + ny * w * f)); z(.5, L); z(-.5, Rr); z(.2, r1_); z(-.2, r2); });
+    const c = o.c || ST.path;
+    const teil = [`<path d="${D(L.concat(Rr.reverse()), true)}" fill="${c}" stroke="${o.e || ST.pathE}" stroke-width="1.8" stroke-linejoin="round"/>`, o.rut === false ? '' : `<path d="${D(r1_) + D(r2)}" stroke="${ST.rut}" stroke-width="2.6" fill="none" opacity=".85"/>`];
+    BO += teil.join(''); return m;
+  }
+  // Bäume entlang eines Wegs, auf beiden Seiten; frei(i, j) sagt, wo keiner stehen darf
+  function allee(m, ab, schritt, f, frei = () => false, seiten = [1, -1]) {
+    let s = 0, next = schritt * .5;
+    for (let k = 1; k < m.length; k++) { const a = m[k - 1], b = m[k], l = Math.hypot(b[0] - a[0], b[1] - a[1]); s += l; if (s >= next) { next += schritt; for (const q of seiten) { const i = b[0] - (b[1] - a[1]) / l * ab * q, j = b[1] + (b[0] - a[0]) / l * ab * q; if (!frei(i, j)) f(i, j); } } }
+  }
+  // ----- Terrasse mit Trockenmauer: Mauer reicht vorn und rechts bis aufs Gelände darunter
+  function terrasse(t) {
+    const { i, j, w, d, z } = t; let s = '';
+    const seite = (n, ort, dunkel, col) => {
+      const c0 = sh(col, dunkel), c1 = dk(col, .24), oben = [], unten = [];
+      for (let k = 0; k <= n; k++) { const [a, b, a2, b2] = ort(k / n), zu = t.u === undefined ? Math.min(z, H(a2, b2)) : t.u; oben.push(Pz(a, b, z)); unten.push([...Pz(a, b, zu), zu]); }
+      let r = poly(oben.concat(unten.map(q => [q[0], q[1]]).reverse()), c0), seg = [], tief = Math.min(...unten.map(q => q[2]));
+      for (let zz = z - 9, q = 0; zz > tief; zz -= 6.5, q++) for (let k = 0; k < n; k++) { const [a, b] = ort(k / n), [a3, b3] = ort((k + 1) / n), [am, bm] = ort((k + (q % 2 ? .25 : .75)) / n); if (unten[k][2] < zz && unten[k + 1][2] < zz) seg.push([Pz(a, b, zz), Pz(a3, b3, zz)]); if (Math.max(unten[k][2], unten[k + 1][2]) < zz) seg.push([Pz(am, bm, zz), Pz(am, bm, Math.min(z - 3, zz + 6.5))]); }
+      r += `<path d="${dpath(seg)}" stroke="${sh(c1, dunkel)}" stroke-width="1" opacity=".6"/>`;
+      r += poly([oben[0], oben[n], [oben[n][0], oben[n][1] + 3.2], [oben[0][0], oben[0][1] + 3.2]], sh(lt(col, .35), dunkel));
+      return r;
+    };
+    const col = t.col || ST.stone;
+    s += seite(Math.max(2, Math.round(w * 1.7)), u => [i + u * w, j + d, i + u * w, j + d + .08], 'left', col) + seite(Math.max(2, Math.round(d * 1.7)), u => [i + w, j + d - u * d, i + w + .08, j + d - u * d], 'right', col);
+    s += poly([Pz(i, j, z), Pz(i + w, j, z), Pz(i + w, j + d, z), Pz(i, j + d, z)], t.top || ST.grass);
+    if (t.pflaster) s += tz(z, () => pflaster(i + .12, j + .12, w - .24, d - .24));
+    BO += `<g ${OL()}>${s}</g>`;
+  }
+  function pflaster(i, j, w, d, c = K().pflaster) {
+    const seg = [], r = .5, l = K().pflasterL;
+    for (let q = 1; q < d / r; q++) seg.push([P(i, j + q * r), P(i + w, j + q * r)]);
+    for (let q = 0; q < d / r - .01; q++) for (let u = q % 2 ? .35 : .7; u < w; u += .7) seg.push([P(i + u, j + q * r), P(i + u, j + Math.min(d, (q + 1) * r))]);
+    return tile(i, j, w, d, c, `stroke="${l}" stroke-width="2"`) + `<path d="${dpath(seg)}" stroke="${l}" stroke-width="1" opacity=".6"/>` + [.13, .37, .59, .81, .24, .7, .47, .92].map((a, q) => { const u = Math.floor(a * (w / .7 - 1)) * .7, v = Math.floor(((a * 3.7 + q * .31) % 1) * (d / r - 1)); return tile(i + u + (v % 2 ? .35 : 0), j + v * r, .7, r, q % 2 ? lt(c, .35) : dk(c, .07), NO + ' opacity=".8"'); }).join('');
+  }
+  const platz = (i, j, w, d) => { BO += tz(H(i + w / 2, j + d / 2), () => pflaster(i, j, w, d)); };
+  // ----- Dinge
+  const put = (dep, svg, key, label = '') => { const fx = FX.splice(0).join(''); svg = `<g ${OL()}>${svg}</g>` + (fx ? `<g pointer-events="none">${fx}</g>` : ''); OB.push([dep, key ? `<g ${mBtn(key, label)}>${svg}</g>` : svg, 0]); };
+  const bei = (i, j, s, svg) => { const [x, y] = P(i, j); return `<g transform="translate(${r1(x)} ${r1(y)})${s === 1 ? '' : ` scale(${s})`}">${svg}</g>`; };
+  function cyp(i, j, s = 1, dep = 0) {
+    an(i, j, () => { const [c, cd, ch] = K().cyp; shBlob(i, j, 8 * s, 62 * s);
+      put(i + j + dep, bei(i, j, s, `<path d="M-2 0V-9H2V0Z" fill="${ST.trunk}"/><path d="M0 -88C5.500 -76 10.500 -50 10 -28C9.600 -13 5.500 -5 0 -5C-5.500 -5 -9.600 -13 -10 -28C-10.500 -50 -5.500 -76 0 -88Z" fill="${c}"/><path d="M0 -88C5.500 -76 10.500 -50 10 -28C9.600 -13 5.500 -5 0 -5C3.500 -16 4.500 -46 0 -88Z" fill="${cd}" ${NO}/><path d="M-6 -22q.5 -12 3 -20M-3.500 -46q.8 -10 2.600 -16M-3 -12q.3 -5 1.500 -9M5 -30q0 -8 -1 -13" stroke="${ch}" stroke-width="1.700" fill="none" stroke-linecap="round"/>`)); });
+  }
+  function wolke(L, c) { return L.map(([x, y, r]) => circ(x, y, r, c)).join('') + dots(L, c, NO); }
+  function olive(i, j, s = 1) {
+    an(i, j, () => { const [c, cd, ch] = K().oliv; shBlob(i, j, 15 * s, 22 * s);
+      put(i + j, bei(i, j, s, `<path d="M-4 0C-1 -6 -5 -9 -3 -15L-9 -23L-5 -25L0 -18L5 -26L9 -24L3 -15C1 -9 5 -5 5 0Z" fill="#8f7a64"/>${wolke([[-10, -28, 8.5], [9, -29, 9], [0, -37, 10], [-2, -26, 7]], c)}${dots([[12, -26, 6], [4, -24, 5], [-9, -23, 4]], cd, NO)}${dots([[-12, -31, 3], [-3, -41, 3.6], [6, -34, 3]], ch, NO)}<g fill="#5a6b2a" ${NO}><circle cx="-6" cy="-26" r="1.300"/><circle cx="3" cy="-32" r="1.300"/><circle cx="10" cy="-31" r="1.300"/><circle cx="-1" cy="-24" r="1.300"/></g>`)); });
+  }
+  // Olivenbaum der Ölmühle: tippbar. Die reifen Oliven sind eine eigene Ebene (data-oel), die nur ein- und ausgeblendet wird
+  function oelbaum(i, j, k, s, tipp) {
+    an(i, j, () => {
+      const n = OB.length; olive(i, j, s); const o = OB[n], [x, y] = P(i, j); if (!tipp) return;
+      const f = [[-13, -27], [-7, -33], [-4, -22], [1, -40], [3, -30], [8, -35], [12, -28], [7, -22], [-10, -22], [-1, -27], [14, -33], [-6, -40]];
+      const reif = `<g class="oreif" data-oel="${k}" pointer-events="none"><g transform="translate(${r1(x)} ${r1(y)}) scale(${s})"><g fill="#4a2a58" stroke="${ST.ol.c}" stroke-width=".9">${f.map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="2.700" ry="3.300"/>`).join('')}</g><g fill="#fff" opacity=".6">${f.map(([a, b]) => `<circle cx="${a - .8}" cy="${b - 1.200}" r=".7"/>`).join('')}</g>
+        <g transform="translate(0 -62)"><path d="M-5 12L0 19L5 12Z" fill="#fffaf0" stroke="${ST.ol.c}" stroke-width="1.600"/><circle r="14" fill="#fffaf0" stroke="${ST.ol.c}" stroke-width="1.800"/><path d="M-4 13.300L0 18L4 13.300Z" fill="#fffaf0"/><path d="M-1 -4C0 -8 3 -10 7 -10C7 -6 4 -3.500 0 -3.500Z" fill="#7fa03c" stroke="${ST.ol.c}" stroke-width="1"/><ellipse cx="-3.500" cy="2" rx="4.200" ry="5.400" fill="#5b3a6e" stroke="${ST.ol.c}" stroke-width="1.200"/><ellipse cx="4" cy="3.200" rx="4.200" ry="5.400" fill="#7a8f34" stroke="${ST.ol.c}" stroke-width="1.200"/><circle cx="-4.800" cy="0" r="1.200" fill="#fff" opacity=".8"/><circle cx="2.800" cy="1" r="1.200" fill="#fff" opacity=".8"/></g></g></g>`;
+      o[1] = `<g class="mb" data-act="oels:${k}" role="button" tabindex="0" aria-label="Olivenbaum ${k + 1} schütteln">${ell(x, y - 30 * s, 25 * s, 34 * s, '#000', 'fill-opacity="0"')}${o[1]}${reif}</g>`;
+    });
+  }
+  function pinie(i, j, s = 1) {
+    an(i, j, () => { const [c, cd, ch] = K().pin; shBlob(i, j, 24 * s, 50 * s);
+      put(i + j + .2, bei(i, j, s, `<path d="M-3 0C-1 -14 -4 -28 -2 -46L-13 -56L-9 -57L0 -50L9 -58L13 -57L3 -45C1 -28 3 -14 4 0Z" fill="#a0694a"/><path d="M-33 -58C-36 -72 -20 -82 -6 -81C6 -88 24 -82 28 -75C38 -72 38 -58 30 -55C18 -50 -20 -49 -33 -58Z" fill="${c}"/><path d="M-33 -58C-20 -54 14 -53 34 -62C35 -58 33 -56 30 -55C18 -50 -20 -49 -33 -58Z" fill="${cd}" ${NO}/>${dots([[-18, -70, 6], [-4, -75, 5.500], [12, -74, 6], [22, -67, 4], [-6, -65, 4]], ch, NO)}`)); });
+  }
+  const laub = (i, j, s) => an(i, j, () => tree(i, j, s, 'round'));
+  const busch = (i, j, f, s) => an(i, j, () => bush(i, j, f, s));
+  const fels = (i, j, s, c) => an(i, j, () => rock(i, j, s, c));
+  function ballen(i, j, s = 1) { an(i, j, () => { shBlob(i, j, 12 * s, 14); const c = K().weizen; put(i + j, bei(i, j, s, `<path d="M-7 -15.500L10 -19A8.500 8.500 0 0 1 12 -3L-5 1Z" fill="${dk(c, .14)}"/><ellipse cx="-6" cy="-7.500" rx="7.600" ry="8.600" fill="${lt(c, .15)}"/><path d="M-6 -12a4.500 4.800 0 1 1 -4 6M-6 -9.500a2 2.200 0 1 1 -2 3" stroke="${dk(c, .28)}" stroke-width="1.300" fill="none"/>`)); }); }
+  function mensch(i, j, c, o) { an(i, j, () => OB.push([i + j + .15, person(i, j, c, o), 0])); }
+  function lampe(i, j) { an(i, j, () => lantern(i, j)); }
+  // Walmdach mit Mönch-und-Nonne-Ziegeln
+  function hip(i, j, w, d, h, rh, col, o = {}) {
+    const ov = o.ov ?? .2, a = i - ov, b = j - ov, W = w + 2 * ov, T = d + 2 * ov, m = Math.min(W, T) / 2, al = W >= T;
+    const q0 = al ? [a + m, b + T / 2] : [a + W / 2, b + m], q1 = al ? [a + W - m, b + T / 2] : [a + W / 2, b + T - m];
+    const A = P(a, b, h), B = P(a + W, b, h), C = P(a + W, b + T, h), E = P(a, b + T, h), X = P(...q0, h + rh), Y = P(...q1, h + rh), cl = sh(col, 'rl'), cr = sh(col, 'rr');
+    let s = poly(al ? [A, B, Y, X] : [A, B, X], sh(col, 'back')) + poly(al ? [A, E, X] : [A, E, Y, X], sh(col, 'back')) + (o.mid || '');
+    s += poly(al ? [E, C, Y, X] : [E, C, Y], cl) + poly(al ? [B, C, Y] : [B, C, Y, X], cr);
+    const l = [], r = [], n = Math.round(W * 3.4), nn = Math.round(T * 3.4), rl = [], rr = [];
+    for (let k = 1; k < n; k++) { const t = W * k / n, f = Math.min(1, t / m, (W - t) / m); l.push([P(a + t, b + T, h), P(a + t, b + T - f * m, h + rh * f)]); }
+    for (let k = 1; k < nn; k++) { const t = T * k / nn, f = Math.min(1, t / m, (T - t) / m); r.push([P(a + W, b + t, h), P(a + W - f * m, b + t, h + rh * f)]); }
+    for (const f of [.33, .66]) { rl.push([P(a + f * m, b + T - f * m, h + rh * f), P(a + W - f * m, b + T - f * m, h + rh * f)]); rr.push([P(a + W - f * m, b + f * m, h + rh * f), P(a + W - f * m, b + T - f * m, h + rh * f)]); }
+    s += `<path d="${dpath(l)}" stroke="${dk(cl, .22)}" stroke-width="1.100" opacity=".55"/><path d="${dpath(r)}" stroke="${dk(cr, .25)}" stroke-width="1.100" opacity=".5"/><path d="${dpath(rl)}" stroke="${dk(cl, .25)}" stroke-width="1" opacity=".4"/><path d="${dpath(rr)}" stroke="${dk(cr, .25)}" stroke-width="1" opacity=".4"/>`;
+    s += `<path d="${D([E, C, B])}" stroke="${dk(col, .38)}" stroke-width="2.600" fill="none" stroke-linejoin="round"/><path d="${D(al ? [E, X, Y, C] : [X, Y, C]) + D(al ? [Y, B] : [X, B]) + (al ? '' : D([E, Y]))}" stroke="${lt(col, .3)}" stroke-width="2.200" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+    return s + (o.after || '');
+  }
+  const kamin = (i, j, z, h = 12) => box(i, j, .3, .3, h, '#e9c08a', z) + box(i - .06, j - .06, .42, .42, 3, ST.roofs.c2, z + h);
+  // Bogenreihe an einer Wand: dunkles Inneres mit hellem Rahmen
+  const boegen = (F, u0, u1, n, h, o = {}) => { let s = ''; const b = (u1 - u0) / n; for (let k = 0; k < n; k++) { const a = u0 + k * b + b * .1, c = u0 + (k + 1) * b - b * .1; s += poly(archPts(F, a - 1.6 / F.len, c + 1.6 / F.len, o.v || 0, (o.v || 0) + h + 2), fc(o.rahmen || lt(ST.stone, .35), F)) + poly(archPts(F, a, c, o.v || 0, (o.v || 0) + h), ST.lit ? '#ffc873' : fc(o.c || '#7a4f38', F)); if (ST.lit) { const [x, y] = F((a + c) / 2, (o.v || 0) + h / 2); FX.push(ell(x, y, 24, 18, 'url(#kglow)')); } } return s; };
+  const kante = (F, v0, v1, c) => poly(wq(F, 0, 1, v0, v1), fc(c, F));
+  // ein paar freiliegende Ziegel im Putz
+  const putz = (F, L) => L.map(([u, v]) => [[0, 0], [4.5, 0], [2.2, 2.6]].map(([a, b]) => poly(wq(F, u + a / F.len, u + (a + 4) / F.len, v + b, v + b + 2.2), fc('#c97a4e', F), 'stroke-width=".5" opacity=".8"')).join('')).join('');
+  // Toskanisches Haus. o: h, rh, wall, roof, dach ('walm' oder 'sattel'), along, stein, body(L,R,h), extra(L,R,h), plus (was beim Ausbau dazukommt), fl, key, tag, sub, note, label, st, dep, fest
+  function casa(i, j, w, d, o = {}) {
+    an(o.zi ?? i + w / 2, o.zj ?? j + d / 2, () => {
+      const h = o.h || 42, rh = o.rh || Math.min(w, d) * 8 + 2, wall = o.wall || ST.plaster, ro = o.roof || ST.roofs.c1, L = wallL(i, j, w, d), R_ = wallR(i, j, w, d), along = o.along !== false;
+      shBox(i, j, w, d, h, [[i + w / 2, j + d / 2, h + rh]]);
+      let s = box(i, j, w, d, h, wall, 0, false);
+      if (o.stein) s += stones(L, 0, h, 7, 9 / L.len, wall) + stones(R_, 0, h, 7, 9 / R_.len, wall);
+      else s += kante(L, 0, 6, ST.stone) + kante(R_, 0, 6, ST.stone) + putz(L, [[.06, h * .5], [.86, 9]]) + putz(R_, [[.8, h * .62]]);
+      s += kante(L, h - 3.4, h, lt(wall, .35)) + kante(R_, h - 3.4, h, lt(wall, .35));
+      const sw = { shut: o.shut || ST.shut };
+      if (o.body) s += o.body(L, R_, h);
+      else {
+        const zwei = h >= 38, m = zwei ? h / 2 + 2 : h;
+        s += door(L, .4, .6, 19, { arch: true, col: o.tuer || ST.wood2 }) + win(L, .1, .24, 10, 19, sw) + win(L, .76, .9, 10, 19, sw) + win(R_, .16, .32, 10, 19, sw) + win(R_, .66, .82, 10, 19, sw);
+        if (zwei) s += [.12, .43, .74].map((u, k) => win(L, u, u + .14, m + 1, m + 12, k === 1 || !o.fl ? sw : { ...sw, flowers: o.fl })).join('') + [.18, .62].map(u => win(R_, u, u + .16, m + 1, m + 12, sw)).join('');
+      }
+      const mid = o.kamin === false ? '' : kamin(i + w * .28, j + d * .3, h, rh + 6);
+      s += o.dach === 'sattel' ? roof(i, j, w, d, h, rh, ro, along, { wall, rows: 4, mid, gable: o.gable || win(along ? R_ : L, .43, .57, h + 2, h + 10, { cross: false }) }) : hip(i, j, w, d, h, rh, ro, { mid });
+      if (o.extra) s += o.extra(L, R_, h, rh);
+      if (o.plus) s += o.plus(L, R_, h, rh, wall);
+      const dep = i + j + (w + d) / 2 + (o.dep || 0);
+      if (o.fest) s += wfTraufe(i, j, w, d, h, true);
+      put(dep, s, o.key, o.label || o.tag);
+      if (o.tag) { const [x, y] = P(i + w / 2, j + d / 2, h + rh + (o.tz || 20)); TOP.push(nameTag(x, y, o.tag, o.sub, o.key, o.label || o.tag, o.note)); }
+      if (o.st) { // Station der Kette: Schild mit Leistung, roter Ring beim Engpass
+        const [x, y] = P(i + w / 2, j + d / 2, h + rh + (o.tz || 30)), [gx, gy] = P(i + w / 2, j + d / 2); TOP.push(stTag(x, y, ...o.st));
+        ring(o.st[0], gx, gy, (w + d) * TWH * .72, (w + d) * THH * .72); MAPPOS[o.st[0]] = [gx, gy - 40];
+      }
+    });
+  }
+  // Steinturm mit Ziegeldach
+  function torre(i, j, w, h, o = {}) {
+    an(i + w / 2, j + w / 2, () => {
+      const c = o.c || '#dcbd90', L = wallL(i, j, w, w), R_ = wallR(i, j, w, w); shBox(i, j, w, w, h);
+      let s = box(i, j, w, w, h, c) + stones(L, 0, h, 7, 8.5 / L.len, c) + stones(R_, 0, h, 7, 8.5 / R_.len, c);
+      s += (o.f || [.35, .6, .82]).map((t, k) => win(k % 2 ? R_ : L, .4, .6, h * t, h * t + 11, { arch: true, cross: false, glass: ST.lit ? ST.glass : '#6a4a3a' })).join('');
+      s += hip(i, j, w, w, h, o.dach, ST.roofs.c2, { ov: .14 });
+      if (o.fahne) { const [x, y] = P(i + w / 2, j + w / 2, h + o.dach); s += wFahne(x, y + 2, 24); }
+      put(i + j + w + (o.dep || 0), s, o.key, o.label);
+    });
+  }
+  // Zitronenbaum im Terrakotta-Topf
+  function topf(i, j, art = 'zitrone', s = 1) { an(i, j, () => { shBlob(i, j, 7 * s, 16); const [c, cd, ch] = ST.tree; put(i + j + .1, bei(i, j, s, `<path d="M-6 -10L-4.600 1.500Q0 3.600 4.600 1.500L6 -10Z" fill="#d27a48"/><path d="M-6.800 -12.500h13.600v3.500h-13.600z" fill="#e08c56"/>` + (art === 'zitrone' ? `<path d="M-1 -12V-20H1V-12Z" fill="${ST.trunk}"/>${wolke([[-4, -24, 6], [4.5, -24, 6], [0, -29, 6.5]], c)}${dots([[5, -22, 4]], cd, NO)}${dots([[-5, -23, 2], [2, -28, 2], [5, -25, 2], [-1, -21, 2]], '#ffe03a', NO)}` : `${wolke([[-4, -16, 5], [4, -16, 5], [0, -19, 5]], cd)}${dots([[-5, -18, 2.2], [0, -21, 2.4], [5, -17, 2.2], [-1, -15, 2], [2.5, -18, 2]], art, NO)}`))); }); }
+  function tisch(i, j, karo = '#e04a3a') {
+    an(i, j, () => { shBlob(i + .25, j + .25, 13, 9); const z = 10; let s = box(i - .22, j + .1, .2, .3, 5, ST.wood2) + box(i + .1, j - .22, .3, .2, 5, ST.wood2) + box(i, j, .5, .5, z, '#fff8ea');
+      for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) if ((a + b) % 2) s += poly([P(i + a * .125, j + b * .125, z), P(i + a * .125 + .125, j + b * .125, z), P(i + a * .125 + .125, j + b * .125 + .125, z), P(i + a * .125, j + b * .125 + .125, z)], karo, NO + ' opacity=".85"');
+      const [x, y] = P(i + .22, j + .22, z); s += `<path d="M${r1(x - 1.6)} ${r1(y)}v-7l1 -2v-3h1.400v3l1 2v7z" fill="#3f6b34" stroke-width=".8"/><circle cx="${r1(x + 6)}" cy="${r1(y - 1)}" r="1.700" fill="#8b1a2d" stroke-width=".7"/>` + box(i + .53, j + .1, .2, .3, 5, ST.wood2) + box(i + .1, j + .53, .3, .2, 5, ST.wood2); put(i + j + .5, s); });
+  }
+  function schirm(i, j, c1, c2 = '#fff6e8', s = 1, st = true) {
+    an(i, j, () => { shBlob(i, j, 22 * s, 24); const n = 8, R = 22 * s, h = st ? 34 : 30; let g = `<path d="M-1.200 0V-${h}H1.200V0Z" fill="#e9dcc4"/>`; const p = k => { const a = k / n * Math.PI * 2 + .2; return [Math.cos(a) * R, -h + Math.sin(a) * R * .48]; };
+      for (const k of [4, 5, 6, 7, 3, 0, 2, 1]) { const a = p(k), b = p(k + 1); g += `<path d="M0 ${-h - 11 * s}L${r1(a[0])} ${r1(a[1])}Q${r1((a[0] + b[0]) / 2 * 1.04)} ${r1((a[1] + b[1]) / 2 + 2.5)} ${r1(b[0])} ${r1(b[1])}Z" fill="${k % 2 ? c1 : c2}"/>`; }
+      g += `<circle cy="${-h - 12 * s}" r="1.800" fill="${c1}"/>`; put(i + j + .5, bei(i, j, 1, g)); });
+  }
+  // Pergola mit Weinlaub, hängenden Trauben und Lichtern
+  function pergola(i, j, w, d, h = 27, dep = 0) {
+    an(i + w / 2, j + d / 2, () => { shBox(i, j, w, d, 2); const n = Math.max(2, Math.round(w / 1.1)), po = (a, b) => box(a, b, .1, .1, h, ST.wood); let s = '';
+      for (let k = 0; k <= n; k++) s += po(i + k * (w - .1) / n, j); s += po(i, j + d - .1);
+      put(i + j, s); s = '';
+      for (let k = 0; k <= n; k++) s += po(i + k * (w - .1) / n, j + d - .1); s += po(i + w - .1, j);
+      const L = []; for (let a = 0; a <= w * 2.4; a++) for (let b = 0; b <= d * 2.4; b++) { const [x, y] = P(i + a / 2.4, j + b / 2.4, h + 3 + ((a * 3 + b * 5) % 4)); L.push([x, y, 7 + ((a * 7 + b * 3) % 3)]); }
+      s += box(i - .1, j - .1, w + .2, d + .2, 2.5, ST.wood2, h) + wolke(L, ST.leaf) + dots(L.filter((_, k) => k % 2).map(([x, y, r]) => [x - 2, y - 2, r * .5]), ST.leafHi, NO);
+      const T = []; for (let k = 0; k < w * 2.5; k++) { const [x, y] = P(i + .2 + k / 2.5, j + d, h - 1); for (const [a, b] of [[-2, 0], [2, 0], [0, 0], [-1, 3], [1, 3], [0, 6]]) T.push([x + a, y + b, 1.9]); } for (let k = 0; k < d * 2.5; k++) { const [x, y] = P(i + w, j + .2 + k / 2.5, h - 1); for (const [a, b] of [[-2, 0], [2, 0], [-1, 3], [1, 3], [0, 6]]) T.push([x + a, y + b, 1.9]); }
+      s += dots(T, '#6a2358', NO); if (ST.lit) s += `<g ${NO}>${[.2, .5, .8].map(t => ell(...P(i + w * t, j + d * .7, h - 8), 26, 18, 'url(#kglow)')).join('')}</g>`;
+      put(i + j + w + d + dep - .3, s); });
+  }
+  function ape(i, j, c = '#56b7c9', last = 1) {
+    an(i, j, () => { shBox(i, j, 1.45, .62, 14); const F = wallL(i, j, .9, .62), C = wallL(i + .92, j, .5, .62), V = wallR(i + .92, j, .5, .62);
+      let s = box(i, j, .92, .62, 4, dk(c, .2), 5) + (last ? crate(i + .06, j + .12, 9) + crate(i + .48, j + .12, 9) + crate(i + .27, j + .14, 18) : '') + box(i, j + .56, .92, .06, 5, c, 9) + box(i + .92, j, .53, .62, 21, c, 5) + poly(wq(C, .2, .85, 15, 23), fc(ST.glass, C)) + poly(wq(V, .12, .88, 15, 23), fc(ST.glass, V)) + dots([V(.2, 9.5), V(.8, 9.5)].map(([x, y]) => [x, y, 2.2]), '#fff3b8') + wheel(F, .3, 4.5, 4.6) + wheel(V, .5, 3.6, 3.8); put(i + j + 1.2, s); });
+  }
+  return { K, uv, H, Hs, G, Gs, Pz, tz, an, D, licht, feld, weg, allee, terrasse, platz, put, bei, cyp, olive, oelbaum, pinie, laub, busch, fels, ballen, mensch, lampe, hip, boegen, kante, casa, torre, topf, tisch, schirm, pergola, ape,
+    boden: s => { BO += s; }, nimm: () => { const s = BO; BO = ''; return s; },
+    setz: (h, p, t) => { hills = h; pads = p.map(([i, j, w, d, z, f = 3]) => ({ i, j, w, d, z, f })); terr = t; BO = ''; },
+    defs() { const iso = `matrix(${TWH} ${THH} ${-TWH} ${THH} ${ISO.ox} ${ISO.oy})`; return `<defs><pattern id="ktuft" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="${iso}"><path d="M.4 .6l.03 -.12M.45 .6l.06 -.1M1.600 2.100l.03 -.12M1.650 2.100l.06 -.1M2.500 1l.03 -.12M2.550 1l.06 -.1" stroke="${dk(ST.grass, .2)}" stroke-width=".035" stroke-linecap="round"/></pattern>
+    <radialGradient id="kglow"><stop offset="0" stop-color="#ffc95e" stop-opacity=".7"/><stop offset="1" stop-color="#ffc46a" stop-opacity="0"/></radialGradient><radialGradient id="klamp"><stop offset="0" stop-color="#fff6cf"/><stop offset=".4" stop-color="#ffe39a" stop-opacity=".75"/><stop offset="1" stop-color="#ffc46a" stop-opacity="0"/></radialGradient><radialGradient id="kpool"><stop offset="0" stop-color="#ffd67a" stop-opacity=".6"/><stop offset=".55" stop-color="#ffbe5e" stop-opacity=".25"/><stop offset="1" stop-color="#ffb450" stop-opacity="0"/></radialGradient></defs>
+    <rect x="-3000" y="-3000" width="8000" height="8000" fill="${ST.bg}"/><rect x="-3000" y="-3000" width="8000" height="8000" fill="url(#ktuft)" opacity=".6"/>`; } };
+})();
+
+// ---------- Toskana: die Gebäude ----------
+const THAUS = (() => {
+  const { K, H, tz, an, put, bei, casa, hip, boegen, kante, pergola, tisch, schirm, topf, torre } = TOS;
+  const ocker = '#f4cd86', rosa = '#f0b08c', creme = '#fbe9c6', siena = '#e59a63', gelb = '#f7d37a';
+  // Villa mit Loggia, Belvedere-Turm und Seitenflügeln (das Gutshaus)
+  function villa(i, j, tag = 'Villa') {
+    casa(i - 1.9, j + .5, 1.9, 2.3, { h: 40, wall: creme, roof: ST.roofs.c3, key: 'pre', label: 'Villa öffnen', fl: '#ff6f91', dep: -.4 });
+    casa(i + 4.4, j + .5, 1.9, 2.3, { h: 40, wall: creme, roof: ST.roofs.c3, key: 'pre', label: 'Villa öffnen', fl: '#ff6f91', dep: .1 });
+    casa(i, j, 4.4, 3.1, {
+      h: 66, rh: 22, wall: ocker, roof: ST.roofs.c1, kamin: false, key: 'pre', tag, label: 'Villa öffnen', tz: 64,
+      body: (L, R_, h) => {
+        let s = kante(L, 32, 35, lt(ocker, .4)) + kante(R_, 32, 35, lt(ocker, .4));
+        s += boegen(L, .27, .73, 3, 24, { c: '#8a5a3e' }) + win(L, .06, .13, 10, 23, { shut: ST.shut }) + win(L, .18, .25, 10, 23, { shut: ST.shut }) + win(L, .76, .83, 10, 23, { shut: ST.shut }) + win(L, .88, .95, 10, 23, { shut: ST.shut });
+        s += [.08, .22, .36, .5, .64, .78, .92].map(u => win(L, u - .034, u + .034, 41, 56, { shut: ST.shut, sill: '#fff4dc' })).join('');
+        s += poly(wq(L, .27, .73, 34, 36.5, .16), fc('#fff4dc', L)) + `<path d="${dpath([.3, .34, .38, .42, .46, .5, .54, .58, .62, .66, .7].map(u => [L(u, 34, .16), L(u, 41, .16)]))}" stroke="${fc('#fff4dc', L)}" stroke-width="1.800"/>` + poly(wq(L, .27, .73, 41, 42.6, .16), fc('#fff4dc', L));
+        s += [.16, .5, .84].map(u => win(R_, u - .06, u + .06, 10, 23, { shut: ST.shut }) + win(R_, u - .06, u + .06, 41, 56, { shut: ST.shut })).join('');
+        const q = []; for (let v = 0, k = 0; v < h - 6; v += 8, k++) { const a = k % 2 ? .022 : .036; q.push(poly(wq(L, 0, a, v, v + 6.6), fc(lt(ocker, .5), L), NO), poly(wq(L, 1 - a, 1, v, v + 6.6), fc(lt(ocker, .5), L), NO), poly(wq(R_, 0, a * 1.4, v, v + 6.6), fc(lt(ocker, .5), R_), NO)); }
+        return s + q.join('');
+      },
+      extra: (L, R_, h) => { // Belvedere
+        const a = i + 1.55, b = j + .95, w = 1.3, z = h + 9, A = wallL(a, b, w, w), B = wallR(a, b, w, w);
+        let s = box(a, b, w, w, 30, creme, z, false) + kante2(A, z + 27, z + 30) + kante2(B, z + 27, z + 30);
+        s += [.2, .5, .8].map(u => poly(archPts(A, u - .11, u + .11, z + 8, z + 24), ST.lit ? '#ffdc7c' : fc('#8a5a3e', A)) + poly(archPts(B, u - .11, u + .11, z + 8, z + 24), ST.lit ? '#ffdc7c' : fc('#8a5a3e', B))).join('');
+        if (ST.lit) { const [x, y] = P(a + w, b + w, z + 14); FX.push(ell(x, y, 46, 30, 'url(#kglow)')); }
+        s += hip(a, b, w, w, z + 30, 12, ST.roofs.c2, { ov: .16 }); const [x, y] = P(a + w / 2, b + w / 2, z + 42);
+        s += `<path d="M${r1(x)} ${r1(y)}v-9" stroke="#6a5a4a" stroke-width="1.800"/>` + circ(x, y - 10, 2.6, '#ffd54a');
+        const [gx, gy] = L(.5, 60.5, .02); return s + circ(gx, gy - 1, 5, '#ffd54a') + dots([[gx - 1.5, gy - 2, 1.2], [gx + 1.5, gy - 1.4, 1.2], [gx, gy + 1, 1.2]], '#8b1a2d', NO);
+      }
+    });
+  }
+  const kante2 = (F, v0, v1) => poly(wq(F, 0, 1, v0, v1), fc('#fffaf0', F));
+  // Springbrunnen und Buchsbaum-Garten vor der Villa
+  function brunnen(i, j) { an(i, j, () => dBrunnen(i, j)); }
+  function hecke(i, j, w, d, h = 8) { an(i, j, () => put(i + j + (w + d) / 2, box(i, j, w, d, h, K().cyp[0], 0, lt(K().cyp[0], .18)))); }
+  function garten(i, j) { // 2.2 x 2.2 mit Kreuzweg
+    for (const [a, b] of [[0, 0], [1.25, 0], [0, 1.25], [1.25, 1.25]]) { an(i + a, j + b, () => { let s = tile(i + a, j + b, .95, .95, lt(ST.grass, .1), NO); TOS.boden(s); }); hecke(i + a, j + b, .95, .12, 6); hecke(i + a, j + b, .12, .95, 6); hecke(i + a, j + b + .83, .95, .12, 6); hecke(i + a + .83, j + b, .12, .95, 6); an(i + a, j + b, () => { const [x, y] = P(i + a + .47, j + b + .47); put(i + j + a + b + 1, dots([[x - 7, y - 3, 3], [x + 1, y - 6, 3], [x + 7, y - 2, 3], [x - 1, y + 1, 3]], (a + b) % 2 ? '#ff6f91' : '#fff', 'stroke-width=".8"')); }); }
+  }
+  // Auf einem Dach: kleine Loggia mit Bögen (Altana), wie auf vielen Häusern in der Toskana. Kommt ab Stufe 20 dazu.
+  function altana(i, j, w, d, z, wall, fahne) {
+    const a = i + w / 2 - .55, b = j + d / 2 - .5, L = wallL(a, b, 1.1, 1), R_ = wallR(a, b, 1.1, 1), c = lt(wall, .2);
+    let s = box(a, b, 1.1, 1, 24, c, z, false) + [L, R_].map(F => poly(wq(F, 0, 1, z + 20, z + 22), fc('#fffaf0', F), NO) + [.27, .73].map(u => poly(archPts(F, u - .17, u + .17, z + 9, z + 19), ST.lit ? '#ffdc7c' : fc('#8a5a3e', F))).join('')).join('');
+    if (ST.lit) { const [x, y] = P(a + 1.1, b + 1, z + 14); FX.push(ell(x, y, 34, 24, 'url(#kglow)')); }
+    s += hip(a, b, 1.1, 1, z + 24, 11, ST.roofs.c2, { ov: .14 });
+    if (fahne) { const [x, y] = P(a + .55, b + .5, z + 34); s += wFahne(x, y, 20); }
+    return s;
+  }
+  // Kelterhaus: Bauernhaus (Casale) mit Taubenturm und Außentreppe.
+  // Stufe 10 Turm höher und Korbpresse, 20 ein Stockwerk mehr und zwei Tanks, 30 Schild, Fahne und moderne Presse.
+  function casale(i, j, t, st) {
+    const h = t >= 2 ? 62 : 46, K0 = { key: 'press', label: 'Kelterhaus öffnen' };
+    torre(i - 1.15, j + .3, 1.35, [62, 82, 100, 104][t], { c: '#e9c48e', dach: 11, f: [.42, .74], dep: -.6, fahne: t >= 3, ...K0 });
+    casa(i, j, 3.2, 2.7, { h, rh: 20, dach: 'sattel', wall: siena, stein: false, roof: ST.roofs.c2, ...K0, st, tz: [44, 50, 42, 44][t],
+      body: (L, R_) => {
+        const s = { shut: ST.shut };
+        let g = door(L, .55, .78, 25, { arch: true, planks: 4, bands: [8, 17], col: '#7a4a2a' }) + win(L, .08, .2, 29, 40, s) + door(L, .26, .37, 38, { col: '#4b8d68', frame: siena }) + win(L, .6, .72, 31, 41, s) + win(L, .84, .95, 29, 40, s) + win(R_, .18, .34, 28, 39, { ...s, flowers: '#ff6f91' }) + win(R_, .64, .8, 28, 39, { ...s, flowers: '#ffd23f' }) + win(R_, .42, .58, 8, 20, { arch: true });
+        if (t >= 2) g += kante(L, 43.5, 46, lt(siena, .4)) + kante(R_, 43.5, 46, lt(siena, .4)) + [.14, .38, .62, .86].map(u => win(L, u - .055, u + .055, 48, 57, s)).join('') + win(R_, .18, .34, 48, 57, s) + win(R_, .66, .82, 48, 57, s);
+        if (t >= 3) g += schild(R_, .5, 22, 'TINAIA', '#7a2338', '#ffe6a8', .24) + poly(wq(R_, .25, .75, 21.6, 30.4), 'none', 'stroke="#ffd54a" stroke-width="1.200"');
+        return g;
+      },
+      extra: () => { let s = ''; for (let k = 0; k < 7; k++) s += box(i - .1 + k * .16, j + 2.7, .18, .5, 3.4 * (k + 1), ST.stone); return s + box(i + 1.02, j + 2.7, .5, .5, 24, ST.stone); },
+      plus: (L, R_, hh, rh) => smoke(i + 3.2 * .28 + .15, j + 2.7 * .3 + .15, hh + rh + 22, 'mp') });
+    an(i, j, () => {
+      const pk = (d, s) => put(d, s, 'press', K0.label);
+      pk(i + j + 6.2, tub(i + 1.9, j + 3.6, '#5a1a3f') + tub(i + 2.7, j + 3.5, '#c9c45a'));
+      if (t >= 3) pk(i + j + 7.6, wTrommel(i + 3.55, j + 3.2, 1.15, 13, 19)); else if (t >= 1) pk(i + j + 6.9, wKorbpresse(i + 3.75, j + 3.1, '#6a2358', 1.05));
+      if (t >= 2) [[3.8, .75, '#8b1a2d'], [3.85, 1.75, '#e7c84a']].forEach(([a, b, c]) => pk(i + a + j + b + .4, wTank(i + a, j + b, 12, 36, { plate: c, tap: true })));
+    });
+  }
+  // Gärkeller: lange Cantina aus Naturstein, halb in den Hang gebaut. Stufe = Durchschnitt der Gärgefäße.
+  // Stufe 10 Blumen und Fass-Pyramide, 20 Fasshalle rechts, 30 Goldrahmen, Fahne und Weinprobe.
+  function cantina(i, j, t, st) {
+    const c = '#e6c896', w = 5.4, d = 3.5, K0 = { key: 'ferm', label: 'Gärkeller betreten' };
+    casa(i, j, w, d, { h: 60, rh: 26, wall: c, stein: true, roof: ST.roofs.c1, ...K0, st, tz: 34, kamin: false, fest: true,
+      body: L0 => {
+        const L = L0, R_ = wallR(i, j, w, d); let s = '';
+        for (const u of [.18, .5, .82]) s += poly(archPts(L, u - .118, u + .118, 0, 38), fc(lt(c, .4), L)) + door(L, u - .095, u + .095, 34, { arch: true, planks: 6, bands: [9, 21], col: '#7a4426', knob: false, frame: lt(c, .4) }) + `<path d="${dpath([[L(u, 0), L(u, 33)]])}" stroke="${fc('#3a2014', L)}" stroke-width="1.500"/>`;
+        s += [.2, .5, .8].map(u => win(R_, u - .075, u + .075, 17, 34, { arch: true })).join('') + [.2, .5, .8].map(u => { const [x, y] = R_(u, 46); return circ(x, y, 3.6, fc('#8a5a3e', R_)); }).join('');
+        if (t >= 1) s += [.2, .5, .8].map((u, k) => wBlumen(R_, u - .08, u + .08, 17, ['#ff6f91', '#ffd23f', '#ff6f91'][k])).join('');
+        s += poly(wq(L, .32, .68, 41, 51), fc('#7a2338', L)) + poly(wq(L, .326, .674, 41.8, 50.2), 'none', `stroke="#ffd54a" stroke-width="${t >= 3 ? 2.2 : 1}"`) + wtext(L, .5, 43, 'CANTINA', 8.4, '#ffe6a8');
+        s += [.34, .66].map(u => { const [x, y] = L(u, 30, .1); if (ST.lit) FX.push(ell(x, y, 26, 20, 'url(#kglow)')); return `<rect x="${r1(x - 2.5)}" y="${r1(y - 5)}" width="5" height="7" rx="1" fill="${ST.lit ? '#ffe08a' : '#fff3c4'}"/>`; }).join('');
+        const [dx, dy] = P(i + w / 2, j + d, 50);
+        return s + `<g fill="#fff" opacity=".85" ${NO}><circle class="mbub mf" cx="${r1(dx - 14)}" cy="${r1(dy - 10)}" r="2.600"/><circle class="mbub mf" cx="${r1(dx + 4)}" cy="${r1(dy - 14)}" r="2.200"/><circle class="mbub mf" cx="${r1(dx + 16)}" cy="${r1(dy - 8)}" r="2.400"/></g>`;
+      } });
+    an(i + w / 2, j + d / 2, () => {
+      const fk = (dp, s) => put(dp, s, 'ferm', K0.label), v = i + j + (w + d) / 2;
+      // die ersten vier Gefäße aus dem Keller stehen auch vor der Tür
+      fk(v + 2.4, box(i + .15, j + d + .42, 1.45, .5, 4, ST.wood2) + lyingBarrel(i + .35, j + d + .92, 4) + lyingBarrel(i + 1, j + d + .92, 4) + S.barrels.slice(0, 4).map((b, k) => standBarrel(i + 3.45 + (k % 2) * .5 + (k > 1 ? .3 : 0), j + d + .55 + (k > 1 ? .5 : 0), b.ty, R.W[b.w].col)).join(''));
+      if (t >= 2) { // Fasshalle: an der rechten Wand, vorne offen mit liegenden Fässern
+        const ai = i + w, aj = j + .7, aw = 1, ad = 2, zh = 40, zl = 30; shBox(ai, aj, aw, ad, zh);
+        const A = wallR(ai, aj, aw, ad), B = wallL(ai, aj, aw, ad); let s = wPult(ai, aj, aw, ad, zh, zl, ST.roofs.c3, c) + stones(A, 0, zl, 8, .1, c) + poly(archPts(A, .2, .8, 0, 24), fc('#3a2a1a', A));
+        for (let r = 0; r < 2; r++) for (let q = 0; q < 3; q++) { const [x, y] = A(.3 + q * .2, 5 + r * 9, .02); s += `<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="4.200" ry="4.600" fill="${sh(ST.wood, 'right')}"/><ellipse cx="${r1(x)}" cy="${r1(y)}" rx="1.400" ry="1.600" fill="#3a2a1a" ${NO}/>`; }
+        fk(ai + aj + 2.6, s + win(B, .3, .7, 12, 22, { arch: true }));
+      }
+      if (t >= 1) { // Fass-Pyramide auf einer Palette
+        const bi = i + 4.95, bj = j + d + .55, r = 7, dd = .4, len = .55, rt = r / TL; let s = box(bi - rt - .06, bj - .05, dd * 2 + rt * 2 + .12, len + .1, 2, ST.wood2);
+        [[0, 0], [1, 0], [2, 0], [.5, 1], [1.5, 1], [1, 2]].forEach(([a, row]) => { s += wFass(bi + a * dd, bj, 2 + row * r * 1.74, r, len); });
+        fk(bi + bj + 1.4, s);
+      }
+      if (t >= 3) { // Weinprobe am Stehtisch, Fahne auf dem First
+        const [fx, fy] = P(i + w - 1.6, j + d / 2, 86); put(v + .1, wFahne(fx, fy + 2, 26));
+        const a = i + 2.65, b = j + d + 1.25, [x, y] = P(a, b); shBlob(a, b, 7, 14);
+        put(a + b + .3, `<rect x="${r1(x - 1.2)}" y="${r1(y - 14)}" width="2.400" height="14" fill="#5a3a22"/><ellipse cx="${r1(x)}" cy="${r1(y - 14)}" rx="8" ry="4" fill="${sh(ST.wood, 'top')}"/><path d="M${r1(x - 3)} ${r1(y - 20)}v4M${r1(x + 3)} ${r1(y - 21)}v4" stroke="#8b1a2d" stroke-width="2.400" ${NO}/>` + wKunde(a - .3, b + .25, '#2f6f8f') + wKunde(a + .3, b - .25, '#b5702f'));
+      }
+    });
+  }
+  // Lager: Ziegelscheune mit Lochmauerwerk. Stufe 10 Stapler, 20 höher und zweite Halle, 30 Silo, Lastwagen und Fahne.
+  function magazzino(i, j, t, st) {
+    const c = '#e2966a', h = t >= 2 ? 58 : 44, K0 = { key: 'lag', label: 'Lager und Versand öffnen' };
+    const gitter = (F, u0, u1, v0, v1) => { let s = poly(wq(F, u0, u1, v0, v1), fc('#7a4030', F)); const p = [], n = 5, m = 4; for (let a = 0; a < n; a++) for (let b = 0; b < m; b++) if ((a + b) % 2 === 0) p.push(poly(wq(F, u0 + (u1 - u0) * a / n, u0 + (u1 - u0) * (a + 1) / n, v0 + (v1 - v0) * b / m, v0 + (v1 - v0) * (b + 1) / m), fc(lt(c, .15), F), 'stroke-width=".6"')); return s + p.join(''); };
+    casa(i, j, 3.3, 2.9, { h, rh: 24, dach: 'sattel', along: false, wall: c, stein: true, roof: ST.roofs.c4, ...K0, st, tz: 32, kamin: false,
+      body: (L, R_) => poly(archPts(L, .29, .71, 0, 32), fc(lt(c, .45), L)) + door(L, .32, .68, 29, { arch: true, planks: 6, bands: [8, 18], col: '#4b8d68', knob: false }) + gitter(L, .07, .22, 14, 32) + gitter(L, .78, .93, 14, 32) + gitter(R_, .1, .38, 14, 30) + gitter(R_, .62, .9, 14, 30)
+        + (h > 44 ? kante(L, 42, 44, lt(c, .4)) + kante(R_, 42, 44, lt(c, .4)) + [.16, .5, .84].map(u => win(L, u - .06, u + .06, 46, 54, { arch: true })).join('') + [.2, .5, .8].map(u => win(R_, u - .06, u + .06, 46, 54, { arch: true })).join('') : '')
+        + poly(wq(R_, .22, .78, 32, 41), fc('#fff6e0', R_), t >= 3 ? 'stroke="#e8b020" stroke-width="2"' : '') + wtext(R_, .5, 34.4, 'SPEDIZIONE', 6.4, fc('#7a1a33', R_)),
+      plus: (L, R_, hh, rh) => { if (t < 3) return ''; const [x, y] = P(i + 1.65, j + 2.9, hh + rh); return wFahne(x, y + 2, 24); } });
+    an(i + 1, j + 1, () => {
+      const lg = (d, s) => put(d, s, 'lag', K0.label);
+      lg(i + j + 5.6, box(i + .45, j + 2.9, 2.3, .7, 6, ST.stone) + crate(i + .6, j + 3.05, 6) + crate(i + 1, j + 3.05, 6) + crate(i + .8, j + 3.1, 15) + crate(i + 2.2, j + 3.05, 6));
+      if (t >= 1) put(i + j + 6.5, wStapler(i + 2.9, j + 3.35));
+      if (t === 1) put(i + j + 5.9, wPalette(i + 3.6, j + 1.9) + wPalette(i + 3.65, j + 1.2, 1));
+      if (t >= 2) lg(i + j + 7.2, wHalle(i + 3.75, j + .75, 1.2, 2, 28, 'DEPOSITO', ST.roofs.c3));
+      if (t >= 3) { lg(i + j + 4.6, wSilo(i + 4.3, j - .35, 16, 84, ST.roofs.c1)); lg(i + j + 8.5, wLkw(i + 1.3, j + 3.75)); }
+    });
+  }
+  // Kirche mit gestreiftem Glockenturm wie in Siena
+  function chiesa(i, j, o = {}) {
+    const w = o.w || 3.4, d = 2.4, weiss = '#fff8ea', gruen = '#5f8f7c', T = 1.35, h = 46, HT = o.ht || 120;
+    const streifen = (F, v0, v1, st) => { let s = ''; for (let v = v0; v < v1 - 1; v += st * 2) s += poly(wq(F, 0, 1, v, Math.min(v1, v + st)), fc(gruen, F), NO); return s; };
+    an(i + 1, j + 1, () => {
+      const a = i - .2 - T, b = j + .2, L = wallL(a, b, T, T), R_ = wallR(a, b, T, T); shBox(a, b, T, T, HT);
+      let s = box(a, b, T, T, HT, weiss, 0, false) + streifen(L, 6, HT, 5) + streifen(R_, 6, HT, 5);
+      for (const F of [L, R_]) { s += win(F, .4, .6, 40, 54, { arch: true, cross: false, glass: '#5a4636' }) + win(F, .28, .47, 64, 80, { arch: true, cross: false, glass: '#5a4636' }) + win(F, .53, .72, 64, 80, { arch: true, cross: false, glass: '#5a4636' }) + [.2, .42, .64].map(u => win(F, u, u + .16, 92, 110, { arch: true, cross: false, glass: '#5a4636' })).join('') + poly(wq(F, -.04, 1.04, 86, 89), fc(weiss, F)) + poly(wq(F, -.04, 1.04, HT - 3, HT), fc(weiss, F)); }
+      const q = P(a + T / 2, b + T / 2, HT + 40), k = (x, y) => P(a - .1 + x * (T + .2), b - .1 + y * (T + .2), HT);
+      s += poly([k(0, 1), k(1, 1), q], sh(ST.roofs.c1, 'rl')) + poly([k(1, 1), k(1, 0), q], sh(ST.roofs.c1, 'rr')) + circ(q[0], q[1] - 2, 3, '#ffd54a') + `<path d="M${r1(q[0])} ${r1(q[1] - 5)}v-12M${r1(q[0] - 4)} ${r1(q[1] - 13)}h8" stroke="#2b1a10" stroke-width="4"/><path d="M${r1(q[0])} ${r1(q[1] - 5)}v-12M${r1(q[0] - 4)} ${r1(q[1] - 13)}h8" stroke="#ffd54a" stroke-width="2"/>`;
+      put(a + b + T + (o.dep || 0), s, o.key);
+    });
+    casa(i, j, w, d, { h, rh: 26, dach: 'sattel', wall: weiss, roof: ST.roofs.c2, kamin: false, key: o.key, dep: o.dep, tag: o.tag, sub: o.sub, tz: 34,
+      gable: (() => { const F = wallR(i, j, w, d), [x, y] = tz(H(i + w / 2, j + d / 2), () => F(.5, h + 8)); return `<g transform="matrix(${F.m[0].toFixed(3)} ${F.m[1].toFixed(3)} 0 1 ${r1(x)} ${r1(y)})"><circle r="8" fill="${ST.stone}"/><circle r="6" fill="${ST.lit ? ST.glass : '#8fc7f2'}"/><path d="M-6 0H6M0 -6V6M-4.200 -4.200L4.200 4.200M-4.200 4.200L4.200 -4.200" stroke="#fff8ea" stroke-width="1.200"/></g>`; })(),
+      body: (L, R_) => streifen(L, 7, h - 4, 5) + streifen(R_, 7, h - 4, 5) + door(R_, .37, .63, 26, { arch: true, col: '#7a4526', bands: [8, 18], frame: weiss }) + win(R_, .1, .24, 12, 30, { arch: true }) + win(R_, .76, .9, 12, 30, { arch: true }) + [.2, .5, .8].map(u => win(L, u - .06, u + .06, 14, 34, { arch: true })).join('') });
+  }
+  // Kleine Kapelle mit zwei Zypressen auf dem Hügel
+  function kapelle(i, j) {
+    TOS.cyp(i - .7, j + .9, 1.05); TOS.cyp(i + 1.3, j - .8, 1.05);
+    casa(i, j, 1.7, 1.5, { h: 34, rh: 17, dach: 'sattel', wall: '#f3dfb8', stein: true, roof: ST.roofs.c1, kamin: false, body: (L, R_) => door(R_, .34, .66, 20, { arch: true }) + win(L, .4, .6, 12, 25, { arch: true }), gable: circ(...tz(H(i + .85, j + .75), () => wallR(i, j, 1.7, 1.5)(.5, 38)), 3.4, '#6a4a3a') });
+    an(i + .85, j + .75, () => { const a = i + 1.3, b = j + .6, z = 46; put(i + j + 2.4, box(a, b, .4, .3, 12, '#f3dfb8', z) + poly(archPts(wallR(a, b, .4, .3), .2, .8, z + 1, z + 9), '#6a4a3a') + hip(a, b, .4, .3, z + 12, 5, ST.roofs.c2, { ov: .08 })); });
+  }
+  const schild = (F, u, v, t, c1, c2, b = .3, sz = 5.6) => poly(wq(F, u - b, u + b, v, v + 8), fc(c1, F)) + wtext(F, u, v + 1.8, t, sz, c2);
+  // ----- Läden an der Piazza. front 'L' = Tür links vorn, 'R' = Tür rechts vorn
+  const LADEN = {
+    hof: (i, j, o) => casa(i, j, 2, 1.9, { h: 42, wall: gelb, shut: '#3f7f9a', key: 'shop', ...o, body: (L, R_, h) => { const F = o.front === 'R' ? R_ : L, B = o.front === 'R' ? L : R_; return door(F, .56, .76, 18, { col: '#3f7f9a' }) + win(F, .14, .44, 7, 18, {}) + awning(F, .06, .84, 23, .34, ['#3f9a55', '#fff6e8']) + win(F, .16, .3, 28, 37, { shut: '#3f7f9a' }) + win(F, .66, .8, 28, 37, { shut: '#3f7f9a' }) + win(B, .16, .32, 9, 18, { shut: '#3f7f9a' }) + win(B, .64, .8, 9, 18, { shut: '#3f7f9a' }) + win(B, .16, .32, 28, 37, { shut: '#3f7f9a' }) + win(B, .64, .8, 28, 37, { shut: '#3f7f9a', flowers: '#ff6f91' }); } }),
+    sterne: (i, j, o) => casa(i, j, 2.3, 1.9, { h: 44, wall: rosa, key: 'shop', ...o, body: (L, R_) => { const F = o.front === 'R' ? R_ : L, B = o.front === 'R' ? L : R_; return door(F, .4, .6, 20, { arch: true }) + win(F, .1, .26, 9, 19, { shut: ST.shut }) + win(F, .74, .9, 9, 19, { shut: ST.shut }) + schild(F, .5, 24, 'OSTERIA', '#7a2338', '#ffe6a8') + [.12, .74].map(u => win(F, u, u + .14, 33, 41, { shut: ST.shut })).join('') + win(B, .18, .34, 9, 19, { shut: ST.shut }) + win(B, .64, .8, 9, 19, { shut: ST.shut }) + win(B, .18, .34, 29, 39, { shut: ST.shut, flowers: '#ff6f91' }) + win(B, .64, .8, 29, 39, { shut: ST.shut, flowers: '#ffd23f' }); } }),
+    vino: (i, j, o) => casa(i, j, 2, 1.9, { h: 40, wall: '#e8c38a', stein: true, key: 'shop', ...o, body: (L, R_) => { const F = o.front === 'R' ? R_ : L, B = o.front === 'R' ? L : R_, b = []; for (let q = 0; q < 6; q++) b.push(poly(wq(F, .13 + q * .072, .165 + q * .072, 6, 14 + (q % 2) * 2), ['#6e1029', '#e7c84a', '#3f6b34'][q % 3], NO)); return poly(wq(F, .08, .6, 4, 21), fc('#5a3422', F)) + poly(wq(F, .1, .58, 5.5, 19.5), ST.lit ? '#ffd9a0' : fc('#fbeecb', F), NO) + b.join('') + door(F, .7, .88, 19, { col: '#7a2338', arch: true }) + schild(F, .5, 25, 'ENOTECA', '#7a2338', '#ffe6a8', .34) + win(B, .18, .34, 9, 19, { shut: ST.shut }) + win(B, .64, .8, 9, 19, { shut: ST.shut }) + win(B, .4, .58, 26, 36, { shut: ST.shut }); } }),
+    online: (i, j, o) => casa(i, j, 1.9, 1.8, { h: 40, wall: '#f7bcc4', shut: '#fff', roof: ST.roofs.c3, key: 'shop', ...o, body: (L, R_) => { const F = o.front === 'R' ? R_ : L, B = o.front === 'R' ? L : R_, c = [], n = ['#ff8fb0', '#fff3c0', '#9be0c0', '#b07a50']; for (let q = 0; q < 4; q++) { const [x, y] = F(.17 + q * .11, 12.5); c.push(`<circle cx="${r1(x)}" cy="${r1(y)}" r="3.200" fill="${n[q]}"/>`); } return poly(wq(F, .08, .58, 3, 20), fc('#fff8ee', F)) + poly(wq(F, .1, .56, 10, 18.5), ST.lit ? '#fff0b8' : fc('#c8f0f0', F), NO) + c.join('') + door(F, .68, .88, 19, { col: '#f48aa0' }) + awning(F, .03, .97, 27, .4, ['#ff8fa8', '#fff8ee'], 8) + win(F, .16, .3, 30, 37, { shut: '#fff' }) + win(F, .7, .84, 30, 37, { shut: '#fff' }) + win(B, .18, .34, 9, 19, { shut: '#fff' }) + win(B, .64, .8, 9, 19, { shut: '#fff' }) + win(B, .4, .58, 27, 36, { shut: '#fff' }); }, extra: (L, R_, h) => { const F = o.front === 'R' ? R_ : L, [x, y] = F(.92, 40, .3); return `<g transform="translate(${r1(x)} ${r1(y)}) scale(1.150)"><path d="M-5 0L0 15L5 0Z" fill="#e0a050"/><path d="M-3 3l5 6M3 3l-4 5" stroke="#a86a2a" stroke-width="1" fill="none"/><circle cx="-3" cy="-3" r="4.800" fill="#ff8fb0"/><circle cx="3.500" cy="-3" r="4.800" fill="#9be0c0"/><circle cx="0" cy="-8.500" r="4.800" fill="#fff3c0"/></g>`; } }),
+    bar: (i, j, o) => { casa(i, j, 2.1, 1.9, { h: 42, wall: '#f6e2b8', shut: '#c0392b', key: 'shop', ...o, body: (L, R_) => { const F = o.front === 'R' ? R_ : L, B = o.front === 'R' ? L : R_, s = { shut: '#c0392b' }; return door(F, .42, .6, 19, { col: '#c0392b' }) + win(F, .12, .28, 8, 18, s) + win(F, .74, .9, 8, 18, s) + poly(wq(F, .2, .4, 24, 32), fc('#2f9a55', F)) + poly(wq(F, .4, .6, 24, 32), fc('#ffffff', F)) + poly(wq(F, .6, .8, 24, 32), fc('#e0402f', F)) + wtext(F, .5, 25.9, 'PIZZERIA', 5.4, '#3a2014') + win(B, .18, .34, 9, 19, s) + win(B, .64, .8, 9, 19, s) + win(B, .18, .34, 28, 38, s) + win(B, .64, .8, 28, 38, s); } }); },
+    export: (i, j, o) => casa(i, j, 2.5, 2.1, { h: 62, wall: '#f9dc9c', shut: '#5a7fa8', roof: ST.roofs.c4, key: 'shop', ...o, body: (L, R_) => { const F = o.front === 'R' ? R_ : L, B = o.front === 'R' ? L : R_, s = { shut: '#5a7fa8' }; return door(F, .4, .6, 20, { arch: true, col: '#5a7fa8' }) + win(F, .12, .26, 8, 19, s) + win(F, .74, .88, 8, 19, s) + [24, 42].map((v, q) => [.12, .43, .74].map(u => win(F, u, u + .14, v + 2, v + 13, q ? s : { ...s, flowers: '#ff6f91' })).join('') + [.18, .62].map(u => win(B, u, u + .16, v + 2, v + 13, s)).join('')).join('') + win(B, .18, .34, 8, 19, s) + win(B, .62, .78, 8, 19, s) + poly(wq(F, .3, .7, 22, 25, .02), fc('#5a7fa8', F)); }, extra: (L, R_, h) => hangSign(o.front === 'R' ? R_ : L, .94, 34, ICON.stars(), '#fff6e0') })
+  };
+  // Steinofen mit Feuer
+  function ofen(i, j) { an(i, j, () => { shBlob(i, j, 15, 24); put(i + j + .4, bei(i, j, 1, `<path d="M-15 -4V3Q0 11 15 3V-4Z" fill="${ST.stone}"/><path d="M-15 -4C-15 -22 -8 -27 0 -27S15 -22 15 -4Q0 4 -15 -4Z" fill="#e59a63"/><path d="M-9 -3C-9 -13 -5 -15 -2 -15S4 -12 4 -1Q-3 1 -9 -3Z" fill="#4a2a1e"/><path d="M-6 -3q-1 -5 2 -8q1 3 3 3q0 -2 1 -3q2 5 0 9z" fill="#ffb02e"/><rect x="4" y="-36" width="6" height="13" fill="#c97a4e"/>`)); const [x, y] = P(i, j, 42); if (ST.lit) FX.push(ell(x - 4, y + 34, 30, 22, 'url(#kglow)')); put(i + j + .5, `<g fill="#f4f1ec" ${NO}><circle class="smk" cx="${r1(x + 7)}" cy="${r1(y)}" r="5"/><circle class="smk" cx="${r1(x + 9)}" cy="${r1(y - 2)}" r="4.500"/></g>`); }); }
+  // Wäscheleine zwischen zwei Punkten
+  function leine(a, b, z) { const p = TOS.G(...a, z), q = TOS.G(...b, z), at = t => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t + Math.sin(Math.PI * t) * 6]; let s = `<path d="M${r1(p[0])} ${r1(p[1])}Q${r1((p[0] + q[0]) / 2)} ${r1((p[1] + q[1]) / 2 + 12)} ${r1(q[0])} ${r1(q[1])}" stroke="#fff" stroke-width="1.200" fill="none"/>`; ['#fff', '#e04a3a', '#fff6c0', '#4fa8e0', '#fff'].forEach((c, k) => { const [x, y] = at(.16 + k * .17); s += `<rect x="${r1(x - 4)}" y="${r1(y)}" width="8" height="${9 + (k % 2) * 3}" rx="1" fill="${c}"/>`; }); put(Math.max(a[0] + a[1], b[0] + b[1]) + 1, s); }
+  // Ölmühle (Frantoio): niedriges Steinhaus mit offenem Bogen, darin der Mühlstein. t = Ausbaustufe 0 bis 3, lv = Stufe fürs Schild.
+  // Stufe 10 Esel und Karren mit Olivenkisten, 20 zweiter Mühlstein draußen und Turm, 30 goldenes Schild, Fahne und große Ölkrüge
+  const krug = (i, j, z, k = 1) => { const [x, y] = P(i, j, z); return `<g transform="translate(${r1(x)} ${r1(y)})${k === 1 ? '' : ` scale(${k})`}"><path d="M-3.500 -19H3.500C3.500 -16 9 -14.500 9 -8C9 -3 5.500 1 0 1S-9 -3 -9 -8C-9 -14.500 -3.500 -16 -3.500 -19Z" fill="${sh('#cf7a48', 'left')}"/><path d="M3 -17C4 -15 7.500 -13 7 -8C6.700 -4 4 -1 1.500 .4C6 0 9 -3 9 -8C9 -14.500 3.500 -16 3.500 -19Z" fill="#000" opacity=".16" ${NO}/><ellipse cy="-19" rx="4.500" ry="2" fill="#e39a66"/><ellipse cy="-19" rx="2.700" ry="1.100" fill="#b9b43a" ${NO}/><path d="M-8.800 -9.500Q0 -6 8.800 -9.500" stroke="#a65a30" stroke-width="1.200" fill="none"/></g>`; };
+  function stein(i, j, z = 0, k = 1) { // Kollergang: runder Trog mit stehendem Mühlstein
+    const [x, y] = P(i, j, z), g = '#cfc5b4', g2 = '#b3a893';
+    return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${k})"><path d="M-19 -9V-1A19 9.500 0 0 0 19 -1V-9Z" fill="${sh(g, 'left')}"/><path d="M8 7.300A19 9.500 0 0 0 19 -1V-9H8Z" fill="#000" opacity=".13" ${NO}/><ellipse cy="-9" rx="19" ry="9.500" fill="${lt(g, .25)}"/><ellipse cy="-8.600" rx="15.500" ry="7.300" fill="#6d7a2c"/><ellipse cx="-4" cy="-10" rx="6" ry="2.200" fill="#8f9c3e" ${NO}/><path d="M-1.300 -10V-34H1.300V-10Z" fill="${ST.wood2}"/><path d="M0 -25L17 -20" stroke="${ST.wood2}" stroke-width="3"/><ellipse cx="8.500" cy="-18.500" rx="6.500" ry="11" fill="${g2}"/><ellipse cx="6.300" cy="-18" rx="6.500" ry="11" fill="${lt(g, .1)}"/><ellipse cx="6.300" cy="-18" rx="1.700" ry="2.700" fill="${ST.wood2}"/></g>`;
+  }
+  function esel(i, j) { // Esel mit zwei Körben, schaut nach links unten
+    const [x, y] = P(i, j), c = '#a79a90', d = '#857a72'; shBlob(i, j, 15, 16);
+    return `<g transform="translate(${r1(x)} ${r1(y)})"><path d="M-9 -9V1H-6V-8M-3 -8V2.500H0V-8M7 -10V-2H10V-11M12 -11V-3.500H15V-13" fill="${d}" stroke-width="1"/><path d="M-12 -17C-12 -23 -4 -24 4 -25C12 -26 17 -23 16.500 -16C16 -10 9 -8 0 -7C-8 -6 -12 -10 -12 -17Z" fill="${c}"/><path d="M16 -21q5 2 4 11" stroke="${d}" stroke-width="1.800" fill="none"/><path d="M-10 -14C-14 -18 -15 -26 -14 -31C-18 -29 -23 -25 -24 -22C-24.500 -19.500 -21 -18.500 -18.500 -20C-17 -16 -14 -12 -10 -11Z" fill="${c}"/><path d="M-15 -30L-16 -39C-13 -38 -12 -34 -12.500 -30ZM-12 -30L-9 -38C-7 -36 -8 -32 -9.500 -28.500Z" fill="${c}"/><ellipse cx="-22" cy="-20.500" rx="2.600" ry="2" fill="#efe6dc" ${NO}/><circle cx="-17.500" cy="-26" r="1.200" fill="#2a1a10" ${NO}/><path d="M-3 -23h9v9q-4.500 3 -9 0z" fill="#c99a56"/><path d="M-3 -19.500q4.500 2 9 0" stroke="#8a6230" stroke-width="1" fill="none"/>${dots([[-1, -24, 2.200], [2, -25, 2.200], [5, -24.200, 2]], '#5a6b2a', 'stroke-width=".7"')}</g>`;
+  }
+  function frantoio(i, j, t, sub) {
+    const c = '#e6cf9f', w = 2.9, d = 2.3, K0 = { key: 'oel', label: 'Ölmühle öffnen' };
+    if (t >= 2) torre(i + .1, j - .75, 1.3, [0, 0, 74, 84][t], { c: '#dcc191', dach: 11, f: [.5, .78], dep: -.7, fahne: t >= 3, ...K0 });
+    casa(i, j, w, d, { h: 38, rh: 22, dach: 'sattel', wall: c, stein: true, roof: ST.roofs.c1, ...K0, tag: 'Ölmühle', sub, note: 'oel', kamin: false, tz: t >= 2 ? 40 : 24,
+      body: (L, R_) => poly(archPts(L, .26, .74, 0, 31), fc(lt(c, .4), L)) + poly(archPts(L, .3, .7, 0, 28), fc(ST.lit ? '#8a5a24' : '#4a3520', L)) + win(L, .07, .18, 12, 22, { arch: true }) + win(L, .82, .93, 12, 22, { arch: true })
+        + win(R_, .1, .28, 12, 23, { shut: ST.shut }) + win(R_, .72, .9, 12, 23, { shut: ST.shut }) + (t >= 1 ? wBlumen(R_, .1, .28, 12, '#ff6f91') + wBlumen(R_, .72, .9, 12, '#ffd23f') : '')
+        + schild(R_, .5, 26, 'FRANTOIO', '#5d6b2a', t >= 3 ? '#ffe08a' : '#fff3cc', .34) + (t >= 3 ? poly(wq(R_, .15, .85, 25.4, 34.6), 'none', 'stroke="#ffd54a" stroke-width="1.300"') : ''),
+      extra: () => stein(i + w / 2, j + d - .1, 1, .82) });
+    an(i + w / 2, j + d / 2, () => {
+      const v = i + j + (w + d) / 2, pk = (dp, s) => put(dp, s, 'oel', K0.label);
+      const n = [3, 5, 6, 6][t], k = t >= 3 ? 1.25 : 1;
+      pk(v + 1.9, Array.from({ length: n }, (_, q) => krug(i + w - .15 + (q % 2) * .52 + (q > 3 ? .3 : 0), j + d - .15 + (q % 2) * .1 - Math.floor(q / 2) * .62 + (q % 2) * .2, 0, k)).reverse().join(''));
+      if (t >= 1) pk(v + 2.1, crate(i - .75, j + 1.2, 0, '#8a9a4a') + crate(i - .75, j + 1.62, 0, '#8a9a4a') + crate(i - .7, j + 1.4, 9, '#8a9a4a') + esel(i + .3, j + d + .75));
+      if (t >= 2) { shBlob(i + 2.3, j + d + 1.15, 18, 16); pk(v + 2.6, stein(i + 2.3, j + d + 1.15)); }
+    });
+  }
+  return { villa, garten, frantoio, altana, hecke, brunnen, casale, cantina, magazzino, chiesa, kapelle, LADEN, ofen, leine, schild, ocker, rosa, creme, siena, gelb };
+})();
+
+// ---------- Toskana: die Karte ----------
+// drawOut nimmt diese Karte, solange S.reg === 'it' ist. Alles, was sich beim Spielen nicht ändert (Hügel, Felder, Wege, Villa,
+// Bäume), wird je Licht nur einmal gemalt und gemerkt (fest). Der Rest kommt jedes Mal frisch aus dem Spielstand.
+// Bänder: 0 Weinberge und Villa hinten links, .5 Traktor, 1 alles in der Mitte, 1.5 Ape, 1.6 Leute, 1.95 Kutsche, 2 bis 3 vorne rechts.
+const TOSK = (() => {
+  const { uv, H, G, Gs, Pz, setz, nimm, feld, licht, weg, allee, terrasse, platz, cyp, olive, oelbaum, pinie, laub, busch, fels, ballen, mensch, lampe, casa, topf, tisch, schirm, pergola, tz, an, put } = TOS, V = THAUS;
+  const O = { ox: 1100, oy: 260 };
+  // Vier Terrassen am Hang, von unten nach oben. Dazu zwei Stücke Land aus der Forschung: Mohnwiese (nord, oben links) und Sonnenhügel (fluss)
+  const REIHE = [[1, 18.7, 14], [1, 16, 35], [1, 13.3, 58], [1, 10.6, 82]].map(([i, j, z]) => ({ i, j, w: 11, d: 2.7, z }));
+  const VILLA = { i: 3.7, j: -.2, w: 10.6, d: 9.4, z: 126 }, MOHN = { i: -6.2, j: 8.5, w: 5.2, d: 5.2, z: 51 }, SONNE = { i: 13.1, j: 9.8, w: 5.2, d: 5.2, z: 54 };
+  const HUEGEL = [[-26, -26, 18, 14, 70], [4, -28, 20, 14, 80], [30, -24, 15, 12, 60], [3, 11, 21, 26, 122], [-27, 8, 17, 22, 92], [27, 12, 19, 22, 96], [-30, 40, 18, 26, 66], [33, 48, 17, 26, 62], [-12, -6, 14, 18, 60], [14, -8, 15, 17, 58], [2, 78, 22, 16, 34], [-22, 72, 18, 18, 44], [27, 76, 18, 18, 48]];
+  const EBEN = [[3.7, -.2, 10.6, 9.4, 104, 3.2], [20, 3.6, 6.4, 6, 54, 3.5], [22.2, 11.4, 7.6, 6.4, 24, 3.5], [29.4, 4.8, 6.4, 7, 34, 3], [14.6, 22.4, 15, 14.2, 6, 3], [30.6, 14.2, 13, 12.4, 10, 3], [10, 27.6, 3.4, 3.4, 15, 2.6]];
+  const VIA = 30.3; // die gerade Straße vom Lager hinunter und vorne an der Piazza vorbei (z = 36.7)
+  let land = '';
+  function gelaende() {
+    const n = S.up.nord ? 1 : 0, f = S.up.fluss ? 1 : 0, k = n + '' + f; if (k === land) return k;
+    land = k; setz(HUEGEL, EBEN, [...REIHE, VILLA, ...(n ? [MOHN] : []), ...(f ? [SONNE] : [])]); return k;
+  }
+  // Platz k: Ecke des Weinbergs und Höhe der Terrasse
+  const stueck = k => k < R.MAXP ? REIHE[k >> 2] : k < R.MAXP + 4 ? MOHN : SONNE;
+  // die ersten Plätze liegen rechts am Weg, da sieht man sie gleich beim Ankommen
+  const plot = k => { const t = stueck(k), q = k % 4; return k < R.MAXP ? [1.35 + (3 - q) * 2.72, t.j + .3] : [t.i + .35 + (q % 2) * 2.5, t.j + .35 + (q >> 1) * 2.5]; };
+  const hoehe = k => stueck(k).z;
+  const band = (i, j) => (i < 12.2 && j < 21.6) || (i < 16.6 && j < 9.5) ? 0 : j > 36.4 ? 2.6 : i > 30.8 && j > 10.4 ? (i > 35.8 || j > 23.4 ? 2.6 : 2) : 1;
+  const ins = (b, f) => { const n = OB.length; f(); for (let k = n; k < OB.length; k++) OB[k][2] = b; };
+  const st = (i, j, f) => ins(band(i, j), f);
+
+  // ----- Was sich beim Spielen nicht ändert -----
+  const merk = new Map();
+  function fest() {
+    const key = (ST.lit ? 'U' : 'T') + gelaende();
+    if (merk.has(key)) { const m = merk.get(key); SH.push(m.sh); GL.push(m.gl); for (const o of m.ob) OB.push(o); return m.bg; }
+    const [s0, g0, b0] = [SH, GL, OB]; SH = []; GL = []; OB = [];
+    let bg = '';
+    try { malen(); bg = nimm(); } finally {
+      const m = { bg: `<g>${bg}</g>`, sh: SH.join(''), gl: GL.join(''), ob: OB };
+      SH = s0; GL = g0; OB = b0;
+      if (merk.size > 3) merk.clear();
+      if (bg) merk.set(key, m);
+    }
+    return bg ? fest() : '';
+  }
+  function malen() {
+    // Felder und Licht auf den Hügeln
+    feld('weizen', [[-38, -6], [-24, -8], [-17, 2], [-20, 14], [-28, 20], [-38, 18]], { a: 20 });
+    feld('wiese', [[-20, -8], [-8, -8], [-6, 2], [-12, 9], [-18, 3]], { mohn: 40 });
+    feld('stoppel', [[8, -9], [22, -9], [20, 0], [12, 3], [8, -2]], { a: 70 });
+    feld('reben', [[17, 1], [25, -4], [38, -4], [38, 8], [30, 10], [22, 9]], { a: 15 });
+    feld('weizen', [[28, 15], [38, 13], [38, 30], [34, 33], [28, 27]], { a: 60 });
+    feld('acker', [[-38, 23], [-28, 24], [-24, 30], [-27, 40], [-38, 42]], { a: -20 });
+    feld('sonn', [[-38, 46], [-27, 45], [-22, 51], [-24, 60], [-38, 62]], { a: 10 });
+    feld('lav', [[-15, 68], [-4, 67], [5, 70], [4, 79], [-14, 79]], { a: 0 });
+    feld('weizen', [[10, 68], [22, 64], [32, 68], [30, 80], [10, 80]], { a: 35 });
+    feld('reben', [[-36, 66], [-24, 64], [-20, 70], [-24, 80], [-38, 80]], { a: 80 });
+    feld('stoppel', [[27, 42], [38, 38], [38, 56], [30, 58], [25, 52]], { a: 5 });
+    feld('oliv', [[-26, 32], [-17, 32.5], [-14.6, 39], [-16.6, 46], [-21.5, 49.5], [-27, 43.500], [-28.6, 38]], { mohn: 22 });
+    if (!S.up.fluss) feld('weizen', [[-1.4, 24.8], [3.4, 22.800], [7.2, 25], [6.8, 28.6], [3.2, 31.2], [-.6, 31.2]], { a: 25, mohn: 34 });
+    feld('lav', [[15, 19.8], [18, 18.4], [22.5, 20], [22.5, 23.4], [17, 24]], { a: 0 });
+    feld('weizen', [[17.6, 36.6], [21, 36.4], [21.4, 42], [17.4, 42.600]], { a: 80 });
+    feld('weizen', [[-14, -32], [2, -34], [8, -24], [-2, -17], [-14, -20]], { a: 30 });
+    feld('lav', [[12, -25], [26, -27], [30, -18], [20, -14], [11, -16]], { a: 0 });
+    feld('reben', [[-38, -28], [-22, -30], [-18, -18], [-25, -13], [-38, -14]], { a: 70 });
+    TOS.boden(licht([-44, -40], [44, 82]));
+    // Wege: von der Villa zur Piazza, zum Kelterhaus und Lager, nach links hinaus, und die gerade Straße an der Piazza vorbei
+    const m1 = weg([[7.6, 21.6], [10.6, 22.8], [12.5, 26], [10, 30], [4.4, 33], [1.6, 37], [4, 41.5], [3, 46.5]], 1.05);
+    weg([[19.4, 7], [21.8, 9.3], [25.5, 9.7], [28.6, 9.8], [31.6, 10.3], [35, 10.6], [39.5, 8.4], [46, 4]], .95, { ij: true });
+    weg([[1.6, 37], [-6, 36.6], [-14, 33], [-22, 31], [-40, 33]], .85);
+    weg([[28.8, 23.6], [30.3, 21.4], [31, 17.8], [34.6, 17.700], [39, 17.4], [44, 14.4], [50, 9]], .9, { ij: true });
+    weg([[27, 34], [25.4, 27], [26.500, 18], [25.6, 13.6]], .6, { rut: false });
+    weg([[12.55, 9.6], [12.55, 15], [12.55, 22]], .74, { ij: true });
+    weg([[VIA, 10], [VIA, 14], [VIA, 20], [VIA, 30], [VIA, 37.4]], 1.25, { ij: true });
+    weg([[31, 36.7], [24, 36.7], [16, 36.7], [8, 36.7], [-2, 38], [-12, 41]], 1.25, { ij: true });
+    weg([[24.6, 36.9], [24.8, 41], [23.6, 46], [24.4, 52]], .9, { ij: true });
+    TOS.boden(tz(H(30, 36), () => tile(29.8, 36.2, 1, 1, ST.path, NO)));
+    for (const t of [...REIHE, VILLA]) terrasse(t);
+    if (S.up.nord) terrasse(MOHN);
+    if (S.up.fluss) terrasse(SONNE);
+    platz(17, 22.8, 12.2, 12.4); platz(4.1, 5.5, 9.9, 3.4);
+    TOS.boden(tz(H(15, 7), () => { let s = ''; for (let n = 0; n < 5; n++) s += box(14.3, 6.3, 1.1 - n * .22, 1.6, 4.4, ST.stone, 4.4 * n); return `<g ${OL()}>${s}</g>`; }));
+    // Villa mit Garten (das Schild kommt in bild)
+    ins(0, () => {
+      const n = TOP.length; V.villa(6.2, 1.6); TOP.length = n; V.brunnen(8.6, 7.2);
+      V.garten(4.7, 5.9); V.garten(10.9, 5.9);
+      [[5.4, 5.3], [12.9, 5.3], [7.1, 5.4], [10.3, 5.4]].forEach(([i, j]) => topf(i, j));
+      [[4, 1], [4, 2.4], [4, 3.8], [13.6, .8], [13.7, 2.2], [13.8, 3.6]].forEach(([i, j]) => cyp(i, j, 1.05));
+    });
+    // Zypressen-Allee. Auf Terrassen, in Häusern, auf Straßen und auf der Piazza steht keine
+    const voll = [...REIHE, VILLA, SONNE], frei = (i, j) => (i < 16.4 && j < 9.4) || voll.some(t => i > t.i - .4 && i < t.i + t.w + .5 && j > t.j - .4 && j < t.j + t.d + .5) || (i > 19 && j > 6 && j < 10.8) || (i + j > 35.2 && i + j < 38 && i - j < 1.8) || i + j > 44.2;
+    allee(m1, .95, 1.6, (i, j) => st(i, j, () => cyp(i, j, .92)), frei);
+    // Kirche, Brunnen und Laternen auf der Piazza
+    ins(1, () => {
+      V.chiesa(18.6, 20.6, {}); V.brunnen(22.6, 26.2);
+      [[17.3, 23.2], [29, 25.4], [19.6, 35.2], [29, 35], [22.4, 23.3]].forEach(([i, j]) => lampe(i, j));
+      [[21.4, 25.2, '#c0392b', { hat: '#f0d480' }], [21.2, 28.4, '#7a4fa0'], [25.4, 25.3, '#e8e0d0']].forEach(([i, j, c, o]) => mensch(i, j, c, o));
+    });
+    // Rund um die Büros
+    [[33.8, 17], [35.4, 18.6]].forEach(([i, j]) => st(i, j, () => topf(i, j)));
+    st(33.9, 21.9, () => { topf(33.9, 21.7, '#ff6f91'); tisch(34, 22.4); schirm(34.2, 22.6, '#3b86d8'); });
+    ins(2, () => V.leine([33.6, 26.4], [36.4, 24.8], 24));
+    lampe(31.2, 13.6); lampe(31.2, 22.6); OB.slice(-2).forEach(o => { o[2] = 2; });
+    lampe(31.4, 35.4); OB[OB.length - 1][2] = 2;
+    // Landschaft: Kapelle, Oliven, Strohballen, Baumreihen
+    ins(1, () => V.kapelle(23.6, -4.8));
+    [[13.4, 26.2], [4.6, 27.2], [14.2, 35.4], [5.2, 34.1]].forEach(([i, j], q) => st(i, j, () => olive(i, j, .85 + (q % 3) * .06)));
+    [[-32, 4], [-27, 1], [-24, 9], [-31, 12], [32, 25], [34.5, 21], [31, 29.6], [16, 71], [22, 70], [25, 75], [32, 48], [34, 45]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => ballen(i, j)); });
+    const reihe = (a, b, n, s) => { for (let q = 0; q <= n; q++) { const [i, j] = uv(a[0] + (b[0] - a[0]) * q / n, a[1] + (b[1] - a[1]) * q / n); st(i, j, () => cyp(i, j, s)); } };
+    reihe([-37, 25.5], [-29, 26], 5, .8); reihe([26, 11.8], [36, 10], 6, .8); reihe([-26, 64.5], [-17, 63], 6, .85);
+    [[-19, 1], [19.4, 13], [-19.600, 27], [-31, 31], [13.2, 56.4], [-20, 56], [9, 64], [-32, 44], [24, 58]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => laub(i, j, .9)); });
+    [[-7, 1.500], [13, 5.500], [15.400, 7], [-21.500, 24], [31, 44], [-23, 52.500], [21, 67]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => pinie(i, j, .95)); });
+    [[14.6, 21, '#ff6f91'], [13.4, 18.8, '#fff'], [19.8, 10.6, '#ff6f91'], [20, 13.6, '#ffd23f'], [31.8, 22.4, '#fff'], [31.6, 26.4, '#ff6f91'], [13.4, 35.2, '#ffd23f'], [22, 38.4, '#ff6f91'], [27.4, 38.2, '#fff']].forEach(([i, j, c]) => st(i, j, () => busch(i, j, c)));
+    st(18.4, 8.6, () => fels(18.4, 8.6, .8, '#d8c49c'));
+    st(21.6, 17.4, () => mensch(21.6, 17.4, '#2f7f9f', { box: 1 }));
+  }
+
+  // ----- Läden an der Piazza: Ort, Tür, Farbe, Stand -----
+  const LAD = {
+    hof: { n: 'Alimentari', i: 23, j: 21, f: 'L', w: 2, d: 1.9, a: .66 },
+    bar: { n: 'Pizzeria', i: 15.4, j: 30.2, f: 'R', w: 2.1, d: 1.9, a: .51, c: '#3f9a55' },
+    vino: { n: 'Enoteca', i: 15.5, j: 24.4, f: 'R', w: 2, d: 1.9, a: .79, c: '#e04a3a' },
+    online: { n: 'Gelateria', i: 15.5, j: 27.4, f: 'R', w: 1.9, d: 1.8, a: .78, c: '#ff8fa8' },
+    sterne: { n: 'Osteria', i: 26, j: 20.9, f: 'L', w: 2.3, d: 1.9, a: .5 },
+    export: { n: 'Grand Hotel', i: 15.1, j: 33.2, f: 'R', w: 2.5, d: 2.1, a: .5, c: '#5a7fa8' }
+  };
+  // Stelle vor dem Laden: a = 0..1 entlang der Front (wie u an der Wand), b = Abstand davor
+  const vor = (l, a, b) => l.f === 'L' ? [l.i + a * l.w, l.j + l.d + b] : [l.i + l.w + b, l.j + l.d - a * l.d];
+  function gast(l, a, b, c) { const [i, j] = vor(l, a, b); an(i, j, () => OB.push([i + j + .3, wKunde(i, j, c), 1])); }
+  function baustelle(i, j, w, d, name, preis, z = 66, key = 'shop', tun = 'Eröffnen') {
+    an(i + w / 2, j + d / 2, () => {
+      shBox(i, j, w, d, 14);
+      let s = box(i - .1, j - .1, w + .2, d + .2, 3, '#d8c8aa') + box(i, j, w, d, 14, ST.stone, 3, false) + stones(wallL(i, j, w, d), 3, 17, 5, .14) + stones(wallR(i, j, w, d), 3, 17, 5, .14);
+      const q = [[i - .15, j + d + .15], [i + w + .15, j + d + .15], [i + w + .15, j - .15]], at = (k, v) => P(q[k][0], q[k][1], v);
+      s += `<path d="${dpath(q.map((_, k) => [at(k, 0), at(k, 40)]))}" stroke="#d9a030" stroke-width="2.600"/><path d="${dpath([[at(0, 20), at(1, 20)], [at(0, 36), at(1, 36)], [at(1, 20), at(2, 20)], [at(1, 36), at(2, 36)], [at(0, 0), at(1, 36)]])}" stroke="#b9862a" stroke-width="1.800"/>`;
+      s += box(i + w + .35, j + .3, .5, .3, 4, '#d8d0c0') + box(i + w + .35, j + .3, .5, .3, 4, '#d27a48', 4);
+      put(i + j + 2, s, key, `${name}: ${tun}`);
+      const [x, y] = P(i + w / 2, j + d / 2, z); TOP.push(nameTag(x, y, name, tun + ' · ' + preis, key, `${name}: ${tun}`, null, 'kbuy'));
+    });
+  }
+  function laeden() {
+    const nx = R.nextShop(S);
+    for (const x of R.SHOPS) {
+      const lv = S.shops[x.id], offen = lv !== undefined, l = LAD[x.id]; if (!offen && nx !== x) continue;
+      if (x.id === 'strauss') { ins(1, () => markt(offen ? lv : -1, x)); continue; }
+      const n0 = OB.length;
+      if (!offen) baustelle(l.i, l.j, l.w, l.d, l.n, eur(x.c));
+      else {
+        const t = WT(lv), haus = () => V.LADEN[x.id](l.i, l.j, { front: l.f, tag: l.n, sub: 'Stufe ' + lv, label: x.n + ' öffnen', fest: true, tz: t >= 2 ? 44 : 20, kamin: t >= 2 ? false : undefined,
+          plus: (L, R_, h, rh, wall) => (t >= 2 ? V.altana(l.i, l.j, l.w, l.d, h + rh * .3, wall, t >= 3) : '') + (t >= 1 ? wBlumen(l.f === 'L' ? R_ : L, .18, .34, x.id === 'export' ? 26 : 29, '#ff6f91') + wBlumen(l.f === 'L' ? R_ : L, .64, .8, x.id === 'export' ? 26 : 29, '#ffd23f') : '') });
+        haus();
+        if (x.id === 'bar') V.ofen(l.i + l.w + .55, l.j + 2.55);
+        if (l.c) { // Tisch unter dem Schirm, ab Stufe 20 ein zweiter
+          const [a, b] = vor(l, 0, 0), tk = x.id === 'online' ? '#ff8fa8' : undefined;
+          if (t >= 1) { schirm(a + 1.35, b - .15, l.c); tisch(a + 1.1, b - .4, tk); } else tisch(a + .5, b - .3, tk);
+          if (t >= 2 && x.id !== 'bar') { schirm(a + 2.75, b - .2, l.c); tisch(a + 2.5, b - .45, tk); }
+        }
+        if (x.id === 'sterne') { if (t >= 1) { pergola(l.i + .3, l.j + 2.2, 2.6, 1.5); tisch(l.i + .7, l.j + 2.6); tisch(l.i + 1.9, l.j + 2.6); } else { tisch(l.i + .1, l.j + 2.3); tisch(l.i + 1.7, l.j + 2.3); } }
+        if (x.id === 'hof') an(l.i, l.j + 2, () => put(l.i + l.j + 2.7, [[.1, 0, '#c9924f'], [.5, .02, '#b9824e'], ...(t >= 1 ? [[.3, .4, '#c9924f'], [.7, .42, '#b9824e']] : [])].map(([a, b, c]) => crate(l.i + a, l.j + 2.05 + b, 0, c)).join('') + (t >= 1 ? tub(l.i + 1.75, l.j + 2.45, '#e0402f') : ''), 'shop', x.n + ' öffnen'));
+        if (t >= 2) { const [a, b] = vor(l, .02, .3), [c, e] = vor(l, .98, .3); topf(a, b); topf(c, e); }
+        const kd = t >= 3 ? [[.9, .5], [.96, .8], [1.02, 1.1], [1.08, 1.4]] : t >= 1 ? [[.94, .5], [1, .82]] : [];
+        kd.forEach(([a, b], k) => gast(l, a, b, SHIRTS[(k + x.id.length) % SHIRTS.length]));
+      }
+      for (let k = n0; k < OB.length; k++) OB[k][2] = 1;
+    }
+  }
+  // Der Mercato: Marktstände am rechten Rand der Piazza, jede Größe ein Stand mehr
+  const STAND = [[27.2, 26.5, 1, ['#e04a3a', '#f2c94c']], [27.2, 28.5, 0, ['#ffb02e', '#6aa84f', '#7a2a62']], [27.2, 30.500, 3, 'wein'], [27.2, 32.5, 2, '#ffe03a']];
+  function markt(lv, x) {
+    if (lv < 0) { baustelle(27.2, 27.4, 1.4, 1.4, 'Mercato', eur(x.c), 58); return; }
+    const t = WT(lv), n = Math.min(4, t + 1);
+    // Eine Gruppe, damit beim Ausbau nur ein Teil der Karte getauscht wird
+    const o0 = OB; OB = []; let svg = '';
+    try {
+      an(28, 29, () => { STAND.slice(0, n).forEach(q => dStand(...q)); });
+      STAND.slice(0, n).forEach(([i, j], k) => { an(i, j, () => OB.push([i + j + 1.7, person(i + .5, j - .1, SHIRTS[(k + 2) % SHIRTS.length], { hat: '#f0d480' }), 1])); OB[OB.length - 1][0] = i + j - .2; an(i, j, () => OB.push([i + j + 2, wKunde(i + .35 + (k % 2) * .4, j + 1.15, SHIRTS[k % SHIRTS.length]), 1])); });
+      if (t >= 2) an(28, 29, () => { const a = P(27.1, 26.4, 40), b = P(27.1, 33, 40); OB.push([99, `<g ${OL()} pointer-events="none">${wfWimpel(a, b, 7, 14)}</g>`, 1]); });
+      if (t >= 3) an(28, 29, () => { const [a, b] = P(28.3, 26.5, 34); OB.push([99.1, `<g ${OL()}>${wFahne(a, b, 22)}</g>`, 1]); });
+      svg = OB.sort((a, b) => a[0] - b[0]).map(q => q[1]).join('');
+    } finally { OB = o0; }
+    OB.push([57.5, `<g ${mBtn('shop', x.n + ' öffnen')}>${svg}</g>`, 1]);
+    an(28, 29, () => { const [a, b] = P(27.85, 26.9 + n * .5, 62); TOP.push(nameTag(a, b, 'Mercato', 'Stufe ' + lv, 'shop', x.n + ' öffnen')); });
+  }
+
+  // ----- Ölmühle mit Olivenhain -----
+  const MUEHLE = [10.2, 28], BAUM = [[9, 31.1], [8, 27.6], [7.2, 30.6], [10.1, 33.5], [12, 34.1], [5.2, 29.9], [8.2, 32.9], [6.2, 32.2], [8.9, 34.9], [10.7, 35.4]];
+  function oelhof() {
+    const O = S.oel, n = R.oelN(O.lv), [i, j] = MUEHLE;
+    BAUM.forEach(([a, b], k) => oelbaum(a, b, k, k < n ? 1.12 : .8, k < n));
+    if (O.lv < 0) { baustelle(i, j, 2.9, 2.3, 'Ölmühle', eur(R.oelKost(S)), 62, 'oel', 'Bauen'); return; }
+    V.frantoio(i, j, WT(O.lv), 'Stufe ' + O.lv);
+  }
+
+  // ----- Fahrzeuge und Leute -----
+  // Ape auf der Straße vom Lager zur Piazza. vor: fährt nach links unten (voll beladen), sonst zurück nach rechts oben
+  function apeWeg(i, j, vorn) {
+    const c = '#56b7c9', w = .62, kj = vorn ? j + .92 : j, bj = vorn ? j : j + .53;
+    let s = poly([P(i - .06, j - .05), P(i + w + .1, j - .05), P(i + w + .1, j + 1.5), P(i - .06, j + 1.5)], '#000', 'opacity=".16" ' + NO);
+    const lade = () => { const A = wallR(i, bj, w, .92); let t = box(i, bj, w, .92, 4, dk(c, .2), 5); if (vorn) t += crate(i + .12, bj + .06, 9) + crate(i + .14, bj + .27, 18) + crate(i + .12, bj + .48, 9); t += box(i + w - .06, bj, .06, .92, 5, c, 9) + box(i, bj + .86, w, .06, 5, c, 9); if (!vorn) { const B = wallL(i, bj, w, .92); t += [.14, .86].map(u => circ(...B(u, 8), 1.7, '#e53a2f', NO)).join(''); } return t + wheel(A, .3, 4.5, 4.6); };
+    const kab = () => { const A = wallL(i, kj, w, .53), B = wallR(i, kj, w, .53); let t = box(i, kj, w, .53, 21, c, 5, lt(c, .25)) + poly(wq(B, .16, .84, 15, 23), fc('#bfe6ff', B), NO); if (vorn) t += poly(wq(A, .12, .88, 15, 23.500), '#bfe6ff', NO) + poly(wq(A, .12, .36, 15, 23.500), '#e8f7ff', NO) + [.2, .8].map(u => circ(...A(u, 9.5), 2, '#fff3b0')).join(''); return t + wheel(B, .5, 3.6, 3.8); };
+    return `<g ${OL()}>${s}${vorn ? lade() + kab() : kab() + lade()}</g>`;
+  }
+  const figur = (id, dep, b, hin, zur) => { const [i, j] = WEGE[id].a; an(i, j, () => OB.push([dep, wegG(id, hin(i, j), zur(i, j)), b])); };
+  const geher = (id, dep, b, c, o = {}, z = {}) => { const g = q => (i, j) => { const n = SH.length, [x, y] = P(i, j), s = ell(x, y, 4.5, 2.2, '#000', NO + ' opacity=".18"') + `<g class="wgb">${person(i, j, c, q)}</g>`; SH.length = n; return s; }; figur(id, dep, b, g(o), g(z)); };
+  function verkehr() {
+    figur('itrac', 0, .5, (i, j) => tracSvg(i, j, true), (i, j) => tracSvg(i, j, false));
+    figur('iape', 0, 1.5, (i, j) => apeWeg(i, j, true), (i, j) => apeWeg(i, j, false));
+    const kund = [['ppli0', 'hof', '#2f7fd0'], ['ppli1', 'bar', '#e0a020'], ['ppli2', 'vino', '#7a3fb0'], ['ppli3', 'online', '#3f9a55']];
+    kund.forEach(([id, l, c], k) => { if (S.shops[l] !== undefined) geher(id, k, 1.6, c, {}, { box: 1 }); });
+    geher('itg0', 0, .4, '#f2c14e', { hat: '#f0d480' }, { hat: '#f0d480' });
+    geher('itg1', 0, 1.7, '#c0392b', { basket: '#6a2358' }, { basket: '#6a2358' });
+    geher('itg2', 0, 2.5, '#2f7f9f'); geher('itg3', 1, 1.7, '#e8e0d0', { hat: '#8a5a30' }, { hat: '#8a5a30' });
+  }
+
+  function bild() {
+    ISO = { ...O };
+    SH = []; OB = []; TOP = []; FX = []; GL = []; RING = []; MAPPOS = {};
+    gelaende();
+    const bg = fest();
+    for (let k = 0; k < R.MAXP_ALL; k++) { const n = OB.length; vinePlot(k); for (let q = n; q < OB.length; q++) OB[q][2] = k < R.MAXP + 4 ? 0 : 1; }
+    // Ring um die Terrassen, Schilder über gesperrtem Land
+    RING.push(poly([Pz(.6, 10.2, 82), Pz(12.3, 10.2, 82), Pz(12.3, 21.700, 14), Pz(.6, 21.700, 14)], 'none', 'class="mring" id="mring-vine"')); MAPPOS.vine = Pz(6.5, 16, 48);
+    { const [x, y] = Pz(6.9, 10.4, 142); TOP.push(stTag(x, y, 'vine', 'Weinberge', IC.vine, '#5a9a3a', 'vinelist', 'Weinberge öffnen')); }
+    [['nord', -3.4, 11, 52, 'Mohnwiese'], ['fluss', 15.6, 12.6, 40, 'Sonnenhügel']].forEach(([id, i, j, z, n]) => { if (!S.up[id]) { const [x, y] = G(i, j, z); TOP.push(landTag(x, y, n, 'Forschung nötig', `${n}: neues Land für 4 Weinberge, in der Forschung freischalten`)); } });
+    { const [x, y] = Pz(8.4, 3.15, 126 + 66 + 22 + 64); TOP.push(nameTag(x, y, 'Villa', null, 'pre', 'Villa öffnen')); }
+    // Produktion
+    ins(1, () => {
+      V.casale(21.4, 4.5, WT(S.press), ['press', 'Kelterhaus', IC.press, '#d8473a', 'press', 'Kelterhaus öffnen']);
+      V.cantina(23, 12, WT(wKellerLv()), ['ferm', 'Gärkeller', IC.ferm, '#8a5a33', 'ferm', 'Gärkeller betreten', 'ferm']);
+      V.magazzino(30.4, 5.6, WT(S.lag), ['ship', 'Lager und Versand', IC.ship, '#c98a2a', 'lag', 'Lager und Versand öffnen']);
+    });
+    if (!S.qc.kin) { const [x, y] = G(25.7, 15.95, 4); TOP.push(`<g ${mBtn('ferm', 'Gärkeller betreten')}>${priceTag(x, y, 'Eingang ›')}</g>`); }
+    // Piazza
+    laeden();
+    RING.push(tz(6, () => poly([P(16.7, 22.5), P(29.500, 22.5), P(29.500, 35.500), P(16.7, 35.500)], 'none', 'class="mring" id="mring-dem"'))); MAPPOS.dem = tz(6, () => P(22, 28));
+    { const [x, y] = tz(6, () => P(27.6, 35, 22)); TOP.push(stTag(x, y, 'dem', 'Verkaufsstellen', IC.dem, '#a62748', 'shop', 'Verkaufsstellen öffnen')); }
+    ins(1, oelhof);
+    // Büros
+    const C = ST.roofs, buero = (n, key, i, j, o) => st(i, j, () => casa(i, j, 2.2, 1.9, { key, tag: n, label: n + ' öffnen', ...o }));
+    buero('Weinkontor', 'wines', 31.4, 14.9, { wall: V.rosa, h: 44, note: 'wines', extra: L => hangSign(L, .8, 24, ICON.bottle('#7a1a33')) });
+    buero('Personalhaus', 'staff', 36, 14.7, { wall: V.creme, shut: '#3f7f9a', fl: '#ff6f91', note: 'staff' });
+    buero('Forschungslabor', 'res', 31.4, 19.500, { wall: '#eee6d6', shut: '#7a8f9a', roof: C.c3, note: 'res' });
+    buero('Prämierungen', 'comp', 36.4, 19.4, { wall: V.gelb, shut: '#b8862e', roof: C.c4 });
+    buero('Werksleiter-Büro', 'auto', 33.6, 24.4, { wall: V.siena, shut: '#3a4a5a' });
+    verkehr(); fest2();
+    const kut = kutsche();
+    OB.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
+    return `${TOS.defs()}${bg}<g opacity="${ST.shadow.o}">${SH.join('')}</g>${GL.length ? `<g pointer-events="none">${GL.join('')}</g>` : ''}${RING.join('')}${OB.map(o => o[1]).join('')}<g pointer-events="none">${FX.join('')}</g>${kut}<!--oben--><g id="ktop">${TOP.join('')}</g>`;
+  }
+  // Weinfest: dieselben Zelte, Bühne und Tänzer wie auf dem Hof, hier mitten auf der Piazza
+  const FEST = [6.1, 8.7];
+  function fest2() {
+    const keep = ISO, n = OB.length; ISO = { ox: ISO.ox + (FEST[0] - FEST[1]) * TWH, oy: ISO.oy + (FEST[0] + FEST[1]) * THH - 6 };
+    try { weinfest(); } finally { ISO = keep; }
+    for (let k = n; k < OB.length; k++) { OB[k][0] += FEST[0] + FEST[1]; OB[k][2] = 1.55; }
+  }
+  const festOrt = () => Pz(17 + FEST[0], 21.6 + FEST[1], 26);
+  // Bild der Ölmühle fürs Feld unten (lv = Stufe): nur Mühle und ein paar Bäume
+  function oelBild(lv) {
+    const body = fxStage(() => {
+      ZOFF = 0; ISO = { ...O }; gelaende(); const [i, j] = MUEHLE, g = GL; GL = [];
+      try { V.frantoio(i, j, WT(lv), ''); [[8, 27.6], [14.300, 26.600], [7.600, 30.300], [14.900, 30.900]].forEach(([a, b], k) => oelbaum(a, b, k, 1.05, false)); } finally { GL = g; }
+      const f = tz(15, () => tile(i - .5, j - .4, 4.6, 4.2, ST.path, `stroke="${ST.pathE}" stroke-width="1.500" stroke-dasharray="2 5"`));
+      return `<rect x="0" y="500" width="1200" height="900" fill="${ST.grass}"/>${f}`;
+    });
+    return `<svg viewBox="385 745 330 208" aria-hidden="true">${body.replace(/ class="(?:smk[^"]*|mb)"/g, '')}</svg>`;
+  }
+  return { bild, oelBild, BAUM, plot, hoehe, festOrt, O, H: (i, j) => { gelaende(); return H(i, j); }, VIA };
+})();
+
+// ---------- Ölmühle: Bäume schütteln, Öl verkaufen (nur Toskana, Regeln siehe oelStep) ----------
+let oelGs = null;
+// Reife Bäume: Die Oliven liegen als eigene Ebene über der Karte und werden nur ein- und ausgeblendet
+function oelZeig() {
+  if (S.reg !== 'it' || mapScene === 'cellar') return;
+  if (!oelGs || !oelGs.length || !oelGs[0].isConnected) oelGs = [...document.querySelectorAll('#mapmv [data-oel],#mapalt [data-oel]')];
+  for (const g of oelGs) { const an = R.oelReif(S, +g.dataset.oel) && !R.oelVoll(S); if (g._an !== an) { g._an = an; g.style.visibility = an ? '' : 'hidden'; } }
+}
+// Kurzer Text und fallende Oliven über einer Stelle der Karte
+function oelPop(k, txt, oliven) {
+  const g = document.querySelector(`#mapmv [data-oel="${k}"]`); if (!g || !g._bb) return;
+  const { x, y, z } = mvSicht, b = g._bb, el = document.createElement('div'); el.className = 'oelpop';
+  el.style.left = ((b.x + b.width / 2 - x) * z).toFixed(1) + 'px'; el.style.top = ((b.y + b.height - y) * z).toFixed(1) + 'px'; el.style.setProperty('--k', z.toFixed(2));
+  el.innerHTML = `<b>${txt}</b>` + (oliven ? Array.from({ length: 9 }, (_, q) => `<i style="--x:${r1(((q * 37) % 44) - 22)}px;--y:${-(8 + (q * 13) % 24)}px;animation-delay:${(q * 29) % 160}ms"></i>`).join('') : '');
+  $('mapmv').appendChild(el); setTimeout(() => el.remove(), 1300);
+}
+function oelTipp(k) {
+  if (R.oelReif(S, k) && R.oelVoll(S)) { oelPop(k, S.oel.l >= R.oelCap(S.oel.lv) - 1 ? 'Krüge voll!' : 'Mühle voll!'); return; }
+  const kg = R.oelSchuettel(S, k);
+  if (!kg) { const s = Math.ceil(R.OEL.REIF - (S.oel.t[k] || 0)); if (s > 0) oelPop(k, `reif in ${s} s`); return; }
+  oelPop(k, `+${fmt(kg)} kg`, true); oelZeig(); dirty = true; save();
+}
+function oelAlle() {
+  let kg = 0; for (let k = 0; k < R.oelN(S.oel.lv); k++) { const g = R.oelSchuettel(S, k); if (g) { kg += g; oelPop(k, `+${fmt(g)} kg`, true); } }
+  if (!kg) return;
+  oelZeig(); update(); save();
+}
+function oelGeld() {
+  const v = R.oelVerkauf(S); if (!v) return;
+  const el = document.createElement('div'); el.className = 'kutpop geld'; el.setAttribute('role', 'status'); el.style.top = '40%'; el.style.left = '50%';
+  el.innerHTML = `<b>+${eur(v)}</b><small>für dein Olivenöl</small>` + Array.from({ length: 12 }, (_, k) => { const w = Math.PI * 2 * k / 12 + .2, d = 60 + (k * 37) % 45; return `<i aria-hidden="true" style="--x:${r1(Math.cos(w) * d)}px;--y:${r1(Math.sin(w) * d * .8 - 25)}px"></i>`; }).join('');
+  $('map').appendChild(el); setTimeout(() => el.remove(), 2600);
+  update(); save();
+}
+const oelGut = () => R.oelMarkt(S.oel.z) >= 1.2;
+// Hinweis-Ecke am Schild der Mühle
+const oelHinweis = () => { const O = S.oel; if (S.reg !== 'it' || O.lv < 0) return ''; const v = O.l / R.oelCap(O.lv); return v > .97 ? 'Krüge voll!' : v > .3 && oelGut() ? 'Guter Preis!' : ''; };
+
+const OEL_I = {
+  olive: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 8C12 4 15 2 20 2C20 6 17 9 12 9Z" fill="#7fa03c" stroke="#2a1a0a" stroke-width="1.400"/><ellipse cx="8" cy="14.500" rx="5" ry="6.500" fill="#5b3a6e" stroke="#2a1a0a" stroke-width="1.600"/><ellipse cx="16" cy="16" rx="4.600" ry="6" fill="#8ba03c" stroke="#2a1a0a" stroke-width="1.600"/><circle cx="6.500" cy="12" r="1.300" fill="#fff" opacity=".8"/></svg>',
+  krug: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8c0 3 5 4 5 10 0 5-4 8.500-9 8.500S3 18 3 13C3 7 8 6 8 3z" fill="#d9854f" stroke="#2a1a0a" stroke-width="1.700"/><path d="M3.400 11q8.600 4 17.200 0" stroke="#a65a30" stroke-width="1.600" fill="none"/><ellipse cx="12" cy="3.400" rx="4.400" ry="1.700" fill="#c9c23f" stroke="#2a1a0a" stroke-width="1.400"/></svg>'
+};
+const oelProz = m => { const p = Math.round((m - 1) * 100); return (p >= 0 ? '+' : '−') + Math.abs(p) + ' %'; };
+// Verlauf des Ölpreises in den letzten sechs Minuten
+function oelKurve() {
+  const z = S.oel.z, W = 300, H = 74, X = t => (1 + t / 360) * (W - 16) + 4, Y = m => H - 8 - (m - .5) * (H - 16), p = [];
+  for (let t = -360; t <= 0; t += 8) p.push(`${r1(X(t))} ${r1(Y(R.oelMarkt(z + t)))}`);
+  const m = R.oelMarkt(z), c = m >= 1.2 ? '#3f9a2f' : m <= .8 ? '#d8473a' : '#d9921c';
+  return `<path d="M0 ${r1(Y(1))}H${W}" stroke="#2a1a0a" stroke-opacity=".3" stroke-width="1.500" stroke-dasharray="4 5"/><path d="M${p.join('L')}L${r1(X(0))} ${H}L${r1(X(-360))} ${H}Z" fill="${c}" opacity=".18"/><path d="M${p.join('L')}" fill="none" stroke="${c}" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${r1(X(0))}" cy="${r1(Y(m))}" r="5.500" fill="${c}" stroke="#2a1a0a" stroke-width="2"/>`;
+}
+function oelNeues(lv) { // was die nächste Stufe bringt
+  const a = []; if (R.oelN(lv + 1) > R.oelN(lv)) a.push('ein Olivenbaum mehr');
+  if (lv + 1 === R.OEL.HELFER) a.push('ein Erntehelfer, der auch ohne dich schüttelt'); if (lv + 1 === R.OEL.STEINE) a.push('ein zweiter Mühlstein, der doppelt so schnell presst'); if (lv + 1 === R.OEL.GOLD) a.push('25 % höherer Ölpreis');
+  return a;
+}
+let oelKz = -9; // Uhrzeit der zuletzt gezeichneten Preis-Kurve
+function fyOel() {
+  oelKz = -9;
+  const O = S.oel, lv = O.lv, c = R.oelKost(S), bild = (l, zu, sub) => `<div class="fyhero fyoel${zu ? ' zu' : ''}">${TOSK.oelBild(l)}<div class="fyplate"><b>Ölmühle</b><span>${sub}</span></div></div>`;
+  if (lv < 0) return ['Ölmühle', `<div class="fyw fydorfw">${bild(0, true, 'Noch nicht gebaut')}
+    <div class="fyunl"><div class="fyunl-h">Olivenöl als zweites Geschäft</div><p class="fyhint">Deine Olivenbäume tragen Früchte. Tippe auf reife Bäume, um sie zu schütteln. Die Mühle presst daraus Öl, und du verkaufst es, wenn der Preis gut ist.</p>
+      <button class="btn gold fxbuy" data-act="oelbau" data-cost="${c}"><span class="fxbuy-l">Ölmühle bauen<small>Mit 4 Olivenbäumen</small></span><span class="fxbuy-p">${fyNb(eur(c))}</span></button></div></div>`];
+  const n = R.oelN(lv), voll = lv >= R.OEL.MAX, neu = oelNeues(lv);
+  let nx = null; for (let l = lv + 1; l < R.OEL.MAX && !nx; l++) if (oelNeues(l).length) nx = [l + 1, oelNeues(l)[0]];
+  const stufe = voll ? '<div class="goal"><b>Deine Ölmühle ist voll ausgebaut.</b><br>Mehr Öl geht nicht!</div>'
+    : `<div class="fxlv"><div class="fxlv-n"><small>Stufe</small><b>${lv}</b></div><div class="fxlv-r"><span class="fxlv-x">${neu.length ? `Nächste Stufe: <b>${neu.join(' und ')}</b>` : `Jede Stufe: <b>mehr Oliven</b> an jedem Baum${nx ? `. Ab Stufe ${nx[0]}: ${nx[1]}` : ''}`}</span></div>
+      <button class="btn fxbuy" data-act="oelbau" data-cost="${c}"><span class="fxbuy-l">Ausbauen<small>Je Baum ${fmt(R.oelKg(lv), 1)} → ${fmt(R.oelKg(lv + 1), 1)} kg</small></span><span class="fxbuy-p">${fyNb(eur(c))}</span></button></div>`;
+  return ['Ölmühle', `<div class="fyw fydorfw">${bild(lv, false, 'Stufe ' + lv)}
+    <div class="fyflow">
+      <div class="fyfl"><span class="fxi">${OEL_I.olive}</span><div class="fyfl-m"><small>Reife Bäume</small><div class="fyoelb" id="fyo-t">${fxN(n).map(k => `<i id="fyo-t${k}"><u></u></i>`).join('')}</div></div><button class="btn gold sm" id="fyo-alle" data-act="oelalle">Schütteln</button></div>
+      <div class="fyfl"><span class="fxi">${OEL_I.krug}</span><div class="fyfl-m"><small id="fyo-lt">Öl in den Krügen</small><div class="fybar fyo"><i id="fyo-l"></i></div></div><b id="fyo-lv"></b></div>
+      <p class="fyhint" id="fyo-h"></p>
+    </div>
+    <div class="fyoelp"><div class="fyoelp-h"><small>Preis je Liter</small><b id="fyo-p"></b><span id="fyo-m"></span></div><svg viewBox="0 0 300 74" id="fyo-k" aria-hidden="true"></svg>
+      <button class="btn gold fxbuy" id="fyo-v" data-act="oelverk"><span class="fxbuy-l">Öl verkaufen<small id="fyo-vt"></small></span><span class="fxbuy-p" id="fyo-ve"></span></button></div>
+    ${stufe}<p class="ct">Der Ölpreis geht alle paar Minuten rauf und runter. Das Öl läuft nicht weg, nur wenn die Krüge voll sind, macht die Mühle Pause.</p></div>`];
+}
+function fyOelTick() {
+  const O = S.oel, lv = O.lv; if (lv < 0 || !$('fyo-l')) return;
+  const n = R.oelN(lv), cap = R.oelCap(lv), voll = O.l >= cap - .5, m = R.oelMarkt(O.z), da = R.oelBereit(); let reif = 0;
+  for (let k = 0; k < n; k++) { const f = Math.min(1, (O.t[k] || 0) / R.OEL.REIF), e = $('fyo-t' + k); if (f >= 1) reif++; if (e) { e.firstChild.style.height = f * 100 + '%'; e.classList.toggle('reif', f >= 1); } }
+  const alle = $('fyo-alle'); alle.disabled = !reif || R.oelVoll(S);
+  $('fyo-l').style.width = Math.min(100, O.l / cap * 100) + '%'; setTxt($('fyo-lv'), fyNb(`${fmt(Math.floor(O.l))} von ${fmt(cap)} L`));
+  setTxt($('fyo-h'), voll ? 'Die Krüge sind voll. Verkauf dein Öl, dann presst die Mühle weiter.' : O.k > 0 ? `Die Mühle presst gerade ${fmt(Math.ceil(O.k))} kg Oliven zu Öl.` : reif ? 'Die Mühle wartet auf Oliven. Schüttle die reifen Bäume!' : 'Die Oliven reifen noch.');
+  setTxt($('fyo-p'), da ? eur(R.oelPreis(S)) : '…'); setTxt($('fyo-m'), `${m >= 1.2 ? 'Guter Preis' : m <= .8 ? 'Schlechter Preis' : 'Normaler Preis'} (${oelProz(m)})`);
+  const me = $('fyo-m'), cl = m >= 1.2 ? 'gut' : m <= .8 ? 'schlecht' : ''; if (me.className !== cl) me.className = cl;
+  if (Math.abs(O.z - oelKz) > 1) { oelKz = O.z; $('fyo-k').innerHTML = oelKurve(); }
+  const b = $('fyo-v'); b.disabled = O.l < 1 || !da; setTxt($('fyo-vt'), `${fmt(Math.floor(O.l))} Liter`); setTxt($('fyo-ve'), fyNb(eur(da ? O.l * R.oelPreis(S) : 0)));
+}
+
+// ---------- Reise zwischen den beiden Weingütern (Valentin, 25.12.2026: „Beide laufen weiter“) ----------
+// Landschaft von Deutschland (links) nach Italien (rechts) als langer Streifen: Beim Reisen zieht sie am Auto vorbei,
+// ein Ausschnitt davon ist das Bild der Weingüter im Feld „Meine Weingüter“.
+const RV = (() => {
+  const O = 'stroke="#2a1a0a" stroke-width="2.6" stroke-linejoin="round"', o = 'stroke="#2a1a0a" stroke-width="1.6" stroke-linejoin="round"', p = r1;
+  // Hügelkette durch die Punkte [x, y], unten bis y0 gefüllt
+  const berg = (P, fill, y0 = 400, ex = '') => { let d = `M${P[0][0]} ${y0}V${P[0][1]}`; for (let k = 1; k < P.length; k++) { const [a, b] = P[k - 1], [x, y] = P[k], m = (a + x) / 2; d += `C${p(m)} ${b} ${p(m)} ${y} ${x} ${y}`; } return `<path d="${d}V${y0}Z" fill="${fill}" ${ex}/>`; };
+  const baum = (x, y, s = 1, c = '#4f9a3a') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0V-16H3V0Z" fill="#7a5230" ${o}/><path d="M0 -58c-13 0-17 9-15 15-9 3-8 16 2 18 5 6 21 6 26 0 10-2 11-15 2-18 2-6-2-15-15-15z" fill="${c}" ${O}/><path d="M-8 -46q4-6 10-5M-13 -33q4-4 8-3" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+  const zyp = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-2 0V-8H2V0Z" fill="#6b4226" ${o}/><path d="M0 -92C9 -66 12 -30 8 -10Q0 -2 -8 -10C-12 -30 -9 -66 0 -92Z" fill="#3f6f38" ${O}/><path d="M-1 -76C-6 -52 -7 -32 -5 -16" stroke="#8fbf6a" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+  const olive = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 0Q0 -10 -7 -22L0 -18L7 -24Q2 -10 5 0Z" fill="#8a6a4a" ${o}/><path d="M-20 -24c-9-7-3-20 8-18 3-11 21-11 24 0 12-2 16 12 7 18-9 8-31 8-39 0z" fill="#9db56a" ${O}/><path d="M-12 -34q6-7 13-6" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#5b3a6e"><circle cx="-9" cy="-25" r="2.200"/><circle cx="2" cy="-27" r="2.200"/><circle cx="11" cy="-24" r="2.200"/></g></g>`;
+  // Fachwerkhaus und Villa
+  const fach = (x, y, s = 1, w = 76) => { const h = 34, b = w / 4; return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-${h}H${w}V0Z" fill="#fff6e0" ${O}/><path d="M${b} 0V-${h}M${2 * b} 0V-${h}M${3 * b} 0V-${h}M0 -${h / 2}H${w}M0 0L${b} -${h / 2}M${w} 0L${3 * b} -${h / 2}" stroke="#8a4f2a" stroke-width="3" fill="none"/><path d="M-9 -${h}L12 -${h + 34}H${w - 12}L${w + 9} -${h}Z" fill="#d9543c" ${O}/><path d="M${w - 26} -${h + 30}V-${h + 44}h10v20" fill="#b9826a" ${o}/><path d="M${b + 5} -13h9v13h-9z" fill="#6b4226" ${o}/><path d="M${2 * b + 5} -28h9v8h-9zM5 -28h9v8H5z" fill="#bfe3f2" ${o}/></g>`; };
+  const villa = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M62 0V-78H90V0Z" fill="#f2c583" ${O}/><path d="M56 -78L76 -94L96 -78Z" fill="#cf6a3e" ${O}/><path d="M70 -68h11v12H70z" fill="#5b8a5a" ${o}/><path d="M0 0V-44H70V0Z" fill="#f7d49a" ${O}/><path d="M-8 -44L10 -62H62L78 -44Z" fill="#dd7a48" ${O}/><path d="M4 -50H72M10 -56H68" stroke="#b5552c" stroke-width="2" fill="none"/>${[8, 28, 48].map(q => `<path d="M${q} 0V-14a7 7 0 0 1 14 0V0Z" fill="#8a4f2a" ${o}/><path d="M${q + 2} -38h9v10h-9z" fill="#5b8a5a" ${o}/>`).join('')}</g>`;
+  const turm = (x, y, h, c) => `<path d="M${x} ${y}V${y - h}h15V${y}Z" fill="${c}" ${o}/><path d="M${x - 2} ${y - h}v-5h4v3h3v-3h5v3h3v-3h4v5z" fill="${c}" ${o}/><path d="M${x + 5} ${y - h + 9}h5v7h-5z" fill="#7a4a30"/>`;
+  // Rebzeilen auf einem Hang
+  const reben = (x, y, n, w, c, k = -.12) => fxN(n).map(q => { const a = x + q * 7, b = y + q * 15, W = w - q * 14; return `<path d="M${a} ${b}l${W} ${p(W * k)}" stroke="${dk(c, .32)}" stroke-width="10" stroke-linecap="round"/><path d="M${a} ${b - 3}l${W} ${p(W * k)}" stroke="${c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 11"/>`; }).join('');
+  const verlauf = (id, a, b, x0 = 1430, x1 = 1770) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x0}" x2="${x1}" y1="0" y2="0"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  // Hinten: Himmel und ferne Hügel, je Land ein Bild (1600 x 700)
+  const himmel = r => { const it = r === 'it', q = it ? ['#ffcf8a', '#fff0cd', '#fff6df'] : ['#6fc3ee', '#c9ecf7', '#f2f9e6']; return `<linearGradient id="rvh${r}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${q[0]}"/><stop offset=".55" stop-color="${q[1]}"/><stop offset="1" stop-color="${q[2]}"/></linearGradient><rect width="1600" height="700" fill="url(#rvh${r})"/>
+    <circle cx="${it ? 930 : 690}" cy="${it ? 300 : 210}" r="${it ? 62 : 44}" fill="#fff3b8"/><circle cx="${it ? 930 : 690}" cy="${it ? 300 : 210}" r="${it ? 46 : 33}" fill="#ffd75a"/>
+    ${[[560, 150, 1], [900, 110, .8], [1080, 210, .7], [300, 220, .8], [1330, 160, 1]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-46 0c-12-14 8-26 20-18 6-16 34-16 38 0 16-6 32 8 22 18z" fill="#fff" fill-opacity="${it ? .75 : .95}"/>`).join('')}
+    ${it ? berg([[0, 430], [260, 380], [520, 440], [800, 370], [1100, 430], [1360, 380], [1600, 430]], '#dcb0a0', 700) + berg([[0, 480], [300, 430], [620, 490], [900, 440], [1200, 490], [1600, 440]], '#dfbb74', 700) : berg([[0, 420], [240, 360], [500, 430], [780, 350], [1080, 420], [1340, 370], [1600, 420]], '#9cc7c4', 700) + berg([[0, 480], [280, 420], [600, 480], [880, 420], [1200, 480], [1600, 430]], '#8cc48a', 700)}`; };
+  // Mitte: Hügel mit Reben, Dörfern und Zypressen (3200 x 400)
+  const mitte = () => `<defs>${verlauf('rvm', '#79bf5a', '#e6bd5c')}${verlauf('rvm2', '#8fce68', '#f0cf78')}</defs>
+    ${berg([[0, 150], [240, 90], [520, 170], [820, 100], [1120, 170], [1400, 120], [1640, 170], [1900, 100], [2180, 170], [2460, 90], [2760, 170], [3000, 110], [3200, 160]], 'url(#rvm2)', 400, O)}
+    ${baum(120, 126, .8, '#3f8a3a')}${baum(160, 116, .95)}${fach(300, 108, .9)}${fach(382, 128, .75, 60)}${baum(460, 160, .8)}${fach(770, 112, .95)}${baum(735, 116, .9, '#3f8a3a')}${baum(880, 116, .8)}${baum(1300, 138, .9)}${baum(1340, 134, .7, '#3f8a3a')}
+    ${zyp(1820, 128, .7)}${zyp(1846, 120, .8)}${villa(1880, 116, .9)}${zyp(1986, 122, .85)}${zyp(2012, 134, .7)}${turm(2404, 108, 58, '#e0b27a')}${turm(2430, 104, 76, '#d6a267')}${turm(2458, 102, 50, '#e8c08a')}${turm(2484, 104, 64, '#d6a267')}<path d="M2390 112v-20h26v20zM2446 104v-16h20v16zM2500 108v-18h28v18z" fill="#f2cf98" ${o}/><path d="M2386 92h34l-6-9h-22zM2496 90h36l-6-9h-24z" fill="#cf6a3e" ${o}/>${zyp(2560, 128, .6)}${zyp(2960, 124, .8)}${zyp(2986, 118, .9)}${zyp(3012, 118, .8)}
+    ${berg([[0, 260], [300, 200], [640, 270], [980, 190], [1300, 260], [1600, 210], [1880, 270], [2200, 190], [2560, 265], [2900, 200], [3200, 250]], 'url(#rvm)', 400, O)}
+    ${reben(210, 236, 5, 200, '#4f9a3a')}${reben(870, 226, 5, 220, '#4f9a3a')}${reben(2090, 226, 5, 230, '#7fa03c')}${reben(2800, 232, 5, 210, '#7fa03c')}${baum(620, 270, 1)}${baum(1190, 246, 1.05, '#3f8a3a')}${baum(1420, 246, .9)}${zyp(1760, 252, .95)}${zyp(1792, 260, 1.05)}${olive(1960, 262, 1)}${zyp(2420, 246, 1)}${zyp(2452, 256, .9)}${olive(2640, 262, 1.1)}`;
+  // Vorne: Wiese, Straße und Schild an der Grenze (3200 x 400)
+  const vorne = schild => { const blume = (x, y, c) => `<circle cx="${x}" cy="${y}" r="4.500" fill="${c}"/><circle cx="${x}" cy="${y}" r="1.600" fill="#2a1a0a" fill-opacity=".6"/>`; return `<defs>${verlauf('rvv', '#5dad45', '#d9a944')}${verlauf('rvs', '#a9a39c', '#c9ad86')}${verlauf('rvu', '#4a9438', '#c08f36')}</defs>
+    ${berg([[0, 262], [400, 240], [800, 266], [1200, 244], [1600, 262], [2000, 242], [2400, 266], [2800, 242], [3200, 262]], 'url(#rvv)', 400, O)}
+    ${reben(300, 270, 2, 170, '#3f8a34', 0)}${reben(1010, 268, 2, 180, '#3f8a34', 0)}${reben(2230, 268, 2, 190, '#6f9434', 0)}${baum(560, 268, 1.25)}${baum(1290, 262, 1.3, '#3f8a3a')}${zyp(1800, 262, 1.25)}${zyp(1842, 266, 1.4)}${olive(2050, 266, 1.4)}${zyp(2560, 268, 1.3)}${olive(2720, 268, 1.35)}${zyp(3040, 262, 1.35)}
+    <path d="M0 292H3200V352H0Z" fill="url(#rvs)" ${O}/><path d="M0 322H3200" stroke="#fff6dc" stroke-width="5" stroke-dasharray="38 30"/>
+    <path d="M0 354H3200V400H0Z" fill="url(#rvu)"/>${fxN(30).map(k => { const x = 40 + k * 106, y = 368 + (k * 17) % 22; return x < 1560 ? blume(x, y, ['#fff', '#ffd54a', '#e59ad0'][k % 3]) + `<path d="M${x + 40} ${y + 8}q2-10 5-14q1 8 3 14z" fill="#3a7f2c"/>` : blume(x, y, '#e8364f') + blume(x + 15, y + 7, '#e8364f'); }).join('')}
+    ${!schild ? '' : `<g transform="translate(1600 292)"><path d="M-5 0V-186H5V0Z" fill="#8a5a33" ${O}/><path d="M9 -180H112L130 -164L112 -148H9Z" fill="#fff6dc" ${O}/><path d="M-9 -142H-140L-158 -126L-140 -110H-9Z" fill="#fff6dc" ${O}/><g font-family="Fraunces,Georgia,serif" font-weight="900" font-size="21" fill="#7a1a33" text-anchor="middle"><text x="62" y="-157">Toskana</text><text x="-76" y="-119">Deutschland</text></g></g>`}`; };
+  // Kleiner roter Wagen mit Koffer und Weinfass auf dem Dach, fährt nach rechts
+  const auto = `<svg viewBox="0 0 150 104" aria-hidden="true"><ellipse cx="75" cy="97" rx="64" ry="6" fill="#20103a" fill-opacity=".25"/><g class="rv-hop"><rect x="42" y="12" width="26" height="18" rx="8" fill="#b7773f" ${O}/><path d="M49 12.500v17M61 12.500v17" stroke="#2a1a0a" stroke-width="2"/><rect x="72" y="15" width="28" height="15" rx="3" fill="#e0b25a" ${O}/><path d="M80 15v-4h12v4M72 22h28" stroke="#2a1a0a" stroke-width="2" fill="none"/><path d="M38 31H108" stroke="#2a1a0a" stroke-width="3.500" stroke-linecap="round"/>
+    <path d="M10 82V66Q11 56 24 55L36 38Q39 33 47 33H96Q104 33 109 40L119 55Q138 57 140 70V82Q140 86 136 86H14Q10 86 10 82Z" fill="#e8364f" ${O}/><path d="M37 55L46 42Q47 40 50 40H70V55ZM76 40H95Q99 40 101 43L109 55H76Z" fill="#cfeeff" ${o}/><path d="M48 53l9-11h5l-9 11zM84 53l8-11h4l-8 11z" fill="#fff" fill-opacity=".7"/><path d="M12 68H138" stroke="#fff" stroke-opacity=".45" stroke-width="3"/><path d="M73 57V84M78 63h9" stroke="#2a1a0a" stroke-width="2" stroke-linecap="round"/><circle cx="133" cy="66" r="5.500" fill="#ffe98a" ${o}/><rect x="10" y="62" width="7" height="9" rx="2" fill="#ff9d4a" ${o}/><path d="M6 82h22M118 82h26" stroke="#e8e2d6" stroke-width="5" stroke-linecap="round"/><path d="M6 82h22M118 82h26" stroke="#2a1a0a" stroke-width="1" stroke-linecap="round"/></g>
+    ${[38, 112].map(x => `<circle cx="${x}" cy="84" r="13.500" fill="#3a3038" ${O}/><g class="rv-rad" style="transform-origin:${x}px 84px"><circle cx="${x}" cy="84" r="6.500" fill="#e8e2d6" ${o}/><path d="M${x - 6} 84h12M${x} 78v12" stroke="#2a1a0a" stroke-width="1.600"/></g>`).join('')}</svg>`;
+  let mit = '', vor = '';
+  const M = () => mit || (mit = mitte()), V = () => vor || (vor = vorne(true));
+  // Postkarte eines Weinguts, n = eigene Kennung für die Farbverläufe
+  let n = 0;
+  const karte = r => { const k = 'p' + (++n) + '-', it = r === 'it', x = it ? 1660 : 550, svg = `<svg viewBox="0 0 440 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(${it ? -650 : -330} ${it ? -240 : -170})">${himmel(r)}</g><g transform="translate(${-x} 8)">${M()}</g><g transform="translate(${-x} -78)">${vorne(false)}</g></svg>`; return svg.replace(/id="rv/g, `id="${k}rv`).replace(/url\(#rv/g, `url(#${k}rv`); };
+  return { himmel, M, V, auto, karte };
+})();
+const HAUS_ = () => S.reg === 'it' ? 'Villa' : 'Gutshaus';
+const andere = r => r === 'it' ? 'de' : 'it';
+
+// Feld „Meine Weingüter“: beide Weingüter mit Kasse und Verdienst, dazu der Knopf zum Hinreisen
+function fyReise() {
+  const hier = S.reg, da = andere(hier), A = S.alt, offen = R.reiseOffen(S);
+  const kopf = (r, sub, zu) => `<div class="fyhero fyort${zu ? ' zu' : ''}">${RV.karte(r)}<div class="fyplate"><b>${R.ORT[r].n}</b><span>${sub}</span></div></div>`;
+  const zahlen = (r, X) => `<div class="fy2">${fyC(FYI.coin, 'In der Kasse', '', ` id="fyr-m-${r}"`)}${fyC(FYI.chart, 'Verdienst', '', ` id="fyr-r-${r}"`)}</div>`;
+  const hierK = `${fySec('Hier bist du gerade')}${kopf(hier, `${Object.keys(S.unl).length} von ${R.WINES.length} Rebsorten`)}${zahlen(hier, S)}`;
+  if (!offen) return ['Meine Weingüter', `<div class="fyw fydorfw">${kopf('it', `Ab ${R.TOS_REN} Renommee`, true)}
+    <div class="goal"><b>Dein zweites Weingut in der Toskana</b><br>Mit ${R.TOS_REN} Renommee kannst du hinreisen: neue Rebsorten, neue Läden auf der Piazza und eine eigene Ölmühle. Dein Weingut in Deutschland bleibt und arbeitet weiter.<div class="meter"><i style="width:${Math.min(100, S.ren / R.TOS_REN * 100)}%"></i></div>${fmt(S.ren)} von ${R.TOS_REN} Renommee</div>
+    <p class="ct">Renommee bekommst du beim Neustart im Gutshaus.</p><button class="btn gold" data-map="pre">Zum Gutshaus</button></div>`];
+  const daK = A ? `${kopf(da, `${Object.keys(A.unl).length} von ${R.WINES.length} Rebsorten`)}${zahlen(da, A)}<button class="btn gold fxbuy fyreis" data-act="reise"><span class="fxbuy-l">${da === 'it' ? 'In die Toskana reisen' : 'Nach Deutschland reisen'}<small>Kostet nichts, dauert nur einen Moment</small></span></button>`
+    : `${kopf('it', 'Wartet auf dich')}<div class="fyunl"><div class="fyunl-h">Gründe dein zweites Weingut</div><p class="fyhint">In der Toskana fängst du klein an: zehn neue Rebsorten, neue Läden auf der Piazza und eine eigene Ölmühle. Dein Weingut in Deutschland bleibt und arbeitet weiter.</p>
+      <button class="btn gold fxbuy fyreis" data-act="reise"><span class="fxbuy-l">Auf in die Toskana!<small>Kostet nichts, du kannst jederzeit zurück</small></span></button></div>`;
+  return ['Meine Weingüter', `<div class="fyw fydorfw">${daK}${hierK}
+    <p class="ct">Das Weingut, an dem du gerade nicht bist, arbeitet langsamer weiter, so wie wenn du das Spiel schließt. Jedes hat seine eigene Kasse. Renommee und alles aus dem Stammhaus gelten für beide.</p></div>`];
+}
+function fyReiseTick() {
+  const z = (r, m, v) => { const a = $('fyr-m-' + r), b = $('fyr-r-' + r); if (a) { setTxt(a, fyNb(eur(m))); setTxt(b, fyNb(eur(v)) + '/s'); } };
+  z(S.reg, S.money, inc); if (S.alt) z(S.alt.reg, S.alt.money, R.altRev(S));
+}
+// Begrüßung beim allerersten Besuch
+function fyCiao() {
+  const z = (ico, t, x) => `<div class="fxc fxc-wide"><span class="fxi">${ico}</span><div><small>${t}</small><b>${x}</b></div></div>`;
+  return ['Benvenuto!', `<div class="fyw fydorfw"><div class="fyhero fyort">${RV.karte('it')}<div class="fyplate"><b>Dein Weingut in der Toskana</b><span>Willkommen!</span></div></div>
+    ${z(FXI.grape('#4b1838'), 'Neue Reben', 'Zehn neue Sorten, von Trebbiano bis Brunello')}${z(FYI.store, 'Neue Läden', 'Auf der Piazza, vom Alimentari bis zum Grand Hotel')}${z(OEL_I.olive, 'Ganz neu', 'Deine Ölmühle: Oliven schütteln, Öl pressen, zum guten Preis verkaufen')}
+    <p class="ct">Dein Weingut in Deutschland arbeitet solange weiter. Mit dem Knopf rechts oben reist du jederzeit hin und her.</p>
+    <button class="btn gold" data-act="sheetclose">Los geht's</button></div>`];
+}
+
+// Knopf auf der Karte, rechts unter dem Zoom. Vor 10 Renommee zeigt er schon nach dem ersten Neustart, worauf man sich freuen kann.
+const REISE_I = {
+  it: '<svg aria-hidden="true" viewBox="0 0 30 30"><path d="M1.500 25Q9 14 17 19T28.500 17V28.500H1.500Z" fill="#f0c04e" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><circle cx="21.500" cy="8" r="4.500" fill="#ff9d3a" stroke="#2a1a0a" stroke-width="1.800"/><path d="M10 3c3.500 6 4 13 2.500 17h-5C6 16 6.500 9 10 3z" fill="#4c8a3c" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/></svg>',
+  de: '<svg aria-hidden="true" viewBox="0 0 30 30"><path d="M1.500 24Q9 17 17 20.500T28.500 19V28.500H1.500Z" fill="#7fca58" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><path d="M7 22V12.500h16V22z" fill="#fff6e0" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><path d="M15 13v9M7 17.500h16M7 22l8-4.500 8 4.500" stroke="#8a4f2a" stroke-width="1.600" fill="none"/><path d="M4 13L10 4h10l6 9z" fill="#e0523c" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/></svg>'
+};
+let reiseK = '';
+function reiseHud() {
+  const el = $('kreise'), offen = R.reiseOffen(S), da = andere(S.reg), an = S.tut < 0 && (offen || S.runs > 0), k = S.reg + (an ? (offen ? 1 : 0) + (offen && !S.alt ? 'neu' : '') : '-');
+  if (k === reiseK) return;
+  reiseK = k; setTxt($('k-haus'), HAUS_()); el.hidden = !an; if (!an) return;
+  el.innerHTML = REISE_I[da] + (offen ? '' : `<span class="kr-l">${FXI.lock}</span>`) + (k.endsWith('neu') ? '<i class="kr-n">!</i>' : '') + `<small>${R.ORT[da].n}</small>`;
+  el.classList.toggle('zu', !offen); el.setAttribute('aria-label', offen ? `Meine Weingüter: ${R.ORT[da].nach} reisen` : `Zweites Weingut in der Toskana, ab ${R.TOS_REN} Renommee`);
+}
+// Einmal sagen, dass die Toskana offen ist (erst wenn keine andere Meldung da ist)
+function reiseMeld() {
+  if (S.alt || S.reg === 'it' || S.qc.tosk || S.tut >= 0 || !R.reiseOffen(S) || !$('toast').hidden || sheet || shownView !== 'karte') return;
+  S.qc.tosk = 1; save();
+  toast('Die Toskana wartet auf dich! Dort kannst du ein zweites Weingut gründen. Tippe rechts auf den neuen Knopf „Toskana“.');
+}
+
+// Alles, was die Oberfläche sich zum bisherigen Weingut gemerkt hat, vergessen und neu zeichnen
+function ortNeu() {
+  inc = R.flow.rev; dirty = false; preAsk = wipeAsk = false; compW = null; fireAsk = null; appKey = ''; bossN = -1; sceneKey = ''; questKey = ''; hudQuest = ''; fyQK = ''; kutPk = '?'; reiseK = '?';
+  for (const k in fySel) fySel[k] = null;
+  hafKey = trSeen = undefined; hafSeen = null; SCH.ph = 'weg'; SCH.typ = 0; KUT.on = false;
+  mapNorm = ''; mvRoh = []; sheet = null; mapScene = 'out'; delete cam.out; delete cam.cellar;
+  renderAll(); update(); camApply(); save(); last = performance.now();
+}
+let reist = false;
+function reise() {
+  if (reist || !R.reiseOffen(S)) return;
+  const erst = !S.alt, nach = andere(S.reg), it = nach === 'it', still = wegStill();
+  reist = true; closeSheet(); $('toast').hidden = true;
+  const el = document.createElement('div'); el.className = 'reisev' + (it ? '' : ' heim'); el.setAttribute('role', 'status');
+  const h = innerHeight, w = innerWidth, H = Math.round(Math.max(300, Math.min(h * .5, 520))), W = 8 * H, D = Math.min(W - w, Math.max(900, w * 1.15)), weg = d => `--a:${Math.round((w - W + d) / 2)}px;--b:${Math.round((w - W - d) / 2)}px`;
+  el.innerHTML = `<svg class="rv-h" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${RV.himmel(S.reg)}</svg><svg class="rv-h rv-neu" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${RV.himmel(nach)}</svg>
+    <div class="rv-s" style="height:${H}px"><div class="rv-l" style="width:${W}px;top:${-Math.round(H * .1)}px;${weg(D * .7)}"><svg viewBox="0 0 3200 400" aria-hidden="true">${RV.M()}</svg></div><div class="rv-l" style="width:${W}px;${weg(D)}"><svg viewBox="0 0 3200 400" aria-hidden="true">${RV.V()}</svg></div><div class="rv-c" style="width:${Math.round(H * .43)}px;bottom:${Math.round(H * .135)}px">${RV.auto}</div></div>
+    <div class="rv-t"><b>${it ? erst ? 'Auf in die Toskana!' : 'Zurück in die Toskana' : 'Zurück nach Deutschland'}</b><small>Dein Weingut ${R.ORT[S.reg].wo} arbeitet weiter</small></div>`;
+  document.body.appendChild(el);
+  const T = still ? 900 : 2100, t0 = performance.now();
+  // Gewechselt wird, sobald der Vorhang alles verdeckt. Das Neuzeichnen dauert am Handy einen Moment, das Auto fährt solange weiter.
+  setTimeout(() => {
+    const n = R.travel(S); if (n) { S = n; S.qc.tosk = 1; ortNeu(); if (S.alt) S.alt.qc.tosk = 1; }
+    setTimeout(() => { el.classList.add('weg'); reist = false; if (erst && n) openSheet('ciao'); setTimeout(() => el.remove(), 420); }, Math.max(250, T - (performance.now() - t0)));
+  }, still ? 260 : 480);
+}
+
 function drawOut() {
+  if (S.reg === 'it') return TOSK.bild();
   ISO = { ox: OUT_N * TWH + 60, oy: 150 };
   SH = []; OB = []; TOP = []; FX = []; GL = []; RING = []; MAPPOS = {};
   const bg = ground();
@@ -7193,7 +8430,7 @@ function drawCellar() {
 // Alle vier stecken in #mapw. Beim Wischen und Zoomen bewegt sich nur #mapw.
 // Gezeichnet wird weiter wie immer in drawOut() und drawCellar(): mvBau() nimmt die beweglichen Teile danach heraus.
 // Maße in Karten-Einheiten, --z rechnet sie in Bildpunkte um (gesetzt in camApply).
-const MV_SEL = '.kflow,.mring,.rduck,.duck,.sheep,.mwalk,.smk,.mbub,.fdan,.fwip,.fnot,.flmp,.ffw,[data-weg],[data-kut],[data-sch]';
+const MV_SEL = '.kflow,.mring,.rduck,.duck,.sheep,.mwalk,.smk,.mbub,.fdan,.fwip,.fnot,.flmp,.ffw,[data-weg],[data-kut],[data-sch],[data-oel]';
 const MV_WEG = { mwalk: [44, 22], duck: [40, 8], sheep: [8, 4], rduck: [-72, 36], smk: [0, -30], mbub: [0, -22], fnot: [9, -40] }; // wie weit sie sich bewegen (wie im CSS)
 const MV_ID = [1, 0, 0, 1, 0, 0], mvMul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
 let mvBoxen = new WeakMap(), mvMats = new WeakMap(), mvUnits = [];
@@ -7293,9 +8530,15 @@ function mvFolgeWeg(u) { if (u.f) u.f.remove(); u.f = undefined; }
 // Weg einer Figur in ihre Fläche umrechnen
 function mvFlaeche(M, k, b, svg) {
   if (k === 'weg') {
-    const w = WEGE[M.dataset.weg], [ax, ay] = P(...w.a), Z = [w.b, w.b0 || w.b, w.nb].filter(Boolean).map(q => { const [x, y] = P(...q); return [x - ax, y - ay]; });
+    const w = WEGE[M.dataset.weg];
+    if (w.h) { // Weg über Hügel: unterwegs mehrmals messen
+      const [ax, ay] = P(...w.a, TOSK.H(...w.a)), Q = Array.from({ length: 9 }, (_, q) => { const i = w.a[0] + (w.b[0] - w.a[0]) * q / 8, j = w.a[1] + (w.b[1] - w.a[1]) * q / 8, [x, y] = P(i, j, TOSK.H(i, j)); return [x - ax, y - ay]; });
+      return [hull(Q.flatMap(([dx, dy]) => mvEcken(b, dx, dy)))];
+    }
+    const [ax, ay] = P(...w.a), Z = [w.b, w.b0 || w.b, w.nb].filter(Boolean).map(q => { const [x, y] = P(...q); return [x - ax, y - ay]; });
     return [hull([[0, 0], ...Z].flatMap(([dx, dy]) => mvEcken(b, dx, dy)))];
   }
+  if (k === 'kut' && S.reg === 'it') return [0, 1].map(q => hull(Array.from({ length: 9 }, (_, n) => { const [a, c] = [KUT_IT[q], KUT_IT[q + 1]], i = a[0] + (c[0] - a[0]) * n / 8, j = a[1] + (c[1] - a[1]) * n / 8; return mvEcken(b, (i - j) * TWH, (i + j) * THH - kutZ(i, j)); }).flat()));
   if (k === 'kut') { const Q = KUT_WEG.map(([i, j]) => [(i - j) * TWH, (i + j) * THH]); return [0, 1].map(q => hull([...mvEcken(b, ...Q[q]), ...mvEcken(b, ...Q[q + 1])])); }
   if (k === 'sch') return schFlaeche(b);
   if (k === 'fdan' || k === 'fwip') b = mvPad(b, k === 'fdan' ? 9 : 3); // tanzt um seinen Platz herum
@@ -7308,7 +8551,7 @@ function mvHeraus(wo, vor) {
   const M0 = [...wo.querySelectorAll(MV_SEL)];
   if (!M0.length) return neu;
   svg.classList.add('mess'); // beim Messen auch das zeigen, was gerade versteckt ist
-  const kind = M => M.dataset.weg ? 'weg' : M.dataset.kut ? 'kut' : M.dataset.sch ? 'sch' : MV_SEL.split(',').map(x => x.slice(1)).find(c => M.classList.contains(c));
+  const kind = M => M.dataset.weg ? 'weg' : M.dataset.kut ? 'kut' : M.dataset.sch ? 'sch' : M.dataset.oel ? 'oel' : MV_SEL.split(',').map(x => x.slice(1)).find(c => M.classList.contains(c));
   const L = M0.map(M => ({ M, k: kind(M), b: mvBox(M, svg), delay: getComputedStyle(M).animationDelay }));
   // Alles, was die Kopien brauchen, in einem Rutsch messen, bevor etwas umgebaut wird (sonst rechnet der Browser jedes Mal neu)
   for (const M of M0) for (let n = M; n !== svg; n = n.parentNode) for (let q = n.nextElementSibling; q && !mvBoxen.has(q); q = q.nextElementSibling) mvBox(q, svg);
@@ -7358,6 +8601,7 @@ function mvHeraus(wo, vor) {
     if (M.dataset.weg) { d.dataset.weg = M.dataset.weg; C.removeAttribute('data-weg'); }
     if (M.dataset.kut) { d.dataset.kut = M.dataset.kut; C.removeAttribute('data-kut'); }
     if (M.dataset.sch) { d.dataset.sch = M.dataset.sch; C.removeAttribute('data-sch'); }
+    if (M.dataset.oel) { d.dataset.oel = M.dataset.oel; C.removeAttribute('data-oel'); }
     d.append(d._svg = mvSvg(B, mvHuelle(M, svg, [C])));
     if (k === 'kflow') mvSetz(d, B); else { d._B = B; u.L.push(d); }
     d._bb = b; d._u = u; u.el.append(d);
@@ -7382,7 +8626,7 @@ function mvBau() {
   mvBoxen = new WeakMap(); mvMats = new WeakMap(); mvUnits = [];
   $('mapmv').textContent = ''; $('mapkut').textContent = '';
   mvTeil = [...svg.children]; mvRoh = mvTeil.map(mvText); mvSz = mapScene;
-  mvUnits = mvHeraus(svg); wegGs = []; kutGs = []; schGs = [];
+  mvUnits = mvHeraus(svg); wegGs = []; kutGs = []; schGs = []; oelGs = [];
 }
 // Hat sich nur wenig geändert (z. B. ein Weinberg wurde gepflegt), nur diese Teile austauschen. So bleibt die übrige Karte unberührt.
 function mvTausch(html) {
@@ -7408,7 +8652,7 @@ function mvTausch(html) {
   }
   // Kopien erneuern, in denen ein ausgetauschtes Teil vorkommt
   for (const u of mvUnits) if (u.f !== undefined && Bx.some(([, b]) => b && u.H.some(H => mvTrifft(mvPad(b, 2), H)))) { mvFolgeWeg(u); mvFolge(u); }
-  wegGs = []; kutGs = []; schGs = [];
+  wegGs = []; kutGs = []; schGs = []; oelGs = [];
   return true;
 }
 // Engpass-Ring und Kutsche: Die Kopien davor braucht es nur, solange sie zu sehen sind
@@ -7504,7 +8748,7 @@ function kartenTakt(now) {
 // das kostet kein Neumalen. Figuren und Fahrzeuge laufen auf beiden Bildern gleich weiter.
 const LICHT = { runde: 10, tag: 7, blende: 5000, abend: null, alt: null };
 const lichtSoll = () => S.tut < 0 && Date.now() / 60000 % LICHT.runde >= LICHT.tag; // im Tutorial bleibt es Tag
-function lichtAltWeg() { if (!LICHT.alt) return; clearTimeout(LICHT.alt.t); LICHT.alt.el.remove(); LICHT.alt = null; wegGs = []; kutGs = []; schGs = []; }
+function lichtAltWeg() { if (!LICHT.alt) return; clearTimeout(LICHT.alt.t); LICHT.alt.el.remove(); LICHT.alt = null; wegGs = []; kutGs = []; schGs = []; oelGs = []; }
 function lichtWechsel(abend) {
   lichtAltWeg();
   const svg = $('mapsvg'), alt = document.createElement('div'), s = svg.cloneNode(false);
@@ -7535,9 +8779,9 @@ function renderMap() {
   if (LICHT.alt && mapScene === 'cellar') lichtAltWeg();
   const t = kstilNow();
   if (ST !== KSTY[t]) ST = KSTY[t];
-  document.body.classList.remove('kA', 'kB', 'kC', 'kE'); document.body.classList.add('k' + t);
+  document.body.classList.remove('kA', 'kB', 'kC', 'kE'); document.body.classList.add('k' + ({ T: 'A', U: 'E' }[t] || t)); document.body.classList.toggle('tosk', S.reg === 'it');
   const html = mapScene === 'cellar' ? drawCellar() : drawOut(), norm = mapScene + '|' + html.replace(/<g class="wg[^"]*" data-weg="([^"]+)" transform="[^"]*"/g, '<g data-weg="$1"');
-  if (norm !== mapNorm) { mapNorm = norm; const [un, ob] = html.split('<!--oben-->'); if (!mvTausch(un)) { $('mapsvg').innerHTML = un; mvBau(); } if ($('maptop')._h !== ob) $('maptop').innerHTML = $('maptop')._h = ob; kutZeig(); schZeig(); wegStep(0); mvRing(); taktHolen(); }
+  if (norm !== mapNorm) { mapNorm = norm; const [un, ob] = html.split('<!--oben-->'); if (!mvTausch(un)) { $('mapsvg').innerHTML = un; mvBau(); } if ($('maptop')._h !== ob) $('maptop').innerHTML = $('maptop')._h = ob; kutZeig(); schZeig(); wegStep(0); mvRing(); taktHolen(); oelZeig(); }
   $('map').classList.toggle('incellar', mapScene === 'cellar');
   $('mapcol').hidden = mapScene !== 'cellar' || !!S.up.km;
 }
@@ -7571,7 +8815,7 @@ function hudTrade(qe, o) {
 }
 const mmss = t => { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 function updateHud() {
-  kutHud();
+  kutHud(); reiseHud();
   setTxt($('k-money'), eur(S.money));
   setTxt($('k-inc'), '+' + eur(inc) + '/s');
   setTxt($('k-ren'), 'Renommee ' + (S.ren ? `${S.ren} (+${Math.round((R.renMul(S.ren) - 1) * 100)} %)` : '0'));
@@ -7605,7 +8849,7 @@ function updateHud() {
 }
 
 // ---------- Kamera: wischen und zoomen ----------
-const WORLD = { out: () => ({ x0: R.hafSt(S) ? -260 : 20, y0: -40, w: (OUT_N * TWH + 60) * 2 + (R.hafSt(S) ? 630 : 350), h: 150 + OUT_N * 2 * THH + 290 }), cellar: () => ({ x0: 0, y0: 0, w: (CELL_N * TWH + 60) * 2, h: 170 + CELL_N * 2 * THH + 80 }) };
+const WORLD = { out: () => S.reg === 'it' ? { x0: 190, y0: 130, w: 1830, h: 1290 } : ({ x0: R.hafSt(S) ? -260 : 20, y0: -40, w: (OUT_N * TWH + 60) * 2 + (R.hafSt(S) ? 630 : 350), h: 150 + OUT_N * 2 * THH + 290 }), cellar: () => ({ x0: 0, y0: 0, w: (CELL_N * TWH + 60) * 2, h: 170 + CELL_N * 2 * THH + 80 }) };
 const cam = {};
 // Finger auf der Karte, und: hat das Wischen gerade erst begonnen? Dann muss alles andere kurz warten, damit die Karte
 // sofort am Daumen klebt (Valentin, 24.12.2026: „bis sich die Karte bewegt ist es verzögert“)
@@ -7621,7 +8865,7 @@ function camInit(sc) {
   const W = WORLD[sc](), r = mapRect();
   if (sc === 'out') {
     if (W.x0 < 20) { W.w += W.x0 - 20; W.x0 = 20; } // mit Hafen reicht die Welt weiter nach links, das Startbild bleibt gleich
-    const w = Math.min(W.w, Math.max(560, r.w * 1.44)), h = w * r.h / r.w; let [cx, cy] = (ISO = { ox: OUT_N * TWH + 60, oy: 150 }, P(14.9, 7.9));
+    const w = Math.min(W.w, Math.max(560, r.w * 1.44) * (S.reg === 'it' ? 1.36 : 1)), h = w * r.h / r.w; let [cx, cy] = S.reg === 'it' ? [1130, 770] : (ISO = { ox: OUT_N * TWH + 60, oy: 150 }, P(14.9, 7.9));
     // Startbild wie bisher: Passt die Welt in einer Richtung ganz aufs Bild, steht sie dort in der Mitte
     if (w >= W.w) cx = W.x0 + W.w / 2; if (h >= W.h) cy = W.y0 + W.h / 2;
     cam.out = { cx, cy, w };
@@ -7808,7 +9052,7 @@ function fxGrape(id, sz = 64) {
   const w = R.W[id], B = [[0, -9], [-7.5, -9], [7.5, -9], [-11, -1.5], [-3.7, -1.5], [3.7, -1.5], [11, -1.5], [-7.5, 6], [0, 6], [7.5, 6], [-3.7, 13], [3.7, 13], [0, 20]];
   let ex = '';
   if (w.k === 'Sekt') ex = `<g fill="#fff" stroke="#2a1a0a" stroke-width="1.6"><circle cx="19" cy="-12" r="3.2"/><circle cx="23" cy="-3" r="2.3"/><circle cx="17" cy="-21" r="2"/></g>`;
-  else if (id === 'ew') ex = `<g stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="round"><path d="M19 -23v13M13.4 -19.8l11.2 6.6M13.4 -13.2l11.2 -6.6"/></g>`;
+  else if (id === 'ew' && S.reg !== 'it') ex = `<g stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="round"><path d="M19 -23v13M13.4 -19.8l11.2 6.6M13.4 -13.2l11.2 -6.6"/></g>`;
   else if (w.k === 'edelsüß') ex = `<path d="M19 -25q7 9 0 12.5q-7 -3.5 0 -12.5z" fill="#ffc83a" stroke="#2a1a0a" stroke-width="1.8" stroke-linejoin="round"/>`;
   return `<svg class="fxem" viewBox="-32 -32 64 64" width="${sz}" height="${sz}" aria-hidden="true"><circle r="29.5" fill="${lt(w.col, .5)}" stroke="#2a1a0a" stroke-width="3"/><circle r="25" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2.5"/>
     <path d="M1 -16q1 -6 6 -9" stroke="#6b4423" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M3 -17q9 -11 19 -6q-4 9 -19 6z" fill="#6cbf3c" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/>
@@ -8033,7 +9277,7 @@ function fySeal(cid, sz = 56) {
 }
 // Laden-Abzeichen: kleines Ladenhaus in den Farben der Verkaufsstelle, mit Zeichen über der Tür
 function fyShopIco(id, sz = 50) {
-  const L = SHOP_LOOK[id], O = 'stroke="#2a1a0a" stroke-width="2.3" stroke-linejoin="round"';
+  const L = shopLook(id), O = 'stroke="#2a1a0a" stroke-width="2.3" stroke-linejoin="round"';
   const sym = {
     hof: `<g fill="#5a1124" stroke="#2a1a0a" stroke-width="1.2">${[[-3, -15], [3, -15], [0, -10.5], [-6, -10.5], [6, -10.5], [-3, -6], [3, -6]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>`,
     strauss: `<path d="M0 -18v6" stroke="#5a3c28" stroke-width="2.2"/><path d="M-5 -12h10l-2.5 8h-5z" fill="#d9b24a" ${O}/>`,
@@ -8042,12 +9286,13 @@ function fyShopIco(id, sz = 50) {
     online: `<rect x="-8.5" y="-18.5" width="17" height="12" rx="2" fill="#cfe5ef" ${O}/><path d="M-11 -5h22" stroke="#2a1a0a" stroke-width="2.6" stroke-linecap="round"/><path d="M-4 -13l3 3 5-5" stroke="#2f6f8f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
     sterne: fyStar(-6.5, -11, 4.4, '#ffd54a', 'stroke="#2a1a0a" stroke-width="1.3" stroke-linejoin="round"') + fyStar(0, -14, 4.8, '#ffd54a', 'stroke="#2a1a0a" stroke-width="1.3" stroke-linejoin="round"') + fyStar(6.5, -11, 4.4, '#ffd54a', 'stroke="#2a1a0a" stroke-width="1.3" stroke-linejoin="round"'),
     export: `<path d="M-11 -10h22l-3.5 6h-15z" fill="#7a1a33" ${O}/><path d="M-6 -10v-7h5v7M1 -10v-5h5v5" fill="#ecb94a" stroke="#2a1a0a" stroke-width="1.6" stroke-linejoin="round"/>`
-  }[id] || '';
+  };
+  const zei = S.reg === 'it' && IT_SYM[id] ? IT_SYM[id]('stroke="#2a1a0a" stroke-width="1.7" stroke-linejoin="round"') : sym[id] || '';
   return `<svg class="fxem" viewBox="-32 -32 64 64" width="${sz}" height="${sz}" aria-hidden="true"><circle r="29.5" fill="${lt(L.awn, .6)}" stroke="#2a1a0a" stroke-width="3"/><circle r="25" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/>
     <path d="M-18 1h36v21h-36z" fill="${L.wall}" ${O}/><path d="M-21 2l3-6h36l3 6z" fill="${L.trim}" ${O}/>
     <path d="M-19.5 2h39v4.5${fxN(6).map(k => ` q-3.25 4-6.5 0`).join('')}z" fill="${L.awn}" ${O}/><path d="M-13 2v4.5M0 2v4.5M13 2v4.5" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>
     <path d="M-4.5 22v-10h9v10" fill="#3a2418" ${O}/><rect x="-14.5" y="11" width="7" height="6" rx="1" fill="#f6d77a" stroke="#2a1a0a" stroke-width="1.8"/><rect x="7.5" y="11" width="7" height="6" rx="1" fill="#f6d77a" stroke="#2a1a0a" stroke-width="1.8"/>
-    <circle cy="-12" r="10.5" fill="#fffaf0" ${O}/>${sym}</svg>`;
+    <circle cy="-12" r="10.5" fill="#fffaf0" ${O}/>${zei}</svg>`;
 }
 // Werksleiter-Abzeichen: Schutzhelm auf einer Münze
 function fyBoss(sz = 72, on = true) {
@@ -8066,7 +9311,7 @@ function fyNav(kind, ids, cur, what) {
     `<button class="fxnav r" data-act="fysel:${kind}:${i < n - 1 ? ids[i + 1] : cur}" ${i < n - 1 ? '' : 'disabled'} aria-label="${what} danach">${FXCH(1)}</button>`];
 }
 const fyNb = s => String(s).replace(/ (%|€|Fl\.|kg|Punkte)/g, '\u00a0$1');
-const fyHy = s => s.replace('weinprämierung', 'wein\u00adprämierung').replace('beerenauslese', 'beeren\u00adauslese');
+const fyHy = s => s.replace('weinprämierung', 'wein\u00adprämierung').replace('beerenauslese', 'beeren\u00adauslese').replace('-Weinprämierung', '-Wein\u00adprämierung');
 const fyC = (ico, lab, val, ex = '', cls = '') => `<div class="fxc${cls}"><span class="fxi">${ico}</span><div><small>${lab}</small><b${ex}>${fyNb(val)}</b></div></div>`;
 const fySec = (t, ex = '') => `<div class="fysec"><b>${t}</b>${ex}</div>`;
 
@@ -8208,7 +9453,7 @@ function fyComp() {
       <div class="fyjury" id="fyc-run" ${run ? '' : 'hidden'}><span class="fxi">${FYI.hourglass}</span><div><b id="fyc-rt"></b><div class="fybar fyt"><i id="fyc-rb"></i></div></div></div>
       <button class="btn gold fxbuy" id="fyc-b" data-act="enter:${cid}"><span class="fxbuy-l">Einreichen<small id="fyc-why"></small></span><span class="fxbuy-p" id="fyc-fee"></span></button>`;
   const aw = un.filter(x => R.medal(S, x.id));
-  const shelf = `${fySec('Deine Medaillen')}<div class="fyshelf">${aw.length ? aw.map(x => { const m = R.medal(S, x.id); return `<div class="fyaw">${fxGrape(x.id, 40)}${fyCoin(m.l, 30)}<b>${x.n}</b><small>${m.c.s} · +${Math.round((m.m - 1) * 100)} %</small></div>`; }).join('') : '<p class="ct">Noch keine. Die Kreisweinprämierung ist ein guter Anfang.</p>'}</div>`;
+  const shelf = `${fySec('Deine Medaillen')}<div class="fyshelf">${aw.length ? aw.map(x => { const m = R.medal(S, x.id); return `<div class="fyaw">${fxGrape(x.id, 40)}${fyCoin(m.l, 30)}<b>${x.n}</b><small>${m.c.s} · +${Math.round((m.m - 1) * 100)} %</small></div>`; }).join('') : '<p class="ct">Noch keine. Die ' + R.COMPS[0].n + ' ist ein guter Anfang.</p>'}</div>`;
   return ['Prämierungen', `<div class="fyw fycomp">${fySec('Welchen Wein schickst du hin?')}${wstrip}${score}${cstrip}${det}${shelf}</div>`];
 }
 
@@ -8367,13 +9612,15 @@ function fyHafenTick() {
   setTxt(el, o.run ? `Deine Flaschen gehen jetzt zuerst aufs Schiff. Es legt in ${trMs(o.t)} ab.` : `Beim Beladen gehen deine Flaschen zuerst aufs Schiff. Es wartet noch ${trMs(o.t)}.`);
 }
 const HAF_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v11" stroke="#6b4226" stroke-width="2"/><path d="M12.500 3.500c4 2 5.500 5 5.500 9h-5.500z" fill="#fff3d8" stroke="#2a1a0a" stroke-width="1.300"/><path d="M9.800 6c-2.500 1.500-4 3.700-4.300 6.500h4.300z" fill="#c8405a" stroke="#2a1a0a" stroke-width="1.300"/><path d="M3 15h18l-3 5.500H6.500z" fill="#9a5a30" stroke="#2a1a0a" stroke-width="1.400" stroke-linejoin="round"/></svg>';
-const FYS = { hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
+const FYS = { reise: fyReise, ciao: fyCiao, oel: fyOel, hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
 
 // Laufende Anzeige in diesen Feldern (aus update)
 function fyTick(f) {
   if (!FYV || !sheet || !FYS[sheet.k] || effView() !== 'karte') return;
   const k = sheet.k;
   if (k === 'hafen') fyHafenTick();
+  else if (k === 'oel') fyOelTick();
+  else if (k === 'reise') fyReiseTick();
   else if (k === 'shop') {
     const h = $('fys-hero'); if (h) h.classList.toggle('selling', f.sold > 0.01);
     const sd = $('fys-dem'); if (sd) { setTxt(sd, '×' + fmt(M.dem, M.dem < 100 ? 2 : 0)); setTxt($('fys-pri'), fyNb('+' + Math.round((R.shopPri(S) - 1) * 100) + ' %')); setTxt($('fys-now'), fyNb(fmt(f.sold, f.sold < 100 ? 1 : 0) + ' Fl./s')); }
@@ -8438,7 +9685,7 @@ function renderSheet() {
   if (FYV && FYS[sheet.k]) { returnPanel(); const [t, h] = FYS[sheet.k](); $('sheet-t').textContent = t; $('sheet-b').innerHTML = h; fxScroll('y' + sheet.k); return; }
   const pn = PANELS[sheet.k];
   if (pn) {
-    $('sheet-t').textContent = pn[1];
+    $('sheet-t').textContent = sheet.k === 'pre' ? HAUS_() + ': Neustart und Stammhaus' : pn[1];
     if (sheetPanel !== pn[0]) { returnPanel(); const el = $(pn[0]); $('sheet-b').innerHTML = ''; $('sheet-b').appendChild(el); el.hidden = false; sheetPanel = pn[0]; }
     return;
   }
@@ -8516,6 +9763,7 @@ function updateMap(st, bn, f, waiting) {
     const s = $('kbs' + k);
     if (s) setTxt(s, b.st === 'run' ? `Gärt · ${pct(b.pr)}` : b.st === 'out' ? (free < 1 ? 'Wartet auf Platz im Lager' : S.up.km ? 'Wird abgefüllt' : 'Fertig: Abfüllen') : STATUS.wait);
   });
+  oelZeig(); badge('oel', oelHinweis());
   updateHud();
 }
 
@@ -8523,13 +9771,14 @@ function updateMap(st, bn, f, waiting) {
 function start(d) {
   const saved = d && d.S && d.key === KEY ? d.S : loadLS();
   S = saved ? R.fix(saved) : R.newState();
+  R.region(S.reg);
   drawVines(); drawFabVines();
   if (saved && S.saved) {
     const away = (Date.now() - S.saved) / 1000;
     if (away > 60) {
-      const before = S.money, o0 = S.offT || 0;
+      const before = S.money, altB = S.alt ? S.alt.money : 0, o0 = S.offT || 0;
       R.simulate(S, away);
-      welcomeBack((S.offT || 0) - o0, S.money - before);
+      welcomeBack((S.offT || 0) - o0, S.money - before, S.alt ? S.alt.money - altB : 0);
       if (S.news.length) { $('toastmsg').textContent += ` Außerdem hat die Jury ${S.news.length} Wein(e) bewertet, siehe Prämierungen.`; S.news = []; }
     }
   }
