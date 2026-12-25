@@ -519,7 +519,7 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .karte #map.incellar{background:#1c120d}
 #map svg{display:block;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
 /* ---------- Ebenen der Karte (23.12.2026): Figuren bewegen sich, ohne dass die Karte neu gemalt wird ---------- */
-#mapw{position:absolute;left:-50%;top:-50%;width:200%;height:200%;will-change:transform;--z:1}
+#mapw{position:absolute;left:0;top:0;will-change:transform;transform-origin:0 0;transform:translate(0px,0px);--z:1}
 #map #mapsvg,#map #maptop{position:absolute;left:0;top:0;width:100%;height:100%}
 #mapmv,#mapkut{position:absolute;left:0;top:0;width:0;height:0}
 #mapmv{pointer-events:none}
@@ -6926,11 +6926,12 @@ function mvSetz(el, b) { el.style.left = mvPx(b.x); el.style.top = mvPx(b.y); el
 let mvSicht = { x: 0, y: 0, z: 1 };
 function mvLege(el) {
   const { x, y, z } = mvSicht, B = el._B, d = devicePixelRatio || 1;
-  const l = Math.floor((B.x - x) * z * d) / d, t = Math.floor((B.y - y) * z * d) / d;
-  const w = Math.ceil((B.x + B.width - x) * z * d) / d - l, h = Math.ceil((B.y + B.height - y) * z * d) / d - t;
+  const ab = v => Math.floor(v * z * d + 1e-6) / d, auf = v => Math.ceil(v * z * d - 1e-6) / d;
+  const l = ab(B.x - x), t = ab(B.y - y), w = auf(B.x + B.width - x) - l, h = auf(B.y + B.height - y) - t;
   Object.assign(el.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' });
   const s = el.tagName === 'svg' ? el : el._svg;
-  if (s) s.setAttribute('viewBox', `${(x + l / z).toFixed(3)} ${(y + t / z).toFixed(3)} ${(w / z).toFixed(3)} ${(h / z).toFixed(3)}`);
+  const vb = `${(x + l / z).toFixed(3)} ${(y + t / z).toFixed(3)} ${(w / z).toFixed(3)} ${(h / z).toFixed(3)}`;
+  if (s && s.getAttribute('viewBox') !== vb) s.setAttribute('viewBox', vb); // gleicher Ausschnitt: nicht neu malen
   if (el._pts) el.style.clipPath = `polygon(nonzero,${el._pts.map(([a, b]) => `${((a - x) * z - l).toFixed(1)}px ${((b - y) * z - t).toFixed(1)}px`).join(',')})`;
 }
 function mvLegen() { for (const u of LICHT.alt ? [...mvUnits, ...LICHT.alt.units] : mvUnits) { for (const el of u.L) mvLege(el); if (u.f) mvLege(u.f); } }
@@ -7304,46 +7305,79 @@ function camClamp() {
   const fit = (mid, size, lo, len) => { const a = lo + size * 0.2, b = lo + len - size * 0.2; return Math.max(Math.min(a, b), Math.min(mid, Math.max(a, b))); };
   c.cx = fit(c.cx, c.w, W.x0, W.w); c.cy = fit(c.cy, h, W.y0, W.h);
 }
-// Wischen ohne Neumalen (Valentin, 21.12.2026: „ruckelt beim Swipen, Handy wird warm“): Die Karte wird rundherum einen
-// halben Bildschirm größer gemalt (MAPM). Beim Wischen wird nur das fertige Bild verschoben. Neu gemalt wird erst,
-// wenn der Rand ins Bild käme, beim Zoomen und in der ersten Pause nach dem Wischen.
-const MAPM = 0.5;
+// Wischen ohne Neumalen (Valentin, 21.12.2026: „ruckelt beim Swipen, Handy wird warm“, 24.12.2026: „wenn man anfängt zu
+// swipen ist es immer kurz versetzt“): Gemalt wird mehr Karte, als zu sehen ist (camFeld), beim Wischen wird nur das fertige
+// Bild verschoben (camLage). Neu gemalt wird erst, wenn der gemalte Rand knapp wird, nach dem Zoomen und in langen Pausen.
+// iPhone und iPad malen große Bilder in Kacheln von 512 Bildpunkten, und zwar jede erst, wenn sie ins Bild kommt. Das hält das
+// Wischen kurz an. Dort ist das Stück darum genau so groß, dass immer alle Kacheln zu sehen und damit schon gemalt sind.
+// Überall sonst ist möglichst alles gemalt, was man beim jetzigen Zoom erreichen kann, höchstens MAPF Bildschirme.
+const KACHEL = window.CSS && CSS.supports('-webkit-touch-callout', 'none') ? 512 : 0, MAPF = 9;
+const RAND_NOT = 150, RAND_GUT = 240; // so viele Bildpunkte Rand müssen fürs nächste Wischen da sein, so viele sollen es in Ruhe sein
 let camBase = null, camRuheT = 0, mapTouchT = 0;
-function camApply() {
+function camFeld(c, r) {
+  const W = WORLD[mapScene](), h = c.w * r.h / r.w, z = r.w / c.w, d = devicePixelRatio || 1;
+  // v = Anfang (genau auf einem Bildpunkt, dann sieht Neugemaltes gleich aus), L = Länge, e0/e1 = hier ist die Karte zu Ende
+  const stueck = (v, px, a, b) => { v = Math.round(v * z * d) / (z * d); const L = px / z; return { v, L, px, e0: v <= a + 0.5, e1: v + L >= b - 0.5 }; };
+  if (KACHEL) {
+    const a = (mid, px) => { const n = Math.floor((px + 2 * KACHEL - 2) / KACHEL) * KACHEL; return stueck(mid - n / z / 2, n, -1e9, 1e9); };
+    return { x: a(c.cx, r.w), y: a(c.cy, r.h), z, d };
+  }
+  // Je Richtung: von wo bis wo kann man sehen (siehe camClamp), dazu etwas Rand fürs Verkleinern
+  const weit = (s, lo, len) => { const a = lo + s * 0.2, b = lo + len - s * 0.2; return [Math.min(a, b) - s * 0.7, Math.max(a, b) + s * 0.7]; };
+  const X = weit(c.w, W.x0, W.w), Y = weit(h, W.y0, W.h), mx = Math.max(2, (X[1] - X[0]) / c.w), my = Math.max(2, (Y[1] - Y[0]) / h);
+  // Passt nicht alles hinein (nah herangezoomt), bekommen beide Richtungen gleich viel Rand
+  const n = Math.max(4, Math.min(MAPF, 130e6 / (r.w * r.h * d * d * 4))), p = 1 / r.w + 1 / r.h;
+  const u = (Math.sqrt(p * p + 4 * (n - 1) / (r.w * r.h)) - p) * r.w * r.h / 2;
+  let ny = Math.min(my, 1 + u / r.h); const nx = Math.min(mx, n / ny); ny = Math.min(my, n / nx);
+  const achse = ([a, b], mid, s, k) => { const px = Math.ceil(k * s * z), L = px / z; return stueck(L >= b - a ? (a + b - L) / 2 : Math.max(a, Math.min(b - L, mid - L / 2)), px, a, b); };
+  return { x: achse(X, c.cx, c.w, nx), y: achse(Y, c.cy, h, ny), z, d };
+}
+// Liegt der sichtbare Ausschnitt im gemalten Stück? m = gewünschter Rand in Bildpunkten, außer dort, wo die Karte zu Ende ist
+function camDrin(c, m) {
+  const b = camBase, k = b.rw / c.w, ok = (f, mid, px) => {
+    const v = (mid - f.v) * k - px / 2, n = (f.v + f.L - mid) * k - px / 2;
+    return v >= (f.e0 ? -1 : m) && n >= (f.e1 ? -1 : m);
+  };
+  return ok(b.x, c.cx, b.rw) && ok(b.y, c.cy, b.rh);
+}
+const camGilt = r => camBase && camBase.sc === mapScene && camBase.rw === r.w && camBase.rh === r.h && camBase.d === (devicePixelRatio || 1);
+const camZoomt = c => Math.abs(camBase.w / c.w - 1) > 1e-4;
+// Das fertige Bild an seinen Platz schieben, auf ganze Bildpunkte, damit nichts flimmert.
+// #mapw nie ohne transform lassen: Wechselt es von „keins“ auf eine Verschiebung, malt Safari die ganze Karte neu. Genau das
+// passierte früher bei jedem Losfahren.
+function camLage() {
+  const c = cam[mapScene], b = camBase, k = b.rw / c.w, q = v => (Math.round(v * b.d) / b.d).toFixed(2);
+  $('mapw').style.transform = `translate(${q(b.rw / 2 - (c.cx - b.x.v) * k)}px,${q(b.rh / 2 - (c.cy - b.y.v) * k)}px)` + (camZoomt(c) ? ` scale(${(k / b.z).toFixed(5)})` : '');
+}
+// Karte an die Kamera anpassen. Neu gemalt wird nur, wenn sich der Zoom geändert hat oder weniger als m Bildpunkte Rand übrig sind
+function camApply(m = RAND_NOT) {
   if (shownView !== 'karte') return;
   if (!cam[mapScene]) camInit(mapScene);
   camClamp();
-  const c = cam[mapScene], r = mapRect(), h = c.w * r.h / r.w, f = 1 + 2 * MAPM, w = $('mapw'), z = r.w / c.w;
-  const x0 = c.cx - c.w * f / 2, y0 = c.cy - h * f / 2, vb = `${x0.toFixed(3)} ${y0.toFixed(3)} ${(c.w * f).toFixed(3)} ${(h * f).toFixed(3)}`;
+  const c = cam[mapScene], r = mapRect();
   clearTimeout(camRuheT);
-  if (w._vb !== vb) {
-    w._vb = vb; $('mapsvg').setAttribute('viewBox', vb); $('maptop').setAttribute('viewBox', vb); if (LICHT.alt) LICHT.alt.svg.setAttribute('viewBox', vb);
-    w.style.setProperty('--z', z.toFixed(4));
-    mvSicht = { x: x0, y: y0, z }; mvLegen();
+  if (!camGilt(r) || camZoomt(c) || !camDrin(c, m)) {
+    const f = camFeld(c, r), w = $('mapw'), vb = `${f.x.v.toFixed(3)} ${f.y.v.toFixed(3)} ${f.x.L.toFixed(3)} ${f.y.L.toFixed(3)}`;
+    camBase = { ...f, w: c.w, sc: mapScene, rw: r.w, rh: r.h };
+    w.style.width = f.x.px + 'px'; w.style.height = f.y.px + 'px';
+    $('mapsvg').setAttribute('viewBox', vb); $('maptop').setAttribute('viewBox', vb); if (LICHT.alt) LICHT.alt.svg.setAttribute('viewBox', vb);
+    w.style.setProperty('--z', f.z.toFixed(4));
+    mvSicht = { x: f.x.v, y: f.y.v, z: f.z }; mvLegen();
   }
-  w.style.transform = '';
-  camBase = { cx: c.cx, cy: c.cy, w: c.w, sc: mapScene, rw: r.w, rh: r.h };
+  camLage();
 }
 // Verschieben und Zoomen ohne Neumalen. Erst wenn der Rand ins Bild käme oder das Bild zu unscharf würde, malt camApply neu.
 function camPan() {
   if (shownView !== 'karte') return;
   const c = cam[mapScene]; if (!c) return;
   camClamp();
-  const b = camBase, r = mapRect();
-  if (!b || b.sc !== mapScene || b.rw !== r.w || b.rh !== r.h) return camApply();
-  const k = r.w / c.w, s = b.w / c.w, tx = (b.cx - c.cx) * k, ty = (b.cy - c.cy) * k, rand = (s * (0.5 + MAPM) - 0.5) * 0.94;
-  if (s > 2.2 || Math.abs(tx) > r.w * rand || Math.abs(ty) > r.h * rand) return camApply();
-  const d = devicePixelRatio || 1, q = v => (Math.round(v * d) / d).toFixed(2); // auf ganze Bildpunkte, damit nichts flimmert
-  $('mapw').style.transform = `translate(${q(tx)}px,${q(ty)}px)` + (Math.abs(s - 1) > 1e-4 ? ` scale(${s.toFixed(4)})` : '');
+  if (!camGilt(mapRect()) || camBase.w / c.w > 2.2 || !camDrin(c, 0)) return camApply();
+  camLage();
 }
-// Nach dem Loslassen: scharf nachmalen, wenn gezoomt wurde, und wieder Rand schaffen, wenn weit gewischt wurde.
-// Nach kleinem Wischen passiert nichts, der Rand reicht noch.
-function camRuhe(ms) {
+// Nach einer Pause nachsehen, ob neu gemalt werden muss (scharf nach dem Zoomen, neuer Rand nach dem Wischen)
+function camRuhe(ms, m) {
   clearTimeout(camRuheT);
-  camRuheT = setTimeout(() => {
-    const c = cam[mapScene], b = camBase; if (!c || !b || ptrN()) return;
-    if (Math.abs(b.w / c.w - 1) > 1e-4 || Math.abs(b.cx - c.cx) > c.w * 0.16 || Math.abs(b.cy - c.cy) > c.w * b.rh / b.rw * 0.16) camApply();
-  }, ms);
+  camRuheT = setTimeout(() => { if (camBase && cam[mapScene] && !ptrN()) camApply(m); }, ms);
 }
 function camZoom(f, px, py) {
   const c = cam[mapScene], r = mapRect();
@@ -7377,8 +7411,8 @@ function camZoom(f, px, py) {
     const dist = a.length > 1 ? Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) : 0;
     if (last) {
       const k = c.w / r.w;
+      if (!moved) mapDownT = performance.now(); // ruhte der Daumen erst, zählt der Anfang der Bewegung (wischStart)
       moved += Math.abs(cx - last[0]) + Math.abs(cy - last[1]);
-      if (moved > 30) mp.classList.add('moved');
       c.cx -= (cx - last[0]) * k; c.cy -= (cy - last[1]) * k;
       if (dist && pinch) { camZoom(pinch / dist, cx - r.l, cy - r.t); moved += 10; }
       else camPan();
@@ -7389,13 +7423,11 @@ function camZoom(f, px, py) {
   const up = e => {
     if (!ptr.delete(e.pointerId)) return;
     last = null; pinch = 0; mapTouchT = performance.now();
-    // Nach weitem Wischen sofort nachmalen, solange der Daumen in der Luft ist, sonst erst in einer langen Pause.
-    // Früher kam das Nachmalen nach 0,7 s und fiel damit oft genau auf den Anfang des nächsten Wischens
-    if (!ptr.size) {
-      const b = camBase, c = cam[mapScene]; if (!b || !c) return;
-      const weit = Math.max(Math.abs(b.cx - c.cx) / c.w, Math.abs(b.cy - c.cy) / (c.w * b.rh / b.rw));
-      camRuhe(Math.abs(b.w / c.w - 1) > 1e-4 ? 220 : weit > 0.25 ? 30 : 2500);
-    }
+    // Reicht der Rand nicht fürs nächste Wischen, sofort nachmalen, solange der Daumen in der Luft ist. Sonst erst in einer
+    // langen Pause: Kurz nach dem Loslassen kommt oft schon das nächste Wischen, und das soll nie auf ein Nachmalen warten
+    if (moved > 30) mp.classList.add('moved');
+    const c = cam[mapScene]; if (ptr.size || !camBase || !c) return;
+    if (camZoomt(c)) camRuhe(220); else if (!camDrin(c, RAND_NOT)) camRuhe(0); else camRuhe(2500, RAND_GUT);
   };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   const leer = () => { if (ptr.size) { ptr.clear(); last = null; pinch = 0; camRuhe(220); } };
