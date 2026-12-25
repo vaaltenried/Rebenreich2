@@ -529,7 +529,7 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 #map svg.mvf{will-change:transform;pointer-events:none;overflow:hidden}
 #map .mvs>svg{overflow:visible}
 .mvc{overflow:hidden}
-#mapsvg.mess .wgz,#mapsvg.mess .wgh,#mapsvg.mess .kut,#mapsvg.mess .kd,#mapsvg.mess .mring,#mapsvg.mess .kbub{display:inline!important}
+#mapsvg.mess .wgz,#mapsvg.mess .wgh,#mapsvg.mess .kut,#mapsvg.mess .sch,#mapsvg.mess .kd,#mapsvg.mess .mring,#mapsvg.mess .kbub{display:inline!important}
 .kgrade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(140% 95% at 50% 45%,transparent 62%,rgba(10,40,10,.16))}
 /* Tag und Abend: Abendlicht über der Karte, und das alte Bild, das beim Wechsel verblasst */
 #mapalt{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;will-change:opacity;transition:opacity 5s ease-in-out}
@@ -657,7 +657,7 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .wg.wgo .wgb{animation:wgbob .42s ease-in-out infinite alternate}
 @keyframes wgbob{to{transform:translateY(-1.6px)}}
 /* Überraschungs-Kutsche */
-.kut{display:none}.kut.da{display:inline}
+.kut,.sch{display:none}.kut.da,.sch.da{display:inline}
 .kut .kd{display:none}.kut.kim .dim,.kut.kip .dip,.kut.kjm .djm,.kut.kjp .djp{display:inline}
 .kul{transform-box:fill-box;transform-origin:50% 0}
 .wgo .kul.ka{animation:kula .34s ease-in-out infinite alternate}.wgo .kul.kb{animation:kulb .34s ease-in-out infinite alternate}
@@ -1072,6 +1072,9 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .karte #sheet .fyprice-lock{display:flex;align-items:center;gap:8px;font-weight:800;color:#7a6048;font-size:14px}
 .karte #sheet .fyprice-lock svg{width:24px;height:24px;flex:none}
 /* Kennzahlen oben */
+.karte #sheet .fytr .fyhl{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%}
+.karte #sheet .fytr .fyhl small{font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;color:#7a5a3a;font-variant-numeric:tabular-nums}
+.karte #sheet .fytr .fyhl b{font-size:14px;margin-bottom:3px}
 .karte #sheet .fydorf svg{display:block;width:100%;height:auto}
 .karte #sheet .fydorf.zu>svg:first-child{filter:saturate(.45) brightness(.93)}
 .karte #sheet .fydorfw{display:grid;gap:10px}
@@ -1857,11 +1860,12 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       boss: { on: true, st: { vine: true, press: true, ferm: true, ship: true, dem: true }, share: 0.5, save: true, log: [], n: 0, t: 0, ab: {} },
       qc: { col: 0, sold: 0, earn: 0, fest: 0, trade: 0, kin: 0 }, qd: {}, qb: {}, qe: 0, tut: 0, tutV: 2, tutL: 'f',
       blv: 1, tr: { o: null, t: TR_FIRST, done: 0, last: null }, offT: 0,
-      kut: { t: KUT_FIRST, b: 0, n: 0 }
+      kut: { t: KUT_FIRST, b: 0, n: 0 }, haf: { t: HAF_FIRST, n: 0, o: null, last: null }
     };
     if (keep) {
       for (const k of ['total', 'ren', 'rp', 'renBase', 'sold', 'awards', 'clog', 'perk', 'sid']) S[k] = keep[k];
       for (const k of ['qc', 'qd', 'qb', 'qe', 'tut', 'tutV', 'tutL']) if (keep[k] !== undefined) S[k] = keep[k];
+      if (keep.haf) S.haf.n = keep.haf.n; // der Hafen bleibt beim Neustart stehen
       if (keep.boss) S.boss = Object.assign({}, keep.boss, { log: [], t: 0 });
       S.runs = keep.runs + 1;
       const P = S.perk;
@@ -2234,6 +2238,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     }
     // Händler-Bestellung: Flaschen gehen zuerst an den Händler
     trStep(S, dt, M);
+    hafStep(S, dt, M); // danach aufs Schiff
     // 4. Versand und Verkauf
     let rev = 0, want = 0;
     const wants = {};
@@ -2612,6 +2617,55 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   function trAccept(S) { const o = S.tr && S.tr.o; if (!o || o.run) return false; o.run = true; o.t = TR_TIME; return true; }
   function trDecline(S) { if (!S.tr || !S.tr.o || S.tr.o.run) return false; S.tr.o = null; S.tr.t = TR_PAUSE; return true; }
 
+  // ---------- Hafen am Fluss (Valentin, 25.12.2026: „Ja, so einbauen“) ----------
+  // Ab HAF_REN Renommee kommt alle HAF_TAKT Sekunden ein Schiff und bleibt HAF_LIEG Sekunden. Es will bis zu drei Weine, die gerade
+  // hergestellt werden, von jedem so viel, wie in HAF_PROD Sekunden davon fertig wird, und zahlt je nach Zahl der Sorten HAF_PAY-mal den Preis.
+  // Zusammen etwa ein Zehntel mehr Geld für den, der jedes Schiff belädt. Beim Wegsein steht die Uhr, das Schiff wartet.
+  // S.haf: t = Sekunden bis zum nächsten Schiff, n = voll beladene Schiffe (bleibt beim Neustart), o = Bestellung, last = letztes Ergebnis.
+  const HAF_REN = 5, HAF_FIRST = 60, HAF_TAKT = 1200, HAF_LIEG = 600, HAF_PROD = 90, HAF_PAY = [2, 2.5, 3], HAF_MIN = 20;
+  const HAFEN = [
+    { n: 'Holzsteg', voll: 0, schiff: 'Lastkahn', txt: 'Ein Steg, eine Fischerhütte und der erste Lastkahn.' },
+    { n: 'Steinkai', voll: 5, schiff: 'Segler', txt: 'Ein Kai aus Stein mit Kran und Lagerhaus. Jetzt kommen Segler.' },
+    { n: 'Flusshafen', voll: 20, schiff: 'Raddampfer', txt: 'Mit Leuchtturm. Hier legen die großen Raddampfer an.' }
+  ];
+  const hafSt = S => S.ren < HAF_REN ? 0 : HAFEN.filter(h => ((S.haf && S.haf.n) || 0) >= h.voll).length;
+  function hafNew(S, M) {
+    const ws = Object.keys(S.unl).map(id => [id, trRate(S, id)]).filter(x => x[1] > 0.01).sort((a, b) => W[b[0]].i - W[a[0]].i).slice(0, HAF_PAY.length);
+    if (!ws.length) return false;
+    const l = ws.map(([w, rate]) => ({ w, g: Math.max(HAF_MIN, nice(rate * HAF_PROD)), got: 0, base: unitPrice(S, w, M) }));
+    S.haf.o = { l, pay: nice(l.reduce((a, x) => a + x.g * x.base, 0) * HAF_PAY[l.length - 1]), t: HAF_LIEG, run: false, typ: hafSt(S), neu: true };
+    return true;
+  }
+  function hafStep(S, dt, M) {
+    const H = S.haf;
+    if (!H || offline || S.tut >= 0 || !hafSt(S)) return;
+    H.t = Math.max(0, H.t - dt);
+    const o = H.o;
+    if (!o) {
+      // Erst anfragen, wenn die Abfüllung eine Weile gemessen wurde (wie beim Händler)
+      if (H.t <= 0) H.t = flow.bwT < 45 ? 45 - flow.bwT : hafNew(S, M) ? HAF_TAKT : 30;
+      return;
+    }
+    o.t -= dt;
+    if (o.run) for (const x of o.l) {
+      const st = S.stock[x.w] || 0, take = Math.min(st, x.g - x.got);
+      if (take <= 0) continue;
+      const aq = S.q[x.w] / st;
+      S.stock[x.w] = st - take; S.q[x.w] = Math.max(0, S.q[x.w] - take * aq);
+      x.got += take; S.sold[x.w] = (S.sold[x.w] || 0) + take;
+      if (S.qc) S.qc.sold += take;
+    }
+    const ok = o.l.every(x => x.got >= x.g - 1e-6);
+    if (!ok && o.t > 0) return;
+    // Voll: der gute Preis. Zeit um: der normale Preis für das, was an Bord ist
+    const pay = ok ? o.pay : Math.round(o.l.reduce((a, x) => a + x.got * x.base, 0)), st0 = hafSt(S);
+    if (ok) H.n++;
+    S.money += pay; S.life += pay; S.total += pay;
+    H.last = { ok, pay, t: S.t, neu: hafSt(S) > st0 };
+    H.o = null; H.t = Math.max(H.t, 120);
+  }
+  function hafLoad(S) { const o = S.haf && S.haf.o; if (!o || o.run) return false; return o.run = true; }
+
   // ---------- Überraschungs-Kutsche ----------
   // S.kut: t = Sekunden bis zur nächsten Kutsche (zählt nur, solange man spielt), b = Rest der doppelten Ernte, n = abgeholte Geschenke.
   // Geschenk: zur Hälfte Geld (KUT_GELD Sekunden Gewinn), sonst KUT_ERNTE Sekunden doppelte Ernte. Zusammen etwa ein Zehntel mehr
@@ -2768,7 +2822,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     const got = renGain(S) + renBonus(S);
     return newState({
       total: S.total, ren: S.ren + got, rp: S.rp + got, renBase: renPotential(S), sold: S.sold,
-      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
+      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
     });
   }
   const perkLv = (S, id) => (S.perk && S.perk[id]) || 0;
@@ -2783,7 +2837,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   }
 
   G.Rebenreich = {
-    DORF, dorfSt, dorfDem,
+    DORF, dorfSt, dorfDem, HAFEN, HAF_REN, HAF_PAY, HAF_TAKT, hafSt, hafLoad,
     WINES, W, TYPES, RES, COMPS, CM, MEDALS, SAMPLE, ROLES, TRAITS, PERKS, PM, MAX_SLOTS, SALARY,
     MAX_SHARE, MAXB, MAXP, FEST_T, FEST_CD, OFF_MAX, OFF_PAY, OFF_PERK, offPay, REN_BONUS, REN_CAP, REN_BONUS2, renMul, LAST_WINE, flow,
     milestone, newState, fix, mul, medal, quality, cycle, batch, plotRate, pressCap, lagCap, shipCap, grapeCap, mustCap, stockTotal,
@@ -4632,6 +4686,7 @@ function tick() {
   const tl = S.tr && S.tr.last;
   if (trSeen === undefined) trSeen = tl ? tl.t : null;
   else if (tl && tl.t !== trSeen) { trSeen = tl.t; if (!R.bossOn(S, 'trade')) toast((tl.ok ? 'Bestellung geliefert! ' : '') + trLastText(tl)); }
+  hafMeld();
   if ((S.apps || []).map(a => a.id).join() !== appKey) dirty = true;
   if (S.boss.n !== bossN) { bossN = S.boss.n; autoDirty = true; }
   if (autoDirty && !pointerDown && performance.now() - mapTouchT > 1500 && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) { autoDirty = false; dirty = true; }
@@ -4688,7 +4743,8 @@ function act(a) {
   else if (k === 'precancel') { preAsk = false; ok = true; }
   else if (k === 'preok') {
     const n = R.prestige(S); preAsk = false;
-    if (n) { const got = n.ren - S.ren, neu = R.dorfSt(n) > R.dorfSt(S) && R.DORF[R.dorfSt(n) - 1].n; S = n; if (neu) setTimeout(() => dorfHin(neu), 2800); inc = 0; ok = true; sceneKey = ''; toast(got ? `Neues Weingut! +${got} Renommee. Im Stammhaus kannst du jetzt ${S.rp} Renommee in Perks stecken.` : 'Neues Weingut! Diesmal ohne Renommee, viel Erfolg beim zweiten Anlauf.'); }
+    if (n) { const got = n.ren - S.ren, neu = R.dorfSt(n) > R.dorfSt(S) && R.DORF[R.dorfSt(n) - 1].n; const haf = R.hafSt(n) && !R.hafSt(S); S = n; hafKey = undefined; if (neu) setTimeout(() => dorfHin(neu), 2800);
+      if (haf) setTimeout(() => { hafHin(); toast('Du hast jetzt einen Hafen am Fluss! Das erste Schiff kommt gleich und holt Wein bei dir ab.'); }, neu ? 9000 : 2800); inc = 0; ok = true; sceneKey = ''; toast(got ? `Neues Weingut! +${got} Renommee. Im Stammhaus kannst du jetzt ${S.rp} Renommee in Perks stecken.` : 'Neues Weingut! Diesmal ohne Renommee, viel Erfolg beim zweiten Anlauf.'); }
   }
   else if (k === 'reset') { wipeAsk = true; ok = true; }
   else if (k === 'resetno') { wipeAsk = false; ok = true; }
@@ -4715,6 +4771,7 @@ function act(a) {
   else if (k === 'zoom') { if (cam[mapScene]) camZoom(v === 'in' ? 0.78 : 1.28); return; }
   else if (k === 'quest') ok = R.claimQuest(S, v) > 0;
   else if (k === 'trade') ok = v === 'ok' ? R.trAccept(S) : R.trDecline(S);
+  else if (k === 'hafen') ok = R.hafLoad(S);
   else if (k === 'boss') {
     ok = R.bossUp(S);
     const b = ok && R.BOSS[R.bossLv(S) - 1];
@@ -6285,22 +6342,22 @@ function landTag(x, y, name, sub, label, key = 'res') {
     <text x="${r1(x0 + 38)}" y="-3" class="kt1s">${name}</text><text x="${r1(x0 + 38)}" y="12" class="kt2 kbuy">${sub}</text></g>`;
 }
 // Boden des neuen Landes (liegt unter Schatten und Dingen): Fluss, Uferwiese, Hügel mit Mauer, Weg, Treppe
-function landGround() {
+function landGround(haf = R.hafSt(S)) { // haf = Stufe des Hafens: dort wächst kein Schilf, und der Fluss geht weiter
   let s = '';
   // --- Fluss am linken Rand: Sand drüben, Böschung, Wasser mit Strömung, Seerosen, Sand hier
-  { const [a, b] = RIV, j0 = -13, j1 = 31;
+  { const [a, b] = RIV, j0 = -13, j1 = haf ? 38 : 31;
     s += tile(a - 0.6, j0, 0.6, j1 - j0, ST.sand);
     s += poly([P(a, j0), P(a, j1), P(a, j1, -6), P(a, j0, -6)], sh(dk(ST.sand, .3), 'right'));
     s += tileZ(a, j0, b - a, j1 - j0, -6, ST.water);
     s += tileZ(a, j0, 0.35, j1 - j0, -6, dk(ST.water, .12), NO + ' opacity=".6"');
     s += [[0.5, '14 66', 1.8], [1.2, '24 56', 2.4], [1.9, '10 70', 1.6]].map(([u, da, sw], q) => { const p0 = P(a + u, j0, -6), p1 = P(a + u, j1, -6); return `<path class="kflow" style="animation-delay:-${(q * 1.9).toFixed(1)}s" d="M${r1(p0[0])} ${r1(p0[1])}L${r1(p1[0])} ${r1(p1[1])}" stroke="${ST.waterHi}" stroke-width="${sw}" stroke-dasharray="${da}" stroke-linecap="round" fill="none" opacity=".85"/>`; }).join('');
-    s += [[0.5, 3.1], [0.85, 3.6], [0.45, -3.4], [1.9, 7.6], [0.6, 14.6], [0.9, 15.1]].map(([u, j], q) => { const [x, y] = P(a + u, j, -6); return ell(x, y, 6.5, 3.3, '#3f9a4a') + (q % 2 ? '' : circ(x + 2, y - 1.5, 1.8, '#ff9de2')); }).join('');
+    s += [[0.5, 3.1], [0.85, 3.6], [0.45, -3.4], [1.9, 7.6], [0.6, 14.6], [0.9, 15.1]].slice(0, haf ? 4 : 6).map(([u, j], q) => { const [x, y] = P(a + u, j, -6); return ell(x, y, 6.5, 3.3, '#3f9a4a') + (q % 2 ? '' : circ(x + 2, y - 1.5, 1.8, '#ff9de2')); }).join('');
     s += tile(b, j0, 0.5, j1 - j0, ST.sand);
     const peb = [];
     for (let k = 0; k < 26; k++) { const [x, y] = P(b + 0.1 + (k * 0.37) % 0.3, -6 + k * 1.1); peb.push([x, y, 1.3 + (k % 3) * 0.4]); }
     s += dots(peb, dk(ST.sand, .25), 'opacity=".7"');
-    s += [-4.5, -0.6, 2.4, 5.2, 8, 10.6, 14.4, 16.4].map(j => reeds(b + 0.08, j, 3 + (Math.round(j) % 2))).join('');
-    s += [-2, 1.2, 6.4, 12].map(j => reeds(a - 0.2, j, 3)).join('');
+    s += [-4.5, -0.6, 2.4, 5.2, 8, 10.6, 14.4, 16.4].slice(0, haf ? 6 : 8).map(j => reeds(b + 0.08, j, 3 + (Math.round(j) % 2))).join('');
+    s += [-2, 1.2, 6.4, 12].slice(0, haf ? 3 : 4).map(j => reeds(a - 0.2, j, 3)).join('');
   }
   // --- Uferwiese neben dem Hauptblock: nach der Forschung Gutsland mit Feld, vorher wild
   { const { i, j, w, d } = FL;
@@ -6357,13 +6414,14 @@ function landGround() {
 }
 // Dinge auf dem neuen Land: Bäume, Steine, Büsche, Enten, Schilder und Tippflächen für gesperrtes Land
 function landObjects() {
-  const nOpen = !!S.up.nord, fOpen = !!S.up.fluss, [a, b] = RIV;
+  const nOpen = !!S.up.nord, fOpen = !!S.up.fluss, [a, b] = RIV, haf = R.hafSt(S), n0 = OB.length;
   // Bäume am anderen Ufer, Weiden am Ufer hier, ein paar Bäume zwischen Fluss und Hügel
-  [[-7.6, 2.1, 1], [-8.2, 8.3, 1.1], [-7.5, 13.6, .9], [-8, -3.4, 1], [-7.4, 18.6, .9], [-1.7, -3.3, .9], [-2.9, -5.9, .8], [-0.6, -6.3, .85]].forEach(([i, j, s]) => tree(i, j, s));
-  [[b + 0.18, -1.3, .85], [b + 0.22, 12.8, .9], [b + 0.2, 17.4, .8]].forEach(([i, j, s]) => tree(i, j, s));
+  [[-7.6, 2.1, 1], [-8.2, 8.3, 1.1], ...(haf ? [[-11, 13.6, .9], [-11.4, 19, 1], [-10.4, 27, .9]] : [[-7.5, 13.6, .9], [-7.4, 18.6, .9]]), [-8, -3.4, 1], [-1.7, -3.3, .9], [-2.9, -5.9, .8], [-0.6, -6.3, .85]].forEach(([i, j, s]) => tree(i, j, s));
+  if (haf) for (const o of OB.slice(n0, n0 + 6)) o[2] = -0.7; // drüben: hinter den Schiffen
+  [[b + 0.18, -1.3, .85], ...(haf ? [[-0.4, 18.2, .8]] : [[b + 0.22, 12.8, .9], [b + 0.2, 17.4, .8]])].forEach(([i, j, s]) => tree(i, j, s));
   bush(-1.2, -1.1, '#ffd23f', .9);
   // Enten auf dem Fluss
-  [[a + 1.1, 2.2], [a + 1.5, 3.3]].forEach(([i, j], k) => { const [x, y] = P(i, j, -6); add(i + j, `<g class="rduck" style="animation-delay:-${k * 6}s"><g transform="translate(${r1(x)} ${r1(y)}) scale(-1 1)" ${OL()}><ellipse rx="6.5" ry="3.8" fill="#fff"/><circle cx="5" cy="-4" r="2.8" fill="#2f8a4f"/><path d="M7.4 -4 l3.4 1.2 l-3.4 1.2z" fill="#f2a93b"/></g></g>`, 0); });
+  (haf ? [[-8.6, 12.7], [-8.2, 13.4]] : [[a + 1.1, 2.2], [a + 1.5, 3.3]]).forEach(([i, j], k) => { const [x, y] = P(i, j, -6); add(i + j, `<g class="rduck" style="animation-delay:-${k * 6}s"><g transform="translate(${r1(x)} ${r1(y)}) scale(-1 1)" ${OL()}><ellipse rx="6.5" ry="3.8" fill="#fff"/><circle cx="5" cy="-4" r="2.8" fill="#2f8a4f"/><path d="M7.4 -4 l3.4 1.2 l-3.4 1.2z" fill="#f2a93b"/></g></g>`, 0); });
   // Kuppe des Nordhangs: Tannen und Bäume hinten, Steine; solange gesperrt auch vorne wild
   onHill(() => {
     [[1.1, -5.8, 1, 'cone'], [2.6, -6.2, .85, 'cone'], [4.3, -5.5, .8], [6.3, -6.1, 1, 'cone'], [7.9, -5.6, .85], [9.6, -6.2, .95, 'cone'], [10.7, -5.4, .8, 'cone']].forEach(([i, j, s, kd]) => tree(i, j, s, kd));
@@ -6611,6 +6669,279 @@ function dorfObjects(st) {
   [[26.6, 10.9, '#ff9de2'], [38.4, 14.8, '#ffd23f'], [38.4, 10.6, '#ff5d5d'], [29.4, 13.4, '#fff'], [42.1, 11, '#ff9de2'], [34.6, 17.5, '#ff5d5d']].forEach(([i, j, c]) => bush(i, j, c, .8));
   { const [x, y] = st > 2 ? P(35.4, 5.5, 118) : P(29, 9.2, st > 1 ? 145 : 60); TOP.push(nameTag(x + (st > 2 ? 62 : 0), y, 'Winzerdorf', R.DORF[st - 1].n, 'dorf', 'Winzerdorf öffnen')); }
 }
+// ---------- Hafen am Fluss (Valentin, 25.12.2026: „Ja, so einbauen“) ----------
+// Liegt links neben den Verkaufsstellen: Die Querstraße endet am Kai, davor ist der Fluss zu einem Becken verbreitert.
+// Stufe (R.hafSt): 0 wildes Ufer mit Schild, 1 Steg mit Lastkahn, 2 Steinkai mit Kran, Lagerhaus und Segler, 3 Leuchtturm und Dampfer.
+// Das Schiff, das gerade eine Bestellung hat, ist eine eigene Ebene (data-sch) und fährt den Fluss herunter: schFahrt, schZeig.
+const HA = { i: -3.9, j: 11.2, w: 3.9, d: 12.8 }, HBK = [-9.4, 12.6, 24.6], HW = -6; // Becken: äußerer Rand, von j, bis j; Wasserhöhe
+const HAB = 1.9, HSB = -0.55; // Bänder: Kai wie die Verkaufsstellen, Schiffe hinter allem auf dieser Seite des Flusses
+const addH = (depth, svg, band = HAB) => add(depth, `<g class="mb" data-map="hafen"><g ${OL()}>${svg}</g></g>`, band);
+function hafenBoden(st) {
+  if (!st) return '';
+  const { i, j, w, d } = HA, jf = j + d, dep = 12, [b0, j0, j1] = HBK, a = RIV[0], ab = 3;
+  // Becken: schräge Ein- und Ausfahrt, damit der Fluss weich breiter wird
+  const rand = (o, z) => [P(a, j0 - ab - o * .5, z), P(b0 - o, j0 - o * .3, z), P(b0 - o, j1 + o * .3, z), P(a, j1 + ab + o * .5, z)];
+  let s = poly(rand(.6, 0), ST.sand, NO) + poly(rand(0, 0), sh(dk(ST.sand, .3), 'right'), NO);
+  const wa = [P(a - .02, j0 - ab, HW), P(b0, j0, HW), P(b0, j1, HW), P(a - .02, j1 + ab, HW), P(a + .4, j1 + ab, HW), P(a + .4, j0 - ab, HW)];
+  s += poly(wa, ST.water, NO);
+  s += [[.7, '16 60', 2], [1.6, '10 74', 1.6], [2.4, '26 58', 2.2], [3, '12 64', 1.6]].map(([u, da, sw]) => ln(P(b0 + u, j0 + .3, HW), P(b0 + u, j1 - .3, HW), ST.waterHi, sw, `stroke-dasharray="${da}" stroke-linecap="round" opacity=".8"`)).join('');
+  // Land: Vorderkante, Wiese, Straße, Kai
+  s += poly([P(i, jf), P(0, jf), P(0, jf, -dep), P(i, jf, -dep)], ST.edge[0]) + poly([P(i, jf), P(0, jf), P(0, jf, -3), P(i, jf, -3)], dk(ST.grass, .25));
+  s += tile(i, j, w, d, ST.tag === 'A' ? 'url(#kchk)' : ST.grass, NO);
+  s += tile(-3, 11.7, 3.05, 1, ST.path, NO) + `<path d="${dpath([[P(-3, 11.7), P(0, 11.7)], [P(-1.1, 12.7), P(0, 12.7)]])}" stroke="${ST.pathE}" stroke-width="1.6"/><path d="${dpath([[P(-2, 11.98), P(0, 11.98)], [P(-2, 12.42), P(0, 12.42)]])}" stroke="${ST.rut}" stroke-width="3" opacity=".8"/>`;
+  if (st < 2) { // Holzsteg
+    s += tile(-3, 12.7, 1, 6.4, ST.path, `stroke="${ST.pathE}" stroke-width="1.6"`);
+    s += tile(i, 11.7, .9, 9.2, ST.wood, `stroke="${dk(ST.wood, .4)}" stroke-width="1.4"`);
+    s += `<path d="${dpath(Array.from({ length: 30 }, (_, k) => [P(i, 12 + k * .3), P(i + .9, 12 + k * .3)]))}" stroke="${dk(ST.wood, .35)}" stroke-width="1" opacity=".7"/>`;
+  } else { // Pflaster mit breiter Kante aus hellem Stein
+    const c = '#d9c7a8', x = -3.9, pw = 2.9, seg = [], y0 = 12.7, y1 = 23.9;
+    s += tile(x, 11.4, .5, 12.6, lt(ST.stone, .25), `stroke="${dk(ST.stone, .4)}" stroke-width="1.3"`) + tile(x + .5, 11.7, pw - .5, y1 - 11.7, c, `stroke="${dk(c, .3)}" stroke-width="1.3"`);
+    for (let q = 1; q < (y1 - 11.7) / .5; q++) seg.push([P(x + .5, 11.7 + q * .5), P(x + pw, 11.7 + q * .5)]);
+    for (let q = 0; q < (y1 - 11.7) / .5 - 1; q++) for (let u = q % 2 ? .4 : .8; u < pw - .5; u += .8) seg.push([P(x + .5 + u, 11.7 + q * .5), P(x + .5 + u, 11.7 + (q + 1) * .5)]);
+    for (let q = 1; q < 14; q++) seg.push([P(x, 11.4 + q * .9), P(x + .5, 11.4 + q * .9)]);
+    s += `<path d="${dpath(seg)}" stroke="${dk(c, .22)}" stroke-width="1" opacity=".6"/>`;
+  }
+  return s;
+}
+// Rumpf: Längsachse entlang j, Bug zeigt nach vorn (links unten). ci = Mitte, j0 = Heck, len, hb = halbe Breite, h = Bordhöhe über dem Wasser
+function hRumpf(ci, j0, len, hb, h, o, innen) {
+  const n = 14, col = o.col, prof = u => hb * (u < .12 ? .78 + u / .12 * .22 : u < .6 ? 1 : Math.sqrt(Math.max(0, 1 - Math.pow((u - .6) / .4, 2)))), zt = u => HW + h + (u > .55 ? 9 * Math.pow((u - .55) / .45, 2) : 0) + (u < .2 ? 5 * (1 - u / .2) : 0);
+  const pt = (sd, u, z, k = 1) => P(ci + sd * prof(u) * k, j0 + u * len - (k < 1 ? u * u * .28 : 0), z), us = Array.from({ length: n + 1 }, (_, k) => k / n);
+  const Rt = us.map(u => pt(1, u, zt(u))), Lt = us.map(u => pt(-1, u, zt(u))), Rb = us.map(u => pt(1, u, HW, .84)), Rd = us.map(u => pt(1, u, zt(u) - 6)), Ld = us.map(u => pt(-1, u, zt(u) - 6));
+  const kante = A => { const q = A.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L'); return `<path d="M${q}" fill="none" stroke="${ST.ol.c}" stroke-width="4.4" stroke-linecap="round"/><path d="M${q}" fill="none" stroke="${lt(o.rand || ST.wood, .15)}" stroke-width="2.4" stroke-linecap="round"/>`; };
+  let s = poly(us.map(u => pt(1, u, HW, 1.12)).concat(us.slice().reverse().map(u => pt(-1, u, HW, 1.1))), ST.waterHi, NO + ' opacity=".55"');
+  s += poly(Lt.concat(Rt.slice().reverse()), dk(ST.wood2, .25)) + poly(Ld.concat(Rd.slice().reverse()), sh(o.deck || ST.wood, 'top'), NO) + kante(Lt) + innen(zt);
+  // Außenhaut: je Stück ein eigener Farbton, vorne am Bug heller
+  const strip = (A, B, c) => { let q = ''; for (let k = 0; k < n; k++) { const du = prof((k + .5) / n + .01) - prof((k + .5) / n - .01), t = Math.min(1, Math.max(0, -du * 30)); const f = mix(sh(c, 'right'), sh(c, 'left'), t); q += poly([A[k], A[k + 1], B[k + 1], B[k]], f, `stroke="${f}" stroke-width=".8"`); } return q; };
+  const lerp = t => Rt.map((p, k) => [p[0] + (Rb[k][0] - p[0]) * t, p[1] + (Rb[k][1] - p[1]) * t]);
+  s += strip(Rt, Rb, col) + strip(lerp(.14), lerp(.34), o.streif || '#ffe9b8');
+  if (o.planken) s += [.5, .66, .82].map(t => `<path d="M${lerp(t).map(p => r1(p[0]) + ' ' + r1(p[1])).join('L')}" stroke="${dk(col, .4)}" stroke-width="1" fill="none" opacity=".6"/>`).join('');
+  s += `<path d="M${Rt.concat(Rb.slice().reverse()).map(p => r1(p[0]) + ' ' + r1(p[1])).join('L')}Z" fill="none"/>`;
+  s += kante(Rt.concat([Lt[n - 1]]));
+  return s;
+}
+const hFass = (i, j, z) => { const k = SH.length, a = P(i, j), b = P(i, j, z), t = `<g transform="translate(0 ${r1(b[1] - a[1])})">${standBarrel(i, j, 'gross', '#7a2350', .8)}</g>`; SH.length = k; return t; };
+const hLeute = (i, j, z, c, o) => { const k = SH.length, t = person(i, j, c, { ...o, z }); SH.length = k; return t; };
+// Lastkahn mit Weinfässern
+function hKahn(ci, j0) {
+  return hRumpf(ci, j0, 4.4, .62, 13, { col: '#8a4f2c', planken: 1, streif: '#3f9a55' }, () => {
+    let s = box(ci - .4, j0 + .35, .8, .8, 15, '#fff0d2', 4, false) + win(wallR(ci - .4, j0 + .35, .8, .8), .3, .7, 9, 16, { cross: false }) + box(ci - .5, j0 + .25, 1, 1, 3, ST.roofs.green, 19);
+    for (const [a, b] of [[-.22, 1.75], [.24, 1.75], [-.22, 2.3], [.24, 2.3], [-.2, 2.85], [.22, 2.85]]) s += hFass(ci + a, j0 + b, 3);
+    return s + hLeute(ci, j0 + 3.45, 4, '#2f7fd0', { hat: '#e8c870' });
+  });
+}
+// Segler: Rahsegel mit Traube, Klüver, Wimpel
+function hSegler(ci, j0) {
+  const len = 5, m = j0 + 2.5, H = 124, k = (i, j, z) => P(i, j, z).map(r1).join(' ');
+  return hRumpf(ci, j0, len, .82, 18, { col: '#9a5a30', planken: 1, streif: '#a62748' }, zt => {
+    const kaj = [ci - .55, j0 + .3];
+    let s = box(kaj[0], kaj[1], 1.1, 1, 15, '#b9713f', 8, false) + win(wallR(kaj[0], kaj[1], 1.1, 1), .12, .42, 13, 21, { cross: false }) + win(wallR(kaj[0], kaj[1], 1.1, 1), .58, .88, 13, 21, { cross: false }) + box(kaj[0] - .07, kaj[1] - .07, 1.24, 1.14, 3, ST.roofs.wine, 23);
+    for (const [a, b] of [[-.3, 1.75], [.25, 1.75]]) s += hFass(ci + a, j0 + b, 7);
+    s += crate(ci - .5, j0 + 3.1, 7) + crate(ci, j0 + 3.15, 7) + crate(ci - .28, j0 + 3.12, 16, '#b9824e') + hLeute(ci + .1, j0 + 4.1, 9, '#c0392b', {});
+    // Taue und Mast
+    s += `<path d="M${k(ci, m, H)}L${k(ci - .8, m - 1.2, 14)}M${k(ci, m, H)}L${k(ci + .8, m - 1.2, 14)}M${k(ci, m, H)}L${k(ci, j0 + .1, 18)}" stroke="#5a4636" stroke-width="1.2" fill="none"/>`;
+    s += `<path d="M${k(ci, m, 6)}L${k(ci, m, H + 6)}" stroke="#2b1a10" stroke-width="7" stroke-linecap="round"/><path d="M${k(ci, m, 6)}L${k(ci, m, H + 6)}" stroke="${ST.wood}" stroke-width="4.6" stroke-linecap="round"/>`;
+    // Klüver zum Bug
+    s += `<path d="M${k(ci, m + .1, H - 8)}Q${k(ci, m + 1.5, 62)} ${k(ci, j0 + len + .6, 30)}Q${k(ci, m + 1.5, 34)} ${k(ci, m + .55, 36)}Z" fill="#e9d3ac"/>`;
+    // Rahsegel: oben schmal, unten breit, in der Mitte bauchig
+    const o = .95, u = 1.2, z1 = H - 10, z0 = 46, jv = m + .12, Q = (a, z, b = 0) => k(ci + a, jv + b, z), T = t => { const w = o + (u - o) * t, z = z1 + (z0 - z1) * t, b = Math.sin(Math.PI * t) * .35; return [w, z, b]; };
+    const row = (t0, t1, c) => { const A = T(t0), B = T(t1); return `<path d="M${Q(-A[0], A[1], A[2])}Q${Q(0, A[1] - 5, A[2] + .1)} ${Q(A[0], A[1], A[2])}L${Q(B[0], B[1], B[2])}Q${Q(0, B[1] - 5, B[2] + .1)} ${Q(-B[0], B[1], B[2])}Z" fill="${c}"/>`; };
+    const cr = sh('#fff3d8', 'left'), wi = sh('#a62748', 'left');
+    s += row(0, .16, wi) + row(.16, .84, cr) + row(.84, 1, wi);
+    const [gx, gy] = P(ci, jv + .38, (z0 + z1) / 2 + 3);
+    s += `<g transform="matrix(.894 .447 0 1 ${r1(gx)} ${r1(gy)}) scale(1.35)">${[[-6, -5], [0, -6], [6, -5], [-3, 0], [3, 0], [0, 5]].map(([x, y]) => circ(x, y, 3.6, '#7a2350')).join('')}<path d="M0 -9q3 -8 11 -6q-2 8 -11 6z" fill="#4da63c"/></g>`;
+    s += `<path d="M${Q(-o - .12, z1 + 1)}L${Q(o + .12, z1 + 1)}" stroke="#2b1a10" stroke-width="5.6" stroke-linecap="round"/><path d="M${Q(-o - .12, z1 + 1)}L${Q(o + .12, z1 + 1)}" stroke="${ST.wood}" stroke-width="3.4" stroke-linecap="round"/>`;
+    const [fx, fy] = P(ci, m, H + 6); s += `<path d="M${r1(fx)} ${r1(fy)}q10 -5 18 0t18 0l-7 6l5 6q-9 4 -17 0t-17 0z" fill="#e04a3a"/>`;
+    return s;
+  }) + `<path d="M${k(ci, j0 + len - .15, 24)}L${k(ci, j0 + len + .75, 32)}" stroke="#2b1a10" stroke-width="5.4" stroke-linecap="round"/><path d="M${k(ci, j0 + len - .15, 24)}L${k(ci, j0 + len + .75, 32)}" stroke="${ST.wood}" stroke-width="3.2" stroke-linecap="round"/>`;
+}
+// Raddampfer „Rebenfee“
+function hDampfer(ci, j0) {
+  const len = 6.2, k = (i, j, z) => P(i, j, z).map(r1).join(' '), weiss = '#fffaf0';
+  const rad = wallR(ci - .85, j0 + 2.1, 1.7 + .2, 1.7);
+  let s = hRumpf(ci, j0, len, .9, 17, { col: '#8e2340', streif: '#ffd98a', deck: '#d9a066', rand: '#fff4dc' }, () => {
+    const a = ci - .62, w = 1.24, z = 6;
+    const D = (jj, d, zz, h, n) => { const F = wallR(a, jj, w, d), L = wallL(a, jj, w, d); let q = box(a, jj, w, d, h, weiss, zz, false); for (let x = 0; x < n; x++) { const u = (x + .24) / n; q += win(F, u, u + .52 / n, zz + 5, zz + h - 4, { cross: false }); } return q + win(L, .16, .4, zz + 5, zz + h - 4, { cross: false }) + win(L, .6, .84, zz + 5, zz + h - 4, { cross: false }); };
+    let q = D(j0 + .7, 3.9, z, 19, 6) + box(a - .16, j0 + .5, w + .32, 4.35, 2.5, '#a62748', z + 19, sh('#e2b98a', 'top'));
+    // Schornstein zwischen den Aufbauten
+    const [sx, sy] = P(ci, j0 + 1.55, z + 38);
+    q += D(j0 + 1, 2.3, z + 21.5, 16, 4) + box(a - .12, j0 + .85, w + .24, 2.6, 2.5, '#a62748', z + 37.5);
+    q += `<path d="M${r1(sx - 7)} ${r1(sy - 46)}L${r1(sx - 7)} ${r1(sy)}A7 3.5 0 0 0 ${r1(sx + 7)} ${r1(sy)}L${r1(sx + 7)} ${r1(sy - 46)}Z" fill="#c8382f"/><path d="M${r1(sx + 3)} ${r1(sy - 46)}V${r1(sy + 3)}L${r1(sx + 7)} ${r1(sy)}V${r1(sy - 46)}Z" fill="#000" opacity=".18" ${NO}/><path d="M${r1(sx - 8)} ${r1(sy - 48)}V${r1(sy - 38)}A8 4 0 0 0 ${r1(sx + 8)} ${r1(sy - 38)}V${r1(sy - 48)}Z" fill="#2f2a33"/><path d="M${r1(sx - 7)} ${r1(sy - 26)}A7 3.5 0 0 0 ${r1(sx + 7)} ${r1(sy - 26)}V${r1(sy - 20)}A7 3.5 0 0 1 ${r1(sx - 7)} ${r1(sy - 20)}Z" fill="#ffd98a"/>${ell(sx, sy - 48, 8, 4, '#1c1820')}`;
+    q += `<g fill="${ST.lit ? '#e9cdb6' : '#fff'}" ${NO} opacity=".8">${circ(sx + 5, sy - 60, 7)}${circ(sx + 14, sy - 72, 9)}${circ(sx + 26, sy - 82, 7)}</g>`;
+    // Steuerhaus vorn
+    q += D(j0 + 3.55, .8, z + 21.5, 15, 1) + box(a - .1, j0 + 3.45, w + .2, 1, 3, '#a62748', z + 36.5);
+    // Geländer auf dem Oberdeck und Leute am Bug
+    const g = []; for (let x = 0; x <= 9; x++) g.push([P(a + w + .12, j0 + .6 + x * .46, z + 21.5), P(a + w + .12, j0 + .6 + x * .46, z + 29)]);
+    q += `<path d="${dpath(g)}M${k(a + w + .12, j0 + .6, z + 29)}L${k(a + w + .12, j0 + 4.74, z + 29)}" stroke="#fff4dc" stroke-width="1.6"/>`;
+    return q + hLeute(ci - .2, j0 + 5, 8, '#fff', { hat: '#26406e' }) + hLeute(ci + .25, j0 + 5.2, 8, '#3f9a55', {});
+  });
+  // Schaufelrad im runden Kasten an der Seite
+  const [rx, ry] = rad(.5, 7), M = `matrix(${rad.m[0].toFixed(3)} ${rad.m[1].toFixed(3)} 0 1 ${r1(rx)} ${r1(ry)})`;
+  s += `<g transform="${M}"><path d="M-25 2A25 25 0 0 1 25 2V7H-25Z" fill="${sh('#fff4dc', 'right')}"/><path d="M-20 2A20 20 0 0 1 20 2Z" fill="${sh('#a62748', 'right')}"/>${[-60, -30, 0, 30, 60].map(w => `<path d="M0 2L${r1(Math.sin(w * Math.PI / 180) * 20)} ${r1(2 - Math.cos(w * Math.PI / 180) * 20)}" stroke="#ffd98a" stroke-width="2.4"/>`).join('')}<path d="M-6 2A6 6 0 0 1 6 2Z" fill="#ffd98a"/><path d="M-22 7v7M-13 7v9M-4 7v10M5 7v10M14 7v9M22 7v7" stroke="${dk('#a62748', .2)}" stroke-width="5"/></g>`;
+  // Fahne am Heck
+  const [hx, hy] = P(ci, j0 + .15, 16); s += `<path d="M${r1(hx)} ${r1(hy)}v-26" stroke="#5a3a22" stroke-width="2.4"/><path d="M${r1(hx)} ${r1(hy - 27)}q8 -4 14 0t13 0v12q-7 3 -13 0t-14 0z" fill="#a62748"/><circle cx="${r1(hx + 13)}" cy="${r1(hy - 20.5)}" r="3" fill="#ffd98a" ${NO}/>`;
+  return s;
+}
+// Hölzerner Hafenkran: Ausleger zeigt über das Wasser, ein Fass hängt am Seil
+function hKran(i, j) {
+  const h = 40, L = wallL(i, j, 1, 1), R_ = wallR(i, j, 1, 1), k = (a, b, z) => P(a, b, z).map(r1).join(' '), m = j + .5;
+  shBox(i, j, 1, 1, h);
+  let s = box(i - .1, j - .1, 1.2, 1.2, 5, ST.stone) + box(i, j, 1, 1, h - 5, ST.wood, 5, false) + planks(L, 5, h, 5) + planks(R_, 5, h, 5) + door(L, .3, .7, 22, { col: ST.wood2 }) + win(R_, .3, .7, 18, 29);
+  const [x0, y0] = P(i + .7, m, h + 8), [x1, y1] = P(i - 1.75, m, h + 52);
+  s += roof(i, j, 1, 1, h, 13, ST.roofs.teal, true, { wall: ST.wood, ov: .16, rows: 3 });
+  const st = (d, c, w) => `<path d="${d}" stroke="#2b1a10" stroke-width="${w + 2.4}" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  s += st(`M${r1(x0)} ${r1(y0)}L${r1(x1)} ${r1(y1)}`, lt(ST.wood, .1), 5) + st(`M${k(i + .1, m, h + 2)}L${k(i - .75, m, h + 33)}`, ST.wood2, 3);
+  s += `<path d="M${r1(x1)} ${r1(y1)}V${r1(y1 + 40)}M${r1(x1)} ${r1(y1 + 40)}l-8 9M${r1(x1)} ${r1(y1 + 40)}l8 9" stroke="#3a2a1a" stroke-width="1.6" fill="none"/>${circ(x1, y1, 4, '#3a3a44')}`;
+  s += `<g transform="translate(${r1(x1)} ${r1(y1 + 58)})"><path d="M-10 -9H10Q13 0 10 9H-10Q-13 0 -10 -9Z" fill="${ST.wood}"/><path d="M-6 -9V9M6 -9V9" stroke="#3a2a1a" stroke-width="2.2"/></g>`;
+  addH(i + j + 1.1, s);
+}
+// Lagerhaus am Kai
+function hHaus(i, j) {
+  const w = 2.3, d = 2, h = 42, rh = 25, wall = '#c9694c', L = wallL(i, j, w, d), R_ = wallR(i, j, w, d);
+  shBox(i, j, w, d, h, [[i + w / 2, j, h + rh], [i + w / 2, j + d, h + rh]]);
+  let s = box(i, j, w, d, h, wall, 0, false) + stones(L, 6, h, 6, .1, wall) + stones(R_, 6, h, 6, .11, wall) + poly(wq(L, 0, 1, 0, 6), fc(ST.stone, L)) + poly(wq(R_, 0, 1, 0, 6), fc(ST.stone, R_));
+  s += door(L, .33, .67, 25, { arch: true, col: '#3f6b50', bands: [8, 17], frame: ST.stone }) + win(L, .09, .24, 13, 26, { arch: true, frame: ST.stone }) + win(L, .76, .91, 13, 26, { arch: true, frame: ST.stone });
+  s += win(R_, .14, .32, 14, 28, { arch: true, frame: ST.stone }) + win(R_, .41, .59, 14, 28, { arch: true, frame: ST.stone }) + win(R_, .68, .86, 14, 28, { arch: true, frame: ST.stone });
+  s += poly(wq(L, .2, .8, 31, 41, .04), fc('#fff6e0', L)) + wtext(L, .5, 33, 'HAFEN', 9, fc('#26406e', L));
+  s += roof(i, j, w, d, h, rh, ST.roofs.slate, false, { wall, rows: 5, gable: win(L, .42, .58, h + 4, h + 16, { arch: true, cross: false, frame: ST.stone }) });
+  addH(i + j + w / 2 + d / 2, s);
+}
+function hLeuchtturm(i, j) {
+  const [x, y] = P(i, j, 2), H = 104, R0 = 17, R1 = 11.5, rr = v => R0 + (R1 - R0) * v / H, X = v => r1(x + v), Y = v => r1(y - v);
+  shBlob(i, j, 18, 14);
+  const ring = (v0, v1, c) => `<path d="M${X(-rr(v0))} ${Y(v0)}L${X(-rr(v1))} ${Y(v1)}A${r1(rr(v1))} ${r1(rr(v1) / 2)} 0 0 0 ${X(rr(v1))} ${Y(v1)}L${X(rr(v0))} ${Y(v0)}A${r1(rr(v0))} ${r1(rr(v0) / 2)} 0 0 1 ${X(-rr(v0))} ${Y(v0)}Z" fill="${sh(c, 'left')}"/>`;
+  let s = `<path d="M${X(-23)} ${Y(8)}V${Y(0)}A23 11.5 0 0 0 ${X(23)} ${Y(0)}V${Y(8)}Z" fill="${sh(ST.stone, 'left')}"/>${ell(x, y - 8, 23, 11.5, sh(ST.stone, 'top'))}`;
+  for (let k = 0; k < 5; k++) s += ring(8 + k * 19.2, 8 + (k + 1) * 19.2, k % 2 ? '#fffaf0' : '#e04a3a');
+  s += `<path d="M${X(R0 * .35)} ${Y(0)}L${X(R1 * .35)} ${Y(H)}L${X(R1)} ${Y(H)}L${X(R0)} ${Y(4)}Z" fill="#20103a" opacity=".2" ${NO}/>`;
+  s += `<path d="M${X(-10)} ${Y(-3)}V${Y(12)}a5 6 0 0 1 10 0V${Y(-6.5)}Z" fill="#6b4226"/>` + [38, 74].map(v => `<path d="M${X(-7)} ${Y(v - 7)}V${Y(v)}a3.4 4 0 0 1 6.8 0V${Y(v - 9)}Z" fill="${ST.lit ? ST.glass : '#4a5a78'}"/>`).join('');
+  s += `<path d="M${X(-16)} ${Y(H)}V${Y(H + 4)}A16 8 0 0 0 ${X(16)} ${Y(H + 4)}V${Y(H)}A16 8 0 0 1 ${X(-16)} ${Y(H)}Z" fill="#3a3a44"/>${ell(x, y - H - 4, 16, 8, '#55555f')}`;
+  s += `<path d="M${X(-9)} ${Y(H + 4)}V${Y(H + 22)}H${X(9)}V${Y(H + 4)}A9 4.5 0 0 1 ${X(-9)} ${Y(H + 4)}Z" fill="${ST.lit ? '#fff1b0' : '#cfeeff'}"/><path d="M${X(-3)} ${Y(H + 1)}V${Y(H + 22)}M${X(4)} ${Y(H + 1)}V${Y(H + 22)}" stroke="#3a3a44" stroke-width="1.6"/><path d="M${X(-15)} ${Y(H + 6)}V${Y(H + 13)}A15 7.5 0 0 0 ${X(15)} ${Y(H + 13)}V${Y(H + 6)}M${X(-7)} ${Y(H - 3)}v-7M${X(1)} ${Y(H - 4)}v-7M${X(9)} ${Y(H - 2)}v-7" stroke="#3a3a44" stroke-width="1.6" fill="none"/>`;
+  s += `<path d="M${X(-12)} ${Y(H + 21)}Q${X(-9)} ${Y(H + 36)} ${X(0)} ${Y(H + 38)}Q${X(9)} ${Y(H + 36)} ${X(12)} ${Y(H + 21)}A12 5 0 0 1 ${X(-12)} ${Y(H + 21)}Z" fill="#e04a3a"/>${circ(x, y - H - 40, 3, '#ffd54a')}`;
+  if (ST.lit) { FX.push(`<linearGradient id="kstrahl" gradientUnits="userSpaceOnUse" x1="${X(0)}" x2="${X(-190)}" y1="0" y2="0"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></linearGradient><path d="M${X(0)} ${Y(H + 14)}L${X(-190)} ${Y(H + 62)}V${Y(H - 6)}Z" fill="url(#kstrahl)"/>` + ell(x, y - H - 13, 46, 40, 'url(#kglow)') + ell(x, y - H - 13, 18, 18, 'url(#klamp)')); }
+  addH(6, s, HSB - .02);
+}
+// ----- Das Schiff mit der Bestellung -----
+// S.haf.o ist die Bestellung (Spielstand). Wo das Schiff gerade fährt, steht nur hier: ph = weg, ein (läuft ein), da (liegt am Kai), aus (läuft aus).
+const SCH = { ph: 'weg', t: 0, typ: 0, T: 15000, ein: -23, aus: 17 };
+const SCH_ART = [null, [hKahn, -5, 14.2, 4.4], [hSegler, -5.05, 12.9, 5], [hDampfer, -5.35, 12.9, 6.2]];
+// Bild eines Schiffs samt Licht in den Fenstern
+function schBild(typ, i, j) {
+  const [f, i0, j0] = SCH_ART[typ], keep = FX; FX = [];
+  const s = `<g ${OL()}>${f(i ?? i0, j ?? j0)}</g>`, fx = FX.join(''); FX = keep;
+  return s + (fx ? `<g pointer-events="none" stroke="none">${fx}</g>` : '');
+}
+// Verschiebung entlang des Flusses in Kacheln
+function schOrt() {
+  const f = Math.min(1, SCH.t / SCH.T);
+  return SCH.ph === 'ein' ? SCH.ein * (1 - f) ** 1.8 : SCH.ph === 'aus' ? SCH.aus * f ** 1.8 : 0;
+}
+// Fläche, die das Schiff überstreicht: am Kai nur sein Platz, unterwegs der ganze Weg
+function schFlaeche(b) {
+  if (SCH.ph === 'da') return [hull(mvEcken(b))];
+  return [hull([SCH.ein, SCH.aus].flatMap(d => mvEcken(b, -d * TWH, d * THH)))];
+}
+function schPhase(ph) {
+  SCH.ph = ph; SCH.t = 0;
+  for (const u of mvUnits) if (u.k === 'sch') { const an = u.an; mvZeig(u.L[0], false); u.H = schFlaeche(u.L[0]._B); if (an) mvZeig(u.L[0], true); }
+}
+// Wird vom Taktgeber 30 mal pro Sekunde aufgerufen
+function schFahrt(dt) {
+  const o = S.haf && S.haf.o;
+  if (SCH.ph === 'weg') {
+    if (!o) return;
+    if (SCH.typ !== o.typ) { SCH.typ = o.typ; dirty = true; return; } // erst das richtige Schiff zeichnen
+    schPhase(o.neu && !wegStill() ? 'ein' : 'da'); // nach dem Laden liegt es schon am Kai
+    o.neu = false;
+  } else if (!o && SCH.ph !== 'aus') schPhase('aus');
+  if (SCH.ph === 'ein' || SCH.ph === 'aus') {
+    SCH.t += dt;
+    if (SCH.t >= SCH.T || wegStill()) schPhase(SCH.ph === 'ein' ? 'da' : 'weg');
+  } else if (schFertig) return;
+  schZeig();
+}
+let schGs = [], schFertig = false;
+function schZeig() {
+  if (mapScene === 'cellar') return;
+  if (!schGs.length || !schGs[0].isConnected) schGs = [...document.querySelectorAll('#mapmv [data-sch],#mapalt [data-sch]')];
+  const da = SCH.ph !== 'weg', d = schOrt(), L = SCH.ein, A = SCH.aus, o = !da ? 0 : SCH.ph === 'ein' ? Math.min(1, (d - L) / 2) : SCH.ph === 'aus' ? Math.min(1, (A - d) / 3) : 1;
+  for (const g of schGs) {
+    if (g._da !== da) { g._da = da; g.classList.toggle('da', da); }
+    mvZeig(g, da);
+    if (!da) continue;
+    mvOrt(g, -d * TWH, d * THH);
+    const q = String(r1(o)); if (g.style.opacity !== q) g.style.opacity = q;
+  }
+  schFertig = schGs.length > 0 && (SCH.ph === 'da' || !da);
+}
+// Karte zum Hafen schieben
+function hafHin() {
+  if (!$('tut').hidden || ptrN()) return;
+  if (sheet) closeSheet(); setScene('out'); renderMap();
+  const g = document.querySelector('#ktop [data-map="hafen"]'); if (g) tutLook(g);
+}
+// Meldungen: Schiff kommt, Schiff fährt ab, Hafen wächst. key = Zustand, an dem die Karte und das Feld hängen
+let hafKey, hafSeen;
+function hafMeld() {
+  const H = S.haf, o = H.o, st = R.hafSt(S), k = st + (o ? (o.run ? 'l' : 'o') : '-'), l = H.last;
+  if (hafKey === undefined) { hafKey = k; hafSeen = l ? l.t : null; return; }
+  if (k !== hafKey) {
+    if (o && hafKey.endsWith('-') && !(sheet && sheet.k === 'hafen')) toast(`Schiff in Sicht! Es holt ${o.l.length > 1 ? o.l.length + ' Weine' : 'Wein'} bei dir ab. Tippe auf den Hafen.`);
+    hafKey = k; dirty = true;
+  }
+  if (l && l.t !== hafSeen) {
+    hafSeen = l.t;
+    toast((l.ok ? `Schiff voll beladen! ${eur(l.pay)} für dich.` : l.pay ? `Das Schiff musste halb leer ablegen. Für die Flaschen an Bord gab es ${eur(l.pay)}.` : 'Das Schiff ist ohne Wein weitergefahren. Das nächste kommt bestimmt.') + (l.neu ? ` Dein Hafen wächst: Er ist jetzt ein ${R.HAFEN[st - 1].n}!` : ''));
+    if (l.neu) setTimeout(hafHin, 600);
+  } else if (!l) hafSeen = null;
+}
+function hafenDinge(st, bild) {
+  const kai = -3.9, pol = (i, j) => { const [x, y] = P(i, j); addH(i + j, `<path d="M${r1(x - 4)} ${r1(y)}v-9h8v9a4 2 0 0 1 -8 0z" fill="#3a3a44"/>${ell(x, y - 9, 5.6, 2.8, '#55555f')}`); };
+  if (!st) {
+    add(-97, `<g ${mBtn('hafen', 'Hafen am Fluss: entsteht ab ' + R.HAF_REN + ' Renommee')}>${tile(-3.8, 13, 3.6, 9, '#000', 'fill-opacity="0"')}</g>`, 0);
+    const [x, y] = P(-2, 17.6); TOP.push(landTag(x, y - 30, 'Hafen', `Ab ${R.HAF_REN} Renommee `, 'Hafen: entsteht mit mehr Renommee', 'hafen')); return;
+  }
+  // Tippfläche: Kai und Liegeplatz
+  add(-96, `<g ${mBtn('hafen', 'Hafen öffnen')}>${poly([P(-6.3, 12.6), P(-1, 12.6), P(-1, 23.9), P(-6.3, 23.9), P(-6.3, 23.9, 60), P(-6.3, 12.6, 60)], '#000', 'fill-opacity="0"')}</g>`, HSB - .05);
+  // Schiff mit der Bestellung (im Feld „Hafen“ steht es einfach am Kai)
+  if (bild) addH(8, schBild(st), HSB);
+  else add(8, `<g class="sch" data-sch="1" pointer-events="none">${schBild(SCH.typ || st)}</g>`, HSB);
+  const kiste = (i, j, n = 1) => { shBox(i, j, .4, .4, 9 * n); let s = ''; for (let q = 0; q < n; q++) s += crate(i, j, q * 9, q % 2 ? '#b9824e' : undefined); addH(i + j + .4, s); };
+  const fass = (i, j) => addH(i + j + .2, standBarrel(i, j, 'gross', '#7a2350', 1));
+  if (st === 1) {
+    // Fischerhütte
+    { const i = -2, j = 14.4, w = 1.5, d = 1.5, L = wallL(i, j, w, d), R_ = wallR(i, j, w, d); shBox(i, j, w, d, 26, [[i, j + d / 2, 44], [i + w, j + d / 2, 44]]);
+      addH(i + j + 1.5, box(i, j, w, d, 26, ST.wood, 0, false) + planks(L, 0, 26, 8) + planks(R_, 0, 26, 8) + door(L, .36, .64, 19, { col: '#2f6f9a' }) + win(R_, .3, .66, 9, 19, { frame: '#fff' }) + roof(i, j, w, d, 26, 18, ST.roofs.teal, true, { wall: ST.wood, rows: 3 })); }
+    pol(-3.7, 14.9); pol(-3.7, 18.6); fass(-2.5, 17); fass(-2.2, 17.4); kiste(-2.6, 18); addH(14.2, person(-2.9, 17.1, '#c0392b', { box: 1 })); addH(16, person(-3.3, 19.3, '#3f9a55'));
+    lantern(-1.8, 13); lantern(-2.7, 20.3);
+  } else {
+    addH(7, st > 2 ? schBild(2, -8.1, 17.2) : schBild(1, -8, 18.2), HSB - .01); // liegt vor Anker im Becken
+    hHaus(-2.75, 13.1);
+    hKran(-2.6, 17.3);
+    [13.6, 16.5, 19.6, 22.6].forEach(j => pol(-3.65, j));
+    fass(-1.35, 16.1); fass(-1.75, 16.1); fass(-1.5, 16.5);
+    kiste(-1.5, 19.7, 2); kiste(-1.9, 19.9); kiste(-1.5, 20.2);
+    addH(12.75, person(-3.1, 15.85, '#2f7fd0', { box: 1 })); addH(17.1, person(-2.6, 19.7, '#c0392b', { box: 1 })); addH(16.4, person(-3.2, 19.1, '#fff', { hat: '#26406e' }));
+    lantern(-.85, 12.95); lantern(-1.1, 18.9); lantern(-3.45, 21.2); lantern(-1.1, 23.2);
+    if (st > 2) {
+      // Mole mit Leuchtturm am anderen Ufer, davor fahren die Schiffe vorbei
+      const mi = -11.2, mj = 23.7, mw = 3.1, md = .95, L = wallL(mi, mj, mw, md);
+      addH(5, poly(wq(L, 0, 1, HW, 4), sh(ST.stone, 'left')) + stones(L, HW, 4, 5, .07) + tile(mi, mj, mw, md, lt(ST.stone, .25)).replace(/points="([^"]+)"/, (m, p) => `points="${p.split(' ').map(q => { const [x, y] = q.split(','); return x + ',' + r1(+y - 4); }).join(' ')}"`) + poly([P(mi + mw, mj + md, 4), P(mi + mw, mj, 4), P(mi + mw, mj, -12), P(mi + mw, mj + md, -12)], sh(ST.stone, 'right')), HSB - .03);
+      hLeuchtturm(-8.75, 24.2);
+      // Gäste warten auf den Dampfer
+      const t = [[-2.95, 21.9, '#e0a020', { hat: '#e8c870' }], [-2.6, 22.1, '#7a3fb0'], [-2.9, 22.6, '#3f9a55']]; t.forEach(([a, b, c, o]) => addH(a + b + .3, person(a, b, c, o)));
+      // Sitzbank
+      { const i = -1.6, j = 21.4; shBox(i, j, .3, 1.1, 10); addH(i + j + .7, box(i, j, .3, 1.1, 2, ST.wood, 6) + box(i + .04, j + .08, .2, .12, 6, '#3a3a44') + box(i + .04, j + .9, .2, .12, 6, '#3a3a44')); }
+      bush(-.4, 22.2, '#ff5d5d', .8);
+    }
+  }
+  bush(-.45, 16.9, '#ff9de2', .8); bush(-.4, 20.4, '#ffd23f', .8);
+  // Möwen
+  const mo = [[-7.6, 15.4, 70], [-6.9, 20.2, 150], [-9.6, 21.6, 40]].map(([i, j, z]) => { const [x, y] = P(i, j, z); return `M${r1(x - 9)} ${r1(y - 3)}q5 -5 9 2q4 -7 10 -3`; }).join('');
+  add(99, `<path d="${mo}" stroke="#2b1a10" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="${mo}" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>`, HAB);
+  const [tx, ty] = st > 1 ? P(-1.6, 14.1, 98) : P(-1.25, 15.1, 70);
+  const o = S.haf.o;
+  TOP.push(nameTag(tx, ty, 'Hafen', o ? (o.run ? 'Schiff lädt' : 'Schiff ist da!') : R.HAFEN[st - 1].n, 'hafen', 'Hafen öffnen'));
+}
 // ---------- Boden ----------
 function ground() {
   const N = OUT_N, iso = `matrix(${TWH} ${THH} ${-TWH} ${THH} ${ISO.ox} ${ISO.oy})`;
@@ -6636,6 +6967,7 @@ function ground() {
   s += dots(peb, ST.pathE, 'opacity=".6"');
   s += tile(0.4, 0.4, 10.6, 10.6, dk(ST.grass, .05), `stroke="${dk(ST.grass, .2)}" stroke-width="1.4" stroke-dasharray="2 5"`);
   if (R.dorfSt(S)) s += bruBoden();
+  s += hafenBoden(R.hafSt(S));
   return s;
 }
 function drawOut() {
@@ -6644,7 +6976,7 @@ function drawOut() {
   const bg = ground();
   for (let k = 0; k < R.MAXP_ALL; k++) vinePlot(k);
   RING.push(poly([P(0.4, 0.4), P(11, 0.4), P(11, 11), P(0.4, 11)], 'none', 'class="mring" id="mring-vine"')); MAPPOS.vine = P(6, 6);
-  dorfObjects(R.dorfSt(S)); kelterhaus(); lager(); gaerkeller(); shops(); hof(); nature(); landObjects(); weinfest(); vehicles(); const kut = kutsche();
+  dorfObjects(R.dorfSt(S)); kelterhaus(); lager(); gaerkeller(); shops(); hof(); nature(); landObjects(); hafenDinge(R.hafSt(S)); weinfest(); vehicles(); const kut = kutsche();
   OB.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
   const [vx, vy] = P(6, 0.3, 30);
   TOP.push(stTag(vx, vy - 10, 'vine', 'Weinberge', IC.vine, '#5a9a3a', 'vinelist', 'Weinberge öffnen'));
@@ -6861,7 +7193,7 @@ function drawCellar() {
 // Alle vier stecken in #mapw. Beim Wischen und Zoomen bewegt sich nur #mapw.
 // Gezeichnet wird weiter wie immer in drawOut() und drawCellar(): mvBau() nimmt die beweglichen Teile danach heraus.
 // Maße in Karten-Einheiten, --z rechnet sie in Bildpunkte um (gesetzt in camApply).
-const MV_SEL = '.kflow,.mring,.rduck,.duck,.sheep,.mwalk,.smk,.mbub,.fdan,.fwip,.fnot,.flmp,.ffw,[data-weg],[data-kut]';
+const MV_SEL = '.kflow,.mring,.rduck,.duck,.sheep,.mwalk,.smk,.mbub,.fdan,.fwip,.fnot,.flmp,.ffw,[data-weg],[data-kut],[data-sch]';
 const MV_WEG = { mwalk: [44, 22], duck: [40, 8], sheep: [8, 4], rduck: [-72, 36], smk: [0, -30], mbub: [0, -22], fnot: [9, -40] }; // wie weit sie sich bewegen (wie im CSS)
 const MV_ID = [1, 0, 0, 1, 0, 0], mvMul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
 let mvBoxen = new WeakMap(), mvMats = new WeakMap(), mvUnits = [];
@@ -6965,6 +7297,7 @@ function mvFlaeche(M, k, b, svg) {
     return [hull([[0, 0], ...Z].flatMap(([dx, dy]) => mvEcken(b, dx, dy)))];
   }
   if (k === 'kut') { const Q = KUT_WEG.map(([i, j]) => [(i - j) * TWH, (i + j) * THH]); return [0, 1].map(q => hull([...mvEcken(b, ...Q[q]), ...mvEcken(b, ...Q[q + 1])])); }
+  if (k === 'sch') return schFlaeche(b);
   if (k === 'fdan' || k === 'fwip') b = mvPad(b, k === 'fdan' ? 9 : 3); // tanzt um seinen Platz herum
   const [dx, dy] = MV_WEG[k] || [0, 0];
   return [hull([...mvEcken(b), ...mvEcken(b, dx, dy)])];
@@ -6975,7 +7308,7 @@ function mvHeraus(wo, vor) {
   const M0 = [...wo.querySelectorAll(MV_SEL)];
   if (!M0.length) return neu;
   svg.classList.add('mess'); // beim Messen auch das zeigen, was gerade versteckt ist
-  const kind = M => M.dataset.weg ? 'weg' : M.dataset.kut ? 'kut' : MV_SEL.split(',').map(x => x.slice(1)).find(c => M.classList.contains(c));
+  const kind = M => M.dataset.weg ? 'weg' : M.dataset.kut ? 'kut' : M.dataset.sch ? 'sch' : MV_SEL.split(',').map(x => x.slice(1)).find(c => M.classList.contains(c));
   const L = M0.map(M => ({ M, k: kind(M), b: mvBox(M, svg), delay: getComputedStyle(M).animationDelay }));
   // Alles, was die Kopien brauchen, in einem Rutsch messen, bevor etwas umgebaut wird (sonst rechnet der Browser jedes Mal neu)
   for (const M of M0) for (let n = M; n !== svg; n = n.parentNode) for (let q = n.nextElementSibling; q && !mvBoxen.has(q); q = q.nextElementSibling) mvBox(q, svg);
@@ -7024,6 +7357,7 @@ function mvHeraus(wo, vor) {
     if (k === 'mring') C.setAttribute('class', 'mringf');
     if (M.dataset.weg) { d.dataset.weg = M.dataset.weg; C.removeAttribute('data-weg'); }
     if (M.dataset.kut) { d.dataset.kut = M.dataset.kut; C.removeAttribute('data-kut'); }
+    if (M.dataset.sch) { d.dataset.sch = M.dataset.sch; C.removeAttribute('data-sch'); }
     d.append(d._svg = mvSvg(B, mvHuelle(M, svg, [C])));
     if (k === 'kflow') mvSetz(d, B); else { d._B = B; u.L.push(d); }
     d._bb = b; d._u = u; u.el.append(d);
@@ -7036,7 +7370,7 @@ function mvHeraus(wo, vor) {
       inn.append(...u.el.children); box.append(inn); u.el.prepend(box);
     }
     for (const el of u.L) mvLege(el);
-    if (u.k !== 'mring' && u.k !== 'kut') mvFolge(u);
+    if (u.k !== 'mring' && u.k !== 'kut' && u.k !== 'sch') mvFolge(u);
   }
   return neu;
 }
@@ -7048,7 +7382,7 @@ function mvBau() {
   mvBoxen = new WeakMap(); mvMats = new WeakMap(); mvUnits = [];
   $('mapmv').textContent = ''; $('mapkut').textContent = '';
   mvTeil = [...svg.children]; mvRoh = mvTeil.map(mvText); mvSz = mapScene;
-  mvUnits = mvHeraus(svg); wegGs = []; kutGs = [];
+  mvUnits = mvHeraus(svg); wegGs = []; kutGs = []; schGs = [];
 }
 // Hat sich nur wenig geändert (z. B. ein Weinberg wurde gepflegt), nur diese Teile austauschen. So bleibt die übrige Karte unberührt.
 function mvTausch(html) {
@@ -7074,7 +7408,7 @@ function mvTausch(html) {
   }
   // Kopien erneuern, in denen ein ausgetauschtes Teil vorkommt
   for (const u of mvUnits) if (u.f !== undefined && Bx.some(([, b]) => b && u.H.some(H => mvTrifft(mvPad(b, 2), H)))) { mvFolgeWeg(u); mvFolge(u); }
-  wegGs = []; kutGs = [];
+  wegGs = []; kutGs = []; schGs = [];
   return true;
 }
 // Engpass-Ring und Kutsche: Die Kopien davor braucht es nur, solange sie zu sehen sind
@@ -7125,7 +7459,7 @@ function taktHolen() {
       }
       // Knöpfe über der Karte, die nur wachsen oder blinken (transform/opacity), bewegt der Browser selbst ohne Neumalen: die bleiben
       if (!el.closest('#mapw') && taktBillig(a)) continue;
-      const bb = el.closest('#mapw') && !el.closest('[data-weg],[data-kut]') ? taktBox(el) : null; // laufende Figuren: Ort ändert sich
+      const bb = el.closest('#mapw') && !el.closest('[data-weg],[data-kut],[data-sch]') ? taktBox(el) : null; // laufende Figuren: Ort ändert sich
       o = { a, key: taktKey(a, el, bb), el, bb, pad: 40 + (bb ? taktWeit(a) : 0), slow: !!TAKT.slow[a.animationName] };
       TAKT.own.set(a, o); a.pause();
       const c = TAKT.clk.get(o.key);
@@ -7162,7 +7496,7 @@ function kartenTakt(now) {
     if (!done.has(o.key)) { done.add(o.key); c += o.slow ? ds : df; TAKT.clk.set(o.key, c); } // gleiche Uhr nur einmal weiterstellen
     o.a.currentTime = c;
   }
-  if (typeof wegStep === 'function') { wegStep(df, v); kutFahrt(df); }
+  if (typeof wegStep === 'function') { wegStep(df, v); kutFahrt(df); schFahrt(df); }
 }
 // ---------- Tag und Abend (Valentin, 24.12.2026: „Abend und Tag sieht super aus bitte auch einbauen“) ----------
 // 7 Minuten Tag, 3 Minuten Abend, nach der Uhr des Handys. So sieht man auch bei kurzen Besuchen mal den einen, mal den anderen.
@@ -7170,7 +7504,7 @@ function kartenTakt(now) {
 // das kostet kein Neumalen. Figuren und Fahrzeuge laufen auf beiden Bildern gleich weiter.
 const LICHT = { runde: 10, tag: 7, blende: 5000, abend: null, alt: null };
 const lichtSoll = () => S.tut < 0 && Date.now() / 60000 % LICHT.runde >= LICHT.tag; // im Tutorial bleibt es Tag
-function lichtAltWeg() { if (!LICHT.alt) return; clearTimeout(LICHT.alt.t); LICHT.alt.el.remove(); LICHT.alt = null; wegGs = []; kutGs = []; }
+function lichtAltWeg() { if (!LICHT.alt) return; clearTimeout(LICHT.alt.t); LICHT.alt.el.remove(); LICHT.alt = null; wegGs = []; kutGs = []; schGs = []; }
 function lichtWechsel(abend) {
   lichtAltWeg();
   const svg = $('mapsvg'), alt = document.createElement('div'), s = svg.cloneNode(false);
@@ -7203,7 +7537,7 @@ function renderMap() {
   if (ST !== KSTY[t]) ST = KSTY[t];
   document.body.classList.remove('kA', 'kB', 'kC', 'kE'); document.body.classList.add('k' + t);
   const html = mapScene === 'cellar' ? drawCellar() : drawOut(), norm = mapScene + '|' + html.replace(/<g class="wg[^"]*" data-weg="([^"]+)" transform="[^"]*"/g, '<g data-weg="$1"');
-  if (norm !== mapNorm) { mapNorm = norm; const [un, ob] = html.split('<!--oben-->'); if (!mvTausch(un)) { $('mapsvg').innerHTML = un; mvBau(); } if ($('maptop')._h !== ob) $('maptop').innerHTML = $('maptop')._h = ob; kutZeig(); wegStep(0); mvRing(); taktHolen(); }
+  if (norm !== mapNorm) { mapNorm = norm; const [un, ob] = html.split('<!--oben-->'); if (!mvTausch(un)) { $('mapsvg').innerHTML = un; mvBau(); } if ($('maptop')._h !== ob) $('maptop').innerHTML = $('maptop')._h = ob; kutZeig(); schZeig(); wegStep(0); mvRing(); taktHolen(); }
   $('map').classList.toggle('incellar', mapScene === 'cellar');
   $('mapcol').hidden = mapScene !== 'cellar' || !!S.up.km;
 }
@@ -7271,7 +7605,7 @@ function updateHud() {
 }
 
 // ---------- Kamera: wischen und zoomen ----------
-const WORLD = { out: () => ({ x0: 20, y0: -40, w: (OUT_N * TWH + 60) * 2 + 350, h: 150 + OUT_N * 2 * THH + 290 }), cellar: () => ({ x0: 0, y0: 0, w: (CELL_N * TWH + 60) * 2, h: 170 + CELL_N * 2 * THH + 80 }) };
+const WORLD = { out: () => ({ x0: R.hafSt(S) ? -260 : 20, y0: -40, w: (OUT_N * TWH + 60) * 2 + (R.hafSt(S) ? 630 : 350), h: 150 + OUT_N * 2 * THH + 290 }), cellar: () => ({ x0: 0, y0: 0, w: (CELL_N * TWH + 60) * 2, h: 170 + CELL_N * 2 * THH + 80 }) };
 const cam = {};
 // Finger auf der Karte, und: hat das Wischen gerade erst begonnen? Dann muss alles andere kurz warten, damit die Karte
 // sofort am Daumen klebt (Valentin, 24.12.2026: „bis sich die Karte bewegt ist es verzögert“)
@@ -7286,6 +7620,7 @@ function mapRect() {
 function camInit(sc) {
   const W = WORLD[sc](), r = mapRect();
   if (sc === 'out') {
+    if (W.x0 < 20) { W.w += W.x0 - 20; W.x0 = 20; } // mit Hafen reicht die Welt weiter nach links, das Startbild bleibt gleich
     const w = Math.min(W.w, Math.max(560, r.w * 1.44)), h = w * r.h / r.w; let [cx, cy] = (ISO = { ox: OUT_N * TWH + 60, oy: 150 }, P(14.9, 7.9));
     // Startbild wie bisher: Passt die Welt in einer Richtung ganz aufs Bild, steht sie dort in der Mitte
     if (w >= W.w) cx = W.x0 + W.w / 2; if (h >= W.h) cy = W.y0 + W.h / 2;
@@ -7642,7 +7977,7 @@ function fxScroll(key) { if (fxKey !== key) { fxKey = key; $('sheet-b').scrollTo
 // Statt langer Listen: oben eine Leiste mit Abzeichen zum Antippen, darunter das ausgewählte Stück groß, mit Kacheln und großem Knopf.
 // FYV = false schaltet zurück auf die alten Inhalte (PANELS).
 let FYV = true, fyQK = '', fyLog = '';
-const fySel = { d: null, w: null, s: null, cw: null, cc: null, p: null };
+const fySel = { h: null, d: null, w: null, s: null, cw: null, cc: null, p: null };
 const fyStar = (x, y, r, fill, ex = '') => `<polygon points="${fxN(10).map(k => { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r * 0.45 : r; return (x + Math.cos(a) * q).toFixed(1) + ',' + (y + Math.sin(a) * q).toFixed(1); }).join(' ')}" fill="${fill}" ${ex}/>`;
 const FYI = {
   coin: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#ffd54a" ${FXO}/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#d99a1c" stroke-width="1.6"/><path d="M14.8 8.8a4 4 0 1 0 0 6.4M7.8 11h5.4M7.8 13.3h5.4" stroke="#2a1a0a" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>`,
@@ -7998,13 +8333,48 @@ function fyDorf() {
     <p class="ct">Das Dorf wächst mit deinem Renommee und bleibt bei jedem Neustart stehen. Renommee bekommst du beim Neustart im Gutshaus.</p>${nx ? '<button class="btn gold" data-map="pre">Zum Gutshaus</button>' : ''}</div>`];
 }
 
-const FYS = { dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
+// ----- Hafen -----
+// Bild vom Hafen auf einer Stufe, mit denselben Bausteinen wie die Karte
+function fyHafenBild(st) {
+  const body = fxStage(() => {
+    ZOFF = 0; ISO = { ox: OUT_N * TWH + 60, oy: 150 };
+    hafenDinge(st, true);
+    return `<rect x="-600" y="-200" width="1700" height="1400" fill="${ST.bg}"/>${landGround(st)}${hafenBoden(st)}`;
+  });
+  return `<svg viewBox="-215 165 760 480" aria-hidden="true">${body.replace(/ class="(?:kflow|mb)"/g, '')}</svg>`;
+}
+function fyHafen() {
+  const st = R.hafSt(S), H = S.haf, o = H.o, D = R.HAFEN, nx = D[st], k = Math.max(1, Math.min(D.length, +(fySel.h || st || 1))), x = D[k - 1], da = k <= st;
+  const [nl, nr] = fyNav('h', D.map((_, q) => String(q + 1)), String(k), 'Stufe');
+  const bild = `<div class="fyhero fydorf${da ? '' : ' zu'}">${fyHafenBild(k)}${nl}${nr}<div class="fyplate"><b>${x.n}</b><span>${da ? (k === st ? 'So sieht es jetzt aus' : 'Schon gebaut') : st ? `Nach ${x.voll} vollen Schiffen` : `Ab ${R.HAF_REN} Renommee`}</span></div></div>`;
+  if (!st) return ['Hafen', `<div class="fyw fydorfw">${bild}<div class="goal"><b>Hier entsteht dein Hafen</b><br>Ab ${R.HAF_REN} Renommee legen Schiffe an und holen große Bestellungen ab.<div class="meter"><i style="width:${Math.min(100, S.ren / R.HAF_REN * 100)}%"></i></div>${fmt(S.ren)} von ${R.HAF_REN} Renommee</div>
+    <p class="ct">Renommee bekommst du beim Neustart im Gutshaus.</p><button class="btn gold" data-map="pre">Zum Gutshaus</button></div>`];
+  let auf;
+  if (o) {
+    auf = `<div class="fytr run"><i class="fypin" aria-hidden="true"></i><div class="fytr-h"><span class="fxi">${HAF_ICO}</span><div><small>${D[o.typ - 1].schiff} am Kai</small><b>Zahlt ${eur(o.pay)}, wenn alles an Bord ist</b></div></div>
+      ${o.l.map((q, n) => `<div class="fyhl"><span class="fxi">${FXI.bottle(R.W[q.w].col)}</span><div><b>${wn(q.w)}</b><div class="fybar fyt"><i id="fyh-b${n}"></i></div></div><small id="fyh-v${n}"></small></div>`).join('')}
+      <span class="fytr-s" id="fyh-s"></span>${o.run ? '' : `<button class="btn gold" data-act="hafen:los">Beladen</button>`}</div>`;
+  } else auf = `<div class="fytr idle"><span class="fxi">${HAF_ICO}</span><div><small>Nächstes Schiff</small><b>${D[st - 1].schiff} ist unterwegs</b><span id="fyh-s"></span></div></div>`;
+  const ziel = nx ? `<div class="goal"><b>Nächste Stufe: ${nx.n}</b><br>${nx.txt}<div class="meter"><i style="width:${Math.min(100, H.n / nx.voll * 100)}%"></i></div>${H.n} von ${nx.voll} Schiffen voll beladen</div>`
+    : `<div class="goal"><b>Dein Hafen ist fertig!</b><br>${H.n} Schiffe hast du schon voll beladen.</div>`;
+  return ['Hafen', `<div class="fyw fydorfw">${o ? auf + bild : bild + auf}${ziel}
+    <p class="ct">Je mehr verschiedene Weine du herstellst, desto besser zahlt das Schiff: ${R.HAF_PAY.map((p, n) => `${n + 1} ${n ? 'Weine' : 'Wein'} ${fmt(p, 2)}-facher Preis`).join(', ')}. Solange du weg bist, wartet es.</p></div>`];
+}
+function fyHafenTick() {
+  const H = S.haf, o = H.o, el = $('fyh-s'); if (!el) return;
+  if (!o) { setTxt(el, `Kommt in etwa ${trMs(H.t)}.`); return; }
+  o.l.forEach((q, n) => { const b = $('fyh-b' + n); if (!b) return; b.style.width = Math.min(100, q.got / q.g * 100) + '%'; setTxt($('fyh-v' + n), `${fmt(Math.floor(q.got))} von ${fmt(q.g)}`); });
+  setTxt(el, o.run ? `Deine Flaschen gehen jetzt zuerst aufs Schiff. Es legt in ${trMs(o.t)} ab.` : `Beim Beladen gehen deine Flaschen zuerst aufs Schiff. Es wartet noch ${trMs(o.t)}.`);
+}
+const HAF_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v11" stroke="#6b4226" stroke-width="2"/><path d="M12.500 3.500c4 2 5.500 5 5.500 9h-5.500z" fill="#fff3d8" stroke="#2a1a0a" stroke-width="1.300"/><path d="M9.800 6c-2.500 1.500-4 3.700-4.300 6.500h4.300z" fill="#c8405a" stroke="#2a1a0a" stroke-width="1.300"/><path d="M3 15h18l-3 5.500H6.500z" fill="#9a5a30" stroke="#2a1a0a" stroke-width="1.400" stroke-linejoin="round"/></svg>';
+const FYS = { hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
 
 // Laufende Anzeige in diesen Feldern (aus update)
 function fyTick(f) {
   if (!FYV || !sheet || !FYS[sheet.k] || effView() !== 'karte') return;
   const k = sheet.k;
-  if (k === 'shop') {
+  if (k === 'hafen') fyHafenTick();
+  else if (k === 'shop') {
     const h = $('fys-hero'); if (h) h.classList.toggle('selling', f.sold > 0.01);
     const sd = $('fys-dem'); if (sd) { setTxt(sd, '×' + fmt(M.dem, M.dem < 100 ? 2 : 0)); setTxt($('fys-pri'), fyNb('+' + Math.round((R.shopPri(S) - 1) * 100) + ' %')); setTxt($('fys-now'), fyNb(fmt(f.sold, f.sold < 100 ? 1 : 0) + ' Fl./s')); }
     const id = fyShopSel(), el = $('fys-sold');
