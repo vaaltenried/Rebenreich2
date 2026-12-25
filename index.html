@@ -1386,6 +1386,107 @@ body:has(#tut:not([hidden]):not(.away)) #mapbn{animation:none}
 .karte #sheet .fyorte .btn{min-width:0}
 .kbtn.kreise[hidden]{display:none}
 .karte #sheet .fyoelp .fxbuy{width:100%}
+/* ---------- Pferderennen ---------- */
+.palv{position:fixed;inset:0;z-index:60;overflow:hidden;background:#e9d3a6;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;color:#2a1a0a;font-family:"Nunito Sans",system-ui,sans-serif;animation:rvan .3s ease-out both}
+.palv.weg{animation:rvweg .25s ease-in both}
+.pal-w{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}
+.pal-w svg{display:block}
+.palv canvas{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.pal-o{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;display:grid;grid-template-columns:62px 1fr 62px;gap:6px 8px;align-items:center;pointer-events:none}
+.pal-pl{display:grid;place-items:center;align-content:center;width:58px;height:58px;border:2.5px solid #2a1a0a;border-radius:50%;background:linear-gradient(#ffe27a,#f5b52e);box-shadow:0 3px 0 rgba(42,26,10,.35)}
+.pal-pl b{font-size:25px;font-weight:900;line-height:1}
+.pal-pl small{font-size:11px;font-weight:900;line-height:1}
+.pal-ti{justify-self:center;text-align:center;background:linear-gradient(#fffdf6,#f5e8cb);border:2.5px solid #2a1a0a;border-radius:16px;padding:6px 16px 7px;box-shadow:0 3px 0 rgba(42,26,10,.3)}
+.pal-ti b{display:block;font:900 18px/1.15 "Fraunces",Georgia,serif}
+.pal-ti span{font-size:14px;font-weight:900;color:#7a4a1a}
+.pal-x{justify-self:end;width:44px;height:44px;border:2.5px solid #2a1a0a;border-radius:50%;background:linear-gradient(#fffdf6,#f0e2c4);color:#2a1a0a;font:900 25px/1 "Nunito Sans",system-ui,sans-serif;box-shadow:0 3px 0 rgba(42,26,10,.3);pointer-events:auto;padding:0 0 3px;cursor:pointer}
+.pal-l{grid-column:1/-1;justify-self:center;position:relative;width:188px;height:36px}
+.pal-l i{position:absolute;left:0;top:0;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fffaf0;border:2px solid #2a1a0a;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
+.pal-l i.du{background:#ffe14a;box-shadow:0 0 0 2.5px #ffe14a,0 0 0 4px #2a1a0a;z-index:1}
+.pal-l svg{width:24px;height:24px}
+.pal-u{position:absolute;left:0;right:0;bottom:0;padding:0 18px calc(var(--sab,0px) + 14px);display:grid;justify-items:center;gap:9px;pointer-events:none}
+.pal-h{min-height:38px;padding:7px 18px 8px;border:2.5px solid #2a1a0a;border-radius:19px;background:#fffaf0;font-size:17px;font-weight:900;line-height:1.2;text-align:center}
+.pal-h:empty{visibility:hidden}
+.pal-h.gruen{background:#3f9a3a;color:#fff}.pal-h.rot{background:#d9303f;color:#fff}
+.pal-kr{display:flex;align-items:center;gap:9px;width:min(320px,100%);background:rgba(255,250,240,.92);border:2.5px solid #2a1a0a;border-radius:15px;padding:4px 10px}
+.pal-kr small{font-size:14px;font-weight:900}
+.pal-kr div{flex:1;height:14px;border:2px solid #2a1a0a;border-radius:8px;background:#d8c7a4;overflow:hidden}
+.pal-kr i{display:block;height:100%;transform-origin:0 0;background:linear-gradient(#8bd65a,#3f9a2f)}
+.pal-kr i.wenig{background:linear-gradient(#ffcf4a,#ef9a1e)}.pal-kr i.leer{background:linear-gradient(#ff8a7a,#d9303f)}
+.pal-b{width:min(320px,100%);height:82px;border:3px solid #2a1a0a;border-radius:26px;background:linear-gradient(#ffe27a,#f5b52e);color:#2a1a0a;box-shadow:0 6px 0 #a8701a,0 9px 0 rgba(42,26,10,.35);font-family:inherit;padding:0;display:grid;align-content:center;justify-items:center}
+.pal-b b{font:900 31px/1 "Fraunces",Georgia,serif}
+.pal-b small{font-size:14px;font-weight:900}
+.pal-b.gruen{background:linear-gradient(#a5e86a,#57b53a);box-shadow:0 6px 0 #2f7a20,0 9px 0 rgba(42,26,10,.35)}
+.pal-b.rot{background:linear-gradient(#ff9a8a,#e0474f);box-shadow:0 6px 0 #97202c,0 9px 0 rgba(42,26,10,.35)}
+.pal-b.tk{animation:palt .13s ease-out}
+@keyframes palt{40%{transform:translateY(5px) scale(.97)}}
+.pal-k{position:absolute;inset:0;display:none;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(var(--sab,0px) + 12px);background:rgba(42,26,10,.34);overflow:auto;touch-action:pan-y}
+.pal-k.an{display:grid}
+.pal-kk{width:min(380px,100%);background:linear-gradient(#fffdf6,#f5e8cb);border:3px solid #2a1a0a;border-radius:24px;padding:18px 18px 16px;box-shadow:0 6px 0 rgba(42,26,10,.4);text-align:center;animation:palk .32s cubic-bezier(.2,1.4,.5,1) both}
+@keyframes palk{from{opacity:0;transform:scale(.8)}}
+.pal-kk h2{margin:0 0 10px;font:900 27px/1.1 "Fraunces",Georgia,serif;color:#2a1a0a}
+.pal-g{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0 0 12px}
+.pal-g span{display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 5px;border:2px solid #2a1a0a;border-radius:14px;background:#fffaf0;font-size:14px;font-weight:900}
+.pal-g .du{background:#ffe14a}
+.pal-g svg{width:19px;height:19px}
+.pal-s{display:flex;align-items:center;gap:11px;text-align:left;margin:0 0 8px}
+.pal-s span{flex:none;width:46px;height:46px;display:grid;place-items:center;border:2.5px solid #2a1a0a;border-radius:13px;background:#fffaf0}
+.pal-s svg{width:37px;height:37px}
+.pal-s p{margin:0;font-size:15px;line-height:1.3;font-weight:700}
+.pal-s b{display:block;font-weight:900}
+.pal-kk .btn{width:100%;min-height:52px;font:900 19px/1 "Nunito Sans",system-ui,sans-serif;margin-top:8px;border:2.5px solid #2a1a0a;border-radius:16px;box-shadow:0 4px 0 #a8701a;background:linear-gradient(#ffe27a,#f5b52e);color:#2a1a0a}
+.pal-kk .btn.ghost{background:#fffaf0;box-shadow:0 4px 0 #cdbb98}
+.pal-kk .btn:active{transform:translateY(3px);box-shadow:none}
+.pal-kl{margin:9px 0 0;font-size:14px;font-weight:800;color:#6a4c2c}
+.pal-e svg{width:104px;height:104px}
+.pal-e.p1 svg{animation:pale .6s cubic-bezier(.2,1.7,.5,1) both}
+@keyframes pale{from{transform:scale(.2) rotate(-25deg)}}
+.pal-geld{margin:0 0 8px;font-size:27px;font-weight:900;color:#2f7a1a}
+.pal-auf{margin:8px 0;padding:10px 12px;border:2.5px solid #2a1a0a;border-radius:15px;background:#ffe89a;font-size:15px;font-weight:700;line-height:1.35}
+.pal-auf>b:first-child{display:block;font-size:18px;font-weight:900}
+.pal-st{display:flex;align-items:center;justify-content:center;gap:9px;margin:4px 0;font-size:15px;font-weight:800}
+.pal-pk{display:inline-flex;gap:4px}
+.pal-pk i{width:17px;height:17px;border:2px solid #2a1a0a;border-radius:50%;background:#eadcbf}
+.pal-pk i.da{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc52e 55%,#e09a14)}
+.pal-kn{display:flex;gap:9px;margin-top:6px}
+.pal-kn .pal-sp{flex:0 0 34%}
+.karte #sheet .fystall>svg{display:block;width:100%;height:auto}
+.karte #sheet .fystall.zu>svg{filter:saturate(.35) brightness(1.05)}
+.karte #sheet .palrn{background:linear-gradient(#fffdf6,#f5e8cb);border:2.5px solid #2a1a0a;border-radius:16px;padding:10px 12px 12px;box-shadow:0 3px 0 rgba(42,26,10,.2)}
+.karte #sheet .palrn-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.karte #sheet .palrn-h small{display:block;font-size:13px;font-weight:800;color:#7a6048}
+.karte #sheet .palrn-h b{font-size:20px;font-weight:900}
+.karte #sheet .palrn-s{text-align:right;font-size:14px;font-weight:900}
+.karte #sheet .palrn-s .pal-pk{margin-bottom:2px}
+.karte #sheet .palrn .fxbuy{width:100%}
+.karte #sheet .palueb{width:100%;margin-top:8px}
+.karte #sheet .palue{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+.karte #sheet .palue b{font-size:17px;font-weight:900}
+.karte #sheet .palue small,.karte #sheet .palaus>small{font-size:13px;font-weight:800;color:#7a6048}
+.karte #sheet .paltr .fyfl-m b{display:block;font-size:16px;font-weight:900;line-height:1.15}
+.karte #sheet .paltr .fyfl-m small{display:block;text-transform:none;letter-spacing:0;font-size:13px;line-height:1.2}
+.karte #sheet .paltr .btn{min-width:92px}
+.karte #sheet .palvoll{min-width:60px;text-align:center;color:#2f7a1a}
+.karte #sheet .palpip{display:flex;gap:3px;margin-top:4px}
+.karte #sheet .palpip i{flex:1;max-width:16px;height:10px;border:1.5px solid #2a1a0a;border-radius:4px;background:#eadcbf}
+.karte #sheet .palpip i.da{background:linear-gradient(#a5e86a,#4fa835)}
+.karte #sheet .palban{display:flex;justify-content:space-between;gap:6px;margin:4px 0 0}
+.karte #sheet .palban i{flex:1;font-style:normal;text-align:center;min-width:0}
+.karte #sheet .palban u{display:block;height:46px;margin:0 auto 4px;width:34px;text-decoration:none;background:linear-gradient(90deg,var(--a) 34%,var(--b) 34% 66%,var(--a) 66%);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:grayscale(1) brightness(1.25) opacity(.45)}
+.karte #sheet .palban .da u{filter:none}
+.karte #sheet .palban .jetzt u{filter:grayscale(.5) opacity(.6)}
+.karte #sheet .palban small{display:block;font-size:11.5px;line-height:1.15;font-weight:800;color:#8a7458}
+.karte #sheet .palban .da small,.karte #sheet .palban .jetzt small{color:#2a1a0a}
+.karte #sheet .palna{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.karte #sheet .palna small{font-size:13px;font-weight:800;color:#7a6048}
+.karte #sheet .palna b{font-size:18px;font-weight:900;flex:1}
+.karte #sheet .palw{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 9px}
+.karte #sheet .palw button{width:46px;height:46px;padding:0;display:grid;place-items:center;border:2.5px solid #b59f7c;border-radius:14px;background:#fffaf0;cursor:pointer}
+.karte #sheet .palw .an{border-color:#2a1a0a;background:#ffe14a}
+.karte #sheet .palw i{width:28px;height:28px;border-radius:50%;border:2px solid #2a1a0a}
+.karte #sheet .palw svg{width:32px;height:32px}
+@media(prefers-reduced-motion:reduce){.palv,.palv.weg,.pal-kk,.pal-e.p1 svg,.pal-b.tk{animation-duration:.01s}.pal-l i{transition:none}}
+@media(max-height:560px){.pal-g{display:none}.pal-kk{width:min(600px,100%);padding:12px 16px}.pal-kk h2{margin-bottom:6px;font-size:23px}.pal-s{margin-bottom:5px}.pal-s span{width:38px;height:38px}.pal-s svg{width:30px;height:30px}.pal-e svg{width:64px;height:64px}.pal-l{display:none}.pal-b{height:52px}.pal-b small{display:none}.pal-u{grid-template-columns:1fr 1fr 1fr;align-items:center}.pal-pl{width:48px;height:48px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6b1428">
@@ -1926,12 +2027,14 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       blv: 1, tr: { o: null, t: TR_FIRST, done: 0, last: null }, offT: 0,
       kut: { t: KUT_FIRST, b: 0, n: 0 }, haf: { t: HAF_FIRST, n: 0, o: null, last: null },
       reg: 'de', alt: null, // Ort dieses Weinguts und Spielstand des anderen, siehe region und travel
-      oel: oelNeu() // Ölmühle, nur in der Toskana
+      oel: oelNeu(), // Ölmühle, nur in der Toskana
+      pal: palNeu() // Reitstall und Pferderennen, nur in der Toskana
     };
     if (keep) {
       for (const k of ['total', 'ren', 'rp', 'renBase', 'sold', 'awards', 'clog', 'perk', 'sid']) S[k] = keep[k];
       for (const k of ['qc', 'qd', 'qb', 'qe', 'tut', 'tutV', 'tutL']) if (keep[k] !== undefined) S[k] = keep[k];
       if (keep.haf) S.haf.n = keep.haf.n; // der Hafen bleibt beim Neustart stehen
+      if (keep.pal) S.pal = keep.pal; // Pferd, Training und Banner bleiben beim Neustart
       if (keep.reg) S.reg = keep.reg;
       if (keep.alt) S.alt = keep.alt; // das andere Weingut läuft beim Neustart einfach weiter
       if (keep.boss) S.boss = Object.assign({}, keep.boss, { log: [], t: 0 });
@@ -2097,7 +2200,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     m.dem *= dorfDem(dorfSt(S));
     m.pri *= shopPri(S);
     m.pri *= cardMul(cardWines(S).length);
-    m.pri *= renMul(S.ren);
+    m.pri *= renMul(S.ren) * palBonus(S);
     m.vine *= (1 + 0.25 * (P.reben || 0)) * (P.robot ? 2 : 1);
     m.press *= 1 + 0.3 * (P.kelter || 0);
     m.lag *= 1 + 0.4 * (P.gewoelbe || 0);
@@ -2337,7 +2440,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     if (S.festT > 0) S.festT = Math.max(0, S.festT - dt);
     if (S.festCd > 0) S.festCd = Math.max(0, S.festCd - dt);
     kutStep(S, dt, rev);
-    if (S.reg === 'it') oelStep(S, dt);
+    if (S.reg === 'it') { oelStep(S, dt); if (!offline && S.pal.da && S.pal.t > 0) S.pal.t = Math.max(0, S.pal.t - dt); }
     S.t += dt;
     if (S.up.leiter && S.boss && S.boss.on && !offline) {
       // Solange man weg ist, baut er nichts aus (Valentin, 22.12.2026).
@@ -2899,7 +3002,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     const got = renGain(S) + renBonus(S);
     return newState({
       total: S.total, ren: S.ren + got, rp: S.rp + got, renBase: renPotential(S), sold: S.sold,
-      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, reg: S.reg, alt: S.alt, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
+      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, pal: S.pal, reg: S.reg, alt: S.alt, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
     });
   }
   const perkLv = (S, id) => (S.perk && S.perk[id]) || 0;
@@ -3067,7 +3170,119 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     if (!O.lv) O.t = [OEL_REIF, OEL_REIF * .8, OEL_REIF * .5, OEL_REIF * .2]; // der erste Baum ist gleich reif
     return true;
   }
+  // ---------- Pferderennen auf der Piazza (Valentin, 25.12.2026: „Alle drei, nacheinander“) ----------
+  // Der Spieler baut einen Reitstall, trainiert sein Pferd und reitet alle PAL_TAKT Sekunden ein Rennen gegen vier andere.
+  // Drei Siege bringen ihn in die nächste Klasse: bessere Gegner, höhere Preise, dazu ein Banner, das jede Flasche in der Toskana teurer macht.
+  // S.pal: da = Stall gebaut, fell, hemd, name = Aussehen, tr = Training [Tempo, Ausdauer, Kurven], kl = Klasse, si = Siege in dieser Klasse,
+  // w = Siege, n = Rennen, t = Sekunden bis zum nächsten Rennen, b = Banner. Pferd, Training und Banner bleiben beim Neustart.
+  // Während man weg ist, steht die Uhr still, wie beim Hafen: Ein Rennen gibt es nur, wenn man selbst reitet.
+  const PAL_C0 = 15e4, PAL_T0 = 5e4, PAL_F = 2.05, PAL_TR = 10, PAL_TAKT = 900, PAL_SIEGE = 3, PAL_RUNDEN = 3, PAL_BANNER = 0.02;
+  // Preise in Sekunden Gewinn, je Klasse für Platz 1 bis 5
+  const PALIO = [
+    { n: 'Dorfrennen', im: 'im Dorfrennen', p: [90, 45, 25, 8, 5], f: 1.035 },
+    { n: 'Stadtrennen', im: 'im Stadtrennen', p: [110, 55, 30, 9, 6], f: 1.072 },
+    { n: 'Hügelrennen', im: 'im Hügelrennen', p: [130, 65, 35, 10, 7], f: 1.11 },
+    { n: 'Großer Palio', im: 'im Großen Palio', p: [155, 75, 40, 12, 8], f: 1.148 },
+    { n: 'Goldener Palio', im: 'im Goldenen Palio', p: [180, 90, 45, 14, 9], f: 1.19 }
+  ];
+  const palNeu = () => ({ da: 0, fell: 0, hemd: 0, name: 0, tr: [0, 0, 0], kl: 0, si: 0, w: 0, n: 0, t: 0, b: 0 });
+  const palSum = S => S.pal.tr[0] + S.pal.tr[1] + S.pal.tr[2];
+  const palKost = S => S.pal.da ? PAL_T0 * Math.pow(PAL_F, palSum(S)) : PAL_C0;
+  const palBonus = S => S.reg === 'it' && S.pal ? 1 + PAL_BANNER * S.pal.b : 1;
+  function palBau(S) {
+    const P = S.pal; if (!P || S.reg !== 'it' || P.da || S.money < PAL_C0) return false;
+    S.money -= PAL_C0; P.da = 1; P.t = 0; return true;
+  }
+  function palTrain(S, k) {
+    const P = S.pal; if (!P || !P.da || !(k in P.tr) || P.tr[k] >= PAL_TR) return false;
+    const c = palKost(S); if (S.money < c) return false;
+    S.money -= c; P.tr[k]++; return true;
+  }
+  const palPreis = (S, platz, kl = S.pal.kl) => Math.max(500, Math.round(kutInc * PALIO[kl].p[platz - 1]));
+  // Ergebnis eines Rennens eintragen. Gibt zurück, was der Spieler bekommt
+  function palEnde(S, platz) {
+    const P = S.pal, kl = P.kl, geld = palPreis(S, platz), e = { platz, geld, kl, auf: false, banner: false };
+    P.n++; P.t = PAL_TAKT; S.money += geld; S.life += geld; S.total += geld;
+    if (platz === 1) {
+      P.w++; P.si++;
+      if (P.si >= PAL_SIEGE && P.b <= kl) { P.b = kl + 1; e.banner = true; if (kl < PALIO.length - 1) { P.kl++; P.si = 0; e.auf = true; } }
+    }
+    e.si = P.si; return e;
+  }
+
+  // ----- Das Rennen selbst -----
+  // Die Bahn hat zwei Geraden (Länge A) und zwei Kurven (Radius B). s = Weg eines Pferdes auf der Bahn, q = seitlicher Platz (0 = Mitte, + = außen).
+  // Anfeuern (Tippen) gibt Schwung b und kostet Kraft k. In der Kurve muss man ruhig bleiben, sonst rutscht das Pferd weg.
+  const BAHN = { A: 12, B: 3.4, START: 4 }; BAHN.K = Math.PI * BAHN.B; BAHN.L = 2 * (BAHN.A + BAHN.K); BAHN.ZIEL = BAHN.START + PAL_RUNDEN * BAHN.L;
+  const PAL_V = 5.1, PAL_SCHUB = 0.27, PAL_AB = 1.3;
+  const bahnTeil = s => { const h = BAHN.A + BAHN.K, x = ((s % h) + h) % h; return { kurve: x >= BAHN.A, rest: x >= BAHN.A ? h - x : BAHN.A - x }; };
+  function rennNeu(kl, tr, mehr = 0, zufall = Math.random) { // mehr: Siege nach dem goldenen Banner, die Gegner trainieren dann auch
+    const g = PALIO[kl].f + Math.min(.04, mehr * .004), plan = [0, -.018, -.034, -.055].sort(() => zufall() - .5), platz = [0, 1, 2, 3, 4].sort(() => zufall() - .5);
+    const H = Array.from({ length: 5 }, (_, n) => ({ n, s: BAHN.START - .75, q: (platz[n] - 2) * .52, qz: (platz[n] - 2) * .52, v: 0, b: 0, ruts: 0, sturz: 0, ziel: 0, w: 1, wz: 0, start: .1 + zufall() * .35, f: n ? g + plan[n - 1] + (zufall() - .5) * .022 : 0, ph: zufall() }));
+    return { t: 0, los: 1.6 + zufall() * 1.7, an: 0, H, k: 1, matt: false, tr: tr.slice(), frueh: false, start: 0, tipps: 0, fertig: 0, platz: 0, zufall };
+  }
+  // Der Spieler tippt. Rückgabe: was passiert ist ('frueh', 'super', 'gut', 'schub', 'leer' oder '')
+  function rennTipp(r) {
+    const h = r.H[0];
+    if (r.platz) return '';
+    if (!r.an) { if (r.t > .5 && !r.frueh) { r.frueh = true; return 'frueh'; } return ''; }
+    if (!r.start) { // der erste Tipp nach dem Start zählt als Reaktion
+      const z = r.t - r.los; r.start = r.frueh ? 3 : z < .42 ? 1 : z < .75 ? 2 : 3;
+      h.start = r.frueh ? .7 : 0; if (r.start < 3) { h.b = r.start === 1 ? 1 : .6; h.v = PAL_V * (r.start === 1 ? .9 : .6); return r.start === 1 ? 'super' : 'gut'; }
+    }
+    if (h.sturz > 0) return '';
+    if (r.matt) return 'leer';
+    r.k -= 1 / (15 + 1.7 * r.tr[1]); r.tipps++;
+    if (r.k <= 0) { r.k = 0; r.matt = true; }
+    h.b = Math.min(1, h.b + PAL_SCHUB);
+    return 'schub';
+  }
+  function rennStep(r, dt) {
+    const Z = r.zufall; let was = '';
+    r.t += dt;
+    if (!r.an) { if (r.t < r.los) return ''; r.an = 1; was = 'los'; }
+    const seit = r.t - r.los, ich = r.H[0];
+    for (const h of r.H) {
+      const e = bahnTeil(h.s), mein = !h.n; let ziel;
+      if (mein) {
+        h.b *= Math.exp(-PAL_AB * dt);
+        r.k = Math.min(1, r.k + (r.matt ? .16 : h.b < .5 ? .13 : .03) * dt); if (r.matt && r.k > .3) r.matt = false;
+        const griff = .22 + .035 * r.tr[2]; let f = 1 + .014 * r.tr[0] + .3 * h.b * (e.kurve ? .35 : 1);
+        if (e.kurve) {
+          f *= .93 + .004 * r.tr[2];
+          h.ruts += Math.max(0, h.b - griff) * dt;
+          if (h.ruts > .42 && !h.sturz) { h.sturz = .75; h.b = 0; h.qz = Math.min(1.25, h.q + .8); was = was || 'rutsch'; }
+        } else h.ruts = Math.max(0, h.ruts - dt);
+        if (r.matt) f *= .95;
+        if (h.sturz > 0) { h.sturz = Math.max(0, h.sturz - dt); f *= .62; if (!h.sturz) h.ruts = 0; }
+        ziel = PAL_V * f;
+      } else {
+        // Gegner: gleichmäßig stark mit guten und schlechten Momenten. Wer weit vorn oder hinten liegt, wartet ein wenig oder holt auf
+        if ((h.wz -= dt) <= 0) { h.wz = .8 + Z() * 1.4; h.w = 1 + (Z() - .5) * .07; }
+        const ab = h.s - ich.s;
+        ziel = PAL_V * h.f * h.w * (e.kurve ? .955 : 1.035) * (ab > 2 ? .98 : ab < -2.5 ? 1.018 : 1);
+      }
+      if (h.ziel) ziel = PAL_V * .72; // nach dem Ziel auslaufen
+      if (seit < h.start) ziel = 0;
+      h.v += (ziel - h.v) * Math.min(1, dt * (h.v < ziel ? 3.2 : 4.5));
+      h.s += h.v * dt * (e.kurve ? BAHN.B / (BAHN.B + h.q * .55) : 1);
+      h.ph = (h.ph + h.v * dt * .42) % 1;
+      if (!h.ziel && h.s >= BAHN.ZIEL) { h.ziel = r.t; r.fertig++; if (mein) { r.platz = r.fertig; was = 'ziel'; } }
+    }
+    // Platz auf der Bahn: jeder will nach innen, weicht aber aus, wenn dort schon einer läuft
+    for (const h of r.H) {
+      let z = seit < 1.4 ? h.qz : -.95;
+      if (h.sturz > 0) z = h.qz;
+      else for (const g of r.H) if (g !== h) { const d = g.s - h.s, v = g.q - h.q; if (d > -.95 && d < 1.9 && Math.abs(v) < .62) { if (d > .15 || (d > -.15 && g.n < h.n)) z = Math.max(z, Math.min(1.25, g.q + .64)); } }
+      h.q += Math.max(-1.1, Math.min(1.1, (z - h.q) * 2.4)) * dt;
+    }
+    return was;
+  }
+  const rennPlatz = r => r.platz || 1 + r.H.filter(h => h.n && h.s > r.H[0].s).length;
+
+
   G.Rebenreich = {
+    PAL: { TR: PAL_TR, TAKT: PAL_TAKT, SIEGE: PAL_SIEGE, RUNDEN: PAL_RUNDEN }, PALIO, BAHN, bahnTeil, palKost, palBau, palTrain, palPreis, palEnde, palBonus, rennNeu, rennTipp, rennStep, rennPlatz,
     ORT, TOS_REN, region, messWeg, reiseOffen, travel, altLauf, altRev, simAlt: () => simAlt,
     OEL: { MAX: OEL_MAX, REIF: OEL_REIF, HELFER: OEL_HELFER, STEINE: OEL_STEINE, GOLD: OEL_GOLD }, oelN, oelKg, oelCap, oelTempo, oelKost, oelMarkt, oelPreis, oelReif, oelVoll, oelBereit, oelSchuettel, oelVerkauf, oelBau,
     DORF, dorfSt, dorfDem, HAFEN, HAF_REN, HAF_PAY, HAF_TAKT, hafSt, hafLoad,
@@ -4788,7 +5003,7 @@ function renderPre() {
   $('p-pre').innerHTML = `<div class="r fyorte"><span class="fyorte-i">${REISE_I[weg ? da : 'it']}</span><div><b>Meine Weingüter</b><span>${!weg ? `Ab ${R.TOS_REN} Renommee kannst du ein zweites in der Toskana gründen.` : S.alt ? `Dein zweites Weingut ${R.ORT[da].wo} arbeitet weiter.` : 'In der Toskana wartet dein zweites Weingut.'}</span></div><button class="btn gold" data-map="reise">Ansehen</button></div>
     <div class="goal"><b>Ziel dieses Weinguts:</b> Baue alle ${R.WINES.length} Rebsorten an, bis hin ${inIt('zur Trockenbeerenauslese', 'zum Brunello')}. Belohnung: doppeltes Renommee beim Neustart.
       <div class="meter"><i style="width:${have / R.WINES.length * 100}%"></i></div>${S.goal ? 'Geschafft! Dein nächster Neustart bringt doppeltes Renommee.' : `${have} von ${R.WINES.length} Rebsorten`}</div>
-    <p>Beim Neustart verkaufst du dein Weingut und fängst mit einem neuen an. Geld, Weinberge, Gefäße, Rebsorten, Personal und Forschung sind dann weg. Du behältst Renommee, Medaillen und alles aus dem Stammhaus.${S.alt || S.reg === 'it' ? ` Dein Weingut ${R.ORT[da].wo} bleibt, wie es ist.` : ''} Jeder Renommee-Punkt, den du je bekommen hast, hebt alle Preise dauerhaft: die ersten ${R.REN_CAP} Punkte um je ${R.REN_BONUS * 100} %, jeder weitere um ${R.REN_BONUS2 * 100} %.</p>
+    <p>Beim Neustart verkaufst du dein Weingut und fängst mit einem neuen an. Geld, Weinberge, Gefäße, Rebsorten, Personal und Forschung sind dann weg. Du behältst Renommee, Medaillen${S.reg === 'it' && S.pal.da ? ', dein Pferd' : ''} und alles aus dem Stammhaus.${S.alt || S.reg === 'it' ? ` Dein Weingut ${R.ORT[da].wo} bleibt, wie es ist.` : ''} Jeder Renommee-Punkt, den du je bekommen hast, hebt alle Preise dauerhaft: die ersten ${R.REN_CAP} Punkte um je ${R.REN_BONUS * 100} %, jeder weitere um ${R.REN_BONUS2 * 100} %.</p>
     <div class="big"><div><small>Renommee gesamt</small><b>${S.ren}</b></div><div><small>Beim Neustart dazu</small><b id="rgain">+${g + bonus}</b></div><div><small>Gesamtumsatz</small><b id="rtot">${eur(S.total)}</b></div></div>
     <p class="ct" id="rnext"></p>
     <div class="row">${preAsk
@@ -5068,6 +5283,13 @@ function act(a) {
   else if (k === 'hafen') ok = R.hafLoad(S);
   else if (k === 'reise') { reise(); return; }
   else if (k === 'oels') { oelTipp(+v); return; }
+  else if (k === 'palrenn') { palRennen(false); return; }
+  else if (k === 'palueb') { palRennen(true); return; }
+  else if (k === 'paltr') ok = R.palTrain(S, +v);
+  else if (k === 'palfe') { S.pal.fell = +v; ok = true; }
+  else if (k === 'palhe') { S.pal.hemd = +v; ok = true; }
+  else if (k === 'palna') { S.pal.name = (S.pal.name + 1) % PF_NAMEN.length; ok = true; }
+  else if (k === 'palbau') { ok = R.palBau(S); if (ok) toast(`Dein Reitstall steht und ${palName()} ist eingezogen! Das erste Rennen wartet schon auf der Piazza.`); }
   else if (k === 'oelalle') { oelAlle(); return; }
   else if (k === 'oelverk') { oelGeld(); return; }
   else if (k === 'oelbau') { const neu = S.oel.lv < 0; ok = R.oelBau(S); if (ok && neu) toast('Deine Ölmühle steht! Tippe im Olivenhain auf die Bäume mit reifen Oliven, dann presst die Mühle daraus Öl.'); }
@@ -7724,6 +7946,95 @@ const THAUS = (() => {
   return { villa, garten, frantoio, altana, hecke, brunnen, casale, cantina, magazzino, chiesa, kapelle, LADEN, ofen, leine, schild, ocker, rosa, creme, siena, gelb };
 })();
 
+// ---------- Pferde (Rennen und Reitstall) ----------
+// Ein Pferd aus runden Teilen im Raum: a = nach vorne, b = zur Seite, z = Höhe. th = Richtung auf der Karte (0 = +i, 90 Grad = +j).
+// Dieselbe Form geht in zwei Malern auf: PF_C malt auf eine Leinwand (Rennen, 60 mal pro Sekunde), PF_S gibt SVG zurück (Karte).
+const PF_FELL = [
+  { n: 'Fuchs', f: '#b5622f', m: '#e2a650', b: '#8f4a22' }, { n: 'Schimmel', f: '#f3ece0', m: '#cfc3b4', b: '#d9cdbd' },
+  { n: 'Rappe', f: '#4a3f4c', m: '#29222c', b: '#332a36' }, { n: 'Falbe', f: '#e3b768', m: '#5a3a26', b: '#8a5f36' }, { n: 'Brauner', f: '#7d4426', m: '#2e1d16', b: '#4a2a1a' }];
+const PF_HEMD = [
+  { n: 'Rot', a: '#e8364f', b: '#fff6e0' }, { n: 'Blau', a: '#2f7fd6', b: '#ffe07a' }, { n: 'Grün', a: '#2f9a55', b: '#fff6e0' },
+  { n: 'Gelb', a: '#ffc52e', b: '#2a5fa8' }, { n: 'Lila', a: '#8a4fc0', b: '#ffd9ec' }, { n: 'Orange', a: '#f47a2a', b: '#3a2a4a' }];
+const PF_NAMEN = ['Stella', 'Fulmine', 'Luna', 'Vento', 'Fiore', 'Bella', 'Tempesta', 'Sole', 'Gioia', 'Zorro', 'Mandorla', 'Biscotto'];
+// Kapsel: zwei Kreise mit gemeinsamer Hülle, [x1, y1, r1, x2, y2, r2]
+function pfHuelle([x, y, r, X, Y, Q], d) {
+  r = Math.max(.2, r + d); Q = Math.max(.2, Q + d); const l = Math.hypot(X - x, Y - y);
+  if (l <= Math.abs(r - Q) + .01) return r > Q ? [x, y, r] : [X, Y, Q];
+  const w = Math.atan2(Y - y, X - x), g = Math.acos((r - Q) / l); return [x, y, r, X, Y, Q, w, g];
+}
+const PF_C = c => ({
+  kap(L, d, dx, dy, f) { c.fillStyle = f; c.beginPath(); for (const k of L) { const h = pfHuelle(k, d); if (h.length < 4) { c.moveTo(h[0] + dx + h[2], h[1] + dy); c.arc(h[0] + dx, h[1] + dy, h[2], 0, 7); continue; } const [x, y, r, X, Y, Q, w, g] = h; c.moveTo(x + dx + r * Math.cos(w + g), y + dy + r * Math.sin(w + g)); c.arc(x + dx, y + dy, r, w + g, w - g + 2 * Math.PI); c.arc(X + dx, Y + dy, Q, w - g, w + g); c.closePath(); } c.fill(); },
+  eck(p, f, s, b) { c.beginPath(); p.forEach((q, k) => k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); if (f) { c.fillStyle = f; c.fill(); } if (s) { c.strokeStyle = s; c.lineWidth = b; c.lineJoin = 'round'; c.stroke(); } },
+  ell(x, y, a, b, f) { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fill(); }
+});
+const PF_S = () => { const o = []; return { o,
+  kap(L, d, dx, dy, f) { o.push(`<path fill="${f}" d="${L.map(k => { const h = pfHuelle(k, d); if (h.length < 4) return `M${r1(h[0] + dx - h[2])} ${r1(h[1] + dy)}a${r1(h[2])} ${r1(h[2])} 0 1 0 ${r1(2 * h[2])} 0a${r1(h[2])} ${r1(h[2])} 0 1 0 ${r1(-2 * h[2])} 0`; const [x, y, r, X, Y, Q, w, g] = h, p = (a, b, q, t) => `${r1(a + dx + q * Math.cos(t))} ${r1(b + dy + q * Math.sin(t))}`; return `M${p(x, y, r, w + g)}A${r1(r)} ${r1(r)} 0 ${g < Math.PI / 2 ? 1 : 0} 1 ${p(x, y, r, w - g)}L${p(X, Y, Q, w - g)}A${r1(Q)} ${r1(Q)} 0 ${g > Math.PI / 2 ? 1 : 0} 1 ${p(X, Y, Q, w + g)}Z`; }).join('')}"/>`); },
+  eck(p, f, s, b) { o.push(`<path d="M${pts(p).replace(/ /g, 'L')}Z" fill="${f || 'none'}"${s ? ` stroke="${s}" stroke-width="${b}" stroke-linejoin="round"` : ''}/>`); },
+  ell(x, y, a, b, f) { o.push(`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r1(a)}" ry="${r1(b)}" fill="${f}"/>`); }
+}; };
+// o: fell, hemd (Nummern), reiter, gang 'galopp' | 'steht', ph = Takt 0..1, wild = wie weit die Beine ausgreifen, t = Zeit für Schweif und Kopf, jubel
+function pferdMalen(M, x0, y0, k, th, o) {
+  const F = PF_FELL[o.fell], H = PF_HEMD[o.hemd], c = Math.cos(th), s = Math.sin(th), T = 2 * Math.PI, gal = o.gang === 'galopp', ph = o.ph || 0, w = gal ? o.wild ?? 1 : 0, zeit = o.t || 0;
+  const heb = gal ? w * 2.6 * (.5 + .5 * Math.sin(T * (ph + .1))) : 0, nick = gal ? w * 2.2 * Math.sin(T * (ph + .32)) : 0; // Sprung und Wippen
+  // Ort im Bild
+  const Q = (a, b, z) => [x0 + k * .711 * (a * (c - s) - b * (s + c)), y0 + k * (.3556 * (a * (c + s) + b * (c - s)) - z)];
+  const R_ = (a, b, z) => Q(a, b, z + heb + nick * a / 10), K = (p, r, q, R2) => [...p, r * k, ...q, R2 * k];
+  const UM = '#2b1a10', rund = (L, f, hell = .5, um = 1.15) => {
+    M.kap(L, um * k, 0, 0, UM); M.kap(L, 0, 0, 0, mix(f, '#3a2350', .34)); M.kap(L, -.9 * k, -.7 * k, -.8 * k, f);
+    if (hell) M.kap(L.map(([x, y, r, X, Y, r2]) => [x, y - r * .42, r * .42, X, Y - r2 * .42, r2 * .42]), 0, -1.2 * k, -.5 * k, lt(f, hell));
+  };
+  M.ell(...Q(0, 0, 0), 17 * k * (1 - heb * .02), 8.5 * k * (1 - heb * .02), 'rgba(43,26,16,.24)');
+  const vorn = c + s >= 0, nah = c - s >= 0 ? 1 : -1;
+  // Beine: Winkel aus dem Takt. Beim Vorschwingen knickt das Knie ein
+  const bein = (a, b, z, p) => {
+    const q = T * (ph + p), al = gal ? w * .82 * Math.sin(q) + (a > 0 ? .1 : -.12) : (a > 0 ? .02 : -.05), be = gal ? w * 1.35 * Math.max(0, Math.cos(q)) + .08 : a > 0 ? 0 : .16, o1 = gal ? 9.2 : 9.4, o2 = 10;
+    const kn = [a + Math.sin(al) * o1, z - Math.cos(al) * o1], fu = [kn[0] + Math.sin(al - be) * o2, kn[1] - Math.cos(al - be) * o2];
+    const h = R_(a, b, z), g = R_(kn[0], b, kn[1]), f = Q(fu[0], b, Math.max(.9, fu[1] + (gal ? heb + nick * a / 10 : 0))), dk_ = b * nah < 0, col = dk_ ? mix(F.f, '#3a2350', .3) : F.f, st = dk_ ? mix(F.b, '#3a2350', .25) : F.b;
+    M.kap([K(h, a > 0 ? 3.3 : 4.2, g, 2.1), K(g, 2, f, 1.5)], 1.05 * k, 0, 0, UM);
+    M.kap([K(h, a > 0 ? 3.3 : 4.2, g, 2.1)], 0, 0, 0, col); M.kap([K(g, 1.9, f, 1.5)], 0, 0, 0, st);
+    M.kap([K(f, 1.8, [f[0], f[1] - .6 * k], 1.8)], 0, 0, 0, '#2b2026');
+  };
+  const beine = b => (vorn ? [[-9, b > 0 ? 0 : .14, 1], [8.5, b > 0 ? .5 : .64, 0]] : [[8.5, b > 0 ? .5 : .64, 0], [-9, b > 0 ? 0 : .14, 1]]).forEach(([a, p, hi]) => bein(a, b * (hi ? 3.6 : 3.2), hi ? 20 : 19, p));
+  const schweif = () => { const u = Math.sin(zeit * 2.1) * (gal ? 1 : 2.2), v = gal ? 3 + Math.sin(T * ph) * 2 : 0; rund([K(R_(-15, 0, 27), 1.7, R_(-19 - v, u * .5, 23 + v * .6), 2.5), K(R_(-19 - v, u * .5, 23 + v * .6), 2.5, R_(-20 - v * 2.6, u, 13 + v * 1.7), 1.2)], F.m, .35); };
+  const rumpf = () => rund([K(R_(9, 0, 23.5), 7, R_(-1, 0, 23.2), 6.7), K(R_(-1, 0, 23.2), 6.7, R_(-9.5, 0, 24), 7.4)], F.f);
+  const kn = gal ? Math.sin(T * (ph + .55)) * 1.3 * w : Math.sin(zeit * .9) * .9, vo = gal ? 3 * w : 0; // Kopf nickt, im Galopp streckt er sich
+  const kopf = () => {
+    const h1 = R_(12, 0, 27), h2 = R_(18.5 + vo, 0, 36.5 - vo * .8 + kn), m1 = R_(19.5 + vo, 0, 37 - vo * .8 + kn), m2 = R_(27 + vo, 0, 31.5 - vo * .5 + kn * 1.4);
+    const maehne = () => rund([K(R_(9.5, 0, 32), 1.8, R_(14 + vo * .6, 0, 38 - vo * .6 + kn), 2.6), K(R_(14 + vo * .6, 0, 38 - vo * .6 + kn), 2.6, R_(18 + vo, 0, 42 - vo * .8 + kn), 1.9)], F.m, .3);
+    const ohr = b => rund([K(R_(17.6 + vo, b, 40.5 - vo * .8 + kn), 1.3, R_(17.4 + vo, b * 1.15, 44.5 - vo * .8 + kn), .5)], F.f, 0, .9);
+    const hals = () => rund([K(h1, 5.6, h2, 3.9)], F.f), haupt = () => {
+      ohr(-2 * nah); rund([K(m1, 3.9, m2, 2.7)], F.f); ohr(2 * nah);
+      if (F.f === '#b5622f' || F.f === '#7d4426') M.kap([K(R_(21.5 + vo, 0, 38.4 - vo * .8 + kn), 1.1, R_(27.4 + vo, 0, 33 - vo * .5 + kn * 1.4), .9)], 0, 0, 0, '#fff4e0'); // Blesse
+      const z1 = R_(24.4 + vo, 3.1 * nah, 31 - vo * .6 + kn * 1.2), z2 = R_(24.4 + vo, 1.6 * nah, 36.4 - vo * .6 + kn * 1.2), z3 = R_(18.6 + vo, 3.6 * nah, 36 - vo * .8 + kn);
+      if (Math.abs(c - s) > .45) { M.eck([z1, z2], 0, H.a, 1.2 * k); M.eck([z1, z3], 0, H.a, 1.2 * k); }
+      for (const b of Math.abs(c - s) < .5 && vorn ? [1, -1] : [nah]) { const e = R_(20.8 + vo, 3.4 * b, 37.6 - vo * .8 + kn), n = R_(28.4 + vo, 1.7 * b, 31 - vo * .5 + kn * 1.4); if (vorn || Math.abs(c - s) > .5) { M.ell(e[0], e[1], 1.15 * k, 1.3 * k, '#23150e'); M.ell(e[0] - .4 * k, e[1] - .5 * k, .4 * k, .4 * k, '#fff'); M.ell(n[0], n[1], .6 * k, .6 * k, '#5a3a34'); } }
+    };
+    vorn ? (hals(), maehne(), haupt()) : (haupt(), hals(), maehne());
+  };
+  // Decke in den Farben des Reiters, liegt über dem Rücken
+  const decke = () => { const seite = b => { const q = [[-7, 7.2, 27], [-7.6, 7.6, 19], [2.4, 7.4, 18.6], [3, 7, 27]].map(([a, y, z]) => R_(a, y * b, z)); M.eck(q, b === nah ? H.a : mix(H.a, '#3a2350', .3), UM, 1.1 * k); const u = [[-7.4, 7.6, 20.6], [2.5, 7.5, 20.2]].map(([a, y, z]) => R_(a, y * b, z)); M.eck(u, 0, H.b, 1.7 * k); };
+    if (Math.abs(c - s) < .5) seite(-nah); M.kap([K(R_(-5, 0, 27.6), 3.9, R_(1.5, 0, 27.2), 3.9)], 1 * k, 0, 0, UM); M.kap([K(R_(-5, 0, 27.6), 3.9, R_(1.5, 0, 27.2), 3.9)], 0, 0, 0, H.a); seite(nah); };
+  const reiter = () => {
+    const j = o.jubel ? 1 : 0, hop = gal ? Math.sin(T * (ph + .2)) * 1.1 * w : 0, tief = gal && !j ? 1 : 0, hu = (a, b, z) => R_(a, b, z + hop);
+    const po = hu(-4, 0, 33.5), br = hu(tief ? 4.5 : -2.5, 0, tief ? 41 : 44), kp = hu(tief ? 8.5 : -1.5, 0, tief ? 46.5 : 51.5);
+    const b_ = b => { const d = b === nah ? 0 : .28, W = mix('#fffaf0', '#3a2350', d), S_ = mix('#3a2a2a', '#3a2350', d), kni = hu(4, 6.6 * b, 29.5), fus = hu(-1.5, 7.4 * b, 22); M.kap([K(hu(-3, 3 * b, 32.5), 2.7, kni, 2.2), K(kni, 2, fus, 1.7)], 1 * k, 0, 0, UM); M.kap([K(hu(-3, 3 * b, 32.5), 2.7, kni, 2.2)], 0, 0, 0, W); M.kap([K(kni, 2, fus, 1.7)], 0, 0, 0, S_); };
+    const arm = b => { const d = b === nah ? 0 : .28, S1 = mix(H.b, '#3a2350', d), sch = hu(tief ? 4 : -2.4, 3.4 * b, tief ? 41 : 44.5), ell_ = j ? hu(-1, 6.5 * b, 50) : hu(tief ? 9 : 2.5, 4.6 * b, tief ? 36.5 : 38.5), ha = j ? hu(0, 7 * b, 58 + Math.sin(zeit * 9 + b) * 2) : hu(tief ? 13 : 7, 2 * b, tief ? 38 : 37.5); M.kap([K(sch, 1.9, ell_, 1.5), K(ell_, 1.5, ha, 1.2)], .95 * k, 0, 0, UM); M.kap([K(sch, 1.9, ell_, 1.5), K(ell_, 1.5, ha, 1.2)], 0, 0, 0, S1); M.kap([K(ha, 1.4, ha, 1.4)], 0, 0, 0, '#f0bf98'); };
+    b_(-nah); if (!j) arm(-nah);
+    rund([K(po, 3.9, br, 4.3)], H.a, .4);
+    if (Math.abs(c - s) > .45) { const p = hu(tief ? 1.4 : -3, 3.4 * nah, tief ? 36.8 : 39), q = hu(tief ? 5 : -2.4, 3.6 * nah, tief ? 41.5 : 44); M.eck([p, q], 0, H.b, 1.7 * k); }
+    if (j) arm(-nah);
+    b_(nah); arm(nah);
+    M.kap([K(kp, 4, kp, 4)], 1.1 * k, 0, 0, UM); M.kap([K(kp, 4, kp, 4)], 0, 0, 0, '#f0bf98');
+    const ka = hu(tief ? 8 : -2, 0, tief ? 48.8 : 53.8), sch = hu(tief ? 12.4 : 2.6, 0, tief ? 47.6 : 52.8), hut = () => { M.kap([K(ka, 4.2, ka, 4.2)], 1 * k, 0, 0, UM); M.kap([K(ka, 4.2, ka, 4.2)], 0, 0, 0, H.a); M.kap([K(ka, 1.6, [ka[0], ka[1] - 2.4 * k], 1.4)], 0, 0, 0, H.b); };
+    const schirm = () => { M.kap([K(ka, 1.4, sch, 1.3)], .9 * k, 0, 0, UM); M.kap([K(ka, 1.4, sch, 1.3)], 0, 0, 0, mix(H.a, '#2b1a10', .25)); };
+    vorn ? (hut(), schirm()) : (schirm(), hut());
+  };
+  if (!vorn) kopf(); else schweif();
+  beine(-nah); beine(nah); rumpf();
+  if (o.reiter !== false) { decke(); reiter(); }
+  if (vorn) kopf(); else schweif();
+}
+
 // ---------- Toskana: die Karte ----------
 // drawOut nimmt diese Karte, solange S.reg === 'it' ist. Alles, was sich beim Spielen nicht ändert (Hügel, Felder, Wege, Villa,
 // Bäume), wird je Licht nur einmal gemalt und gemerkt (fest). Der Rest kommt jedes Mal frisch aus dem Spielstand.
@@ -7828,11 +8139,11 @@ const TOSK = (() => {
     // Landschaft: Kapelle, Oliven, Strohballen, Baumreihen
     ins(1, () => V.kapelle(23.6, -4.8));
     [[13.4, 26.2], [4.6, 27.2], [14.2, 35.4], [5.2, 34.1]].forEach(([i, j], q) => st(i, j, () => olive(i, j, .85 + (q % 3) * .06)));
-    [[-32, 4], [-27, 1], [-24, 9], [-31, 12], [32, 25], [34.5, 21], [31, 29.6], [16, 71], [22, 70], [25, 75], [32, 48], [34, 45]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => ballen(i, j)); });
+    [[-32, 4], [-27, 1], [-24, 9], [-31, 12], [32, 25], [34.5, 21], [31, 29.6], [12.6, 73.4], [22, 73.4], [27, 72], [32, 48], [34, 45]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => ballen(i, j)); });
     const reihe = (a, b, n, s) => { for (let q = 0; q <= n; q++) { const [i, j] = uv(a[0] + (b[0] - a[0]) * q / n, a[1] + (b[1] - a[1]) * q / n); st(i, j, () => cyp(i, j, s)); } };
     reihe([-37, 25.5], [-29, 26], 5, .8); reihe([26, 11.8], [36, 10], 6, .8); reihe([-26, 64.5], [-17, 63], 6, .85);
     [[-19, 1], [19.4, 13], [-19.600, 27], [-31, 31], [13.2, 56.4], [-20, 56], [9, 64], [-32, 44], [24, 58]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => laub(i, j, .9)); });
-    [[-7, 1.500], [13, 5.500], [15.400, 7], [-21.500, 24], [31, 44], [-23, 52.500], [21, 67]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => pinie(i, j, .95)); });
+    [[-7, 1.500], [13, 5.500], [15.400, 7], [-21.500, 24], [31, 44], [-23, 52.500], [28.5, 66.5]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => pinie(i, j, .95)); });
     [[14.6, 21, '#ff6f91'], [13.4, 18.8, '#fff'], [19.8, 10.6, '#ff6f91'], [20, 13.6, '#ffd23f'], [31.8, 22.4, '#fff'], [31.6, 26.4, '#ff6f91'], [13.4, 35.2, '#ffd23f'], [22, 38.4, '#ff6f91'], [27.4, 38.2, '#fff']].forEach(([i, j, c]) => st(i, j, () => busch(i, j, c)));
     st(18.4, 8.6, () => fels(18.4, 8.6, .8, '#d8c49c'));
     st(21.6, 17.4, () => mensch(21.6, 17.4, '#2f7f9f', { box: 1 }));
@@ -7958,6 +8269,7 @@ const TOSK = (() => {
     RING.push(tz(6, () => poly([P(16.7, 22.5), P(29.500, 22.5), P(29.500, 35.500), P(16.7, 35.500)], 'none', 'class="mring" id="mring-dem"'))); MAPPOS.dem = tz(6, () => P(22, 28));
     { const [x, y] = tz(6, () => P(27.6, 35, 22)); TOP.push(stTag(x, y, 'dem', 'Verkaufsstellen', IC.dem, '#a62748', 'shop', 'Verkaufsstellen öffnen')); }
     ins(1, oelhof);
+    ins(2.7, stallhof);
     // Büros
     const C = ST.roofs, buero = (n, key, i, j, o) => st(i, j, () => casa(i, j, 2.2, 1.9, { key, tag: n, label: n + ' öffnen', ...o }));
     buero('Weinkontor', 'wines', 31.4, 14.9, { wall: V.rosa, h: 44, note: 'wines', extra: L => hangSign(L, .8, 24, ICON.bottle('#7a1a33')) });
@@ -7988,7 +8300,139 @@ const TOSK = (() => {
     });
     return `<svg viewBox="385 745 330 208" aria-hidden="true">${body.replace(/ class="(?:smk[^"]*|mb)"/g, '')}</svg>`;
   }
-  return { bild, oelBild, BAUM, plot, hoehe, festOrt, O, H: (i, j) => { gelaende(); return H(i, j); }, VIA };
+  const { hip, boegen, kante, torre } = TOS;
+  // ----- Reitstall mit Koppel (Pferderennen) -----
+  const STALL = [36.9, 25.3];
+  // Zaun entlang von Punkten [i, j]: Pfosten und zwei Latten
+  function zaun(p, h = 13) {
+    let s = '';
+    for (let k = 1; k < p.length; k++) {
+      const [a, b] = [p[k - 1], p[k]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / .85)), at = (t, z) => P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, z);
+      for (const z of [h * .45, h * .9]) s += `<path d="M${pts([at(0, z)])}L${pts([at(1, z)])}" stroke="${ST.ol.c}" stroke-width="4.200"/><path d="M${pts([at(0, z)])}L${pts([at(1, z)])}" stroke="#fff4dc" stroke-width="2.200"/>`;
+      for (let q = 0; q <= n; q++) { const [x, y] = at(q / n, 0); s += `<rect x="${r1(x - 1.7)}" y="${r1(y - h - 1.500)}" width="3.400" height="${h + 2}" rx="1" fill="#f0dcb4"/>`; }
+    }
+    return s;
+  }
+  const pferdSvg = (i, j, th, o, k = 1) => { const M = PF_S(), [x, y] = P(i, j); pferdMalen(M, x, y, k, th, o); return `<g ${NO}>${M.o.join('')}</g>`; };
+  // Stallgebäude: Langhaus mit Boxentüren. Wächst mit den gewonnenen Bannern: Fahnen, Laterne auf dem Dach, goldenes Hufeisen
+  function scuderia(i, j, t, sub, note = true) {
+    const w = 4.3, d = 1.9, K0 = { key: 'stall', label: 'Reitstall öffnen' }, c = '#f0b27a';
+    casa(i, j, w, d, { h: 41, rh: 19, dach: 'sattel', wall: c, roof: ST.roofs.c4, kamin: false, ...K0, tag: 'Reitstall', sub, note: note ? 'stall' : undefined, tz: t >= 2 ? 46 : 24,
+      body: (L, R_) => {
+        const tor = (u, auf, f) => { const b = .078; let s = poly(archPts(L, u - b - .012, u + b + .012, 0, 27), fc('#fff4dc', L)) + poly(archPts(L, u - b, u + b, 0, 25), fc(ST.lit ? '#8a5a24' : '#4a3520', L));
+          if (auf) { const [x, y] = L(u, 14, .05), M = PF_S(), F = PF_FELL[f]; // ein Pferd schaut heraus
+            M.kap([[x - 1, y - 1, 5.6, x - 2.500, y - 8, 4.2]], 1.1, 0, 0, '#2b1a10'); M.kap([[x - 1, y - 1, 5.6, x - 2.500, y - 8, 4.2]], 0, 0, 0, F.f); M.kap([[x + 1, y - 9, 1.6, x + 3.500, y - 2, 2]], 0, 0, 0, F.m); M.kap([[x - 1.500, y - 12, 1, x - 1, y - 15, .5], [x + 1.500, y - 11.500, 1, x + 2.200, y - 14.500, .5]], .8, 0, 0, '#2b1a10'); M.kap([[x - 1.500, y - 12, 1, x - 1, y - 15, .5], [x + 1.500, y - 11.500, 1, x + 2.200, y - 14.500, .5]], 0, 0, 0, F.f);
+            M.kap([[x - 2.500, y - 9, 3.900, x - 7, y - 3.500, 2.800]], 1.1, 0, 0, '#2b1a10'); M.kap([[x - 2.500, y - 9, 3.900, x - 7, y - 3.500, 2.800]], 0, 0, 0, F.f); M.ell(x - 4.300, y - 8.300, 1, 1.100, '#23150e'); M.ell(x - 8, y - 3.200, .6, .6, '#5a3a34'); s += `<g ${NO}>${M.o.join('')}</g>`; }
+          return s + poly(wq(L, u - b, u + b, 0, 11.500, .02), fc(ST.shut, L)) + `<path d="${dpath([[L(u - b, 0, .02), L(u + b, 11.500, .02)], [L(u + b, 0, .02), L(u - b, 11.500, .02)]])}" stroke="${fc('#fff4dc', L)}" stroke-width="1.500"/>`; };
+        return [.13, .37, .63, .87].map((u, k) => tor(u, k === 1 || (t >= 1 && k === 3) || (t >= 2 && k === 0), [0, 4, 1, 3][k])).join('')
+          + poly(archPts(R_, .24, .76, 0, 27), fc('#fff4dc', R_)) + poly(archPts(R_, .29, .71, 0, 24), fc(ST.lit ? '#8a5a24' : '#6a4428', R_)) + V.schild(L, .5, 29, 'SCUDERIA', '#7a1a33', t >= 3 ? '#ffe08a' : '#fff3cc', .26);
+      },
+      extra: (L, R_, h, rh) => {
+        let s = ''; const huf = (F, u, v, c, g = 1) => { const [x, y] = F(u, v, .04); return `<path d="M${r1(x - 4 * g)} ${r1(y + 4 * g)}C${r1(x - 8 * g)} ${r1(y - 7 * g)} ${r1(x + 8 * g)} ${r1(y - 7 * g)} ${r1(x + 4 * g)} ${r1(y + 4 * g)}" stroke="${ST.ol.c}" stroke-width="${4.6 * g}" fill="none" stroke-linecap="round"/><path d="M${r1(x - 4 * g)} ${r1(y + 4 * g)}C${r1(x - 8 * g)} ${r1(y - 7 * g)} ${r1(x + 8 * g)} ${r1(y - 7 * g)} ${r1(x + 4 * g)} ${r1(y + 4 * g)}" stroke="${c}" stroke-width="${2.6 * g}" fill="none" stroke-linecap="round"/>`; };
+        s += huf(R_, .5, 40, t >= 3 ? '#ffd54a' : '#cfd4d8', t >= 3 ? 1.5 : 1);
+        if (t >= 2) { const a = i + w / 2 - .4, b = j + d / 2 - .4, A = wallL(a, b, .8, .8), B = wallR(a, b, .8, .8), z = h + rh - 6; s += box(a, b, .8, .8, 17, '#fbe9c6', z, false) + [A, B].map(F => poly(archPts(F, .26, .74, z + 6, z + 15), ST.lit ? '#ffdc7c' : fc('#8a5a3e', F))).join('') + hip(a, b, .8, .8, z + 17, 9, ST.roofs.c2, { ov: .12 }); const [x, y] = P(a + .4, b + .4, z + 26); s += `<path d="M${r1(x)} ${r1(y)}v-9M${r1(x - 6)} ${r1(y - 6)}h12" stroke="#6a5a4a" stroke-width="1.600"/>` + circ(x, y - 10, 2.200, '#ffd54a'); }
+        if (t >= 1) { const [x, y] = P(i - .1, j + d + .1, h + 2), [a, b] = P(i + w + .1, j + d + .1, h + 2); s += wFahne(x, y, 24, PF_HEMD[S.pal.hemd].a) + wFahne(a, b, 24, PF_HEMD[S.pal.hemd].a); }
+        return s;
+      } });
+  }
+  // Koppel rechts neben dem Stall: hinterer Zaun, Pferd, vorderer Zaun
+  function koppel(i, j, t, o) {
+    const w = 3.3, d = 3.1, a = i, b = j;
+    an(i + w / 2, j + d / 2, () => {
+      put(a + b + .4, zaun([[a, b + d], [a, b], [a + w, b]]), 'stall', 'Reitstall öffnen');
+      shBlob(a + 1.65, b + 1.55, 13, 24);
+      put(a + b + 3, pferdSvg(a + 1.65, b + 1.55, Math.PI * .62, { ...o, reiter: false, gang: 'steht', t: 1 }, 1.12), 'stall', 'Reitstall öffnen');
+      put(a + b + w + d + .1, (t >= 1 ? '' : '') + zaun([[a, b + d], [a + w, b + d], [a + w, b]]), 'stall', 'Reitstall öffnen');
+    });
+    ballen(a + 2.65, b + .75, .8);
+  }
+  function stallhof() {
+    const Q = S.pal, [i, j] = STALL; if (!Q) return;
+    if (!Q.da) { baustelle(i + .4, j, 3.4, 1.9, 'Reitstall', eur(R.palKost(S)), 58, 'stall', 'Bauen'); return; }
+    const t = palStufe(Q.b); scuderia(i, j, t, R.PALIO[Q.kl].n); koppel(i + 5.1, j - .9, t, { fell: Q.fell, hemd: Q.hemd });
+    ballen(i - .7, j + 1.4); if (t >= 1) ballen(i - .9, j + .5, .85);
+    if (t >= 1) { topf(i + .55, j + 2.4); topf(i + 4, j + 2.4); }
+  }
+  // Bild fürs Feld unten: Stall und das eigene Pferd groß davor
+  function stallBild(zu) {
+    const Q = S.pal, t = palStufe(Q.b);
+    const body = fxStage(() => {
+      ZOFF = 0; ISO = { ...O }; gelaende(); const g = GL; GL = [];
+      const [i, j] = [36, 21.500]; let vorn = '';
+      try { tz(10, () => { scuderia(i, j, t, '', false); }); [[i - 2.600, j + .6], [i + 6.4, j - 3.2]].forEach(([a, b]) => cyp(a, b, 1)); ballen(i - .9, j + 1.6); ballen(i + 5.3, j + .3); } finally { GL = g; }
+      if (!zu) vorn = tz(10, () => { const s = pferdSvg(i + 3, j + 3.5, Math.PI * .78, { fell: Q.fell, hemd: Q.hemd, gang: 'steht', t: .6, reiter: true }, 1.95); return s; });
+      OB.push([999, vorn, 9]);
+      return `<rect x="900" y="800" width="1200" height="900" fill="${ST.grass}"/>` + tz(10, () => tile(i - 1.4, j - .6, 7.4, 6, ST.path, `stroke="${ST.pathE}" stroke-width="1.500" stroke-dasharray="2 5"`));
+    });
+    return `<svg viewBox="1420 1058 330 208" aria-hidden="true">${body.replace(/ class="(?:smk[^"]*|mb|wfl)"/g, '')}</svg>`;
+  }
+
+  // ----- Die Rennbahn auf der Piazza (eigenes Bild, siehe rennen.js) -----
+  // X = nach rechts, Y = nach vorn (Kacheln), z = Höhe. Mitte der Bahn liegt bei (0, 0).
+  function rennBild(X0, X1, Y0, Y1) {
+    const W = PAL_W, k = ST.tk, T = (X, Y, z = 0) => [X * W.x, Y * W.y - z], ij = (X, Y) => [(X + Y) * Math.SQRT1_2, (Y - X) * Math.SQRT1_2];
+    const oval = (r, n = 26) => { const p = [], A = R.BAHN.A / 2; for (let q = 0; q <= n; q++) { const f = Math.PI * q / n; p.push(T(A + r * Math.sin(f), r * Math.cos(f))); } for (let q = 0; q <= n; q++) { const f = Math.PI * q / n; p.push(T(-A - r * Math.sin(f), -r * Math.cos(f))); } return p; };
+    let feste = '';
+    const body = fxStage(() => {
+      ZOFF = 0; ISO = { ox: 0, oy: 0 }; const g = GL; GL = []; setz([], [], []); land = '';
+      try {
+        const r = q => { const v = Math.sin(q * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
+        // Häuser rund um den Platz: hinten zwei Reihen, in der Mitte das Rathaus mit dem hohen Turm
+        const F = [V.ocker, V.rosa, V.creme, V.siena, V.gelb], D = [ST.roofs.c1, ST.roofs.c2, ST.roofs.c3, ST.roofs.c4];
+        const haus = (X, Y, n, o = {}) => { const [i, j] = ij(X, Y), w = o.w || 2.5 + (n % 3) * .15, d = o.d || 2.3; casa(i - w / 2, j - d / 2, w, d, { h: 56 + (n * 7) % 17, wall: F[n % 5], roof: D[n % 4], fl: n % 2 ? '#ff6f91' : 0, shut: n % 3 ? ST.shut : '#3f7f9a', dach: n % 4 === 1 ? 'sattel' : 'walm', fest: false, extra: (L, R_, h) => fahnen(L, R_, h, n), ...o }); };
+        const fahnen = (L, R_, h, n) => { const c = PF_HEMD[n % 6], e = PF_HEMD[(n + 2) % 6], f = (Q, u, c) => { const z = h - 8, p = [[u - .075, z], [u + .075, z], [u + .075, z - 25], [u, z - 20], [u - .075, z - 25]].map(([a, b]) => Q(a, b, .06)); return poly(p, fc(c.a, Q)) + poly([[u - .02, z], [u + .02, z], [u + .02, z - 21.500], [u, z - 20], [u - .02, z - 21.500]].map(([a, b]) => Q(a, b, .07)), fc(c.b, Q), NO); }; return f(L, .32, c) + f(L, .69, e) + f(R_, .5, e); };
+        for (let n = 0; n < 15; n++) { const X = -21 + n * 3; if (Math.abs(X) > 2.4) haus(X, -11.6 - (Math.abs(X) > 14 ? -.6 : 0) + (n % 2) * .3, n + 3, { h: 78 + (n * 11) % 20 }); }
+        for (let n = 0; n < 14; n++) { const X = -19.5 + n * 3; if (Math.abs(X) > 4) haus(X, -8.7 + (Math.abs(X) > 11 ? (Math.abs(X) - 11) * .5 : 0), n); }
+        { const [i, j] = ij(0, -8.9), w = 4.1, d = 3.2; // Rathaus
+          casa(i - w / 2, j - d / 2, w, d, { h: 82, rh: 16, wall: '#d98b5f', roof: ST.roofs.c4, kamin: false, body: (L, R_, h) => {
+            let s = kante(L, 36, 39, '#fff4dc') + kante(R_, 36, 39, '#fff4dc') + boegen(L, .06, .94, 4, 27, { c: ST.lit ? '#ffcf7a' : '#6a4030' }) + boegen(R_, .08, .92, 3, 27, { c: ST.lit ? '#ffcf7a' : '#6a4030' });
+            for (const Q of [L, R_]) for (const u of Q === L ? [.14, .32, .5, .68, .86] : [.18, .5, .82]) s += win(Q, u - .05, u + .05, 46, 64, { arch: true });
+            for (const Q of [L, R_]) { const n = Q === L ? 9 : 7; for (let q = 0; q < n; q++) s += poly(wq(Q, (q + .18) / n, (q + .82) / n, h, h + 8), fc('#d98b5f', Q)); }
+            return s; }, dach: 'walm', extra: (L, R_, h) => fahnen(L, R_, h - 2, 0) + fahnen(L, R_, h - 2, 3) });
+          torre(i - .2 - w / 2, j - d / 2 + .1, 1.25, 196, { c: '#d98b5f', dach: 15, f: [.62, .86], fahne: true, dep: -2 }); }
+        // Seiten, nur auf breiten Bildschirmen zu sehen
+        for (const s of [-1, 1]) for (const [q, X, Y] of [[0, 17.4, -3.6], [1, 18.8, -.2], [2, 18.2, 3.2], [3, 20.8, 6.4]]) haus(s * X, Y, q + (s > 0 ? 7 : 2));
+        [[-13.4, -5.3], [13.4, -5.3], [-14.8, 4.8], [14.8, 4.8]].forEach(([X, Y]) => lampe(...ij(X, Y)));
+      } finally { feste = GL.join(''); GL = g; land = ''; }
+      // Boden: Pflaster, Bahn aus gelbem Sand, in der Mitte der rote Ziegelplatz mit hellen Strahlen
+      const s = [], [a, b, c, e] = [X0 * W.x, X1 * W.x, Y0 * W.y, Y1 * W.y], L = [];
+      s.push(`<rect x="${r1(a)}" y="${r1(c)}" width="${r1(b - a)}" height="${r1(e - c)}" fill="${k.pflaster}"/>`);
+      for (let q = Math.floor(X0) - 14; q < X1 + 14; q += 1.500) { L.push([T(q, -12), T(q + 26, 14)], [T(q, -12), T(q - 26, 14)]); }
+      s.push(`<path d="${dpath(L)}" stroke="${k.pflasterL}" stroke-width="1.200" opacity=".55" fill="none"/>`);
+      const sand = ST.lit ? '#d9a866' : '#ecc88a', sandD = ST.lit ? '#b98448' : '#cfa25e', ziegel = ST.lit ? '#b8694a' : '#d98a62';
+      const ra = R.BAHN.B + 1.5, ri = R.BAHN.B - 1.36;
+      s.push(poly(oval(ra + .22).map(([x, y]) => [x, y + 3]), dk(k.pflaster, .28), NO), poly(oval(ra), sand, `stroke="${sandD}" stroke-width="3"`));
+      { const l = []; const zuf = q => { const v = Math.sin(q * 91.7) * 9173.31; return v - Math.floor(v); }; for (let q = 0; q < 210; q++) { const w = zuf(q) * R.BAHN.L, o = palOrt(w, -1.2 + zuf(q + 500) * 2.5), h = palOrt(w + .16 + zuf(q + 900) * .22, o.q); l.push([T(o.X, o.Y), T(h.X, h.Y)]); } s.push(`<path d="${dpath(l)}" stroke="${sandD}" stroke-width="2.200" stroke-linecap="round" opacity=".6" fill="none"/>`); }
+      s.push(poly(oval(ri), ziegel, `stroke="#fff0d0" stroke-width="3.500"`), poly(oval(ri - .1), 'none', `stroke="${ST.ol.c}" stroke-width="1" opacity=".5"`));
+      { const l = [], A = R.BAHN.A / 2; for (let q = -9; q <= 9; q++) { const x = q / 9 * (A + ri * .85), y = Math.abs(x) < A ? ri : Math.sqrt(Math.max(0, ri * ri - (Math.abs(x) - A) ** 2)); l.push([T(0, -ri * 1), T(x * 1, y * .97)]); } s.push(`<path d="${dpath(l)}" stroke="#ffe2c0" stroke-width="2" opacity=".7" fill="none"/>`); }
+      // Start und Ziel
+      { const X = -R.BAHN.A / 2 + R.BAHN.START, y0 = ri + .06, y1 = ra - .04, n = 10; for (let q = 0; q < n; q++) for (let z = 0; z < 2; z++) { const a = y0 + (y1 - y0) * q / n, b = y0 + (y1 - y0) * (q + 1) / n, u = X + z * .2; s.push(poly([T(u, a), T(u + .2, a), T(u + .2, b), T(u, b)], (q + z) % 2 ? '#2b2026' : '#fff', NO)); } }
+      // Tribüne hinter der hinteren Geraden: drei Stufen, darauf Leute
+      const leute = [], figur = (x, y, c, h = 0) => leute.push([y, `<path d="M${r1(x - 3.6)} ${r1(y)}v-9.500a3.600 3.600 0 0 1 7.200 0V${r1(y)}Z" fill="${c}"/><circle cx="${r1(x)}" cy="${r1(y - 15.500)}" r="3.700" fill="${['#f0bf98', '#e0a274', '#f6cda8'][Math.abs(Math.round(x)) % 3]}"/>` + (h ? `<path d="M${r1(x - 5.400)} ${r1(y - 17)}h10.800l-2.400 -1.600a3.200 3.200 0 0 0 -6 0Z" fill="${h}"/>` : '')]);
+      const zz = q => { const v = Math.sin(q * 57.3 + 1.1) * 7919.77; return v - Math.floor(v); }, FA = ['#e8364f', '#2f7fd6', '#2f9a55', '#ffc52e', '#8a4fc0', '#f47a2a', '#fff6e0', '#3fa9b8'], HU = ['#f0d480', '#fff6e0', '#8a5a30'];
+      const A = R.BAHN.A / 2; let trib = '';
+      for (let q = 2; q >= 0; q--) { const y = -(ra + .75 + q * .52), z = q * 9; trib += poly([T(-A, y - .52, z), T(A, y - .52, z), T(A, y, z), T(-A, y, z)], '#d9a866') + poly([T(-A, y, z), T(A, y, z), T(A, y, z - 9), T(-A, y, z - 9)], '#9a5f34'); }
+      s.push(`<g ${OL()}>${trib}</g>`);
+      for (let q = 2; q >= 0; q--) for (let x = -A + .2, n = q * 50; x < A - .1; x += .27 + zz(n) * .1, n++) if (zz(n + 7) > .08) { const [a, b] = T(x, -(ra + .98 + q * .52), q * 9); figur(a, b - zz(n + 3) * 1.500, FA[Math.floor(zz(n + 11) * 8)], zz(n + 5) > .72 ? HU[n % 3] : 0); }
+      // Zuschauer hinter den Banden in den Kurven und in der Mitte des Platzes
+      for (const sg of [-1, 1]) for (let q = 0; q < 3; q++) for (let f = -88; f <= (q ? 30 : 34); f += 6.2 - q * .5) { const w = (f + zz(f + q * 9 + sg) * 3) * Math.PI / 180, r = ra + .95 + q * .55; const [a, b] = T(sg * (A + r * Math.cos(w)), r * Math.sin(w)); if (zz(f * 3 + q + sg * 17) > .1) figur(a, b, FA[Math.floor(zz(f + q * 31 + sg * 5) * 8)], zz(f * 1.7 + q) > .75 ? HU[q] : 0); }
+      for (let n = 0; n < 92; n++) { const x = -A - ri * .55 + zz(n + 300) * (2 * A + ri * 1.1), m = ri - .62, y = -.35 + zz(n + 620) * (m + .1); if (Math.abs(x) > A && Math.hypot(Math.abs(x) - A, y) > m) continue; if (Math.abs(x) < 1.25 && y < .9) continue; const [a, b] = T(x, y); figur(a, b, FA[Math.floor(zz(n + 77) * 8)], zz(n + 41) > .72 ? HU[n % 3] : 0); }
+      // Banden: außen Bretter, in den Kurven rot-weiße Polster, innen ein niedriger Zaun
+      const bande = (r, f0, f1, sg, h, polster) => { let o = ''; const n = Math.round(Math.abs(f1 - f0) / 7); for (let q = 0; q < n; q++) { const w = [q, q + 1].map(t => (f0 + (f1 - f0) * t / n) * Math.PI / 180), p = w.map(w => [sg * (A + r * Math.cos(w)), r * Math.sin(w)]); o += poly([T(...p[0]), T(...p[1]), T(...p[1], h), T(...p[0], h)], polster ? (q % 2 ? '#fff6e6' : '#e04a4a') : '#c98f52'); } return o; };
+      const gerade = (y, h, c) => { let o = poly([T(-A, y), T(A, y), T(A, y, h), T(-A, y, h)], c); for (let q = 1; q < 14; q++) { const x = -A + q * 2 * A / 14; o += `<path d="M${pts([T(x, y)])}L${pts([T(x, y, h)])}"/>`; } return o; };
+      const hinten = `<g ${OL()}>` + gerade(-(ra + .16), 11, '#d9a25e') + bande(ra + .16, -90, 0, -1, 12, true) + bande(ra + .16, -90, 0, 1, 12, true) + '</g>';
+      s.push('<!--h-->');
+      leute.sort((a, b) => a[0] - b[0]);
+      feste = [`<g ${OL()} stroke-width=".9">${leute.filter(l => l[0] < -W.y * 2.2).map(l => l[1]).join('')}</g>${hinten}`, `<g ${OL()} stroke-width=".9">${leute.filter(l => l[0] >= -W.y * 2.2).map(l => l[1]).join('')}</g><g ${OL()}>${gerade(-(ri - .12), 6, '#fff0d0')}${gerade(ri - .12, 6, '#fff0d0')}${bande(ri - .12, -90, 90, -1, 6)}${bande(ri - .12, -90, 90, 1, 6)}</g>`, feste];
+      // Brunnen mitten auf dem Platz
+      an(0, 0, () => V.brunnen(...ij(0, .25)));
+      return s.join('');
+    });
+    // Reihenfolge: Boden mit Tribüne, Häuser, Zuschauer hinten mit Bande, Mitte, Leuchten
+    const teil = body.split('<!--h-->');
+    return `${teil[0]}${teil[1].replace(/ class="(?:smk[^"]*|mb|wfl)"/g, '')}${feste[0]}${feste[1]}<g pointer-events="none">${feste[2]}</g>`;
+  }
+  return { bild, stallBild, rennBild, oelBild, BAUM, plot, hoehe, festOrt, O, H: (i, j) => { gelaende(); return H(i, j); }, VIA };
 })();
 
 // ---------- Ölmühle: Bäume schütteln, Öl verkaufen (nur Toskana, Regeln siehe oelStep) ----------
@@ -8204,6 +8648,242 @@ function reise() {
     const n = R.travel(S); if (n) { S = n; S.qc.tosk = 1; ortNeu(); if (S.alt) S.alt.qc.tosk = 1; }
     setTimeout(() => { el.classList.add('weg'); reist = false; if (erst && n) openSheet('ciao'); setTimeout(() => el.remove(), 420); }, Math.max(250, T - (performance.now() - t0)));
   }, still ? 260 : 480);
+}
+
+// ---------- Pferderennen: das Rennbild (Regeln siehe rennStep in der Spiellogik) ----------
+// Aufbau: Die Piazza ist ein stehendes SVG (TOSK.rennBild), das mit dem eigenen Pferd nur verschoben wird. Pferde, Staub, vordere Zuschauer
+// und Konfetti kommen auf eine Leinwand darüber. Solange das Rennen offen ist, ruht die Karte (palRennt).
+const PAL_W = { x: 32 * Math.SQRT2, y: 16 * Math.SQRT2 }; // Pixel je Kachel nach rechts und nach vorn
+const PAL_GEGNER = [['Saetta', 0], ['Lupo', 2], ['Regina', 1], ['Furia', 4], ['Nerone', 2], ['Bruna', 4], ['Astro', 3], ['Duchessa', 1], ['Ciclone', 0], ['Perla', 3], ['Drago', 4], ['Nuvola', 1]];
+const palStufe = b => [0, 1, 1, 2, 2, 3][b] || 0;
+const palName = () => PF_NAMEN[S.pal.name] || PF_NAMEN[0];
+let palRennt = false;
+// Stelle s auf der Bahn mit seitlichem Abstand q: Ort und Richtung. Gerannt wird vorne nach rechts, hinten nach links
+function palOrt(s, q) {
+  const { A, B, K, L } = R.BAHN, r = B + q, x = ((s % L) + L) % L; let X, Y, a, b;
+  if (x < A) { X = x - A / 2; Y = r; a = 1; b = 0; }
+  else if (x < A + K) { const f = (x - A) / B; X = A / 2 + r * Math.sin(f); Y = r * Math.cos(f); a = Math.cos(f); b = -Math.sin(f); }
+  else if (x < 2 * A + K) { X = A / 2 - (x - A - K); Y = -r; a = -1; b = 0; }
+  else { const f = (x - 2 * A - K) / B; X = -A / 2 - r * Math.sin(f); Y = -r * Math.cos(f); a = -Math.cos(f); b = Math.sin(f); }
+  return { X, Y, th: Math.atan2(b - a, a + b), q };
+}
+const PAL_I = {
+  tipp: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="13" r="10" fill="none" stroke="#ffc52e" stroke-width="3"/><path d="M14 13a3 3 0 0 1 6 0v9l8 2.500c3 1 4 3 3.500 6l-1 6.500H17l-6.500-8c-1.500-2 1-4.500 3.500-3z" fill="#f6cda8" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/></svg>',
+  seil: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 8V35M33 8V35" stroke="#2a1a0a" stroke-width="6" stroke-linecap="round"/><path d="M7 8V35M33 8V35" stroke="#e04a4a" stroke-width="3" stroke-linecap="round"/><path d="M7 15Q20 22 33 15" fill="none" stroke="#2a1a0a" stroke-width="5"/><path d="M7 15Q20 22 33 15" fill="none" stroke="#f6e6b8" stroke-width="2.500"/><path d="M20 23v9m-4-4 4 5 4-5" fill="none" stroke="#2f9a55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  kurve: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#e8364f" stroke="#2a1a0a" stroke-width="2"/><path d="M12 30V20a8 8 0 0 1 8-8h7m-5-5 6 5-6 5" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  pokal: c => `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 12H6c0 12 5 18 14 19M48 12h10c0 12-5 18-14 19" fill="none" stroke="#2a1a0a" stroke-width="7"/><path d="M16 12H6c0 12 5 18 14 19M48 12h10c0 12-5 18-14 19" fill="none" stroke="${c}" stroke-width="3.500"/><path d="M14 7H50C50 26 44 38 32 40C20 38 14 26 14 7Z" fill="${c}" stroke="#2a1a0a" stroke-width="2.600"/><path d="M28 39h8l2 10H26Z" fill="${c}" stroke="#2a1a0a" stroke-width="2.600"/><rect x="18" y="48" width="28" height="9" rx="2.500" fill="#7a4a2a" stroke="#2a1a0a" stroke-width="2.600"/><path d="M20 11c0 11 2 18 6 23" stroke="#fff" stroke-opacity=".7" stroke-width="3.500" fill="none" stroke-linecap="round"/></svg>`,
+  huf: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 54C2 30 10 10 32 10S62 30 46 54" fill="none" stroke="#2a1a0a" stroke-width="15" stroke-linecap="round"/><path d="M18 54C2 30 10 10 32 10S62 30 46 54" fill="none" stroke="#b9c2c9" stroke-width="10" stroke-linecap="round"/><g fill="#2a1a0a"><circle cx="13" cy="40" r="2"/><circle cx="13" cy="27" r="2"/><circle cx="21" cy="16" r="2"/><circle cx="43" cy="16" r="2"/><circle cx="51" cy="27" r="2"/><circle cx="51" cy="40" r="2"/></g></svg>'
+};
+const palHelm = h => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14a9 9 0 0 1 18 0v1.500H3Z" fill="${PF_HEMD[h].a}" stroke="#2a1a0a" stroke-width="1.800"/><path d="M10 5.300h4V15h-4z" fill="${PF_HEMD[h].b}"/><path d="M2 15.500h20v3H2z" fill="${PF_HEMD[h].b}" stroke="#2a1a0a" stroke-width="1.600" stroke-linejoin="round"/></svg>`;
+const palPunkte = (si, n = R.PAL.SIEGE) => `<span class="pal-pk" role="img" aria-label="${si} von ${n} Siegen">${fxN(n).map(k => `<i class="${k < si ? 'da' : ''}"></i>`).join('')}</span>`;
+
+function palRennen(ueb) {
+  if (palRennt || !S.pal.da || (!ueb && S.pal.t > 0)) return;
+  palRennt = true; closeSheet(); $('toast').hidden = true;
+  const Q = S.pal, still = wegStill(), kl = Q.kl, r = R.rennNeu(kl, Q.tr, Q.b >= R.PALIO.length ? Q.si : 0), W = PAL_W, ST0 = { abend: LICHT.abend };
+  // Gegner: vier aus der Liste, jeder mit eigener Farbe
+  const farben = PF_HEMD.map((_, k) => k).filter(k => k !== Q.hemd).sort(() => Math.random() - .5), topf = PAL_GEGNER.slice().sort(() => Math.random() - .5);
+  const wer = r.H.map((h, n) => n ? { n: topf[n][0], fell: topf[n][1], hemd: farben[n - 1] } : { n: palName(), fell: Q.fell, hemd: Q.hemd });
+  const el = document.createElement('div'); el.className = 'palv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Pferderennen');
+  el.innerHTML = `<div class="pal-w"></div><canvas aria-hidden="true"></canvas>
+    <div class="pal-o"><div class="pal-pl"><b id="pal-p">–</b><small>Platz</small></div><div class="pal-ti"><b>${ueb ? 'Übungsrennen' : R.PALIO[kl].n}</b><span id="pal-r">Runde 1 von ${R.PAL.RUNDEN}</span></div><button class="pal-x" aria-label="Rennen verlassen">×</button>
+      <div class="pal-l" aria-hidden="true">${wer.map((w, n) => `<i class="${n ? '' : 'du'}" id="pal-c${n}">${palHelm(w.hemd)}</i>`).join('')}</div></div>
+    <div class="pal-u"><div class="pal-h" id="pal-h" role="status"></div><div class="pal-kr"><small>Kraft</small><div><i id="pal-k"></i></div></div><button class="pal-b" id="pal-b" type="button"><b>VAI!</b><small>Anfeuern</small></button></div><div class="pal-k" id="pal-m"></div>`;
+  document.body.appendChild(el);
+  const $$ = q => el.querySelector(q), welt = $$('.pal-w'), cv = $$('canvas'), c = cv.getContext('2d'), M = PF_C(c), A = R.BAHN.A / 2, ra = R.BAHN.B + 1.5, ri = R.BAHN.B - 1.36;
+  let phase = 'vor', t = 0, last = 0, cam = null, raf = 0, weg = false, warte = 0, erg = null, w = 0, h = 0, z = 1, oy = 0, dpr = 1, cy0 = 0;
+  const staub = [], konf = [], frei = [], popt = [], sprite = new Map();
+  // Größe: Die Bahn füllt die Höhe zwischen Anzeige oben und Knopf unten, zur Seite fährt die Kamera mit
+  let bildB = 0;
+  const mass = () => {
+    w = el.clientWidth; h = el.clientHeight; dpr = Math.min(2.5, devicePixelRatio || 1);
+    const oben = 96, unten = Math.min(230, h * .27), frei_ = h - oben - unten;
+    z = Math.max(.62, Math.min(1.5, frei_ / 430)); oy = oben + frei_ - 158 * z;
+    const b = Math.max(680, w / 2 / z + 60);
+    if (b > bildB) { bildB = Math.ceil(b); welt.innerHTML = `<svg viewBox="${-bildB} -440 ${2 * bildB} 900" aria-hidden="true">${TOSK.rennBild(-bildB / W.x, bildB / W.x, -20, 21)}</svg>`; }
+    const s = welt.firstChild; s.style.width = 2 * bildB * z + 'px'; s.style.height = 900 * z + 'px';
+    cam = null; sprite.clear(); leinwand();
+  };
+  // Die Leinwand reicht nur so weit wie die Bahn, das spart viel Arbeit. Zum Konfetti am Ende wird sie so groß wie der Bildschirm
+  const leinwand = () => { const voll = phase === 'ziel' || phase === 'ende'; cy0 = voll ? 0 : Math.max(0, Math.floor(oy - 232 * z)); const ch = voll ? h : Math.min(h, Math.ceil(oy + 196 * z)) - cy0; cv.style.top = cy0 + 'px'; cv.style.height = ch + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(ch * dpr); };
+  mass(); const aufMass = () => mass(); addEventListener('resize', aufMass);
+  // Vordere Zuschauer: stehen mit dem Rücken zu uns hinter der Bande und hüpfen
+  const zf = q => { const v = Math.sin(q * 73.1 + 5.3) * 6337.7; return v - Math.floor(v); }, FA = ['#e8364f', '#2f7fd6', '#2f9a55', '#ffc52e', '#8a4fc0', '#f47a2a', '#fff6e0', '#3fa9b8'];
+  const fans = [];
+  for (let q = 0; q < 3; q++) for (let x = -A - 5; x <= A + 5; x += .36) { const k = fans.length, u = x + zf(k) * .2, r0 = ra + .62 + q * .56, d = Math.abs(u) - A, y = d > 0 ? Math.sqrt(Math.max(0, r0 * r0 - d * d)) : r0; if (d > r0 * .8 || zf(k + 900) < .07) { fans.push(null); continue; } fans.push({ x: u * W.x, y: y * W.y, c: FA[Math.floor(zf(k + 31) * 8)], a: zf(k + 71), v: 5 + zf(k + 51) * 5, hut: zf(k + 11) > .74, fahne: q === 1 && k % 9 === 0 ? k % 6 : -1, haut: ['#7a4a2a', '#4a2f22', '#c98f4a', '#2f2320'][k % 4] }); }
+  const leute = fans.filter(Boolean).sort((a, b) => a.y - b.y);
+  // Flache Vierecke der vorderen Bande
+  const bande = []; for (let q = 0; q < 14; q++) bande.push([-A + q * 2 * A / 14, ra + .16, -A + (q + 1) * 2 * A / 14, ra + .16, '#d9a25e']);
+  for (const sg of [-1, 1]) for (let q = 0; q < 13; q++) { const f = [q, q + 1].map(k => Math.PI / 2 * (1 - k / 13)); bande.push([sg * (A + (ra + .16) * Math.cos(f[0])), (ra + .16) * Math.sin(f[0]), sg * (A + (ra + .16) * Math.cos(f[1])), (ra + .16) * Math.sin(f[1]), q % 2 ? '#fff6e6' : '#e04a4a']); }
+  bande.sort((a, b) => a[1] - b[1]);
+  const PF_K = 1.24, sx = X => w / 2 + (X * W.x - cam) * z, sy = (Y, H_ = 0) => oy + (Y * W.y - H_) * z;
+
+  // Ein Zuschauer von hinten, einmal gemalt und dann nur noch als Bild gesetzt
+  const fanBild = (p, arm) => {
+    const key = p.c + (p.hut || p.haut) + arm; let b = sprite.get(key); if (b) return b;
+    b = document.createElement('canvas'); b.width = Math.ceil(22 * z * dpr); b.height = Math.ceil(34 * z * dpr); const g = b.getContext('2d'), N = PF_C(g); g.scale(b.width / 22, b.height / 34); g.translate(11, 25);
+    const B = [[0, -9, 4, 0, 3, 4.4]]; if (arm) B.push([-3.6, -9, 1.5, -7, -21, 1.3], [3.6, -9, 1.5, 7, -21, 1.3]);
+    N.kap(B, 1.1, 0, 0, '#2b1a10'); N.kap(B, 0, 0, 0, p.c); const K_ = [[0, -17, 4.1, 0, -17, 4.1]]; N.kap(K_, 1.1, 0, 0, '#2b1a10'); N.kap(K_, 0, 0, 0, p.hut ? '#f0d480' : p.haut);
+    if (p.hut) { g.fillStyle = '#e2bf62'; g.strokeStyle = '#2b1a10'; g.lineWidth = 1.1; g.beginPath(); g.ellipse(0, -16, 7, 3, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#f0d480'; g.beginPath(); g.ellipse(0, -18.5, 4.2, 3.4, 0, 0, 7); g.fill(); }
+    sprite.set(key, b); return b;
+  };
+  const hint = (txt, cl) => { const e = $$('#pal-h'); if (e._t !== txt) { e._t = txt; e.textContent = txt; } if (e._c !== cl) { e._c = cl; e.className = 'pal-h ' + cl; $$('#pal-b').className = 'pal-b ' + cl; } };
+  const pop = (txt, col) => { popt.push({ txt, col, t: 0 }); if (popt.length > 2) popt.shift(); };
+  const tipp = () => {
+    if (phase !== 'los') return;
+    const a = R.rennTipp(r);
+    if (a === 'frueh') { pop('Zu früh!', '#ff8a7a'); hint('Zu früh! Warte, bis das Seil fällt', 'rot'); }
+    else if (a === 'super') pop('Super Start!', '#ffe07a'); else if (a === 'gut') pop('Guter Start!', '#c9f0a0');
+    else if (a === 'leer') pop('Außer Atem!', '#dfe6ea');
+    if (a) { const b = $$('#pal-b'); b.classList.remove('tk'); void b.offsetWidth; b.classList.add('tk'); }
+  };
+  const druck = e => { if (e.target.closest('.pal-x,.pal-k')) return; if (e.cancelable) e.preventDefault(); tipp(); };
+  el.addEventListener('pointerdown', druck);
+  el.addEventListener('touchend', e => { if (!e.target.closest('.pal-x,.pal-k') && e.cancelable) e.preventDefault(); }, { passive: false }); // kein Hineinzoomen beim schnellen Tippen
+  const taste = e => { if (e.repeat) return; if ((e.key === ' ' || e.key === 'Enter') && phase === 'los') { e.preventDefault(); tipp(); } else if (e.key === 'Escape') raus(); };
+  addEventListener('keydown', taste, true);
+  const zu = () => { if (weg) return; weg = true; cancelAnimationFrame(raf); removeEventListener('resize', aufMass); removeEventListener('keydown', taste, true); el.classList.add('weg'); setTimeout(() => { el.remove(); palRennt = false; }, still ? 0 : 260); };
+  const raus = () => { // Wer mitten im Rennen geht, kann es gleich noch einmal starten: nichts wird gewertet
+    if (phase === 'ziel') return; zu(); openSheet('stall');
+  };
+  $$('.pal-x').addEventListener('click', raus);
+
+  // ----- Karten vor und nach dem Rennen -----
+  const karte = inn => { const m = $$('#pal-m'); m.innerHTML = inn ? `<div class="pal-kk">${inn}</div>` : ''; m.classList.toggle('an', !!inn); };
+  const schritt = (i, t1, t2) => `<div class="pal-s"><span>${i}</span><p><b>${t1}</b>${t2}</p></div>`;
+  karte(`<h2>${ueb ? 'Übungsrennen' : R.PALIO[kl].n}</h2><p class="pal-g">${wer.map((x, n) => `<span class="${n ? '' : 'du'}">${palHelm(x.hemd)}${x.n}</span>`).join('')}</p>
+    ${schritt(PAL_I.seil, 'Das Seil fällt', 'Tippe sofort, dann kommst du super weg.')}${schritt(PAL_I.tipp, 'Auf der Geraden', 'Schnell tippen macht dein Pferd schneller, kostet aber Kraft.')}${schritt(PAL_I.kurve, 'In der Kurve', 'Finger weg, sonst rutscht es aus. Dabei kommt neue Kraft.')}
+    <div class="pal-kn"><button class="btn ghost pal-sp" type="button">Später</button><button class="btn gold pal-go" type="button">Los geht’s</button></div>${ueb ? '<p class="pal-kl">Ohne Preisgeld, zählt nicht für den Aufstieg</p>' : R.oelBereit() ? `<p class="pal-kl">Preis für Platz 1: ${eur(R.palPreis(S, 1))}</p>` : ''}`);
+  const los = () => { karte(''); phase = 'los'; r.t = 0; hint('Achtung …', ''); };
+  $$('.pal-go').addEventListener('click', los); $$('.pal-sp').addEventListener('click', raus);
+  const fertig = () => {
+    phase = 'ende'; const p = r.platz, name = wer[0].n;
+    const text = [`${name} gewinnt!`, 'Zweiter Platz!', 'Dritter Platz!', 'Vierter Platz', 'Fünfter Platz'][p - 1], bild = p <= 3 ? PAL_I.pokal(['#ffc52e', '#ccd5dc', '#d9905a'][p - 1]) : PAL_I.huf;
+    const e = erg, max = R.PALIO.length, P_ = S.pal; let mehr = '';
+    if (e && e.banner) mehr = `<div class="pal-auf">${e.auf ? `<b>Aufgestiegen!</b>Ab jetzt reitest du <b>${R.PALIO[P_.kl].im}</b>.` : '<b>Du hast den Goldenen Palio gewonnen!</b>Mehr geht nicht: Du bist die Nummer eins der Toskana.'}<br>Neues Banner: Alle Weine in der Toskana bringen <b>2 % mehr</b>.</div>`;
+    else if (e && P_.b < max) mehr = `<p class="pal-st">${palPunkte(P_.si)}<span>${P_.si ? `Noch ${R.PAL.SIEGE - P_.si} ${R.PAL.SIEGE - P_.si === 1 ? 'Sieg' : 'Siege'}` : `${R.PAL.SIEGE} Siege`} bis ${P_.kl < max - 1 ? 'zum Aufstieg' : 'zum goldenen Banner'}</span></p>`;
+    const rat = p === 1 ? '' : r.frueh ? 'Beim Start erst tippen, wenn das Seil gefallen ist.' : rutscht > 1 ? 'In den Kurven den Finger weglassen, dann rutscht dein Pferd nicht.' : r.tipps < 30 ? 'Auf den Geraden darfst du ruhig schneller tippen.' : 'Mit mehr Training im Reitstall wird dein Pferd schneller.';
+    karte(`<div class="pal-e p${p}">${bild}</div><h2>${text}</h2>${e ? `<p class="pal-geld">+${eur(e.geld)}</p>` : ''}${mehr}${rat ? `<p class="pal-kl">${rat}</p>` : ''}
+      <div class="pal-kn">${ueb ? '<button class="btn ghost pal-nz" type="button">Fertig</button><button class="btn gold pal-no" type="button">Nochmal üben</button>' : '<button class="btn gold pal-nz" type="button">Weiter</button>'}</div>`);
+    $$('.pal-nz').addEventListener('click', () => { zu(); update(); openSheet('stall'); });
+    const no = $$('.pal-no'); if (no) no.addEventListener('click', () => { zu(); setTimeout(() => palRennen(true), still ? 30 : 300); });
+  };
+  let rutscht = 0;
+  const jubel = () => { if (still) return; for (let k = 0; k < 90; k++) konf.push({ x: Math.random() * w, y: -20 - Math.random() * h * .5, vx: (Math.random() - .5) * 60, vy: 120 + Math.random() * 160, d: Math.random() * 7, v: 3 + Math.random() * 6, c: FA[k % 8], g: 5 + Math.random() * 5 }); };
+
+  // ----- Ein Bild -----
+  const malen = dt => {
+    const ich = r.H[0], o0 = palOrt(ich.s, ich.q), halb = w / 2 / z, grenze = Math.max(0, bildB - halb - 4);
+    const ziel = Math.max(-grenze, Math.min(grenze, (o0.X + Math.cos(o0.th + Math.PI / 4) * Math.min(1.7, halb / W.x * .3)) * W.x));
+    cam = cam === null ? ziel : cam + (ziel - cam) * Math.min(1, dt * 3.4);
+    if (2 * bildB * z <= w + 8 || halb > (A + ra + 1) * W.x) cam = 0; // auf breiten Bildschirmen passt alles drauf
+    welt.style.transform = `translate3d(${(w / 2 - (bildB + cam) * z).toFixed(2)}px,${(oy - 440 * z).toFixed(2)}px,0)`;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h); c.translate(0, -cy0);
+    // Startseil zwischen zwei Pfosten, bis das Rennen losgeht
+    const xs = -A + R.BAHN.START + .5, seil = () => {
+      const p = [ri, ra].map(y => [sx(xs), sy(y)]); c.lineCap = 'round';
+      const pf = ([x, y]) => { c.strokeStyle = '#2b1a10'; c.lineWidth = 7 * z; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 34 * z); c.stroke(); c.strokeStyle = '#e04a4a'; c.lineWidth = 4 * z; c.stroke(); };
+      pf(p[0]); if (!r.an || r.t - r.los < .25) { const f = r.an ? (r.t - r.los) / .25 : 0, hh = 20 * (1 - f) * z; for (const [b, g] of [[4.4, '#2b1a10'], [2.2, '#fff0c0']]) { c.strokeStyle = g; c.lineWidth = b * z; c.beginPath(); c.moveTo(p[0][0], p[0][1] - hh); c.quadraticCurveTo((p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2 - hh + 7 * z * (1 - f), p[1][0], p[1][1] - hh); c.stroke(); } }
+      pf(p[1]);
+    };
+    // Staub hinter den Pferden
+    for (const p of staub) { const f = p.t / p.d; c.globalAlpha = .5 * (1 - f); c.fillStyle = '#f7e2b4'; c.beginPath(); c.arc(sx(p.X), sy(p.Y, 5 + f * 9), (3 + f * 8) * z, 0, 7); c.fill(); } c.globalAlpha = 1;
+    const L = r.H.map((x, n) => ({ n, x, o: palOrt(x.s, x.q) })).sort((a, b) => a.o.Y - b.o.Y);
+    let seilda = false;
+    for (const { n, x, o } of L) {
+      if (!seilda && o.Y > ri + 1.2 && phase !== 'ende') { seilda = true; if (r.t < r.los + .25 || !r.an) seil(); }
+      const X = sx(o.X), Y = sy(o.Y); if (X < -90 || X > w + 90) continue;
+      if (!n) { // Ring unter dem eigenen Pferd
+        c.lineWidth = 3.2 * z; c.strokeStyle = 'rgba(43,26,16,.55)'; c.beginPath(); c.ellipse(X, Y + 1.5 * z, 30 * z, 15 * z, 0, 0, 7); c.stroke(); c.strokeStyle = '#ffe14a'; c.lineWidth = 3 * z; c.beginPath(); c.ellipse(X, Y, 30 * z, 15 * z, 0, 0, 7); c.stroke();
+        if (x.b > .55 && !still) { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2.2 * z; c.lineCap = 'round'; const dx = -Math.SQRT1_2 * (Math.cos(o.th) - Math.sin(o.th)), dy = -.5 * Math.SQRT1_2 * (Math.cos(o.th) + Math.sin(o.th)); for (let q = 0; q < 4; q++) { const a = 30 + ((t * 160 + q * 19) % 30), l = 13; const yy = Y - (12 + q * 10) * z; c.beginPath(); c.moveTo(X + dx * a * z * 1.4, yy + dy * a * z * 1.4); c.lineTo(X + dx * (a + l) * z * 1.4, yy + dy * (a + l) * z * 1.4); c.stroke(); } }
+      }
+      const lauf = x.v > .35, wild = Math.max(.35, Math.min(1.15, x.v / 5.4)), kipp = x.sturz > 0 ? Math.sin(x.sturz * 22) * .22 : 0;
+      pferdMalen(M, X, Y, PF_K * z, o.th + kipp, { fell: wer[n].fell, hemd: wer[n].hemd, gang: lauf ? 'galopp' : 'steht', ph: x.ph, wild, t: t + n * 1.7, jubel: (phase === 'ziel' || phase === 'ende') && x.ziel && !n && r.platz <= 3 });
+      if (!n && phase !== 'vor') { const yy = Y - 76 * z * PF_K / 1.24 + Math.sin(t * 5) * 2.5 * z; c.fillStyle = '#ffe14a'; c.strokeStyle = '#2b1a10'; c.lineWidth = 2; c.lineJoin = 'round'; c.beginPath(); c.moveTo(X - 7 * z, yy - 8 * z); c.lineTo(X + 7 * z, yy - 8 * z); c.lineTo(X, yy + 2 * z); c.closePath(); c.stroke(); c.fill(); }
+    }
+    if (!seilda && (r.t < r.los + .25 || !r.an)) seil();
+    // vordere Bande und Zuschauer
+    c.lineJoin = 'round'; for (const [a, b, d, e, f] of bande) { const x = sx(a), X = sx(d); if (Math.max(x, X) < -20 || Math.min(x, X) > w + 20) continue; M.eck([[x, sy(b)], [X, sy(e)], [X, sy(e, 12)], [x, sy(b, 12)]], f, '#2b1a10', 1.3 * z); }
+    const laut = phase === 'los' && r.an ? 1 : phase === 'ziel' ? 1.5 : phase === 'ende' ? 1 : .35;
+    for (const p of leute) {
+      const X = w / 2 + (p.x - cam) * z; if (X < -24 || X > w + 24) continue;
+      const hop = still ? 0 : Math.max(0, Math.sin(t * p.v + p.a * 40)) * 7 * laut, Y = oy + (p.y - hop) * z, arm = laut > .5 && p.a > .35;
+      if (p.fahne >= 0) { const H_ = PF_HEMD[p.fahne], fx = X + 6 * z, fy = Y - 46 * z, ww = 24 * z, a = still ? 0 : t * 5 + p.a * 9; c.strokeStyle = '#2b1a10'; c.lineWidth = 3.4 * z; c.beginPath(); c.moveTo(fx, Y - 8 * z); c.lineTo(fx, fy); c.stroke(); c.strokeStyle = '#c98f52'; c.lineWidth = 1.6 * z; c.stroke();
+        const well = k => Math.sin(a - k * 2.6) * 2.6 * z * k, o_ = []; for (let k = 0; k <= 1.001; k += .25) o_.push([fx + ww * k, fy + well(k)]); const un = o_.map(([x, y]) => [x, y + 17 * z]).reverse(); M.eck(o_.concat(un), H_.a, '#2b1a10', 1.2 * z); const m1 = o_.map(([x, y]) => [x, y + 6 * z]), m2 = o_.map(([x, y]) => [x, y + 11 * z]).reverse(); M.eck(m1.concat(m2), H_.b); }
+      const f = fanBild(p, arm); c.drawImage(f, X - 11 * z, Y - 25 * z, 22 * z, 34 * z);
+    }
+    // kurze Texte über dem eigenen Pferd
+    for (const p of popt) { const X = sx(o0.X), Y = sy(o0.Y, 96) - p.t * 26, a = Math.min(1, (1.15 - p.t) * 3); c.globalAlpha = Math.max(0, a); c.font = `900 ${Math.round(21 * Math.max(.9, z))}px "Nunito Sans",system-ui,sans-serif`; c.textAlign = 'center'; const xx = Math.max(80, Math.min(w - 80, X)); c.lineWidth = 6; c.strokeStyle = '#2b1a10'; c.lineJoin = 'round'; c.strokeText(p.txt, xx, Y); c.fillStyle = p.col; c.fillText(p.txt, xx, Y); c.globalAlpha = 1; }
+    for (const p of konf) { c.save(); c.translate(p.x, p.y); c.rotate(p.d); c.fillStyle = p.c; c.fillRect(-p.g / 2, -p.g / 4 * Math.abs(Math.cos(p.d * 2)) - 1, p.g, p.g / 2 * Math.abs(Math.cos(p.d * 2)) + 2); c.restore(); }
+  };
+  let platzT = '', reihe = '';
+  const anzeige = () => {
+    const p = r.an ? R.rennPlatz(r) + '.' : '–', ich = r.H[0], ru = Math.max(1, Math.min(R.PAL.RUNDEN, 1 + Math.floor((ich.s - R.BAHN.START) / R.BAHN.L)));
+    const pt = p + ru + !!r.platz; if (pt !== platzT) { platzT = pt; $$('#pal-p').textContent = p; $$('#pal-r').textContent = r.platz ? 'Im Ziel!' : ru === R.PAL.RUNDEN ? 'Letzte Runde!' : `Runde ${ru} von ${R.PAL.RUNDEN}`; }
+    const o = r.H.slice().sort((a, b) => (a.ziel || 1e9) - (b.ziel || 1e9) || b.s - a.s).map(x => x.n), rt = o.join(''); if (rt !== reihe) { reihe = rt; o.forEach((n, k) => { $$('#pal-c' + n).style.transform = `translateX(${k * 38}px)`; }); }
+    const kb = $$('#pal-k'); kb.style.transform = `scaleX(${Math.max(0, r.k).toFixed(3)})`; const cl = r.matt ? 'leer' : r.k < .3 ? 'wenig' : ''; if (kb.className !== cl) kb.className = cl;
+    if (phase !== 'los') return;
+    if (!r.an) { if (!r.frueh) hint(r.t < .5 ? 'Achtung …' : 'Gleich fällt das Seil …', ''); return; }
+    if (r.platz) return;
+    const e = R.bahnTeil(ich.s), bald = !e.kurve && e.rest < .55, aus = e.kurve && e.rest < .7;
+    if (!r.start) hint('Los! Tippen!', 'gruen');
+    else if (ich.sturz > 0) hint('Ausgerutscht!', 'rot');
+    else if (r.matt) hint('Außer Atem, kurz warten', '');
+    else if ((e.kurve && !aus) || bald) hint('Kurve! Finger weg', 'rot');
+    else hint('Tippen, tippen, tippen!', 'gruen');
+  };
+  const bild = now => {
+    if (weg) return; raf = requestAnimationFrame(bild);
+    const dt = Math.min(.05, Math.max(0, (now - (last || now)) / 1000)); last = now; t += dt;
+    if (phase !== 'vor') for (let q = 0; q < 2; q++) { // zwei kleine Schritte je Bild
+      const a = R.rennStep(r, dt / 2);
+      if (a === 'los') { hint('Los! Tippen!', 'gruen'); }
+      else if (a === 'rutsch') { rutscht++; pop('Ausgerutscht!', '#ff8a7a'); }
+      else if (a === 'ziel') { phase = 'ziel'; warte = 0; if (!still) leinwand(); hint(r.platz === 1 ? 'Gewonnen!' : `Platz ${r.platz}!`, r.platz === 1 ? 'gruen' : ''); if (r.platz <= 3) jubel(); if (!ueb) { erg = R.palEnde(S, r.platz); save(); } }
+    }
+    if (!still && phase !== 'vor' && r.an) for (const x of r.H) if (x.v > 2 && Math.random() < dt * (x.sturz > 0 ? 40 : 13)) { const o = palOrt(x.s - .5, x.q + (Math.random() - .5) * .25); staub.push({ X: o.X, Y: o.Y, t: 0, d: .5 + Math.random() * .35 }); }
+    for (let k = staub.length - 1; k >= 0; k--) if ((staub[k].t += dt) > staub[k].d) staub.splice(k, 1);
+    for (let k = popt.length - 1; k >= 0; k--) if ((popt[k].t += dt) > 1.15) popt.splice(k, 1);
+    for (let k = konf.length - 1; k >= 0; k--) { const p = konf[k]; p.x += p.vx * dt; p.y += p.vy * dt; p.d += p.v * dt; if (p.y > h + 20) konf.splice(k, 1); }
+    malen(dt); anzeige();
+    if (phase === 'ziel' && (warte += dt) > (still ? .8 : 2.1)) fertig();
+  };
+  el._pal = { r, wer, tipp, los, zu, phase: () => phase, setz: p => { phase = p; }, malen: dt => malen(dt) };
+  raf = requestAnimationFrame(bild);
+}
+
+// ---------- Reitstall: Feld unten (Pferd, Rennen, Training, Aussehen) ----------
+const PAL_TR_ = [
+  { n: 'Tempo', s: 'Läuft schneller', i: '<path d="M4 15h9M2 20h9M6 25h8" stroke="#2a1a0a" stroke-width="2.600" stroke-linecap="round"/><path d="M22 7a11 11 0 1 1-6 20" fill="none" stroke="#2f7fd6" stroke-width="4"/><path d="M21 18l6-7" stroke="#e8364f" stroke-width="3.400" stroke-linecap="round"/><circle cx="21" cy="18" r="2.600" fill="#2a1a0a"/>' },
+  { n: 'Ausdauer', s: 'Mehr Kraft zum Anfeuern', i: '<path d="M16 28C4 19 5 8 11 7c3 0 5 3 5 5 0-2 2-5 5-5 6 1 7 12-5 21z" fill="#e8364f" stroke="#2a1a0a" stroke-width="2"/><path d="M6 17h5l2-4 3 8 2-4h7" fill="none" stroke="#fff" stroke-width="2.200" stroke-linejoin="round"/>' },
+  { n: 'Kurven', s: 'Rutscht nicht so leicht', i: '<path d="M8 28V17a8 8 0 0 1 8-8h8" fill="none" stroke="#2a1a0a" stroke-width="8"/><path d="M8 28V17a8 8 0 0 1 8-8h8" fill="none" stroke="#ecc88a" stroke-width="4.500"/><path d="M21 3l7 6-7 6z" fill="#2f9a55" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/>' }];
+const palZeit = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const palBereit = () => S.reg === 'it' && !!S.pal.da && S.pal.t <= 0;
+const palHinweis = () => palBereit() ? 'Rennen!' : '';
+function fyStall() {
+  const Q = S.pal, c = R.palKost(S), max = R.PALIO.length, bild = (zu, t, sub) => `<div class="fyhero fystall${zu ? ' zu' : ''}">${TOSK.stallBild(zu)}<div class="fyplate"><b>${t}</b><span>${sub}</span></div></div>`;
+  if (!Q.da) return ['Reitstall', `<div class="fyw fydorfw">${bild(true, 'Reitstall', 'Noch nicht gebaut')}
+    <div class="fyunl"><div class="fyunl-h">Reite beim Palio mit!</div><p class="fyhint">Auf der Piazza rennen Pferde um die Wette, und du feuerst dein eigenes an. Alle 15 Minuten gibt es ein Rennen mit Preisgeld. Mit drei Siegen steigst du auf, bis zum Goldenen Palio.</p>
+      <button class="btn gold fxbuy" data-act="palbau" data-cost="${c}"><span class="fxbuy-l">Reitstall bauen<small>Dein erstes Pferd ist dabei</small></span><span class="fxbuy-p">${fyNb(eur(c))}</span></button></div></div>`];
+  const K_ = R.PALIO[Q.kl], ganz = Q.b >= max;
+  const banner = `<div class="palban" role="img" aria-label="${Q.b} von ${max} Bannern">${R.PALIO.map((p, k) => `<i class="${k < Q.b ? 'da' : k === Q.kl && !ganz ? 'jetzt' : ''}" style="--a:${PF_HEMD[[2, 1, 4, 0, 3][k]].a};--b:${PF_HEMD[[2, 1, 4, 0, 3][k]].b}"><u></u><small>${p.n.replace('rennen', '\u00adrennen')}</small></i>`).join('')}</div>`;
+  const tr = PAL_TR_.map((x, k) => { const l = Q.tr[k], voll = l >= R.PAL.TR; return `<div class="fyfl paltr"><span class="fxi"><svg viewBox="0 0 32 32" aria-hidden="true">${x.i}</svg></span><div class="fyfl-m"><b>${x.n}</b><small>${x.s}</small><div class="palpip" role="img" aria-label="Stufe ${l} von ${R.PAL.TR}">${fxN(R.PAL.TR).map(q => `<i class="${q < l ? 'da' : ''}"></i>`).join('')}</div></div>${voll ? '<b class="palvoll">Voll</b>' : `<button class="btn sm" data-act="paltr:${k}" data-cost="${c}" aria-label="${x.n} trainieren für ${eur(c)}">${fyNb(eur(c))}</button>`}</div>`; }).join('');
+  const wahl = (L, akt, a, f) => `<div class="palw">${L.map((x, k) => `<button class="${k === akt ? 'an' : ''}" data-act="${a}:${k}" aria-label="${x.n}"${k === akt ? ' aria-pressed="true"' : ''}>${f(x, k)}</button>`).join('')}</div>`;
+  return ['Reitstall', `<div class="fyw fydorfw">${bild(false, palName(), Q.w ? `${Q.w} ${Q.w === 1 ? 'Sieg' : 'Siege'} in ${Q.n} Rennen` : 'Wartet auf den ersten Sieg')}
+    <div class="palrn"><div class="palrn-h"><div><small>Nächstes Rennen</small><b>${K_.n}</b></div>${ganz ? '<span class="palrn-s">Nummer eins der Toskana</span>' : `<span class="palrn-s">${palPunkte(Q.si)}<small>${Q.kl < max - 1 ? 'Siege bis zum Aufstieg' : 'Siege bis zum goldenen Banner'}</small></span>`}</div>
+      <button class="btn gold fxbuy" id="pal-los" data-act="palrenn"><span class="fxbuy-l"><span id="pal-lt">Zum Rennen</span><small id="pal-ls"></small></span><span class="fxbuy-p" id="pal-lp"></span></button>
+      <button class="btn ghost palueb" data-act="palueb">Üben ohne Preisgeld</button></div>
+    <div class="fyflow"><div class="palue"><b>Training</b><small>Bleibt auch nach einem Neustart</small></div>${tr}</div>
+    ${banner}<p class="ct">Jedes Banner macht alle Weine in der Toskana 2 % teurer.${Q.b ? ` Zurzeit: +${Q.b * 2} %.` : ''}</p>
+    <div class="fyflow palaus"><div class="palue"><b>Aussehen</b></div>
+      <div class="palna"><small>Name</small><b>${palName()}</b><button class="btn ghost sm" data-act="palna">Anderer Name</button></div>
+      <small>Fell</small>${wahl(PF_FELL, Q.fell, 'palfe', x => `<i style="background:linear-gradient(135deg,${x.f} 62%,${x.m} 63%)"></i>`)}
+      <small>Farben des Reiters</small>${wahl(PF_HEMD, Q.hemd, 'palhe', (x, k) => palHelm(k))}</div></div>`];
+}
+function fyStallTick() {
+  const Q = S.pal, b = $('pal-los'); if (!b) return;
+  const auf = Q.t <= 0, da = R.oelBereit(); if (b.disabled === auf) b.disabled = !auf;
+  setTxt($('pal-lt'), auf ? 'Zum Rennen' : `Startet in ${palZeit(Q.t)}`); setTxt($('pal-ls'), auf ? 'Die Pferde sind schon am Start' : 'Zeit zum Trainieren'); setTxt($('pal-lp'), da ? 'Preis ' + fyNb(eur(R.palPreis(S, 1))) : '…');
 }
 
 function drawOut() {
@@ -8727,7 +9407,7 @@ function taktLauf(el) {
 function kartenTakt(now) {
   requestAnimationFrame(kartenTakt);
   const dt = Math.min(100, Math.max(0, now - (TAKT.last || now))); TAKT.last = now;
-  if (shownView !== 'karte' || document.hidden) return;
+  if (shownView !== 'karte' || document.hidden || palRennt) return;
   if (now - TAKT.at > 400 && !wischStart()) taktHolen();
   TAKT.acc += dt; TAKT.accS += dt;
   if (TAKT.acc < 1000 / TAKT.fps - 2) return;
@@ -8769,7 +9449,7 @@ function lichtWechsel(abend) {
 function lichtTakt() {
   if (LICHT.abend === null || shownView !== 'karte' || document.hidden || lichtSoll() === LICHT.abend) return;
   if (mapScene === 'cellar') { LICHT.abend = lichtSoll(); return; } // im Keller sieht man es nicht, draußen ist es dann schon so weit
-  if (sheet || ptrN() || performance.now() - mapTouchT < 1500) return;
+  if (sheet || palRennt || ptrN() || performance.now() - mapTouchT < 1500) return;
   lichtWechsel(lichtSoll());
 }
 let mapNorm = '';
@@ -9612,7 +10292,7 @@ function fyHafenTick() {
   setTxt(el, o.run ? `Deine Flaschen gehen jetzt zuerst aufs Schiff. Es legt in ${trMs(o.t)} ab.` : `Beim Beladen gehen deine Flaschen zuerst aufs Schiff. Es wartet noch ${trMs(o.t)}.`);
 }
 const HAF_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v11" stroke="#6b4226" stroke-width="2"/><path d="M12.500 3.500c4 2 5.500 5 5.500 9h-5.500z" fill="#fff3d8" stroke="#2a1a0a" stroke-width="1.300"/><path d="M9.800 6c-2.500 1.500-4 3.700-4.300 6.500h4.300z" fill="#c8405a" stroke="#2a1a0a" stroke-width="1.300"/><path d="M3 15h18l-3 5.500H6.500z" fill="#9a5a30" stroke="#2a1a0a" stroke-width="1.400" stroke-linejoin="round"/></svg>';
-const FYS = { reise: fyReise, ciao: fyCiao, oel: fyOel, hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
+const FYS = { stall: fyStall, reise: fyReise, ciao: fyCiao, oel: fyOel, hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
 
 // Laufende Anzeige in diesen Feldern (aus update)
 function fyTick(f) {
@@ -9620,6 +10300,7 @@ function fyTick(f) {
   const k = sheet.k;
   if (k === 'hafen') fyHafenTick();
   else if (k === 'oel') fyOelTick();
+  else if (k === 'stall') fyStallTick();
   else if (k === 'reise') fyReiseTick();
   else if (k === 'shop') {
     const h = $('fys-hero'); if (h) h.classList.toggle('selling', f.sold > 0.01);
@@ -9763,7 +10444,7 @@ function updateMap(st, bn, f, waiting) {
     const s = $('kbs' + k);
     if (s) setTxt(s, b.st === 'run' ? `Gärt · ${pct(b.pr)}` : b.st === 'out' ? (free < 1 ? 'Wartet auf Platz im Lager' : S.up.km ? 'Wird abgefüllt' : 'Fertig: Abfüllen') : STATUS.wait);
   });
-  oelZeig(); badge('oel', oelHinweis());
+  oelZeig(); badge('oel', oelHinweis()); badge('stall', palHinweis());
   updateHud();
 }
 
