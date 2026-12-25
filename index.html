@@ -1487,6 +1487,53 @@ body:has(#tut:not([hidden]):not(.away)) #mapbn{animation:none}
 .karte #sheet .palw svg{width:32px;height:32px}
 @media(prefers-reduced-motion:reduce){.palv,.palv.weg,.pal-kk,.pal-e.p1 svg,.pal-b.tk{animation-duration:.01s}.pal-l i{transition:none}}
 @media(max-height:560px){.pal-g{display:none}.pal-kk{width:min(600px,100%);padding:12px 16px}.pal-kk h2{margin-bottom:6px;font-size:23px}.pal-s{margin-bottom:5px}.pal-s span{width:38px;height:38px}.pal-s svg{width:30px;height:30px}.pal-e svg{width:64px;height:64px}.pal-l{display:none}.pal-b{height:52px}.pal-b small{display:none}.pal-u{grid-template-columns:1fr 1fr 1fr;align-items:center}.pal-pl{width:48px;height:48px}}
+/* ---------- Trüffelsuche ---------- */
+.truv{background:#5f7a34}
+.tru-w,.tru-d{inset:0;will-change:auto}
+.tru-t{justify-self:center;display:flex;gap:7px;padding:5px 10px;background:linear-gradient(#fffdf6,#f5e8cb);border:2.5px solid #2a1a0a;border-radius:20px;box-shadow:0 3px 0 rgba(42,26,10,.3)}
+.tru-t i{width:40px;height:40px;border-radius:50%;border:2.5px dashed #b59f7c;background:#efe0bf;display:grid;place-items:center}
+.tru-t i.da{border:2.5px solid #2a1a0a;background:#ffe27a;animation:palk .4s cubic-bezier(.2,1.6,.5,1) both}
+.tru-t svg{width:31px;height:29px}
+.tru-v.knapp{background:linear-gradient(#ff9a8a,#e0474f);color:#fff}
+.tru-sk{display:flex;gap:4px;width:min(360px,100%);background:rgba(255,250,240,.94);border:2.5px solid #2a1a0a;border-radius:17px;padding:4px}
+.tru-sk[hidden],.tru-g[hidden]{display:none}
+.tru-sk i{flex:1;text-align:center;font-style:normal;font-size:14px;font-weight:900;line-height:1;padding:8px 2px;border-radius:11px;background:color-mix(in srgb,var(--c) 45%,#fffaf0);color:#2a1a0a;transition:transform .2s}
+.tru-sk i.an{background:var(--c);box-shadow:0 0 0 2.5px #2a1a0a;transform:translateY(-3px) scale(1.06)}
+.tru-g{width:min(360px,100%);padding:16px 14px 9px;background:linear-gradient(#fffdf6,#f5e8cb);border:3px solid #2a1a0a;border-radius:22px;box-shadow:0 5px 0 rgba(42,26,10,.35)}
+.tru-g.ok{background:#bfe89a}.tru-g.nein{background:#ffb3a6;animation:truw .24s}
+@keyframes truw{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.tru-b{position:relative;height:30px;border:2.5px solid #2a1a0a;border-radius:15px;background:linear-gradient(#9a6e48,#7a5236)}
+.tru-b u{position:absolute;top:0;bottom:0;border-radius:11px;background:linear-gradient(#a5e86a,#57b53a);box-shadow:0 0 0 2px #2a1a0a}
+.tru-b i{position:absolute;top:-17px;width:46px;height:46px;margin-left:-23px}
+.tru-b i svg{width:46px;height:46px;transform:rotate(-45deg);display:block}
+.tru-fu{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 80px);display:grid;place-items:center;pointer-events:none}
+.tru-fu div{display:grid;justify-items:center;gap:1px;padding:8px 26px 11px;background:linear-gradient(#fffdf6,#f5e8cb);border:3px solid #2a1a0a;border-radius:24px;box-shadow:0 6px 0 rgba(42,26,10,.4);text-align:center;animation:truf .45s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes truf{from{opacity:0;transform:translateY(120px) scale(.4)}}
+.tru-fu .a2{background:linear-gradient(#fff6cf,#ffdf7a)}
+.tru-fu svg{width:92px;height:74px}
+.tru-fu b{font:900 22px/1.15 "Fraunces",Georgia,serif}
+.tru-fu span{font-size:17px;font-weight:900;color:#2f7a20}
+.tru-fu .kn span{color:#7a4a1a}
+.tru-fu em{font-style:normal;font-size:14px;font-weight:900;background:#e8364f;color:#fff;border-radius:10px;padding:2px 10px;margin-top:3px}
+.tru-z{display:flex;align-items:center;gap:11px;text-align:left;margin:0 0 7px;padding:6px 11px 6px 7px;border:2.5px solid #2a1a0a;border-radius:15px;background:#fffaf0;font-size:15px;font-weight:700}
+.tru-z svg{width:42px;height:38px;flex:none}
+.tru-z span{flex:1}.tru-z b{display:block;font-weight:900;font-size:16px}
+.tru-z em{font-style:normal;font-weight:900;color:#2f7a20;white-space:nowrap}
+.karte #sheet .trupf{display:flex;gap:3px;justify-content:center}
+.karte #sheet .trupf i svg{width:25px;height:25px;display:block;filter:grayscale(1);opacity:.32}
+.karte #sheet .trupf i.da svg{filter:none;opacity:1}
+.karte #sheet .truk{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 9px}
+.karte #sheet .truk span{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border:2px solid #2a1a0a;border-radius:14px;background:#fffaf0;font-size:16px}
+.karte #sheet .truk svg{width:32px;height:29px}
+.karte #sheet .trub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 8px}
+.karte #sheet .trub div{display:grid;justify-items:center;align-content:start;text-align:center;padding:8px 4px 9px;border:2px solid #b59f7c;border-radius:15px;background:#fffaf0}
+.karte #sheet .trub .da{border-color:#2a1a0a}
+.karte #sheet .trub svg{width:54px;height:48px}
+.karte #sheet .trub div:not(.da) svg{filter:brightness(0);opacity:.28}
+.karte #sheet .trub b{font-size:14.5px;hyphens:manual;line-height:1.15;font-weight:900}
+.karte #sheet .trub small{font-size:12.5px;line-height:1.25;font-weight:700;color:#7a6048;margin-top:2px}
+@media(prefers-reduced-motion:reduce){.tru-t i.da,.tru-fu div,.tru-g.nein{animation-duration:.01s}.tru-sk i{transition:none}}
+@media(max-height:560px){.tru-t i{width:30px;height:30px}.tru-t svg{width:23px;height:21px}.truv .pal-u{grid-template-columns:1fr 1fr}.tru-fu{top:8px}.tru-fu svg{width:58px;height:46px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6b1428">
@@ -2028,13 +2075,15 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       kut: { t: KUT_FIRST, b: 0, n: 0 }, haf: { t: HAF_FIRST, n: 0, o: null, last: null },
       reg: 'de', alt: null, // Ort dieses Weinguts und Spielstand des anderen, siehe region und travel
       oel: oelNeu(), // Ölmühle, nur in der Toskana
-      pal: palNeu() // Reitstall und Pferderennen, nur in der Toskana
+      pal: palNeu(), // Reitstall und Pferderennen, nur in der Toskana
+      tru: truNeu() // Trüffelwald und Hund, nur in der Toskana
     };
     if (keep) {
       for (const k of ['total', 'ren', 'rp', 'renBase', 'sold', 'awards', 'clog', 'perk', 'sid']) S[k] = keep[k];
       for (const k of ['qc', 'qd', 'qb', 'qe', 'tut', 'tutV', 'tutL']) if (keep[k] !== undefined) S[k] = keep[k];
       if (keep.haf) S.haf.n = keep.haf.n; // der Hafen bleibt beim Neustart stehen
       if (keep.pal) S.pal = keep.pal; // Pferd, Training und Banner bleiben beim Neustart
+      if (keep.tru) S.tru = keep.tru; // Hund, Training und Trüffelbuch auch
       if (keep.reg) S.reg = keep.reg;
       if (keep.alt) S.alt = keep.alt; // das andere Weingut läuft beim Neustart einfach weiter
       if (keep.boss) S.boss = Object.assign({}, keep.boss, { log: [], t: 0 });
@@ -2440,7 +2489,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     if (S.festT > 0) S.festT = Math.max(0, S.festT - dt);
     if (S.festCd > 0) S.festCd = Math.max(0, S.festCd - dt);
     kutStep(S, dt, rev);
-    if (S.reg === 'it') { oelStep(S, dt); if (!offline && S.pal.da && S.pal.t > 0) S.pal.t = Math.max(0, S.pal.t - dt); }
+    if (S.reg === 'it') { oelStep(S, dt); truStep(S, dt); if (!offline && S.pal.da && S.pal.t > 0) S.pal.t = Math.max(0, S.pal.t - dt); }
     S.t += dt;
     if (S.up.leiter && S.boss && S.boss.on && !offline) {
       // Solange man weg ist, baut er nichts aus (Valentin, 22.12.2026).
@@ -3002,7 +3051,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     const got = renGain(S) + renBonus(S);
     return newState({
       total: S.total, ren: S.ren + got, rp: S.rp + got, renBase: renPotential(S), sold: S.sold,
-      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, pal: S.pal, reg: S.reg, alt: S.alt, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
+      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, pal: S.pal, tru: S.tru, reg: S.reg, alt: S.alt, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
     });
   }
   const perkLv = (S, id) => (S.perk && S.perk[id]) || 0;
@@ -3281,8 +3330,83 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   const rennPlatz = r => r.platz || 1 + r.H.filter(h => h.n && h.s > r.H[0].s).length;
 
 
+  // ---------- Trüffelsuche mit Hund (Valentin, 25.12.2026: „Alle drei, nacheinander“, Teil 2) ----------
+  // Im Eichenwald liegen drei Trüffel und ein Knochen. Der Spieler tippt eine Stelle an, der Hund läuft hin und schnüffelt. Jedes Schnüffeln kostet
+  // einen Versuch und zeigt, wie weit der nächste Trüffel weg ist: als Farbe (kalt bis heiß) und als Ring, auf dem er irgendwo liegt.
+  // S.tru: da = Hund gekauft, fell, tuch, name = Aussehen, tr = Training [Nase, Ausdauer, Gespür], v = Suchen auf Vorrat, t = Uhr für die nächste,
+  // n = Suchen, g = Gramm im Korb je Sorte, f = gefunden je Sorte, r = schwerster Fund je Sorte, k = Knochen. Alles bleibt beim Neustart.
+  // Je mehr Trüffel gefunden sind, desto größer wird die Hütte und desto mehr zahlt der Händler (TRU_RANG, je Stufe 10 % mehr).
+  // Der Wald wächst auch nach, während man weg ist, es werden aber nie mehr als TRU_VOR Suchen auf Vorrat.
+  const TRU_C0 = 4e5, TRU_T0 = 1e5, TRU_F = 2.05, TRU_TR = 10, TRU_TAKT = 480, TRU_VOR = 3, TRU_ANZ = 3;
+  // w = Wert von 50 Gramm in Sekunden Gewinn, p und q = Häufigkeit ohne und mit vollem Gespür
+  const TRUEFFEL = [
+    { n: 'Sommertrüffel', w: 13, p: .66, q: .34 },
+    { n: 'Schwarzer Trüffel', w: 28, p: .27, q: .42 },
+    { n: 'Weißer Trüffel', w: 75, p: .07, q: .24 }
+  ];
+  const truNeu = () => ({ da: 0, fell: 0, tuch: 0, name: 0, tr: [0, 0, 0], v: TRU_VOR, t: 0, n: 0, g: [0, 0, 0], f: [0, 0, 0], r: [0, 0, 0], k: 0 });
+  const truSum = S => S.tru.tr[0] + S.tru.tr[1] + S.tru.tr[2];
+  const truKost = S => S.tru.da ? TRU_T0 * Math.pow(TRU_F, truSum(S)) : TRU_C0;
+  function truKauf(S) {
+    const Q = S.tru; if (!Q || S.reg !== 'it' || Q.da || S.money < TRU_C0) return false;
+    S.money -= TRU_C0; Q.da = 1; Q.v = TRU_VOR; Q.t = 0; return true;
+  }
+  function truTrain(S, k) {
+    const Q = S.tru; if (!Q || !Q.da || !(k in Q.tr) || Q.tr[k] >= TRU_TR) return false;
+    const c = truKost(S); if (S.money < c) return false;
+    S.money -= c; Q.tr[k]++; return true;
+  }
+  function truStep(S, dt) {
+    const Q = S.tru; if (!Q || !Q.da) return;
+    if (Q.v >= TRU_VOR) { Q.t = 0; return; }
+    for (Q.t += dt; Q.t >= TRU_TAKT && Q.v < TRU_VOR; Q.t -= TRU_TAKT) Q.v++;
+    if (Q.v >= TRU_VOR) Q.t = 0;
+  }
+  const TRU_RANG = [10, 40, 100], truGes = S => S.tru.f[0] + S.tru.f[1] + S.tru.f[2], truStufe = S => TRU_RANG.filter(n => truGes(S) >= n).length;
+  const truWert = (S, art, g) => Math.max(1, Math.round(kutInc * TRUEFFEL[art].w * g / 50 * (1 + .1 * truStufe(S))));
+  const truKorb = S => S.tru.g.reduce((a, g, k) => a + (g ? truWert(S, k, g) : 0), 0);
+  function truVerkauf(S) { // den ganzen Korb verkaufen
+    const Q = S.tru; if (!Q || !Q.g.some(g => g > 0) || !oelBereit()) return 0;
+    const v = truKorb(S); Q.g = [0, 0, 0]; S.money += v; S.life += v; S.total += v; return v;
+  }
+
+  // ----- Eine Suche -----
+  // Der Waldplatz: x nach rechts, y nach vorn (Kacheln). baum = Stellen, an denen Bäume stehen, dort liegt nichts
+  const WALD = { x: 3.55, y: 7.6 };
+  const truVersuche = tr => 9 + Math.floor(tr[1] / 2);
+  const truBand = tr => .3 - .022 * tr[0]; // Breite des Rings nach innen und außen
+  const truNah = tr => .85 + .045 * tr[0]; // so nah muss der Hund ran
+  function truSuche(tr, baum = [], zufall = Math.random) {
+    const Z = zufall, L = [], frei = (x, y, d) => baum.every(b => Math.hypot(b[0] - x, b[1] - y) > 1) && L.every(p => Math.hypot(p.x - x, p.y - y) > d) && Math.hypot(x, y - 5.6) > 2.6;
+    for (let q = 0; L.length <= TRU_ANZ && q < 900; q++) { const x = (Z() * 2 - 1) * WALD.x, y = (Z() * 2 - 1) * WALD.y; if (frei(x, y, q < 500 ? 3.4 : 2.2)) L.push({ x, y }); }
+    const g = tr[2] / TRU_TR, wahl = () => { let z = Z(); for (let k = 2; k > 0; k--) { const p = TRUEFFEL[k].p + (TRUEFFEL[k].q - TRUEFFEL[k].p) * g; if (z < p) return k; z -= p; } return 0; };
+    const T = L.slice(0, TRU_ANZ).map(p => { const riese = Z() < .035; return { ...p, art: wahl(), g: riese ? Math.round(180 + Z() * 170) : Math.round(22 + 70 * Z() * Z() + 18 * Z()), riese, da: false }; });
+    return { n: truVersuche(tr), max: truVersuche(tr), T, K: L[TRU_ANZ] ? { ...L[TRU_ANZ], da: false } : null, spur: [], tr: tr.slice(), zufall };
+  }
+  // Schnüffeln an der Stelle (x, y). Rückgabe: d = Abstand, st = 0 kalt bis 4 hier, lo und hi = Ring, fund = Nummer des Trüffels, 'knochen' oder null
+  function truRiech(h, x, y) {
+    if (h.n <= 0) return null;
+    h.n--; const nah = truNah(h.tr), b = truBand(h.tr); let d = 1e9, w = -1;
+    h.T.forEach((t, k) => { const e = Math.hypot(t.x - x, t.y - y); if (!t.da && !t.weg && e < d) { d = e; w = k; } });
+    const kn = h.K && !h.K.da && Math.hypot(h.K.x - x, h.K.y - y) < nah, hier = d < nah, m = d * (1 + (h.zufall() * 2 - 1) * b * .8);
+    const s = { x, y, d, w, st: hier ? 4 : d < 1.9 ? 3 : d < 3.3 ? 2 : d < 5.2 ? 1 : 0, lo: Math.max(nah * .9, m * (1 - b)), hi: Math.max(nah * 1.15, m * (1 + b)), fund: hier ? w : kn ? 'knochen' : null };
+    if (s.fund === 'knochen') { h.K.da = true; h.n += 2; } // der Knochen macht ihn munter
+    h.spur.push(s); return s;
+  }
+  const truAus = h => h.T.every(t => t.da || t.weg) || h.n <= 0;
+  const truWeg = (h, k) => { h.T[k].weg = true; }; // das Wildschwein war schneller
+  // Trüffel ausgegraben: in den Korb und ins Buch. gut = saubere Stiche (0 bis 3), jeder Kratzer kostet 15 % Gewicht
+  function truFund(S, h, k, gut = 3) {
+    const t = h.T[k]; if (!t || t.da || t.weg) return null;
+    const Q = S.tru; t.da = true; t.g = Math.max(5, Math.round(t.g * (1 - .15 * (3 - gut)))); const rekord = Q.f[t.art] > 0 && t.g > Q.r[t.art]; Q.g[t.art] += t.g; Q.f[t.art]++; Q.r[t.art] = Math.max(Q.r[t.art], t.g);
+    return { ...t, rekord, wert: truWert(S, t.art, t.g) };
+  }
+  function truStart(S) { const Q = S.tru; if (!Q.da || Q.v < 1) return false; Q.v--; Q.n++; return true; }
+
+
   G.Rebenreich = {
     PAL: { TR: PAL_TR, TAKT: PAL_TAKT, SIEGE: PAL_SIEGE, RUNDEN: PAL_RUNDEN }, PALIO, BAHN, bahnTeil, palKost, palBau, palTrain, palPreis, palEnde, palBonus, rennNeu, rennTipp, rennStep, rennPlatz,
+    TRU: { TR: TRU_TR, TAKT: TRU_TAKT, VOR: TRU_VOR, RANG: TRU_RANG }, TRUEFFEL, WALD, truKost, truKauf, truTrain, truGes, truStufe, truWert, truKorb, truVerkauf, truSuche, truRiech, truAus, truWeg, truFund, truStart,
     ORT, TOS_REN, region, messWeg, reiseOffen, travel, altLauf, altRev, simAlt: () => simAlt,
     OEL: { MAX: OEL_MAX, REIF: OEL_REIF, HELFER: OEL_HELFER, STEINE: OEL_STEINE, GOLD: OEL_GOLD }, oelN, oelKg, oelCap, oelTempo, oelKost, oelMarkt, oelPreis, oelReif, oelVoll, oelBereit, oelSchuettel, oelVerkauf, oelBau,
     DORF, dorfSt, dorfDem, HAFEN, HAF_REN, HAF_PAY, HAF_TAKT, hafSt, hafLoad,
@@ -5003,7 +5127,7 @@ function renderPre() {
   $('p-pre').innerHTML = `<div class="r fyorte"><span class="fyorte-i">${REISE_I[weg ? da : 'it']}</span><div><b>Meine Weingüter</b><span>${!weg ? `Ab ${R.TOS_REN} Renommee kannst du ein zweites in der Toskana gründen.` : S.alt ? `Dein zweites Weingut ${R.ORT[da].wo} arbeitet weiter.` : 'In der Toskana wartet dein zweites Weingut.'}</span></div><button class="btn gold" data-map="reise">Ansehen</button></div>
     <div class="goal"><b>Ziel dieses Weinguts:</b> Baue alle ${R.WINES.length} Rebsorten an, bis hin ${inIt('zur Trockenbeerenauslese', 'zum Brunello')}. Belohnung: doppeltes Renommee beim Neustart.
       <div class="meter"><i style="width:${have / R.WINES.length * 100}%"></i></div>${S.goal ? 'Geschafft! Dein nächster Neustart bringt doppeltes Renommee.' : `${have} von ${R.WINES.length} Rebsorten`}</div>
-    <p>Beim Neustart verkaufst du dein Weingut und fängst mit einem neuen an. Geld, Weinberge, Gefäße, Rebsorten, Personal und Forschung sind dann weg. Du behältst Renommee, Medaillen${S.reg === 'it' && S.pal.da ? ', dein Pferd' : ''} und alles aus dem Stammhaus.${S.alt || S.reg === 'it' ? ` Dein Weingut ${R.ORT[da].wo} bleibt, wie es ist.` : ''} Jeder Renommee-Punkt, den du je bekommen hast, hebt alle Preise dauerhaft: die ersten ${R.REN_CAP} Punkte um je ${R.REN_BONUS * 100} %, jeder weitere um ${R.REN_BONUS2 * 100} %.</p>
+    <p>Beim Neustart verkaufst du dein Weingut und fängst mit einem neuen an. Geld, Weinberge, Gefäße, Rebsorten, Personal und Forschung sind dann weg. Du behältst Renommee, Medaillen${S.reg === 'it' && S.pal.da ? ', dein Pferd' : ''}${S.reg === 'it' && S.tru.da ? ', deinen Hund' : ''} und alles aus dem Stammhaus.${S.alt || S.reg === 'it' ? ` Dein Weingut ${R.ORT[da].wo} bleibt, wie es ist.` : ''} Jeder Renommee-Punkt, den du je bekommen hast, hebt alle Preise dauerhaft: die ersten ${R.REN_CAP} Punkte um je ${R.REN_BONUS * 100} %, jeder weitere um ${R.REN_BONUS2 * 100} %.</p>
     <div class="big"><div><small>Renommee gesamt</small><b>${S.ren}</b></div><div><small>Beim Neustart dazu</small><b id="rgain">+${g + bonus}</b></div><div><small>Gesamtumsatz</small><b id="rtot">${eur(S.total)}</b></div></div>
     <p class="ct" id="rnext"></p>
     <div class="row">${preAsk
@@ -5284,6 +5408,13 @@ function act(a) {
   else if (k === 'reise') { reise(); return; }
   else if (k === 'oels') { oelTipp(+v); return; }
   else if (k === 'palrenn') { palRennen(false); return; }
+  else if (k === 'trulos') { truSuchen(); return; }
+  else if (k === 'trutr') ok = R.truTrain(S, +v);
+  else if (k === 'trufe') { S.tru.fell = +v; ok = true; }
+  else if (k === 'trutu') { S.tru.tuch = +v; ok = true; }
+  else if (k === 'truna') { S.tru.name = (S.tru.name + 1) % HU_NAMEN.length; ok = true; }
+  else if (k === 'truverk') { const g = R.truVerkauf(S); ok = g > 0; if (ok) toast(`Trüffel verkauft: ${eur(g)}!`); }
+  else if (k === 'trukauf') { ok = R.truKauf(S); if (ok) toast(`${huName()} ist da und wedelt schon! Los, ab in den Wald.`); }
   else if (k === 'palueb') { palRennen(true); return; }
   else if (k === 'paltr') ok = R.palTrain(S, +v);
   else if (k === 'palfe') { S.pal.fell = +v; ok = true; }
@@ -7571,7 +7702,7 @@ const TOS = (() => {
   }
   // ----- Felder: glatte Umrisse aus u/v-Punkten, mit Reihen in Richtung a (Grad)
   function feld(art, p, o = {}) {
-    const Q = glatt(p.map(([u, v]) => uv(u, v)), true), k = K(), base = { weizen: k.weizen, stoppel: k.stoppel, acker: k.acker, wiese: k.wiese, wiese2: k.wiese2, reben: k.reben, lav: k.lav, sonn: k.sonn[2], oliv: k.wiese2 }[art];
+    const Q = glatt(p.map(([u, v]) => uv(u, v)), true), k = K(), base = { weizen: k.weizen, stoppel: k.stoppel, acker: k.acker, wiese: k.wiese, wiese2: k.wiese2, reben: k.reben, lav: k.lav, sonn: k.sonn[2], oliv: k.wiese2, wald: mix(k.wiese, '#6a5a1a', .3) }[art];
     const fein = []; for (let n = 0; n < Q.length; n++) { const a = Q[n], b = Q[(n + 1) % Q.length], m = Math.max(1, Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1]) / .6)); for (let t = 0; t < m; t++) fein.push([a[0] + (b[0] - a[0]) * t / m, a[1] + (b[1] - a[1]) * t / m]); }
     let s = `<path d="${D(fein.map(q => Gs(...q)), true)}" fill="${base}" stroke="${dk(base, .22)}" stroke-width="1.6" stroke-linejoin="round"/>`;
     const sp = o.s || { weizen: .55, stoppel: .8, acker: .42, reben: .72, lav: .62, sonn: .6 }[art];
@@ -7749,7 +7880,7 @@ const TOS = (() => {
     an(i, j, () => { shBox(i, j, 1.45, .62, 14); const F = wallL(i, j, .9, .62), C = wallL(i + .92, j, .5, .62), V = wallR(i + .92, j, .5, .62);
       let s = box(i, j, .92, .62, 4, dk(c, .2), 5) + (last ? crate(i + .06, j + .12, 9) + crate(i + .48, j + .12, 9) + crate(i + .27, j + .14, 18) : '') + box(i, j + .56, .92, .06, 5, c, 9) + box(i + .92, j, .53, .62, 21, c, 5) + poly(wq(C, .2, .85, 15, 23), fc(ST.glass, C)) + poly(wq(V, .12, .88, 15, 23), fc(ST.glass, V)) + dots([V(.2, 9.5), V(.8, 9.5)].map(([x, y]) => [x, y, 2.2]), '#fff3b8') + wheel(F, .3, 4.5, 4.6) + wheel(V, .5, 3.6, 3.8); put(i + j + 1.2, s); });
   }
-  return { K, uv, H, Hs, G, Gs, Pz, tz, an, D, licht, feld, weg, allee, terrasse, platz, put, bei, cyp, olive, oelbaum, pinie, laub, busch, fels, ballen, mensch, lampe, hip, boegen, kante, casa, torre, topf, tisch, schirm, pergola, ape,
+  return { wolke, K, uv, H, Hs, G, Gs, Pz, tz, an, D, licht, feld, weg, allee, terrasse, platz, put, bei, cyp, olive, oelbaum, pinie, laub, busch, fels, ballen, mensch, lampe, hip, boegen, kante, casa, torre, topf, tisch, schirm, pergola, ape,
     boden: s => { BO += s; }, nimm: () => { const s = BO; BO = ''; return s; },
     setz: (h, p, t) => { hills = h; pads = p.map(([i, j, w, d, z, f = 3]) => ({ i, j, w, d, z, f })); terr = t; BO = ''; },
     defs() { const iso = `matrix(${TWH} ${THH} ${-TWH} ${THH} ${ISO.ox} ${ISO.oy})`; return `<defs><pattern id="ktuft" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="${iso}"><path d="M.4 .6l.03 -.12M.45 .6l.06 -.1M1.600 2.100l.03 -.12M1.650 2.100l.06 -.1M2.500 1l.03 -.12M2.550 1l.06 -.1" stroke="${dk(ST.grass, .2)}" stroke-width=".035" stroke-linecap="round"/></pattern>
@@ -7965,12 +8096,14 @@ function pfHuelle([x, y, r, X, Y, Q], d) {
 const PF_C = c => ({
   kap(L, d, dx, dy, f) { c.fillStyle = f; c.beginPath(); for (const k of L) { const h = pfHuelle(k, d); if (h.length < 4) { c.moveTo(h[0] + dx + h[2], h[1] + dy); c.arc(h[0] + dx, h[1] + dy, h[2], 0, 7); continue; } const [x, y, r, X, Y, Q, w, g] = h; c.moveTo(x + dx + r * Math.cos(w + g), y + dy + r * Math.sin(w + g)); c.arc(x + dx, y + dy, r, w + g, w - g + 2 * Math.PI); c.arc(X + dx, Y + dy, Q, w - g, w + g); c.closePath(); } c.fill(); },
   eck(p, f, s, b) { c.beginPath(); p.forEach((q, k) => k ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); if (f) { c.fillStyle = f; c.fill(); } if (s) { c.strokeStyle = s; c.lineWidth = b; c.lineJoin = 'round'; c.stroke(); } },
-  ell(x, y, a, b, f) { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fill(); }
+  ell(x, y, a, b, f) { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fill(); },
+  bog(x, y, r, b, f) { c.strokeStyle = f; c.lineWidth = b; c.lineCap = 'round'; c.beginPath(); c.arc(x, y, r, -2.4, 1.7); c.stroke(); } // Kringel im Hundefell
 });
 const PF_S = () => { const o = []; return { o,
   kap(L, d, dx, dy, f) { o.push(`<path fill="${f}" d="${L.map(k => { const h = pfHuelle(k, d); if (h.length < 4) return `M${r1(h[0] + dx - h[2])} ${r1(h[1] + dy)}a${r1(h[2])} ${r1(h[2])} 0 1 0 ${r1(2 * h[2])} 0a${r1(h[2])} ${r1(h[2])} 0 1 0 ${r1(-2 * h[2])} 0`; const [x, y, r, X, Y, Q, w, g] = h, p = (a, b, q, t) => `${r1(a + dx + q * Math.cos(t))} ${r1(b + dy + q * Math.sin(t))}`; return `M${p(x, y, r, w + g)}A${r1(r)} ${r1(r)} 0 ${g < Math.PI / 2 ? 1 : 0} 1 ${p(x, y, r, w - g)}L${p(X, Y, Q, w - g)}A${r1(Q)} ${r1(Q)} 0 ${g > Math.PI / 2 ? 1 : 0} 1 ${p(X, Y, Q, w + g)}Z`; }).join('')}"/>`); },
   eck(p, f, s, b) { o.push(`<path d="M${pts(p).replace(/ /g, 'L')}Z" fill="${f || 'none'}"${s ? ` stroke="${s}" stroke-width="${b}" stroke-linejoin="round"` : ''}/>`); },
-  ell(x, y, a, b, f) { o.push(`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r1(a)}" ry="${r1(b)}" fill="${f}"/>`); }
+  ell(x, y, a, b, f) { o.push(`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r1(a)}" ry="${r1(b)}" fill="${f}"/>`); },
+  bog(x, y, r, b, f) { const p = w => `${r1(x + r * Math.cos(w))} ${r1(y + r * Math.sin(w))}`; o.push(`<path d="M${p(-2.4)}A${r1(r)} ${r1(r)} 0 1 1 ${p(1.7)}" stroke="${f}" stroke-width="${r1(b)}" fill="none" stroke-linecap="round"/>`); }
 }; };
 // o: fell, hemd (Nummern), reiter, gang 'galopp' | 'steht', ph = Takt 0..1, wild = wie weit die Beine ausgreifen, t = Zeit für Schweif und Kopf, jubel
 function pferdMalen(M, x0, y0, k, th, o) {
@@ -8035,6 +8168,91 @@ function pferdMalen(M, x0, y0, k, th, o) {
   if (vorn) kopf(); else schweif();
 }
 
+// ---------- Trüffelsuche: Hund und Wildschwein ----------
+// Gleiche Bauweise wie die Pferde: runde Teile im Raum (a = nach vorne, b = zur Seite, z = Höhe), gemalt mit PF_C (Leinwand) oder PF_S (SVG).
+const HU_FELL = [
+  { n: 'Kastanie', f: '#a8683a', d: '#7a4524', p: '#c98f5c' }, { n: 'Creme', f: '#f6e8cc', d: '#dcbf8f', p: '#fff8ea' },
+  { n: 'Schoko', f: '#6d4632', d: '#4a2c1e', p: '#9a6a4c' }, { n: 'Honig', f: '#e0a452', d: '#b87a30', p: '#f3cf90' }, { n: 'Gefleckt', f: '#f7efe0', d: '#8a5230', p: '#fffaf0', fl: '#a8683a' }];
+const HU_NAMEN = ['Tartufo', 'Birba', 'Rocco', 'Nina', 'Pippo', 'Oliva', 'Bruno', 'Zoe', 'Fido', 'Nocciola', 'Gino', 'Perla'];
+// Gemeinsames Gerüst: Ort im Bild, Kapsel mit Rand, Schatten und Licht. heb = Höhe über dem Boden, nick = Neigung
+function tierBau(M, x0, y0, k, th, heb, nick) {
+  const c = Math.cos(th), s = Math.sin(th), UM = '#2b1a10', Q = (a, b, z) => [x0 + k * .711 * (a * (c - s) - b * (s + c)), y0 + k * (.3556 * (a * (c + s) + b * (c - s)) - z)];
+  const R_ = (a, b, z) => Q(a, b, z + heb + nick * a / 10), K = (p, r, q, r2) => [...p, r * k, ...q, r2 * k], um = (L, b = 1.1) => M.kap(L, b * k, 0, 0, UM), voll = (L, f) => M.kap(L, 0, 0, 0, f);
+  const rund = (L, f, hell = .4, b = 1.1) => { um(L, b); voll(L, mix(f, '#3a2350', .3)); M.kap(L, -.75 * k, -.55 * k, -.7 * k, f); if (hell) M.kap(L.slice(0, 2).map(([x, y, r, X, Y, r2]) => [x, y - r * .4, r * .4, X, Y - r2 * .4, r2 * .4]), 0, -.9 * k, -.4 * k, lt(f, hell)); };
+  return { c, s, UM, Q, R_, K, um, voll, rund, vorn: c + s >= 0, nah: c - s >= 0 ? 1 : -1, seit: Math.abs(c - s) };
+}
+// Hund (Lagotto, der italienische Trüffelhund mit Locken). o: fell, tuch (Nummer), t = Zeit, ph = Takt 0..1
+// tut: 'sitzt', 'steht', 'rennt', 'riecht' (Nase am Boden), 'graebt', 'freut' (springt), 'bellt'
+function hundMalen(M, x0, y0, k, th, o) {
+  const F = HU_FELL[o.fell], T = 2 * Math.PI, t = o.t || 0, ph = o.ph || 0, tut = o.tut, lauf = tut === 'rennt', sitz = tut === 'sitzt', riech = tut === 'riecht', grab = tut === 'graebt', freu = tut === 'freut';
+  const heb = lauf ? 1.8 * (.5 + .5 * Math.sin(T * (ph + .1))) : freu ? Math.abs(Math.sin(t * 7)) * 7 : 0, nick = lauf ? 1.7 * Math.sin(T * (ph + .3)) : freu ? 2.5 : grab ? -1.6 : riech ? -.7 : tut === 'bellt' ? .8 * Math.max(0, Math.sin(t * 16)) : 0;
+  const G_ = tierBau(M, x0, y0, k, th, heb, nick), { Q, R_, K, um, voll, rund, vorn, nah, seit, UM } = G_, D_ = f => mix(f, '#3a2350', .28);
+  M.ell(...Q(sitz ? 1 : 0, 0, 0), 12.5 * k * (1 - heb * .025), 6.2 * k * (1 - heb * .025), 'rgba(43,26,16,.25)');
+  // Bein: Hüfte und Pfote, dazwischen leicht geknickt, lockiges Fell bis unten
+  const bein = (a, b, z, p) => {
+    const fern = b * nah < 0; let fa = a, fz = 1.7, ka = a, kz = z * .5;
+    if (lauf) { const q = T * (ph + p); fa = a + Math.sin(q) * 6.2; fz = 1.7 + Math.max(0, Math.cos(q)) * 4.2; ka = a + Math.sin(q) * 3 + (a > 0 ? 1 : -1.2); }
+    else if (grab && a > 0) { const q = t * 19 + (b > 0 ? 0 : Math.PI); fa = a + 5.500 + Math.sin(q) * 3.2; fz = 2 + Math.max(0, Math.cos(q)) * 4.5; ka = a + 3.4; kz = z * .62; }
+    else if (freu && a > 0) { fa = a + 3; fz = z * .55; }
+    else if (sitz && a < 0) { a = -3; z = 6; fa = 2.2; ka = -4.500; kz = 3.2; b *= 1.35; }
+    const h = R_(a, b, z), g = R_(ka, b, kz), f = Q(fa, b, fz + (lauf || freu ? heb + nick * a / 10 : 0)), L = [K(h, a > 0 ? 2.900 : 3.500, g, 2.300), K(g, 2.300, f, 1.900)];
+    um(L, 1); voll(L, fern ? D_(F.f) : F.f); voll([K(f, 2, [f[0] + (vorn ? .2 : 0) * k, f[1] - .3 * k], 1.900)], fern ? D_(F.p) : F.p);
+  };
+  const va = sitz ? 4.2 : 6.2, vz = sitz ? 13 : 11.500;
+  const beine = b => (vorn ? [[-6.500, b > 0 ? 0 : .12, 1], [va, b > 0 ? .5 : .62, 0]] : [[va, b > 0 ? .5 : .62, 0], [-6.500, b > 0 ? 0 : .12, 1]]).forEach(([a, p, hi]) => bein(a, b * (hi ? 3.1 : 2.900), hi ? 11 : vz, p));
+  const wed = Math.sin(t * (freu || grab ? 21 : riech ? 9 : 12)) * (lauf ? 1.5 : riech ? 2.2 : 4.2);
+  const schwanz = () => { const [a, z] = sitz ? [-7.500, 6.500] : [-9.500, 14.500]; rund([K(R_(a, 0, z), 1.7, R_(a - 3.2, wed * .55, z + 3.4), 1.8), K(R_(a - 3.2, wed * .55, z + 3.4), 1.8, R_(a - 3, wed, z + 7.4), 1.500)], F.f, 0, 1); };
+  const locken = L => L.map(([a, b, z, r]) => K(R_(a, b, z), r, R_(a, b, z), r));
+  const rumpf = () => {
+    const L = sitz ? [K(R_(4, 0, 16), 5.2, R_(-3.500, 0, 8), 6)] : [K(R_(5.500, 0, 13), 5.2, R_(-6, 0, 12.700), 5)];
+    rund(L.concat(locken(sitz ? [[-7.500, 0, 10.500, 2.700], [-5, 0, 14.5, 2.600], [-1.500, 0, 18, 2.500], [6.500, 0, 12, 2.600], [4, 0, 9, 2.500]] : [[-9.4, 0, 14.500, 2.400], [-6, 0, 16.6, 2.400], [-2.200, 0, 16.700, 2.400], [1.6, 0, 17, 2.400], [5, 0, 17.200, 2.400], [-7.500, 0, 9.200, 2.300], [-3, 0, 9, 2.400], [2, 0, 8.700, 2.500], [6.500, 0, 9, 2.400]])), F.f, .35);
+    if (F.fl) voll(sitz ? [K(R_(-3.500, 3.6 * nah, 10), 2.900, R_(-1, 3.500 * nah, 12), 2.200)] : [K(R_(-5, 3.200 * nah, 14), 2.700, R_(-2, 3.200 * nah, 14.500), 2.200)], F.fl);
+    // Kringel im Fell
+    const z = sitz ? [[-2, 11], [1.500, 13], [-4.500, 7.500]] : [[-5.500, 12], [-1.500, 13.500], [2.500, 12]]; for (const [a, y] of z) { const [x, w] = R_(a, 4.400 * nah, y); M.bog(x, w, 1.500 * k, .55 * k, dk(F.f, .2)); }
+  };
+  // Kopf
+  const kp = sitz ? [8, 24.500] : riech ? [12.200, 10.500 + Math.sin(t * 13) * .7] : grab ? [12, 11.500 + Math.sin(t * 19) * .8] : lauf ? [12.600, 20.500 - Math.sin(T * (ph + .3)) * .8] : freu ? [10.500, 24] : [11, 22.500];
+  const nei = riech || grab ? -5.800 : tut === 'bellt' ? 1.800 : freu ? 1 : -1.900, sn = riech || grab ? 4 : 6.300; // Schnauze zeigt nach unten oder nach vorn
+  const wa = sitz || tut === 'steht' ? Math.sin(t * 1.3) * .8 : 0, ohrz = lauf ? 2.5 + Math.sin(T * ph) * 2 : freu ? 4 * Math.abs(Math.sin(t * 7 + .6)) : riech ? .8 : 0;
+  const kopf = () => {
+    const [a, z] = kp, H_ = [K(R_(a, wa, z), 5.500, R_(a + .5, wa, z), 5.300)], topf_ = locken([[a - 1.500, wa - 2.200, z + 4.300, 2.500], [a - 1.500, wa + 2.200, z + 4.300, 2.500], [a + 1.300, wa, z + 5, 2.700], [a - 3.200, wa, z + 3.300, 2.600]]);
+    const ohr = b => { const p = R_(a - 1.200, wa + 4.500 * b, z + 2.300), q = R_(a - 1.900 - (lauf ? 2.200 : 0), wa + 6.300 * b, z - 4 + ohrz), L = [K(p, 2.200, q, 2.900)]; rund(L, F.fl || F.d, 0, 1); };
+    const schnauze = () => {
+      const p = R_(a + 3, wa, z - 1.700), q = R_(a + sn, wa, z - 1.700 + nei * .55), offen = tut === 'bellt' && Math.sin(t * 16) > 0 || freu || lauf || (sitz && Math.sin(t * .7) > -.3);
+      if (offen) { const u = R_(a + sn - 1.200, wa, z - 5.300 + nei * .3), v = R_(a + sn - 3.500, wa, z - 3.600); um([K(v, 1.700, u, 1.500)], 1); voll([K(v, 1.700, u, 1.500)], '#7a2a30'); if (tut !== 'bellt') voll([K([v[0], v[1] + .3 * k], 1.100, [u[0], u[1] + .7 * k], 1.300)], '#ff8f9a'); }
+      rund([K(p, 3.500, q, 2.700)], F.p, 0, 1); const n = R_(a + sn + 2, wa, z - .6 + nei * .62); um([K(n, 1.500, n, 1.500)], .5); voll([K(n, 1.500, n, 1.500)], '#2b2026'); M.ell(n[0] - .5 * k, n[1] - .6 * k, .5 * k, .4 * k, 'rgba(255,255,255,.75)');
+    };
+    const auge = b => { const e = R_(a + 4.300, wa + 2.600 * b, z + 1.300); M.ell(e[0], e[1], 1.250 * k, 1.500 * k, '#23150e'); M.ell(e[0] - .4 * k, e[1] - .55 * k, .5 * k, .5 * k, '#fff'); };
+    const tuch = () => { const C = HU_TUCH[o.tuch], p = sitz ? [6, 17.500] : riech || grab ? [8.600, 13] : [8.400, 16.500], L = [K(R_(p[0], -2.600, p[1]), 2.400, R_(p[0], 2.600, p[1]), 2.400)]; um(L, 1); voll(L, C.a); const d = [[p[0] + 1.800, -3.400, p[1] - .5], [p[0] + 1.800, 3.400, p[1] - .5], [p[0] + 2.600, 0, p[1] - 7.200]].map(q => R_(...q)); if (vorn && seit < 1.250) { M.eck(d, C.a, UM, 1 * k); const m = R_(p[0] + 2.300, 0, p[1] - 3); M.ell(m[0], m[1], .9 * k, .9 * k, C.b); } else voll([K(R_(p[0], 2.500 * nah, p[1] + .3), .8, R_(p[0], 2.500 * nah, p[1] - .6), .7)], C.b); };
+    if (vorn) { tuch(); ohr(-nah); rund(H_.concat(topf_), F.f, .3); if (F.fl) voll([K(R_(a - .5, wa + 2.900 * nah, z + 3), 2.200, R_(a + 1.500, wa + 3 * nah, z + 2.500), 1.900)], F.fl); schnauze(); for (const b of seit < .75 ? [1, -1] : [nah]) auge(b); ohr(nah); }
+    else { ohr(-nah); schnauze(); if (seit > .75) auge(nah); rund(H_.concat(topf_), F.f, .3); if (seit > .75) auge(nah); ohr(nah); tuch(); }
+  };
+  if (!vorn) kopf(); else schwanz();
+  beine(-nah); if (sitz) { rumpf(); beine(nah); } else { beine(nah); rumpf(); }
+  if (vorn) kopf(); else schwanz();
+}
+const HU_TUCH = [{ n: 'Rot', a: '#e8364f', b: '#fff6e0' }, { n: 'Blau', a: '#2f7fd6', b: '#ffe07a' }, { n: 'Grün', a: '#2f9a55', b: '#fff6e0' }, { n: 'Gelb', a: '#ffc52e', b: '#e8364f' }, { n: 'Lila', a: '#8a4fc0', b: '#ffd9ec' }, { n: 'Orange', a: '#f47a2a', b: '#fff6e0' }];
+// Wildschwein. o: t, ph, tut 'rennt' | 'steht' | 'wuehlt', schreck
+function sauMalen(M, x0, y0, k, th, o) {
+  const T = 2 * Math.PI, t = o.t || 0, ph = o.ph || 0, lauf = o.tut === 'rennt', wuehl = o.tut === 'wuehlt', heb = lauf ? 1.200 * (.5 + .5 * Math.sin(T * (ph + .1))) : 0, nick = lauf ? 1.200 * Math.sin(T * (ph + .3)) : wuehl ? -1 : 0;
+  const { Q, R_, K, um, voll, rund, vorn, nah, seit, UM } = tierBau(M, x0, y0, k, th, heb, nick), f = '#7a5a48', d = '#4a342c', D_ = c => mix(c, '#3a2350', .28);
+  M.ell(...Q(0, 0, 0), 15 * k, 7.500 * k, 'rgba(43,26,16,.26)');
+  const bein = (a, b, p) => { const fern = b * nah < 0, q = T * (ph + p), fa = a + (lauf ? Math.sin(q) * 4.200 : 0), fz = 1.300 + (lauf ? Math.max(0, Math.cos(q)) * 3 : 0), h = R_(a, b, 9), g = Q(fa, b, fz + 1.500), L = [K(h, 3, g, 1.600)]; um(L, 1); voll(L, fern ? D_(d) : d); const z = Q(fa, b, fz); voll([K(z, 1.500, z, 1.500)], '#23180f'); };
+  const beine = b => (vorn ? [[-7.500, 0], [7.500, .5]] : [[7.500, .5], [-7.500, 0]]).forEach(([a, p]) => bein(a, b * 3.600, p + (b > 0 ? 0 : .5)));
+  const rumpf = () => { rund([K(R_(6.500, 0, 14), 7.600, R_(-7.500, 0, 12.500), 6.200)], f, .25); const B = []; for (let a = -10; a <= 9; a += 2.700) { const z = 18.300 + (a + 10) * .17; B.push([R_(a - 1.300, 0, z - 1), R_(a + 1.500, 0, z - .6), R_(a - 1.500, 0, z + 3.300)]); } for (const p of B) M.eck(p, d, UM, .8 * k); };
+  const ringel = () => { const w = Math.sin(t * 9) * 1.500; const L = [K(R_(-13, 0, 14), .9, R_(-15.500, w, 11.500), .7), K(R_(-15.500, w, 11.500), .7, R_(-16, w * 1.500, 8.500), 1.200)]; um(L, .9); voll(L, d); };
+  const kz = (wuehl ? 7.500 + Math.sin(t * 15) * 1 : 12) + (lauf ? Math.sin(T * ph) * .7 : 0), ka = 13;
+  const kopf = () => {
+    const ohr = b => { const p = [[ka - 2, 3 * b, kz + 4], [ka + 1.200, 4.600 * b, kz + 3.600], [ka - 2.500, 6 * b, kz + 9]].map(q => R_(...q)); M.eck(p, b === nah ? f : D_(f), UM, 1 * k); };
+    const maul = () => { const p = R_(ka + 3, 0, kz - 1.500), q = R_(ka + 8.500, 0, kz - 3.500); rund([K(p, 3.900, q, 2.700)], '#8f6c58', 0, 1); const n = R_(ka + 10.300, 0, kz - 3.600); um([K(n, 2.300, n, 2.300)], .8); voll([K(n, 2.300, n, 2.300)], '#e79a94'); for (const b of [-1, 1]) { const u = R_(ka + 11.600, .95 * b, kz - 3.300); if (vorn) M.ell(u[0], u[1], .55 * k, .7 * k, '#7a3a3a'); }
+      for (const b of seit < .6 ? [1, -1] : [nah]) { const z = [[ka + 6.500, 2.600 * b, kz - 4], [ka + 8.300, 2.900 * b, kz - 4], [ka + 8.200, 3.800 * b, kz + .6]].map(q => R_(...q)); M.eck(z, '#fff8e6', UM, .7 * k); } };
+    const auge = b => { const e = R_(ka + 3.300, 3.300 * b, kz + 1.800); if (o.schreck) { M.ell(e[0], e[1], 1.900 * k, 2.100 * k, '#fff'); M.ell(e[0], e[1], .9 * k, 1 * k, '#23150e'); } else { M.ell(e[0], e[1], 1 * k, 1.200 * k, '#23150e'); M.ell(e[0] - .3 * k, e[1] - .4 * k, .4 * k, .4 * k, '#fff'); } };
+    const H_ = [K(R_(ka - 1, 0, kz + .5), 5.400, R_(ka + 1.500, 0, kz), 4.700)];
+    if (vorn) { ohr(-nah); rund(H_, f, .25); maul(); for (const b of seit < .75 ? [1, -1] : [nah]) auge(b); ohr(nah); } else { ohr(-nah); maul(); rund(H_, f, .25); if (seit > .6) auge(nah); ohr(nah); }
+  };
+  if (!vorn) kopf(); else ringel(); beine(-nah); beine(nah); rumpf(); if (vorn) kopf(); else ringel();
+}
+
 // ---------- Toskana: die Karte ----------
 // drawOut nimmt diese Karte, solange S.reg === 'it' ist. Alles, was sich beim Spielen nicht ändert (Hügel, Felder, Wege, Villa,
 // Bäume), wird je Licht nur einmal gemalt und gemerkt (fest). Der Rest kommt jedes Mal frisch aus dem Spielstand.
@@ -8082,7 +8300,8 @@ const TOSK = (() => {
     feld('weizen', [[-38, -6], [-24, -8], [-17, 2], [-20, 14], [-28, 20], [-38, 18]], { a: 20 });
     feld('wiese', [[-20, -8], [-8, -8], [-6, 2], [-12, 9], [-18, 3]], { mohn: 40 });
     feld('stoppel', [[8, -9], [22, -9], [20, 0], [12, 3], [8, -2]], { a: 70 });
-    feld('reben', [[17, 1], [25, -4], [38, -4], [38, 8], [30, 10], [22, 9]], { a: 15 });
+    feld('reben', [[16, 0], [22, -5], [38, -5], [38, 2.500], [28, 3.500], [20, 2.800]], { a: 15 });
+    feld('wald', [[17.500, 4.500], [23, 2.800], [32, 3.500], [32, 14], [26, 14.600], [21, 12.600], [16.400, 11.500]]);
     feld('weizen', [[28, 15], [38, 13], [38, 30], [34, 33], [28, 27]], { a: 60 });
     feld('acker', [[-38, 23], [-28, 24], [-24, 30], [-27, 40], [-38, 42]], { a: -20 });
     feld('sonn', [[-38, 46], [-27, 45], [-22, 51], [-24, 60], [-38, 62]], { a: 10 });
@@ -8092,7 +8311,7 @@ const TOSK = (() => {
     feld('stoppel', [[27, 42], [38, 38], [38, 56], [30, 58], [25, 52]], { a: 5 });
     feld('oliv', [[-26, 32], [-17, 32.5], [-14.6, 39], [-16.6, 46], [-21.5, 49.5], [-27, 43.500], [-28.6, 38]], { mohn: 22 });
     if (!S.up.fluss) feld('weizen', [[-1.4, 24.8], [3.4, 22.800], [7.2, 25], [6.8, 28.6], [3.2, 31.2], [-.6, 31.2]], { a: 25, mohn: 34 });
-    feld('lav', [[15, 19.8], [18, 18.4], [22.5, 20], [22.5, 23.4], [17, 24]], { a: 0 });
+    feld('lav', [[17, 21.6], [20, 20.6], [24, 21.4], [24.2, 24.6], [18, 25]], { a: 0 });
     feld('weizen', [[17.6, 36.6], [21, 36.4], [21.4, 42], [17.4, 42.600]], { a: 80 });
     feld('weizen', [[-14, -32], [2, -34], [8, -24], [-2, -17], [-14, -20]], { a: 30 });
     feld('lav', [[12, -25], [26, -27], [30, -18], [20, -14], [11, -16]], { a: 0 });
@@ -8141,8 +8360,8 @@ const TOSK = (() => {
     [[13.4, 26.2], [4.6, 27.2], [14.2, 35.4], [5.2, 34.1]].forEach(([i, j], q) => st(i, j, () => olive(i, j, .85 + (q % 3) * .06)));
     [[-32, 4], [-27, 1], [-24, 9], [-31, 12], [32, 25], [34.5, 21], [31, 29.6], [12.6, 73.4], [22, 73.4], [27, 72], [32, 48], [34, 45]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => ballen(i, j)); });
     const reihe = (a, b, n, s) => { for (let q = 0; q <= n; q++) { const [i, j] = uv(a[0] + (b[0] - a[0]) * q / n, a[1] + (b[1] - a[1]) * q / n); st(i, j, () => cyp(i, j, s)); } };
-    reihe([-37, 25.5], [-29, 26], 5, .8); reihe([26, 11.8], [36, 10], 6, .8); reihe([-26, 64.5], [-17, 63], 6, .85);
-    [[-19, 1], [19.4, 13], [-19.600, 27], [-31, 31], [13.2, 56.4], [-20, 56], [9, 64], [-32, 44], [24, 58]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => laub(i, j, .9)); });
+    reihe([-37, 25.5], [-29, 26], 5, .8); reihe([30, 11.2], [36, 10], 3, .8); reihe([-26, 64.5], [-17, 63], 6, .85);
+    [[-19, 1], [15.4, 13], [-19.600, 27], [-31, 31], [13.2, 56.4], [-20, 56], [9, 64], [-32, 44], [24, 58]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => laub(i, j, .9)); });
     [[-7, 1.500], [13, 5.500], [15.400, 7], [-21.500, 24], [31, 44], [-23, 52.500], [28.5, 66.5]].forEach(([u, v]) => { const [i, j] = uv(u, v); st(i, j, () => pinie(i, j, .95)); });
     [[14.6, 21, '#ff6f91'], [13.4, 18.8, '#fff'], [19.8, 10.6, '#ff6f91'], [20, 13.6, '#ffd23f'], [31.8, 22.4, '#fff'], [31.6, 26.4, '#ff6f91'], [13.4, 35.2, '#ffd23f'], [22, 38.4, '#ff6f91'], [27.4, 38.2, '#fff']].forEach(([i, j, c]) => st(i, j, () => busch(i, j, c)));
     st(18.4, 8.6, () => fels(18.4, 8.6, .8, '#d8c49c'));
@@ -8270,6 +8489,7 @@ const TOSK = (() => {
     { const [x, y] = tz(6, () => P(27.6, 35, 22)); TOP.push(stTag(x, y, 'dem', 'Verkaufsstellen', IC.dem, '#a62748', 'shop', 'Verkaufsstellen öffnen')); }
     ins(1, oelhof);
     ins(2.7, stallhof);
+    ins(.9, truWald);
     // Büros
     const C = ST.roofs, buero = (n, key, i, j, o) => st(i, j, () => casa(i, j, 2.2, 1.9, { key, tag: n, label: n + ' öffnen', ...o }));
     buero('Weinkontor', 'wines', 31.4, 14.9, { wall: V.rosa, h: 44, note: 'wines', extra: L => hangSign(L, .8, 24, ICON.bottle('#7a1a33')) });
@@ -8300,7 +8520,7 @@ const TOSK = (() => {
     });
     return `<svg viewBox="385 745 330 208" aria-hidden="true">${body.replace(/ class="(?:smk[^"]*|mb)"/g, '')}</svg>`;
   }
-  const { hip, boegen, kante, torre } = TOS;
+  const { hip, boegen, kante, torre, bei, wolke } = TOS;
   // ----- Reitstall mit Koppel (Pferderennen) -----
   const STALL = [36.9, 25.3];
   // Zaun entlang von Punkten [i, j]: Pfosten und zwei Latten
@@ -8432,7 +8652,101 @@ const TOSK = (() => {
     const teil = body.split('<!--h-->');
     return `${teil[0]}${teil[1].replace(/ class="(?:smk[^"]*|mb|wfl)"/g, '')}${feste[0]}${feste[1]}<g pointer-events="none">${feste[2]}</g>`;
   }
-  return { bild, stallBild, rennBild, oelBild, BAUM, plot, hoehe, festOrt, O, H: (i, j) => { gelaende(); return H(i, j); }, VIA };
+  // ----- Trüffelwald: Eichen, Hütte und Hund -----
+  const TWALD = [16.9, -3.6];
+  const WBAUM = [[19.500, 5, 1, 0], [22, 4.700, 1.050, 2], [24.600, 5, 1, 1], [27.300, 4.800, 1.050, 0], [18.200, 7.200, 1.050, 1], [20.800, 7, 1.100, 3], [23.400, 7.300, 1.100, 0], [26, 7, 1.100, 2], [28.500, 7.200, 1, 1], [17.500, 9.700, 1, 2], [22, 9.500, 1.050, 1], [24.800, 9.500, 1.100, 3], [27.400, 9.700, 1.050, 0], [26.300, 12, 1.050, 2], [28.600, 12.200, 1, 0]]; // u, v, Größe, Farbe
+  // Eiche mit breiter Krone. s = Größe, q = Farbspiel, svg ohne Ablage in OB
+  const eicheSvg = (s, q = 0) => {
+    const l = ST.lit, F = [['#5f8f35', '#44702a', '#88b34e'], ['#6f9a3a', '#507a2c', '#98bd55'], ['#4f8038', '#39632b', '#76a34c'], ['#a89a3c', '#83762c', '#cdbd5c']][q % 4].map(c => l ? mix(c, '#5a3a6a', .3) : c);
+    return `<path d="M-6 1C-3 -7 -5 -13 -4 -20L-14 -31L-9 -34L-1 -25L1 -38L6 -37L5 -25L13 -33L16 -29L6 -18C5 -11 5 -6 9 1C5 0 3 2 1 1C-1 3 -3 0 -6 1Z" fill="${l ? '#6a4a44' : '#8a6a4c'}"/><path d="M2 -20C1 -12 2 -6 5 0" stroke="${l ? '#4a3034' : '#64492f'}" stroke-width="1.600" fill="none"/>${wolke([[-19, -36, 11], [-10, -47, 12.500], [6, -52, 13.500], [20, -42, 12], [13, -34, 10], [-4, -35, 10.500]], F[0])}${dots([[24, -38, 7], [14, -31, 7.500], [0, -30, 6.500], [-15, -31, 6]], F[1], NO)}${dots([[-20, -40, 4.500], [-11, -52, 5], [5, -58, 5], [17, -48, 4], [-1, -44, 3.400]], F[2], NO)}`;
+  };
+  const eiche = (i, j, s = 1, q = 0, key) => an(i, j, () => { shBlob(i, j, 22 * s, 34 * s); put(i + j + .1, bei(i, j, s, eicheSvg(s, q)), key, key && 'Trüffelwald öffnen'); });
+  const pilz = (x, y, k = 1, c = '#e0584a') => `<g transform="translate(${r1(x)} ${r1(y)}) scale(${k})"><path d="M-2 0C-1.500 -3 -1.500 -5 -1.800 -7H1.800C1.500 -5 1.500 -3 2 0Z" fill="#fff4de"/><path d="M-6 -6C-6 -11.500 6 -11.500 6 -6C3 -4.800 -3 -4.800 -6 -6Z" fill="${c}"/><g fill="#fff" ${NO}><circle cx="-2.500" cy="-8" r=".9"/><circle cx="1.500" cy="-9" r="1"/><circle cx="3.500" cy="-7" r=".7"/></g></g>`;
+  const farn = (x, y, k = 1, c = '#5f9a42') => `<g transform="translate(${r1(x)} ${r1(y)}) scale(${k})" fill="none" stroke-linecap="round"><path d="M0 0Q-5 -9 -13 -10M0 0Q-2 -12 -6 -17M0 0Q2 -12 6 -17M0 0Q5 -9 13 -10" stroke="${ST.ol.c}" stroke-width="5.500"/><path d="M0 0Q-5 -9 -13 -10M0 0Q-2 -12 -6 -17M0 0Q2 -12 6 -17M0 0Q5 -9 13 -10" stroke="${c}" stroke-width="3.300"/></g>`;
+  const hundSvg = (x, y, k, th, o) => { const M = PF_S(); hundMalen(M, x, y, k, th, o); return `<g ${NO}>${M.o.join('')}</g>`; };
+  // Trüffel: Knolle mit Warzen. art 0 Sommer, 1 schwarz, 2 weiß
+  function knolle(x, y, k, art) {
+    const [c, d, h, w] = [['#8a6244', '#5f3f2a', '#b98f68', '#4a2f20'], ['#4a3d42', '#2b2127', '#7a6a72', '#1d1519'], ['#f0dcae', '#cfae72', '#fff6dc', '#b08c50']][art];
+    const f = art === 2 ? 'M-14 2C-17 -7 -9 -14 -2 -12C5 -17 15 -11 14 -3C18 5 9 12 2 10C-5 14 -13 10 -14 2Z' : 'M-14 0C-15 -9 -7 -14 0 -13C8 -15 15 -8 14 0C15 8 8 13 0 12C-8 13 -14 8 -14 0Z';
+    const W = art === 2 ? [[-7, -4, 1.500], [4, 3, 1.700], [8, -5, 1.300], [-4, 5, 1.300]] : [[-8, -5, 2.100], [-3, -9, 2], [3, -7, 2.300], [9, -4, 2], [-9, 2, 2.100], [-3, -1, 2.400], [4, 1, 2.300], [9.500, 3, 1.900], [-5, 7, 2], [2, 7.500, 2.100]];
+    return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${k})"><path d="${f}" fill="${c}" stroke="#2b1a10" stroke-width="2.200" stroke-linejoin="round"/><path d="M-13 3C-8 11 6 11 13.500 0C14 8 7 12.500 0 11.500C-7 12.500 -12.500 9 -13 3Z" fill="${d}" opacity=".65"/>${W.map(([a, b, r]) => art === 2 ? `<path d="M${a - r * 2} ${b}q${r * 2} ${-r * 1.600} ${r * 4} 0" stroke="${w}" stroke-width="1.300" fill="none" stroke-linecap="round" opacity=".75"/>` : `<path d="M${a - r} ${b + r * .7}L${a} ${b - r}L${a + r} ${b + r * .7}Z" fill="${w}" opacity=".75"/>`).join('')}<ellipse cx="-6" cy="-7.500" rx="4.200" ry="2.200" transform="rotate(-24 -6 -7.500)" fill="${h}" opacity=".9"/></g>`;
+  }
+  // Trüffelhütte: Steinhäuschen mit Schild. Wächst mit den gefundenen Trüffeln: Fahne, Verkaufstisch, goldene Trüffel auf dem Dach
+  function trueffelhuette(i, j, t, sub, note = true) {
+    const w = 2.5, d = 1.9;
+    casa(i, j, w, d, { h: 39, rh: 17, dach: 'sattel', wall: '#dcbd90', stein: true, roof: ST.roofs.c2, kamin: t >= 1 ? undefined : false, key: 'tru', tag: 'Trüffelwald', sub, note: note ? 'tru' : undefined, label: 'Trüffelwald öffnen', tz: t >= 3 ? 56 : 22, gable: ' ',
+      body: (L, R_) => door(L, .14, .4, 19, { arch: true, col: '#7a4a2a' }) + V.schild(L, .5, 25, 'TARTUFI', '#4a3226', t >= 3 ? '#ffe08a' : '#fff3cc', .3) + win(L, .58, .84, 8, 18, { shut: '#4f7f3a' }) + win(R_, .34, .66, 14, 25, { shut: '#4f7f3a', ...(t >= 1 ? { flowers: '#ff6f91' } : {}) }),
+      extra: (L, R_, h, rh) => { let s = '';
+        if (t >= 1) { const [x, y] = P(i - .1, j + d + .1, h + 2); s += wFahne(x, y, 22, HU_TUCH[S.tru.tuch].a); }
+        if (t >= 3) { const [x, y] = P(i + w / 2, j + d / 2, h + rh + 10); s += `<path d="M${r1(x)} ${r1(y + 12)}V${r1(y)}" stroke="#6a4a2a" stroke-width="3"/>` + knolle(x, y - 4, .8, 2) + `<path d="M${r1(x + 13)} ${r1(y - 18)}l1.600 4 4 1.600 -4 1.600 -1.600 4 -1.600 -4 -4 -1.600 4 -1.600z" fill="#fff" ${NO}/>`; }
+        return s; } });
+  }
+  const korb = (x, y, k, arten) => `<g transform="translate(${r1(x)} ${r1(y)}) scale(${k})">${arten.map((a, q) => knolle(-6 + q * 6, -9 - (q % 2) * 3, .42, a)).join('')}<path d="M-13 -8H13L10 4C5 6 -5 6 -10 4Z" fill="#d9a45a"/><path d="M-12 -4H12M-11 0H11M-6 -8L-5 5M0 -8V5.500M6 -8L5 5" stroke="#a8743a" stroke-width="1.200" ${''}/><path d="M-13 -8H13" stroke="#f0c884" stroke-width="2.600" stroke-linecap="round"/></g>`;
+  const holz = (x, y, k = 1) => `<g transform="translate(${r1(x)} ${r1(y)}) scale(${k})">${[[-9, 0], [0, 0], [9, 0], [-4.500, -7.500], [4.500, -7.500]].map(([a, b]) => `<circle cx="${a}" cy="${b - 4}" r="4.600" fill="#d9a86a"/><circle cx="${a}" cy="${b - 4}" r="2" fill="none" stroke="#a8743a" stroke-width="1"/>`).join('')}</g>`;
+  function truWald() {
+    const Q = S.tru, [i, j] = TWALD; if (!Q) return;
+    WBAUM.forEach(([u, v, s, q]) => { const [i, j] = uv(u, v); eiche(i, j, s, q, 'tru'); });
+    [[20.200, 9.500], [23.600, 11.600], [25.700, 13.200], [18.400, 13.400]].forEach(([u, v], q) => { const [a, b] = uv(u, v); an(a, b, () => { const [x, y] = P(a, b); put(a + b, farn(x, y, .8) + (q % 2 ? '' : pilz(x + 13, y + 3, .8)), 'tru', 'Trüffelwald öffnen'); }); });
+    if (!Q.da) { baustelle(i, j, 2.300, 1.700, 'Trüffelwald', eur(R.truKost(S)), 58, 'tru', 'Hund holen'); return; }
+    const t = R.truStufe(S); trueffelhuette(i, j, t, HU_NAMEN[Q.name]);
+    an(i + 3.300, j + 2.300, () => { const [x, y] = P(i + 3.600, j + 2.300); shBlob(i + 3.600, j + 2.300, 8, 14); put(i + j + 6.500, hundSvg(x, y, 1.050, Math.PI * .4, { fell: Q.fell, tuch: Q.tuch, tut: 'sitzt', t: .2 }), 'tru', 'Trüffelwald öffnen'); });
+    an(i + 1, j + 2.500, () => { const [x, y] = P(i - .7, j + 1.300), [a, b] = P(i + .4, j + 2.700); put(i + j + 1.900, holz(x, y, .75), 'tru', 'Trüffelwald öffnen'); if (t >= 1) put(i + j + 5, korb(a, b, .8, [0, 1, 0]), 'tru', 'Trüffelwald öffnen'); });
+    if (t >= 2) an(i + 2, j + 2.700, () => { const a = i + 1.150, b = j + 2.500, e = 1.700, f = .7, L = shBox(a, b, e, f, 10) || box(a, b, e, f, 13, '#c79356', 0) + poly([P(a - .08, b + f + .08, 14), P(a + e + .08, b + f + .08, 14), P(a + e + .08, b + f + .08, 8), P(a - .08, b + f + .08, 8)], '#e8364f') + poly([P(a + e + .08, b - .08, 14), P(a + e + .08, b + f + .08, 14), P(a + e + .08, b + f + .08, 8), P(a + e + .08, b - .08, 8)], '#c42a40') + poly([P(a - .08, b - .08, 14), P(a + e + .08, b - .08, 14), P(a + e + .08, b + f + .08, 14), P(a - .08, b + f + .08, 14)], '#fff4e0'), [x, y] = P(a + e / 2, b + f / 2, 14); put(i + j + 5.400, L + korb(x - 7, y + 1, .62, [1, 0, 1]) + korb(x + 9, y + 3, .62, [2, 1, 2]), 'tru', 'Trüffelwald öffnen'); });
+  }
+  // Bild fürs Feld unten: Hütte im Wald, der Hund groß davor
+  function truBild(zu) {
+    const Q = S.tru, t = R.truStufe(S);
+    const body = fxStage(() => {
+      ZOFF = 0; ISO = { ox: 0, oy: 0 }; const g = GL, l0 = land; GL = []; setz([], [], []); land = '';
+      try {
+        [[-4.500, -1.500, 1.300, 0], [-2.700, -3.400, 1.350, 2], [-.4, -4.600, 1.300, 3], [2.200, -4.900, 1.300, 1], [4.700, -4.700, 1.200, 0], [-5.900, .9, 1.200, 1], [5.900, -2.900, 1.150, 2]].forEach(([a, b, s, q]) => eiche(a, b, s, q));
+        trueffelhuette(-1.900, -1.300, t, '', false);
+        const [x, y] = P(1.700, 2.300), [a, b] = P(-2.600, 2.100), [e, f] = P(3.700, -.6);
+        OB.push([20, `<g ${OL()}>${farn(a - 6, b - 4, 1) + pilz(a + 12, b + 2, 1.100) + farn(e + 26, f, 1) + pilz(e + 8, f + 5, .9, '#d98a3a')}</g>`, 3]);
+        OB.push([30, zu ? '' : hundSvg(x + 4, y + 8, 1.900, Math.PI * .36, { fell: Q.fell, tuch: Q.tuch, tut: 'sitzt', t: .2 }), 4]);
+      } finally { GL = g; land = ''; }
+      const gr = [], z = q => { const v = Math.sin(q * 91.7) * 9173.31; return v - Math.floor(v); }; for (let q = 0; q < 60; q++) { const x = -170 + z(q) * 340, y = -70 + z(q + 99) * 190; gr.push(`<path d="M${r1(x)} ${r1(y)}q3 -3 6 0q-3 3 -6 0" fill="${['#c98a3a', '#a86a2e', '#d9b24a'][q % 3]}" opacity=".75"/>`); }
+      return `<rect x="-300" y="-300" width="600" height="600" fill="${ST.lit ? '#8a8a4a' : '#a3b552'}"/><ellipse cx="6" cy="44" rx="128" ry="50" fill="${ST.lit ? '#a89a5a' : '#c3cc72'}"/>${gr.join('')}`;
+    });
+    return `<svg viewBox="-176 -146 358 226" aria-hidden="true">${body.replace(/ class="(?:smk[^"]*|mb|wfl)"/g, '')}</svg>`;
+  }
+
+  // ----- Die Lichtung für die Suche (eigenes Bild, siehe suche.js) -----
+  // X = nach rechts, Y = nach vorn (Kacheln). Suchplatz: R.WALD.x und R.WALD.y in jede Richtung. Gibt [Boden, Teile mit Höhe] zurück
+  const WDING = [[-2.500, -5.700, 'stumpf'], [2.500, -4, 'fels'], [-.7, -1.300, 'stamm'], [2.900, 1.300, 'stumpf'], [-3, 2.300, 'fels'], [.9, 6.900, 'stumpf']];
+  function waldBild(X0, X1, Y0, Y1) {
+    const W = PAL_W, T = (X, Y) => [X * W.x, Y * W.y], z = q => { const v = Math.sin(q * 127.1 + 9.1) * 43758.5453; return v - Math.floor(v); }, l = ST.lit;
+    const [B0, B1, B2, B3] = l ? ['#4f5a34', '#6f7440', '#98904e', '#b39a58'] : ['#5f7a34', '#7f9a40', '#b3b95a', '#cfc873'], s = [], bx = R.WALD.x, by = R.WALD.y;
+    const G = (x, y, g) => `<g transform="translate(${r1(x)} ${r1(y)})">${g}</g>`, dinge = {};
+    s.push(`<rect x="${r1(X0 * W.x)}" y="${r1(Y0 * W.y)}" width="${r1((X1 - X0) * W.x)}" height="${r1((Y1 - Y0) * W.y)}" fill="${B0}"/>`);
+    // Lichtung: drei unregelmäßige Flecken, zur Mitte heller
+    const fleck = (r, c, q0) => { const p = []; for (let q = 0; q < 26; q++) { const w = q / 26 * 2 * Math.PI, e = Math.pow(Math.abs(Math.cos(w)), 3) * .02 + 1, k = r * e * (1 + (z(q + q0) - .5) * .07), cx = Math.sign(Math.cos(w)) * Math.pow(Math.abs(Math.cos(w)), .55), cy = Math.sign(Math.sin(w)) * Math.pow(Math.abs(Math.sin(w)), .55); p.push(T(cx * (bx + .55) * k, cy * (by + 1) * k)); } let d = ''; for (let q = 0; q < p.length; q++) { const a = p[q], b = p[(q + 1) % p.length], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; d += (q ? 'Q' + r1(a[0]) + ' ' + r1(a[1]) + ' ' : 'M') + r1(m[0]) + ' ' + r1(m[1]); if (!q) p.push(p[0]) && p.length > 26 && 0; } return `<path d="${d}Z" fill="${c}"/>`; };
+    s.push(fleck(1.130, B1, 3), fleck(1.010, B2, 40), `<g opacity=".6">${fleck(.72, B3, 77)}</g>`);
+    // Sonnenflecken, Laub, Eicheln, Gras
+    for (let q = 0; q < 11; q++) { const [x, y] = T((z(q + 200) * 2 - 1) * bx, (z(q + 260) * 2 - 1) * by); s.push(ell(x, y, 16 + z(q) * 24, 8 + z(q) * 11, '#fff3b0', `${NO} opacity="${l ? .1 : .3}"`)); }
+    { const D_ = ['', '', '', ''], c = l ? ['#a8703a', '#8a4f2c', '#b98a44', '#77803e'] : ['#cf8f3c', '#b06a30', '#dfb84e', '#8aa044']; for (let q = 0; q < 330; q++) { const [x, y] = T((z(q + 400) * 2 - 1) * (bx + 1.500), (z(q + 900) * 2 - 1) * (by + 2.500)), w = z(q + 1500) * 6.280, a = 4.200 + z(q + 77) * 2.500, e = [Math.cos(w) * a, Math.sin(w) * a * .55], f = [-Math.sin(w) * a * .5, Math.cos(w) * a * .3]; D_[q % 4] += `M${r1(x - e[0])} ${r1(y - e[1])}Q${r1(x + f[0])} ${r1(y + f[1])} ${r1(x + e[0])} ${r1(y + e[1])}Q${r1(x - f[0])} ${r1(y - f[1])} ${r1(x - e[0])} ${r1(y - e[1])}`; } D_.forEach((d, q) => s.push(`<path d="${d}" fill="${c[q]}" opacity=".85"/>`)); }
+    { let d = ''; for (let q = 0; q < 95; q++) { const [x, y] = T((z(q + 2400) * 2 - 1) * (bx + .8), (z(q + 2900) * 2 - 1) * (by + 1.500)); d += `M${r1(x)} ${r1(y)}q-1 -5 -4 -7M${r1(x)} ${r1(y)}v-8M${r1(x)} ${r1(y)}q1 -5 4 -7`; } s.push(`<path d="${d}" stroke="${l ? '#5f6a34' : '#7f9a3a'}" stroke-width="1.700" fill="none" stroke-linecap="round"/>`); }
+    // Dinge auf dem Platz: niedrig, damit nichts verdeckt wird. Als eigene Teile, damit der Hund davor und dahinter laufen kann
+    const ding = { stumpf: () => ell(0, 0, 21, 10, '#000', NO + ' opacity=".2"') + `<path d="M-15 2C-13 -4 -13 -9 -13 -15H13C13 -9 13 -4 17 3C10 2 8 6 3 4C-3 7 -7 3 -15 2Z" fill="#8a6244"/><path d="M4 -10C5 -5 4 0 6 3M-7 -10C-7 -6 -8 -3 -8 1" stroke="#64432c" stroke-width="1.500" fill="none"/><ellipse cx="0" cy="-15" rx="13" ry="6.400" fill="#e3b878"/><ellipse cx="0" cy="-15" rx="8" ry="3.800" fill="none" stroke="#b9854a" stroke-width="1.300"/><ellipse cx="0" cy="-15" rx="3.400" ry="1.500" fill="none" stroke="#b9854a" stroke-width="1.300"/><path d="M-14 -8C-10 -9 -8 -6 -9 -2C-12 -1 -14 0 -16 2Z" fill="#7fa040"/>` + pilz(17, 4, .95),
+      fels: () => ell(2, 0, 26, 11, '#000', NO + ' opacity=".2"') + `<path d="M-22 1C-24 -8 -16 -19 -6 -18C4 -23 20 -14 22 -2C20 5 -16 6 -22 1Z" fill="#b9b0a2"/><path d="M22 -2C20 5 -8 5 -14 3C-2 1 8 -4 8 -17C16 -14 21 -9 22 -2Z" fill="#938a80" ${NO}/><path d="M-22 -3C-20 -13 -10 -18 -4 -18C-6 -13 -12 -13 -14 -8C-16 -7 -18 -2 -22 -3Z" fill="#86a848" ${NO}/>`,
+      stamm: () => ell(0, 0, 40, 12, '#000', NO + ' opacity=".2"') + `<path d="M-34 -4C-34 -14 -28 -16 -24 -16L28 -21C35 -20 36 -5 30 -3L-26 4C-31 4 -34 1 -34 -4Z" fill="#8a6244"/><path d="M-20 -3L22 -8M-14 -9L8 -12M14 -14L27 -15" stroke="#64432c" stroke-width="1.500"/><ellipse cx="29.500" cy="-12" rx="6.200" ry="9" fill="#e3b878"/><ellipse cx="29.500" cy="-12" rx="3" ry="4.500" fill="none" stroke="#b9854a" stroke-width="1.300"/><path d="M-26 -16C-14 -19 -6 -17 0 -18C-2 -13 -8 -14 -10 -10C-14 -12 -22 -10 -26 -16Z" fill="#7fa040"/>` + pilz(-26, 6, .85, '#d98a3a') + pilz(-19, 8, .65, '#d98a3a') };
+    dinge.mitte = WDING.map(([X, Y, w]) => { const [x, y] = T(X, Y); return { X, Y, svg: `<g ${OL()}>${G(x, y, ding[w]())}</g>` }; });
+    // Waldrand: hinten zwei Reihen Eichen, an den Seiten Büsche und Bäume, vorne dunkle Blätter
+    const rand = []; const baum = (X, Y, k, q) => { const [x, y] = T(X, Y); rand.push([y, ell(x, y, 30 * k, 12 * k, '#000', NO + ' opacity=".22"') + `<g transform="translate(${r1(x)} ${r1(y)}) scale(${r1(k)})">${eicheSvg(k, q)}</g>`]); }, busch_ = (X, Y, k, q) => { const [x, y] = T(X, Y), c = (l ? ['#4f6a34', '#5a6a30', '#66703a'] : ['#5f8f35', '#719c3a', '#4f8038'])[q % 3]; rand.push([y, `<g transform="translate(${r1(x)} ${r1(y)}) scale(${k})">${wolke([[-14, -8, 9], [0, -13, 11], [14, -8, 9.500], [2, -5, 9]], c)}${dots([[-13, -11, 3], [0, -18, 3.600], [13, -11, 3]], lt(c, .25), NO)}${q % 4 === 1 ? dots([[-8, -6, 1.800], [6, -9, 1.800], [15, -5, 1.800]], '#e0584a', NO) : ''}</g>`]); };
+    for (let q = 0, X = X0 - .5; X < X1 + 1; X += 1.350, q++) baum(X + z(q) * .5, -by - 5.800 + z(q + 9) * .8, 1.900, q * 7 + 2);
+    for (let q = 0, X = X0; X < X1 + 1; X += 1.250, q++) baum(X + z(q + 30) * .4, -by - 2.500 - Math.max(0, Math.abs(X) - 2) * .1 + z(q + 39) * .8, 1.750, q * 5);
+    for (let q = 0, X = X0; X < X1 + .5; X += .92, q++) (z(q + 50) > .45 ? busch_ : (a, b) => { const [x, y] = T(a, b); rand.push([y, farn(x, y, 1.150, l ? '#5a7a3a' : '#5f9a42')]); })(X, -by - .7 + z(q + 60) * .5, .95, q);
+    for (const sg of [-1, 1]) for (let q = 0, Y = -by + 1; Y < by + 1.500; Y += 1.700, q++) { busch_(sg * (bx + 1.150 + z(q + sg * 20 + 70) * .3), Y, 1.050, q + (sg > 0 ? 1 : 0)); if (q % 2) { const [x, y] = T(sg * (bx + .5), Y + .7); rand.push([y, farn(x, y, .9, l ? '#5a7a3a' : '#6fa648')]); } }
+    if (X1 > bx + 3) for (const sg of [-1, 1]) for (let q = 0, X = bx + 2.900; X < X1 + 1; X += 1.700, q++) for (let Y = -by + .5; Y < Y1 + 3; Y += 3.300) baum(sg * (X + z(q + Y) * .5), Y + (q % 2) * 1.500, 1.650, q * 3 + Math.round(Y) + 40);
+    rand.sort((a, b) => a[0] - b[0]);
+    s.push(`<g ${OL()}>${rand.map(r => r[1]).join('')}</g>`);
+    // vorne: Büsche und Farn am unteren Rand, liegen über allem
+    let v = ''; for (let Y = by + 2.700, n = 0; Y < Y1 + 2; Y += 1.600, n++) for (let q = 0, X = X0 - (n % 2) * .5; X < X1 + 1; X += 1, q++) { if (!n) continue; const m = rand.length; busch_(X + z(q + n * 31) * .3, Y + z(q + n * 17) * .5, 1.700, q * 3 + n); v += rand[m][1]; }
+    const reihe2 = v; v = ''; for (let q = 0, X = X0; X < X1 + .8; X += .85, q++) { const n = rand.length; busch_(X, by + 2.700 + z(q + 160) * .7, 1.500, q * 2 + 1); v += rand[n][1]; const [x, y] = T(X + .4, by + 2.100 + z(q + 190) * .5); if (q % 2) v += farn(x, y, 1.400, l ? '#5a7a3a' : '#5f9a42'); }
+    dinge.vorn = `<g ${OL()}>${v}${reihe2}</g>`;
+    return [s.join(''), dinge];
+  }
+  return { bild, truBild, waldBild, WDING, knolle, stallBild, rennBild, oelBild, BAUM, plot, hoehe, festOrt, O, H: (i, j) => { gelaende(); return H(i, j); }, VIA };
 })();
 
 // ---------- Ölmühle: Bäume schütteln, Öl verkaufen (nur Toskana, Regeln siehe oelStep) ----------
@@ -8884,6 +9198,204 @@ function fyStallTick() {
   const Q = S.pal, b = $('pal-los'); if (!b) return;
   const auf = Q.t <= 0, da = R.oelBereit(); if (b.disabled === auf) b.disabled = !auf;
   setTxt($('pal-lt'), auf ? 'Zum Rennen' : `Startet in ${palZeit(Q.t)}`); setTxt($('pal-ls'), auf ? 'Die Pferde sind schon am Start' : 'Zeit zum Trainieren'); setTxt($('pal-lp'), da ? 'Preis ' + fyNb(eur(R.palPreis(S, 1))) : '…');
+}
+
+// ---------- Trüffelsuche: das Suchbild (Regeln siehe truRiech in der Spiellogik) ----------
+// Aufbau: Die Lichtung ist ein stehendes SVG (TOSK.waldBild). Hund, Spuren, Ringe, Erde und Wildschwein kommen auf eine Leinwand darüber,
+// Baumstümpfe und Steine liegen noch einmal über der Leinwand und erscheinen nur, wenn der Hund dahinter läuft. Die Karte ruht so lange (palRennt).
+const TRU_F_ = [['#6fb7e8', 'Eiskalt'], ['#a9cf6a', 'Lauwarm'], ['#ffc52e', 'Warm'], ['#f47a2a', 'Heiß!'], ['#e8364f', 'Hier!']];
+const TRU_FD = ['#2f78ae', '#5f8a24', '#c07f00', '#b84408', '#a01828'];
+const huName = () => HU_NAMEN[S.tru.name] || HU_NAMEN[0];
+const TRU_I = {
+  pfote: (c = '#8a5a34') => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="${c}" stroke="#2a1a0a" stroke-width="1.500"><path d="M12 11.500c3 0 5.500 3 5.500 5.800S15 21 12 20.200C9 21 6.500 20 6.500 17.300S9 11.500 12 11.500Z"/><ellipse cx="4.800" cy="11.500" rx="2" ry="2.700" transform="rotate(-24 4.800 11.500)"/><ellipse cx="9.200" cy="6.300" rx="2.100" ry="3"/><ellipse cx="14.800" cy="6.300" rx="2.100" ry="3"/><ellipse cx="19.200" cy="11.500" rx="2" ry="2.700" transform="rotate(24 19.200 11.500)"/></g></svg>`,
+  tr: a => `<svg viewBox="-18 -17 36 32" aria-hidden="true">${TOSK.knolle(0, 0, 1, a)}</svg>`,
+  knochen: '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M14 14C8 4 20 0 22 10C28 15 36 15 42 10C44 0 56 4 50 14C60 14 60 28 50 27C54 38 42 40 41 30C36 25 28 25 23 30C22 40 10 38 14 27C4 28 4 14 14 14Z" fill="#fff8e8" stroke="#2a1a0a" stroke-width="3" stroke-linejoin="round"/></svg>',
+  hand: PAL_I.tipp,
+  ring: '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="22" rx="16" ry="11" fill="none" stroke="#2a1a0a" stroke-width="8.500"/><ellipse cx="20" cy="22" rx="16" ry="11" fill="none" stroke="#ffc52e" stroke-width="5.500"/><circle cx="20" cy="22" r="3" fill="#2a1a0a"/><circle cx="33" cy="15" r="5.500" fill="#4a3d42" stroke="#2a1a0a" stroke-width="2"/></svg>',
+  schaufel: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M30 5l5 5M32.500 7.500L20 20" stroke="#2a1a0a" stroke-width="7" stroke-linecap="round"/><path d="M30 5l5 5M32.500 7.500L20 20" stroke="#c98f52" stroke-width="3.500" stroke-linecap="round"/><path d="M15 16L24 25C20 33 12 36 5 35C4 28 7 20 15 16Z" fill="#cfd8de" stroke="#2a1a0a" stroke-width="2.400" stroke-linejoin="round"/><path d="M9 31l8-8" stroke="#8a96a0" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+function truSuchen() {
+  if (palRennt || !S.tru.da || S.tru.v < 1) return;
+  palRennt = true; closeSheet(); $('toast').hidden = true;
+  const Q = S.tru, still = wegStill(), W = PAL_W, BX = R.WALD.x, BY = R.WALD.y, h = R.truSuche(Q.tr, TOSK.WDING), aus = { fell: Q.fell, tuch: Q.tuch };
+  const el = document.createElement('div'); el.className = 'palv truv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Trüffelsuche');
+  el.innerHTML = `<div class="pal-w tru-w"></div><canvas aria-hidden="true"></canvas><div class="pal-w tru-d"></div>
+    <div class="pal-o"><div class="pal-pl tru-v"><b id="tru-n">${h.n}</b><small>Spuren</small></div><div class="tru-t" id="tru-t">${h.T.map((_, k) => `<i id="tru-t${k}"></i>`).join('')}</div><button class="pal-x" aria-label="Suche verlassen">×</button></div>
+    <div class="tru-fu" id="tru-fu"></div>
+    <div class="pal-u"><div class="pal-h" id="tru-h" role="status"></div><div class="tru-sk" id="tru-sk">${TRU_F_.slice(0, 4).map(([c, n], k) => `<i id="tru-s${k}" style="--c:${c}">${n}</i>`).join('')}</div><div class="tru-g" id="tru-g" hidden><div class="tru-b"><u id="tru-z"></u><i id="tru-p">${TRU_I.schaufel}</i></div></div></div><div class="pal-k" id="tru-m"></div>`;
+  document.body.appendChild(el);
+  const $$ = q => el.querySelector(q), welt = $$('.tru-w'), oben = $$('.tru-d'), cv = $$('canvas'), c = cv.getContext('2d'), M = PF_C(c);
+  let phase = 'vor', t = 0, last = 0, raf = 0, weg = false, w = 0, H_ = 0, z = 1, oy = 0, dpr = 1, bez = false;
+  const hu = { X: 0, Y: BY - .8, th: Math.PI * .25, tut: 'sitzt', ph: 0, zX: 0, zY: 0, bl: 0 }, sau = { an: false, war: Math.random() < .55 ? 3 + Math.floor(Math.random() * 3) : 99, X: 0, Y: 0, th: 0, ph: 0, l: 0, weg: 0, sch: 0, ziel: null, wu: 0 };
+  const erde = [], popt = [], loch = [], funde = []; let marke = null, grab = null, warte = 0, dingV = [];
+  // Größe: Der Suchplatz füllt den Platz zwischen Anzeige oben und Hinweis unten
+  const mass = () => {
+    w = el.clientWidth; H_ = el.clientHeight; dpr = Math.min(2.5, devicePixelRatio || 1);
+    const ob = Math.min(150, H_ * .2), un = Math.min(150, H_ * .24), hh = H_ - ob - un;
+    z = Math.max(.5, Math.min(1.9, (w - 20) / ((2 * BX + .9) * W.x), hh / ((2 * BY + 1) * W.y))); oy = ob + hh / 2 + 8;
+    const X = w / 2 / z / W.x + .3, Y0 = -oy / z / W.y - .3, Y1 = (H_ - oy) / z / W.y + .3, [boden, d] = TOSK.waldBild(-X, X, Y0, Y1), box = `viewBox="${r1(-w / 2 / z)} ${r1(-oy / z)} ${r1(w / z)} ${r1(H_ / z)}" width="${w}" height="${H_}" aria-hidden="true"`;
+    welt.innerHTML = `<svg ${box}>${boden}${d.mitte.map(x => x.svg).join('')}</svg>`; oben.innerHTML = `<svg ${box}>${d.mitte.map(x => `<g class="tru-dg">${x.svg}</g>`).join('')}${d.vorn}</svg>`;
+    dingV = [...oben.querySelectorAll('.tru-dg')].map((e, k) => { e.style.visibility = 'hidden'; return { e, X: d.mitte[k].X, Y: d.mitte[k].Y, an: false }; });
+    cv.style.width = w + 'px'; cv.style.height = H_ + 'px'; cv.width = Math.round(w * dpr); cv.height = Math.round(H_ * dpr);
+  };
+  mass(); const aufMass = () => mass(); addEventListener('resize', aufMass);
+  const sx = X => w / 2 + X * W.x * z, sy = Y => oy + Y * W.y * z, PK = 1.75;
+  const hint = (txt, cl = '') => { const e = $$('#tru-h'); if (e._t !== txt) { e._t = txt; e.textContent = txt; } if (e._c !== cl) { e._c = cl; e.className = 'pal-h ' + cl; } };
+  const pop = (X, Y, txt, col) => { popt.push({ X, Y, txt, col, t: 0 }); if (popt.length > 4) popt.shift(); };
+  const suchText = () => h.spur.length ? h.n > 1 ? `Wohin soll ${huName()} jetzt?` : 'Letzte Spur, überleg gut!' : `Tippe auf den Boden, dann läuft ${huName()} hin`;
+  const anz = () => { $$('#tru-n').textContent = h.n; $$('.tru-v').classList.toggle('knapp', h.n <= 2); $$('.tru-v small').textContent = h.n === 1 ? 'Spur' : 'Spuren'; };
+  const skala = st => { for (let k = 0; k < 4; k++) $$('#tru-s' + k).className = k === st ? 'an' : ''; };
+  // Richtung auf der Karte aus einer Bewegung im Bild (X nach rechts, Y nach vorn)
+  const richt = (dX, dY) => Math.atan2(dY - dX, dX + dY), los_ = (o, X, Y, v, dt) => { const a = X - o.X, b = Y - o.Y, d = Math.hypot(a, b), s = v * dt; if (d <= s || d < .02) { o.X = X; o.Y = Y; return true; } o.X += a / d * s; o.Y += b / d * s; const zi = richt(a, b); let e = (zi - o.th) % (2 * Math.PI); if (e > Math.PI) e -= 2 * Math.PI; if (e < -Math.PI) e += 2 * Math.PI; o.th += e * Math.min(1, dt * 14); return false; };
+
+  // ----- Karten vor und nach der Suche -----
+  const karte = inn => { const m = $$('#tru-m'); m.innerHTML = inn ? `<div class="pal-kk">${inn}</div>` : ''; m.classList.toggle('an', !!inn); };
+  const schritt = (i, t1, t2) => `<div class="pal-s"><span>${i}</span><p><b>${t1}</b>${t2}</p></div>`;
+  karte(`<h2>Trüffelsuche</h2>${schritt(TRU_I.hand, 'Stelle antippen', `${huName()} läuft hin und schnüffelt. Je wärmer die Farbe, desto näher ist ein Trüffel.`)}${schritt(TRU_I.ring, 'Der Ring hilft dir', 'Irgendwo auf dem Ring liegt der nächste Trüffel. Wo sich Ringe treffen, lohnt es sich.')}${schritt(TRU_I.schaufel, 'Vorsichtig graben', 'Tippe, wenn die Schaufel im grünen Bereich ist.')}
+    <div class="pal-kn"><button class="btn ghost tru-sp" type="button">Später</button><button class="btn gold tru-go" type="button">Los geht’s</button></div><p class="pal-kl">Hier sind ${h.T.length} Trüffel versteckt, du hast ${h.n} Spuren</p>`);
+  const zu = () => { if (weg) return; weg = true; cancelAnimationFrame(raf); removeEventListener('resize', aufMass); removeEventListener('keydown', taste, true); el.classList.add('weg'); setTimeout(() => { el.remove(); palRennt = false; }, still ? 0 : 260); };
+  const raus = () => { zu(); update(); openSheet('tru'); };
+  const los = () => { karte(''); phase = 'such'; hu.tut = 'steht'; hint(suchText()); };
+  $$('.tru-go').addEventListener('click', los); $$('.tru-sp').addEventListener('click', raus);
+  if (Q.n > 1) los(); // wer es schon kennt, darf gleich suchen
+  const frage = () => { // mitten in der Suche: nachfragen, weil die Suche danach verbraucht ist
+    if (phase === 'ende' || !bez || R.truAus(h)) { raus(); return; }
+    const alt = phase; phase = 'frage'; karte(`<h2>Suche beenden?</h2><p class="pal-kl">${h.T.some(t => t.da) ? 'Gefundene Trüffel bleiben im Korb. ' : ''}Der Rest bleibt im Wald.</p><div class="pal-kn"><button class="btn ghost tru-e1" type="button">Beenden</button><button class="btn gold tru-e2" type="button">Weitersuchen</button></div>`);
+    $$('.tru-e1').addEventListener('click', raus); $$('.tru-e2').addEventListener('click', () => { karte(''); phase = alt; });
+  };
+  $$('.pal-x').addEventListener('click', frage);
+  const taste = e => { if (e.key === 'Escape') frage(); else if ((e.key === ' ' || e.key === 'Enter') && phase === 'grab' && !e.repeat) { e.preventDefault(); stich(); } };
+  addEventListener('keydown', taste, true);
+  const fertig = () => {
+    phase = 'ende'; const n = h.T.filter(t => t.da), alle = n.length === h.T.length, gef = funde.reduce((a, f) => a + f.wert, 0), da = R.oelBereit();
+    const zeilen = funde.map(f => `<div class="tru-z">${TRU_I.tr(f.art)}<span><b>${R.TRUEFFEL[f.art].n}</b>${f.g} Gramm${f.riese ? ', ein Riese!' : ''}</span>${da ? `<em>${eur(f.wert)}</em>` : ''}</div>`).join('');
+    karte(`<h2>${alle ? 'Alle gefunden!' : n.length ? `${n.length} von ${h.T.length} gefunden` : 'Diesmal nichts'}</h2>${zeilen || `<div class="pal-e">${TRU_I.pfote()}</div>`}${funde.length ? `<p class="pal-kl">Alles liegt in deinem Korb${funde.length > 1 && da ? ` und ist zusammen ${eur(gef)} wert` : ''}.</p>` : `<p class="pal-kl">${huName()} ist trotzdem stolz auf dich. Mit mehr Training wird die Nase feiner.</p>`}
+      <div class="pal-kn">${S.tru.v > 0 ? '<button class="btn ghost tru-nz" type="button">Fertig</button><button class="btn gold tru-no" type="button">Nochmal suchen</button>' : '<button class="btn gold tru-nz" type="button">Weiter</button>'}</div>`);
+    $$('.tru-nz').addEventListener('click', raus);
+    const no = $$('.tru-no'); if (no) no.addEventListener('click', () => { zu(); setTimeout(truSuchen, still ? 30 : 300); });
+  };
+
+  // ----- Suchen und Graben -----
+  const schick = (X, Y) => { hu.zX = Math.max(-BX, Math.min(BX, X)); hu.zY = Math.max(-BY, Math.min(BY, Y)); hu.tut = 'rennt'; marke = { X: hu.zX, Y: hu.zY, t: 0 }; hint(`${huName()} ist unterwegs …`); };
+  const riech = () => { // der Hund ist da und hat geschnüffelt
+    if (R.truAus(h)) { marke = null; nachher(); return; }
+    if (!bez) { bez = true; R.truStart(S); }
+    const s = R.truRiech(h, hu.X, hu.Y); if (!s) return; marke = null; anz(); s.t = 0;
+    if (s.st < 4) skala(s.st);
+    if (s.fund === 'knochen') { S.tru.k++; hu.tut = 'freut'; warte = 1.500; phase = 'jubel'; pop(s.x, s.y, '+2 Spuren', '#ffe07a'); zeigFund(`${TRU_I.knochen}<b>Ein Knochen!</b><span>${huName()} ist wieder munter</span>`, 'kn'); anz(); return; }
+    if (typeof s.fund === 'number') { h.spur.pop(); skala(-1); phase = 'grab'; grab = { k: s.fund, n: 0, gut: 0, p: Math.random(), v: .62, r: 1, m: .5, b: .3, halt: .45 }; hu.tut = 'graebt'; pop(hu.X, hu.Y, 'Wau! Hier!', '#ffe07a'); neuZiel(); $$('#tru-g').hidden = false; $$('#tru-sk').hidden = true; hint('Tippe im grünen Bereich!', 'gruen'); return; }
+    const [fa, na] = TRU_F_[s.st]; pop(s.x, s.y, na, fa); hu.tut = 'steht'; phase = 'such'; nachher();
+  };
+  const nachher = () => { if (R.truAus(h)) { const rest = h.T.filter(t => !t.da && !t.weg); phase = 'schluss'; warte = h.T.every(t => t.da) ? .5 : 2.600; hint(h.T.every(t => t.da) ? 'Alle Trüffel gefunden!' : rest.length ? rest.length > 1 ? 'Keine Spuren mehr. An den Kreuzen lagen sie.' : 'Keine Spuren mehr. Am Kreuz lag noch einer.' : 'Die Suche ist vorbei', h.T.every(t => t.da) ? 'gruen' : ''); hu.tut = 'sitzt'; } else hint(suchText()); };
+  const neuZiel = () => { grab.m = .2 + Math.random() * .6; grab.b = [.3, .25, .2][grab.n] || .2; const e = $$('#tru-z'); e.style.left = (grab.m - grab.b / 2) * 100 + '%'; e.style.width = grab.b * 100 + '%'; };
+  const stich = () => {
+    if (phase !== 'grab' || !grab || grab.halt > 0) return;
+    const ok = Math.abs(grab.p - grab.m) <= grab.b / 2 + .015, e = $$('#tru-g'); grab.n++; if (ok) grab.gut++;
+    pop(hu.X, hu.Y, ok ? ['Gut!', 'Super!', 'Perfekt!'][grab.gut - 1] : 'Autsch, angekratzt', ok ? '#c9f0a0' : '#ff8a7a'); e.className = 'tru-g ' + (ok ? 'ok' : 'nein'); setTimeout(() => { if (!weg) e.className = 'tru-g'; }, 260);
+    if (!still) for (let q = 0; q < 16; q++) erde.push({ X: hu.X, Y: hu.Y, x: (Math.random() - .5) * 90, y: -70 - Math.random() * 110, t: 0, d: .5 + Math.random() * .3, r: 2 + Math.random() * 3.500, c: ['#7a5236', '#5a3a26', '#9a6e48'][q % 3] });
+    grab.halt = .28; if (grab.n < 3) { grab.v += .16; setTimeout(() => { if (grab && !weg) neuZiel(); }, 200); return; }
+    // Trüffel ist frei
+    const f = R.truFund(S, h, grab.k, grab.gut), tr = h.T[grab.k]; loch.push({ X: tr.x, Y: tr.y }); funde.push(f); save(); h.spur = h.spur.filter(s => s.w !== grab.k);
+    const i = $$('#tru-t' + (funde.length - 1)); i.innerHTML = TRU_I.tr(f.art); i.className = 'da'; grab = null; $$('#tru-g').hidden = true; $$('#tru-sk').hidden = false; hu.tut = 'freut'; phase = 'jubel'; warte = 1.900; hint('');
+    zeigFund(`${TRU_I.tr(f.art)}<b>${f.riese ? 'Ein Riese! ' : ''}${R.TRUEFFEL[f.art].n}</b><span>${f.g} Gramm${R.oelBereit() ? ' · ' + eur(f.wert) : ''}</span>${f.rekord ? '<em>Neuer Rekord!</em>' : ''}`, 'a' + f.art);
+  };
+  const zeigFund = (inn, cl) => { const e = $$('#tru-fu'); e.innerHTML = `<div class="${cl}">${inn}</div>`; };
+  // Wildschwein: kommt vom Waldrand und läuft zu einem Trüffel. Antippen vertreibt es
+  const sauLos = () => { const L = h.T.map((t, k) => k).filter(k => !h.T[k].da && !h.T[k].weg); if (!L.length) return; sau.ziel = L[Math.floor(Math.random() * L.length)]; const sg = h.T[sau.ziel].x > 0 ? -1 : 1; Object.assign(sau, { an: true, X: sg * (BX + 1.200), Y: h.T[sau.ziel].y * .5 - 1, l: 3, weg: 0, sch: 0, wu: 0, sg }); hint('Ein Wildschwein! Tippe es weg!', 'rot'); pop(hu.X, hu.Y, 'Wau! Wau!', '#fff'); };
+  const sauTipp = () => { if (sau.weg) return; sau.l--; sau.sch = .45; pop(sau.X, sau.Y, sau.l > 0 ? 'Oink!' : 'Quiek!', '#ffd0d8'); const t = h.T[sau.ziel], d = Math.hypot(sau.X - t.x, sau.Y - t.y) || 1; sau.X = Math.max(-BX - .4, Math.min(BX + .4, sau.X + (sau.X - t.x) / d * .55)); sau.Y += (sau.Y - t.y) / d * .55; if (sau.l <= 0) { sau.weg = 1; hint('Verjagt! Hast du gesehen, wo es hinwollte?', 'gruen'); } };
+  const druck = e => {
+    if (e.target.closest('.pal-x,.pal-k')) return; if (e.cancelable) e.preventDefault();
+    const x = e.clientX, y = e.clientY;
+    if (phase === 'grab') { stich(); return; }
+    if (sau.an && !sau.weg && phase !== 'frage' && Math.hypot(x - sx(sau.X), y - (sy(sau.Y) - 14 * PK * z)) < 26 + 22 * z) { sauTipp(); return; }
+    if (phase !== 'such') return;
+    const X = (x - w / 2) / z / W.x, Y = (y - oy) / z / W.y; if (Math.abs(X) > BX + .7 || Math.abs(Y) > BY + 1) return;
+    schick(X, Y);
+  };
+  el.addEventListener('pointerdown', druck);
+  el.addEventListener('touchend', e => { if (!e.target.closest('.pal-x,.pal-k') && e.cancelable) e.preventDefault(); }, { passive: false });
+
+  // ----- Ein Bild -----
+  const schritt_ = dt => {
+    if (hu.tut === 'rennt' && phase === 'such') { hu.ph = (hu.ph + dt * 2.700) % 1; if (los_(hu, hu.zX, hu.zY, 7.200, dt)) { hu.tut = 'riecht'; phase = 'riecht'; warte = still ? .3 : .75; hint('Schnüff, schnüff …'); } }
+    else if (phase === 'riecht') { if ((warte -= dt) <= 0) riech(); }
+    else if (phase === 'jubel') { if ((warte -= dt) <= 0) { $$('#tru-fu').innerHTML = ''; hu.tut = 'steht'; phase = 'such'; nachher(); if (!sau.an && !sau.weg && h.spur.length >= sau.war && !R.truAus(h)) sauLos(); } }
+    else if (phase === 'schluss') { if ((warte -= dt) <= 0) fertig(); }
+    else if (phase === 'grab' && grab) { if (grab.halt > 0) grab.halt -= dt; else { grab.p += grab.r * grab.v * dt * 1.500; if (grab.p > 1) { grab.p = 2 - grab.p; grab.r = -1; } if (grab.p < 0) { grab.p = -grab.p; grab.r = 1; } } $$('#tru-p').style.left = (grab.p * 100).toFixed(1) + '%'; if (!still && Math.random() < dt * 22) { const a = hu.th + Math.PI; erde.push({ X: hu.X, Y: hu.Y, x: Math.cos(a + Math.PI / 4) * 60 + (Math.random() - .5) * 50, y: -50 - Math.random() * 60, t: 0, d: .5, r: 1.800 + Math.random() * 2.500, c: ['#7a5236', '#9a6e48'][Math.random() * 2 | 0] }); } }
+    if (phase === 'such' && hu.tut === 'steht' && !sau.an && !sau.weg && h.spur.length >= sau.war && !R.truAus(h)) sauLos();
+    if (sau.an && phase === 'schluss') sau.weg = 1;
+    if (sau.an && (sau.weg || phase === 'such' || phase === 'riecht' || phase === 'schluss')) { // beim Graben und Jubeln wartet es
+      sau.ph = (sau.ph + dt * (sau.weg ? 3 : 1.900)) % 1; if (sau.sch > 0) sau.sch -= dt; const t = h.T[sau.ziel];
+      if (sau.weg) { if (los_(sau, sau.sg * (BX + 3), sau.Y, 7, dt)) sau.an = false; }
+      else if (t.da) { sau.weg = 1; } // der Hund war schneller
+      else if (sau.wu > 0) { if ((sau.wu -= dt) <= 0) { R.truWeg(h, sau.ziel); loch.push({ X: t.x, Y: t.y }); h.spur = h.spur.filter(s => s.w !== sau.ziel); pop(t.x, t.y, 'Schmatz!', '#ffd0d8'); sau.weg = 1; if (phase === 'such' && hu.tut === 'steht') { nachher(); if (phase === 'such') hint('Das Wildschwein hat einen Trüffel gefressen!', 'rot'); } } }
+      else if (sau.sch <= 0 && los_(sau, t.x, t.y, .85, dt)) sau.wu = 2.400;
+    }
+    if (marke) marke.t += dt; for (const s of h.spur) s.t += dt;
+    for (let k = erde.length - 1; k >= 0; k--) if ((erde[k].t += dt) > erde[k].d) erde.splice(k, 1);
+    for (let k = popt.length - 1; k >= 0; k--) if ((popt[k].t += dt) > 1.500) popt.splice(k, 1);
+    for (const d of dingV) { const an = (hu.Y < d.Y && d.Y - hu.Y < 3.200 && Math.abs(hu.X - d.X) < 1.500) || (sau.an && sau.Y < d.Y && d.Y - sau.Y < 3.200 && Math.abs(sau.X - d.X) < 1.600); if (an !== d.an) { d.an = an; d.e.style.visibility = an ? '' : 'hidden'; } }
+  };
+  const pfote = (x, y, r, col) => { c.fillStyle = col; c.strokeStyle = '#2b1a10'; c.lineWidth = 1.300 * z; for (const [a, b, q, p] of [[0, 1.500, 5, 4], [-5.600, -2.600, 2, 2.400], [-2, -5.600, 2.100, 2.600], [2, -5.600, 2.100, 2.600], [5.600, -2.600, 2, 2.400]]) { c.beginPath(); c.ellipse(x + a * r, y + b * r * .72, q * r, p * r * .78, 0, 0, 7); c.fill(); c.stroke(); } };
+  const malen = () => {
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, H_);
+    // Ringe der letzten Spuren: Auf dem Ring liegt der nächste Trüffel
+    const L = h.spur.slice(-4); c.save(); c.beginPath(); c.rect(sx(-BX - .6), sy(-BY - 1), (2 * BX + 1.200) * W.x * z, (2 * BY + 2) * W.y * z); c.clip();
+    L.forEach((s, k) => { const alt = L.length - 1 - k, f = Math.min(1, s.t * 3), X = sx(s.x), Y = sy(s.y), e = still ? 1 : .2 + .8 * (1 - (1 - f) ** 3), a = s.hi * e, b = s.lo * e; c.globalAlpha = [.58, .42, .32, .22][alt] * f; c.fillStyle = TRU_F_[s.st][0]; c.beginPath(); c.ellipse(X, Y, a * W.x * z, a * W.y * z, 0, 0, 7); c.ellipse(X, Y, b * W.x * z, b * W.y * z, 0, 0, 7, true); c.fill(); c.globalAlpha = [.95, .6, .42, .28][alt] * f; c.strokeStyle = TRU_FD[s.st]; c.lineWidth = 2.600 * z; for (const r of [a, b]) { c.beginPath(); c.ellipse(X, Y, r * W.x * z, r * W.y * z, 0, 0, 7); c.stroke(); } });
+    c.restore(); c.globalAlpha = 1;
+    for (const s of h.spur) pfote(sx(s.x), sy(s.y), 1.450 * z, TRU_F_[s.st][0]);
+    for (const l of loch) { const X = sx(l.X), Y = sy(l.Y); for (const [a, b, f] of [[25, 11.500, '#8a5f3e'], [18, 8, '#4a2f20']]) { c.fillStyle = f; c.strokeStyle = '#2b1a10'; c.lineWidth = 1.500 * z; c.beginPath(); c.ellipse(X, Y, a * z, b * z, 0, 0, 7); c.fill(); c.stroke(); } }
+    if (grab) { const X = sx(h.T[grab.k].x), Y = sy(h.T[grab.k].y), g = 1 + grab.n * .28; for (const [a, b, f] of [[22 * g, 10 * g, '#8a5f3e'], [15 * g, 6.500 * g, '#4a2f20']]) { c.fillStyle = f; c.strokeStyle = '#2b1a10'; c.lineWidth = 1.500 * z; c.beginPath(); c.ellipse(X, Y, a * z, b * z, 0, 0, 7); c.fill(); c.stroke(); } }
+    if (phase === 'schluss' || phase === 'ende') for (const t of h.T) if (!t.da && !t.weg) { const X = sx(t.x), Y = sy(t.y); c.strokeStyle = '#2b1a10'; c.lineCap = 'round'; for (const [b, f] of [[8, '#2b1a10'], [4.500, '#fff0c0']]) { c.lineWidth = b * z; c.strokeStyle = f; c.beginPath(); c.moveTo(X - 11 * z, Y - 6 * z); c.lineTo(X + 11 * z, Y + 6 * z); c.moveTo(X + 11 * z, Y - 6 * z); c.lineTo(X - 11 * z, Y + 6 * z); c.stroke(); } }
+    if (marke) { const f = marke.t % .8 / .8, X = sx(marke.X), Y = sy(marke.Y); c.lineWidth = 3 * z; c.strokeStyle = `rgba(255,250,235,${still ? .9 : 1 - f})`; c.beginPath(); c.ellipse(X, Y, (8 + f * 22) * z, (4 + f * 11) * z, 0, 0, 7); c.stroke(); c.fillStyle = '#fffaf0'; c.strokeStyle = '#2b1a10'; c.lineWidth = 1.500 * z; c.beginPath(); c.ellipse(X, Y, 6 * z, 3.200 * z, 0, 0, 7); c.fill(); c.stroke(); }
+    const vor = grab || hu.tut === 'graebt' ? 1.050 : hu.tut === 'riecht' ? .95 : 0; // Schnauze liegt auf der Stelle, der Hund steht dahinter
+    const wir = [{ Y: hu.Y - vor * .3, f: () => { const a = hu.th + Math.PI / 4; const X = hu.X - Math.cos(a) * vor * .68, Y = hu.Y - Math.sin(a) * vor * .68; hundMalen(M, sx(X), sy(Y), PK * z, hu.th, { ...aus, tut: hu.tut, t, ph: hu.ph }); } }];
+    if (sau.an) wir.push({ Y: sau.Y, f: () => sauMalen(M, sx(sau.X), sy(sau.Y), 1.650 * z, sau.th + (sau.sch > 0 ? Math.sin(t * 40) * .18 : 0), { t, ph: sau.ph, tut: sau.wu > 0 && !sau.weg ? 'wuehlt' : 'rennt', schreck: sau.sch > 0 || !!sau.weg }) });
+    wir.sort((a, b) => a.Y - b.Y).forEach(x => x.f());
+    if (sau.an && !sau.weg) { const X = sx(sau.X), Y = sy(sau.Y) - 58 * z; for (let q = 0; q < 3; q++) { c.fillStyle = q < sau.l ? '#e8364f' : 'rgba(255,250,240,.7)'; c.strokeStyle = '#2b1a10'; c.lineWidth = 1.600; c.beginPath(); c.arc(Math.max(20, Math.min(w - 20, X)) + (q - 1) * 13 * z, Y, 4.600 * z, 0, 7); c.fill(); c.stroke(); } }
+    for (const p of erde) { const f = p.t, X = sx(p.X) + p.x * f * z * 1.300, Y = sy(p.Y) + (p.y * f + 260 * f * f) * z; c.fillStyle = p.c; c.strokeStyle = '#2b1a10'; c.lineWidth = 1 * z; c.beginPath(); c.arc(X, Y, p.r * z, 0, 7); c.fill(); c.stroke(); }
+    for (const p of popt) { const X = sx(p.X), Y = sy(p.Y) - 62 * z - p.t * 24, a = Math.min(1, (1.500 - p.t) * 3); c.globalAlpha = Math.max(0, a); c.font = `900 ${Math.round(22 * Math.max(.9, z))}px "Nunito Sans",system-ui,sans-serif`; c.textAlign = 'center'; const m = c.measureText(p.txt).width / 2 + 10, xx = Math.max(m, Math.min(w - m, X)), yy = Math.max(30, Y); c.lineWidth = 6; c.strokeStyle = '#2b1a10'; c.lineJoin = 'round'; c.strokeText(p.txt, xx, yy); c.fillStyle = p.col; c.fillText(p.txt, xx, yy); c.globalAlpha = 1; }
+  };
+  const bild = now => { if (weg) return; raf = requestAnimationFrame(bild); const dt = Math.min(.05, Math.max(0, (now - (last || now)) / 1000)); last = now; t += dt; schritt_(dt); malen(); };
+  anz(); el._tru = { h, hu, sau, sauLos, phase: () => phase, grab: () => grab, ort: (X, Y) => [sx(X), sy(Y)], zu };
+  raf = requestAnimationFrame(bild);
+}
+
+// ---------- Trüffelwald: Feld unten (Suchen, Korb, Trüffelbuch, Training, Aussehen) ----------
+const TRU_TR_ = [
+  { n: 'Nase', s: 'Riecht genauer', i: '<ellipse cx="16" cy="15" rx="11" ry="8.500" fill="#2b2026" stroke="#2a1a0a" stroke-width="2"/><ellipse cx="12" cy="11.500" rx="3.500" ry="2" fill="#fff" opacity=".7"/><path d="M12 17c-1 2-3 2-4 1M20 17c1 2 3 2 4 1" stroke="#fff" stroke-opacity=".5" stroke-width="1.800" fill="none" stroke-linecap="round"/><path d="M16 23v5" stroke="#2a1a0a" stroke-width="2.500" stroke-linecap="round"/>' },
+  { n: 'Ausdauer', s: 'Mehr Spuren je Suche', i: '<g fill="#8a5a34" stroke="#2a1a0a" stroke-width="1.800"><path d="M16 15c4 0 7.500 4 7.500 7.800S20 28 16 27C12 28 8.500 26.600 8.500 22.800S12 15 16 15Z"/><ellipse cx="6.500" cy="15" rx="2.700" ry="3.600" transform="rotate(-24 6.500 15)"/><ellipse cx="12.300" cy="8" rx="2.800" ry="4"/><ellipse cx="19.700" cy="8" rx="2.800" ry="4"/><ellipse cx="25.500" cy="15" rx="2.700" ry="3.600" transform="rotate(24 25.500 15)"/></g>' },
+  { n: 'Gespür', s: 'Öfter edle Trüffel', i: '<path d="M16 3l3.600 8.400 9 .8-6.800 6 2 8.800L16 22.300 8.200 27l2-8.800-6.800-6 9-.8Z" fill="#ffc52e" stroke="#2a1a0a" stroke-width="2.200" stroke-linejoin="round"/>' }];
+const truHinweis = () => S.reg === 'it' && S.tru.da && S.tru.v > 0 ? 'Suchen!' : '';
+function fyTru() {
+  const Q = S.tru, c = R.truKost(S), bild = (zu, t, sub) => `<div class="fyhero fystall fytru${zu ? ' zu' : ''}">${TOSK.truBild(zu)}<div class="fyplate"><b>${t}</b><span>${sub}</span></div></div>`;
+  if (!Q.da) return ['Trüffelwald', `<div class="fyw fydorfw">${bild(true, 'Trüffelwald', 'Noch kein Hund da')}
+    <div class="fyunl"><div class="fyunl-h">Geh mit Hund auf Trüffelsuche!</div><p class="fyhint">Unter den Eichen wachsen wertvolle Trüffel. Du tippst auf eine Stelle, dein Hund läuft hin und schnüffelt. Je heißer die Spur, desto näher seid ihr dran. Dann heißt es: vorsichtig graben!</p>
+      <button class="btn gold fxbuy" data-act="trukauf" data-cost="${c}"><span class="fxbuy-l">Hund holen<small>Mit Hütte am Waldrand</small></span><span class="fxbuy-p">${fyNb(eur(c))}</span></button></div></div>`];
+  const n = R.truGes(S), st = R.truStufe(S), nx = R.TRU.RANG[st], voll = Q.g.some(g => g > 0);
+  const korb = `<div class="fyflow trukb"><div class="palue"><b>Dein Korb</b><small id="tru-kw"></small></div>${voll ? `<div class="truk">${R.TRUEFFEL.map((x, k) => Q.g[k] ? `<span>${TRU_I.tr(k)}<b>${fyNb(fmt(Q.g[k]) + ' g')}</b></span>` : '').join('')}</div><button class="btn gold fxbuy" data-act="truverk" id="tru-vk"><span class="fxbuy-l">Trüffel verkaufen<small>${st ? `Der Händler zahlt dir ${st * 10} % mehr` : 'An den Trüffelhändler'}</small></span><span class="fxbuy-p" id="tru-vp"></span></button>` : '<p class="fyhint">Noch leer. Was ihr findet, kommt hier hinein.</p>'}</div>`;
+  const buch = `<div class="fyflow"><div class="palue"><b>Trüffelbuch</b><small>${n} Trüffel gefunden</small></div><div class="trub">${R.TRUEFFEL.map((x, k) => `<div class="${Q.f[k] ? 'da' : ''}">${TRU_I.tr(k)}<b>${Q.f[k] ? x.n.replace('trüffel', '\u00adtrüffel') : '???'}</b><small>${Q.f[k] ? `${Q.f[k]} mal<br>Rekord ${fyNb(Q.r[k] + ' g')}` : 'Noch nicht gefunden'}</small></div>`).join('')}</div>
+    <p class="fyhint">${nx ? `Mit ${nx} Trüffeln wächst deine Hütte, und der Händler zahlt dir ${st ? 'noch einmal ' : ''}10 % mehr.` : 'Deine Hütte ist voll ausgebaut. Der Händler zahlt dir 30 % mehr.'}</p></div>`;
+  const tr = TRU_TR_.map((x, k) => { const l = Q.tr[k], vo = l >= R.TRU.TR; return `<div class="fyfl paltr"><span class="fxi"><svg viewBox="0 0 32 32" aria-hidden="true">${x.i}</svg></span><div class="fyfl-m"><b>${x.n}</b><small>${x.s}</small><div class="palpip" role="img" aria-label="Stufe ${l} von ${R.TRU.TR}">${fxN(R.TRU.TR).map(q => `<i class="${q < l ? 'da' : ''}"></i>`).join('')}</div></div>${vo ? '<b class="palvoll">Voll</b>' : `<button class="btn sm" data-act="trutr:${k}" data-cost="${c}" aria-label="${x.n} trainieren für ${eur(c)}">${fyNb(eur(c))}</button>`}</div>`; }).join('');
+  const wahl = (L, akt, a, f) => `<div class="palw">${L.map((x, k) => `<button class="${k === akt ? 'an' : ''}" data-act="${a}:${k}" aria-label="${x.n}"${k === akt ? ' aria-pressed="true"' : ''}>${f(x)}</button>`).join('')}</div>`;
+  return ['Trüffelwald', `<div class="fyw fydorfw">${bild(false, huName(), n ? `Hat schon ${n} Trüffel gefunden` : 'Wartet auf die erste Suche')}
+    <div class="palrn"><div class="palrn-h"><div><small>Ausflug in den Wald</small><b>Trüffelsuche</b></div><span class="palrn-s"><span class="trupf" id="tru-pf">${fxN(R.TRU.VOR).map(k => `<i id="tru-p${k}">${TRU_I.pfote()}</i>`).join('')}</span><small id="tru-pt"></small></span></div>
+      <button class="btn gold fxbuy" id="tru-los" data-act="trulos"><span class="fxbuy-l"><span id="tru-lt">In den Wald</span><small id="tru-ls"></small></span></button></div>
+    ${korb}
+    <div class="fyflow"><div class="palue"><b>Training</b><small>Bleibt auch nach einem Neustart</small></div>${tr}</div>
+    ${buch}
+    <div class="fyflow palaus"><div class="palue"><b>Aussehen</b></div>
+      <div class="palna"><small>Name</small><b>${huName()}</b><button class="btn ghost sm" data-act="truna">Anderer Name</button></div>
+      <small>Fell</small>${wahl(HU_FELL, Q.fell, 'trufe', x => `<i style="background:linear-gradient(135deg,${x.f} 62%,${x.d} 63%)"></i>`)}
+      <small>Halstuch</small>${wahl(HU_TUCH, Q.tuch, 'trutu', x => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6C8 9 16 9 22 6L20 9.500L12 21L4 9.500Z" fill="${x.a}" stroke="#2a1a0a" stroke-width="1.800" stroke-linejoin="round"/><circle cx="12" cy="13" r="1.700" fill="${x.b}"/></svg>`)}</div></div>`];
+}
+function fyTruTick() {
+  const Q = S.tru, b = $('tru-los'); if (!b) return;
+  const auf = Q.v > 0, da = R.oelBereit(), rest = palZeit(R.TRU.TAKT - Q.t); if (b.disabled === auf) b.disabled = !auf;
+  for (let k = 0; k < R.TRU.VOR; k++) { const e = $('tru-p' + k), x = k < Q.v ? 'da' : ''; if (e.className !== x) e.className = x; }
+  setTxt($('tru-pt'), Q.v >= R.TRU.VOR ? 'ausgeruht' : `Nächste in ${rest}`);
+  setTxt($('tru-lt'), auf ? 'In den Wald' : `Ausruhen, noch ${rest}`); setTxt($('tru-ls'), auf ? `${Q.v} ${Q.v === 1 ? 'Suche' : 'Suchen'} möglich` : `${huName()} braucht eine Pause`);
+  if ($('tru-vp')) { setTxt($('tru-vp'), da ? fyNb(eur(R.truKorb(S))) : '…'); if ($('tru-vk').disabled === da) $('tru-vk').disabled = !da; }
 }
 
 function drawOut() {
@@ -10292,7 +10804,7 @@ function fyHafenTick() {
   setTxt(el, o.run ? `Deine Flaschen gehen jetzt zuerst aufs Schiff. Es legt in ${trMs(o.t)} ab.` : `Beim Beladen gehen deine Flaschen zuerst aufs Schiff. Es wartet noch ${trMs(o.t)}.`);
 }
 const HAF_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v11" stroke="#6b4226" stroke-width="2"/><path d="M12.500 3.500c4 2 5.500 5 5.500 9h-5.500z" fill="#fff3d8" stroke="#2a1a0a" stroke-width="1.300"/><path d="M9.800 6c-2.500 1.500-4 3.700-4.300 6.500h4.300z" fill="#c8405a" stroke="#2a1a0a" stroke-width="1.300"/><path d="M3 15h18l-3 5.500H6.500z" fill="#9a5a30" stroke="#2a1a0a" stroke-width="1.400" stroke-linejoin="round"/></svg>';
-const FYS = { stall: fyStall, reise: fyReise, ciao: fyCiao, oel: fyOel, hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
+const FYS = { tru: fyTru, stall: fyStall, reise: fyReise, ciao: fyCiao, oel: fyOel, hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
 
 // Laufende Anzeige in diesen Feldern (aus update)
 function fyTick(f) {
@@ -10301,6 +10813,7 @@ function fyTick(f) {
   if (k === 'hafen') fyHafenTick();
   else if (k === 'oel') fyOelTick();
   else if (k === 'stall') fyStallTick();
+  else if (k === 'tru') fyTruTick();
   else if (k === 'reise') fyReiseTick();
   else if (k === 'shop') {
     const h = $('fys-hero'); if (h) h.classList.toggle('selling', f.sold > 0.01);
@@ -10444,7 +10957,7 @@ function updateMap(st, bn, f, waiting) {
     const s = $('kbs' + k);
     if (s) setTxt(s, b.st === 'run' ? `Gärt · ${pct(b.pr)}` : b.st === 'out' ? (free < 1 ? 'Wartet auf Platz im Lager' : S.up.km ? 'Wird abgefüllt' : 'Fertig: Abfüllen') : STATUS.wait);
   });
-  oelZeig(); badge('oel', oelHinweis()); badge('stall', palHinweis());
+  oelZeig(); badge('oel', oelHinweis()); badge('stall', palHinweis()); badge('tru', truHinweis());
   updateHud();
 }
 
