@@ -1554,7 +1554,7 @@ body:has(#tut:not([hidden]):not(.away)) #mapbn{animation:none}
 .we-p{position:absolute;left:50%;bottom:calc(var(--sab,0px) + 10px);transform:translateX(-50%);width:min(430px,calc(100% - 20px));max-height:62dvh;overflow:auto;padding:12px 14px 14px;background:linear-gradient(#fffdf6,#f5e8cb);border:3px solid #2a1a0a;border-radius:22px;box-shadow:0 5px 0 rgba(42,26,10,.35);text-align:center}
 .we-p h2{margin:0;font:900 23px/1.15 "Fraunces",Georgia,serif;color:#2a1a0a}
 .we-p p{margin:3px 0 0;font-size:15px;line-height:1.32;font-weight:700;color:#5a4028}
-.we-c{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:7px 0 9px}
+.we-c{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:7px 0 9px}
 .we-c div{display:grid;justify-items:center;align-content:start;gap:3px;min-width:0}
 .we-c svg{box-sizing:border-box;width:43px;height:43px;padding:5px;border:2.5px solid #2a1a0a;border-radius:13px;background:#fffaf0}
 .we-c span{font-size:12.5px;line-height:1.12;font-weight:800;color:#2a1a0a;hyphens:manual}
@@ -1572,9 +1572,94 @@ body:has(#tut:not([hidden]):not(.away)) #mapbn{animation:none}
 .we-p .btn small{display:block;margin-top:1px;font-size:13px;font-weight:800}
 .we-p .btn:active{transform:translateY(3px);box-shadow:none}
 @media(prefers-reduced-motion:reduce){.we-a,.we-b>.we-w{animation:none}}
-@media(max-width:350px){.we-o .pal-ti{padding:6px 10px 7px}.we-o .pal-ti b{font-size:17px}}
+@media(max-width:350px){.we-c{grid-template-columns:repeat(3,1fr)}.we-c svg{width:34px;height:34px;padding:3px}.we-o .pal-ti{padding:6px 10px 7px}.we-o .pal-ti b{font-size:17px}}
 @media(max-height:640px){.we-p .we-w{display:none}.we-c{margin-top:5px}}
 @media(max-height:560px){.weltv{background:#7fcbee}.we-p{left:auto;right:10px;transform:none;width:min(360px,46%);max-height:calc(100dvh - 84px)}.we-r{right:min(370px,47%)}.we-o{right:min(370px,47%)}.we-o .pal-x{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 10px)}}
+/* ---------- Feriengäste ---------- */
+.gav{display:flex;flex-direction:column;background:#f58a5a}
+.ga-o{position:relative;flex:1;min-height:0}
+.ga-s{position:absolute;inset:0;overflow:hidden}
+.ga-h{position:absolute;inset:0;width:100%;height:100%}
+.ga-t{position:absolute;left:0;bottom:-1px;width:100%;height:min(62%,400px);overflow:visible}
+.gav .pal-x{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 10px)}
+.gav .pal-x[hidden]{display:none}
+.ga-bl{position:absolute;left:12px;right:66px;top:calc(env(safe-area-inset-top) + 10px);z-index:1;padding:9px 13px 10px;background:#fffaf0;border:3px solid #2a1a0a;border-radius:20px;box-shadow:0 4px 0 rgba(42,26,10,.25)}
+.ga-bl::after{content:"";position:absolute;left:50%;bottom:-13px;width:20px;height:20px;background:#fffaf0;border:solid #2a1a0a;border-width:0 3px 3px 0;transform:rotate(45deg) skew(12deg,12deg)}
+.ga-bl>b{display:block;margin-bottom:4px;font:900 17px/1.2 "Fraunces",Georgia,serif}
+.ga-bl p{display:flex;align-items:center;gap:8px;margin:0;padding:3px 0;font-size:15px;line-height:1.25;font-weight:700}
+.ga-bl p>svg{flex:none;width:23px;height:23px}
+.ga-bl p>span{flex:1}
+.ga-bl p>i{flex:none;width:0;height:24px}
+.ga-bl p.ok>i,.ga-bl p.nein>i{width:24px;animation:palk .35s cubic-bezier(.2,1.7,.5,1) both}
+.ga-bl i svg{width:24px;height:24px}
+.ga-bl em{display:block;font-style:normal;font-weight:900;color:#b3202f}
+.ga-bl p.ok>span{color:#2f7a20}
+.ga-u{position:relative;z-index:1;padding:9px 12px calc(var(--sab,0px) + 13px);background:linear-gradient(#fffdf6,#f5e8cb);border-top:3px solid #2a1a0a}
+.isst .ga-u{pointer-events:none}
+.ga-u>*{max-width:560px;margin-left:auto;margin-right:auto;transition:opacity .25s}
+.isst .ga-u>*{opacity:.45}
+.ga-r{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ga-r button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 4px;border:2.5px solid #2a1a0a;border-radius:14px;background:#efe0bf;color:#2a1a0a;font:900 15px/1 "Nunito Sans",system-ui,sans-serif}
+.ga-r button.an{background:#ffe27a;box-shadow:0 3px 0 #a8701a}
+.ga-r button.da{background-image:linear-gradient(#bfe89a,#bfe89a)}
+.ga-r button.da.an{box-shadow:0 3px 0 #2f7a20}
+.ga-r svg{width:24px;height:24px}
+.ga-l{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;height:174px;margin-top:9px;align-content:center}
+.ga-l.a1,.ga-l.a2{grid-template-columns:repeat(3,1fr)}
+.ga-l button{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;height:83px;min-width:0;padding:3px 2px;border:2.5px solid #2a1a0a;border-radius:15px;background:#fffaf0;color:#2a1a0a;font:800 13px/1.1 "Nunito Sans",system-ui,sans-serif}
+.ga-l button.an{background:#ffe27a;box-shadow:0 0 0 2.5px #2a1a0a}
+.ga-l button:active:not(:disabled){transform:scale(.95)}
+.ga-l svg{width:100%;height:46px}
+.ga-l b{font-weight:900}
+.ga-l button:disabled{background:#e6d9be;border-color:#a8977a}
+.ga-l button:disabled svg{height:34px;filter:grayscale(1);opacity:.45}
+.ga-l small{font-size:12px;font-weight:800;color:#8a4a2a}
+.ga-los{width:100%;min-height:50px;margin-top:9px;display:block;border:2.5px solid #2a1a0a;border-radius:16px;background:linear-gradient(#ffe27a,#f5b52e);color:#2a1a0a;box-shadow:0 4px 0 #a8701a;font:900 20px/1 "Nunito Sans",system-ui,sans-serif}
+.ga-los:disabled{background:#e6d9be;color:#8a7a62;box-shadow:0 4px 0 #b8a888}
+.gav .pal-k{z-index:3}
+.ga-kk h2{margin:0;font-size:23px}
+.ga-f svg{width:116px;height:118px;margin-top:-6px}
+.ga-hz{display:flex;justify-content:center;gap:5px;margin:-4px 0 4px}
+.ga-hz svg{width:34px;height:34px;animation:palk .4s cubic-bezier(.2,1.7,.5,1) both}
+.ga-hz svg:nth-child(2){animation-delay:.12s}.ga-hz svg:nth-child(3){animation-delay:.24s}
+.ga-q{margin:4px 0 6px;font-size:16px;line-height:1.35;font-weight:700}
+.karte #sheet .gahaus{display:block;width:100%;height:auto;margin-bottom:4px}
+.karte #sheet .gaz{cursor:pointer}
+.gazt{font:900 13.500px "Nunito Sans",system-ui,sans-serif;text-anchor:middle;fill:#2a1a0a;stroke:none}
+.gazt.k{font-size:12.500px;fill:#6a3a10}
+.karte #sheet .gaheld{background:linear-gradient(#ffcf8a,#fff0cd)}
+.karte #sheet .gar{display:flex;justify-content:center;align-items:flex-end;height:150px;padding:10px 0 0}
+.karte #sheet .gar svg{width:24%;height:auto;margin:0 -2.4%;flex:none}
+.karte #sheet .gar svg:nth-child(odd){transform:translateY(12px)}
+.karte #sheet .gakasse{width:100%;margin:6px 0 2px}
+.karte #sheet .gag{display:flex;align-items:center;gap:11px;margin:0 0 8px}
+.karte #sheet .gag>div{min-width:0}
+.karte #sheet .gag b{display:block;font-size:18px;font-weight:900}
+.karte #sheet .gag small{display:block;font-size:14.5px;line-height:1.3;font-weight:700;color:#7a6048}
+.karte #sheet .gagk{flex:none;display:grid;place-items:end center;width:72px;height:72px;overflow:hidden;border:2.5px solid #2a1a0a;border-radius:18px;background:#ffe6ae}
+.karte #sheet .gagk svg{width:66px;height:70px}
+.karte #sheet .gagk.leer{place-items:center;background:#efe0bf}
+.karte #sheet .gagk.leer svg{width:42px;height:42px}
+.karte #sheet .gawl{margin-top:6px}
+.karte #sheet .gawl .palw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.karte #sheet .gawl button{width:auto;min-width:0}
+.karte #sheet .gab{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:3px 0 8px}
+.karte #sheet .gab>*{display:grid;justify-items:center;align-content:start;gap:2px;min-width:0;padding:4px 1px 4px;border:2px solid #b59f7c;border-radius:12px;background:#fffaf0;color:#2a1a0a;font:inherit}
+.karte #sheet .gab .da{border-color:#2a1a0a;background:#ffe9a0}
+.karte #sheet .gab .an{box-shadow:0 0 0 2.5px #2a1a0a}
+.karte #sheet .gab>*>svg{width:100%;height:auto;max-height:62px}
+.karte #sheet .gab .zu>svg{filter:brightness(0);opacity:.22}
+.karte #sheet .gab small{display:flex;justify-content:center;font-size:11.5px;line-height:1.1;font-weight:800;color:#7a6048;text-align:center}
+.karte #sheet .gab small svg{width:14px;height:14px}
+.karte #sheet .gaq{padding:9px 13px;margin:0 0 8px;border:2.5px solid #2a1a0a;border-radius:15px;background:#fffdf0;font-size:15px;line-height:1.35;font-weight:700}
+.karte #sheet .gaq b{display:block;font-weight:900}
+@media(min-width:640px) and (min-height:561px){.ga-bl{left:50%;right:auto;width:440px;margin-left:-220px}}
+@media(max-height:700px){.ga-l{height:148px}.ga-l button{height:70px}.ga-l svg{height:35px}.ga-bl p{padding:1px 0;font-size:14.5px}.ga-r button{height:38px}.ga-los{min-height:46px}}
+@media(max-width:350px) and (min-height:561px),(max-height:600px) and (min-height:561px){.ga-bl{padding:6px 11px 7px;right:62px}.ga-bl>b{font-size:15px;margin-bottom:2px}.ga-bl p{font-size:13px;gap:6px}.ga-bl p>svg{width:19px;height:19px}.ga-t{height:54%}.ga-l{height:124px;margin-top:7px}.ga-l button{height:58px}.ga-l svg{height:27px}.ga-l button:disabled svg{height:22px}.ga-los{margin-top:7px}.ga-u{padding-bottom:calc(var(--sab,0px) + 10px)}}
+@media(max-width:350px){.ga-l button{font-size:12px}.ga-l{gap:5px}.ga-r button{font-size:14px;gap:3px}}
+@media(max-height:560px){.gav{flex-direction:row}.ga-u{width:52%;border-top:0;border-left:3px solid #2a1a0a;overflow:auto;padding-top:calc(env(safe-area-inset-top) + 8px)}.ga-l{height:auto}.ga-t{height:52%}.ga-kk{position:relative;width:min(560px,calc(100% - 24px));padding:12px 18px 14px 176px;text-align:left}.ga-kk .ga-f{position:absolute;left:14px;top:12px;width:150px;text-align:center}.ga-kk .ga-hz{position:absolute;left:14px;top:128px;width:150px}.ga-f svg{width:112px;height:112px}.ga-kk .pal-geld,.ga-kk .pal-kl{margin:4px 0}.ga-kk .pal-auf{padding:7px 11px;margin:5px 0}.ga-kk .btn{min-height:46px;margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.ga-bl i,.ga-hz svg{animation-duration:.01s!important;animation-delay:0s!important}.ga-u>*{transition:none}}
+.karte #sheet #gast-kv:empty{display:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6b1428">
@@ -2117,7 +2202,8 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       reg: 'de', alt: null, // Ort dieses Weinguts und Spielstand des anderen, siehe region und travel
       oel: oelNeu(), // Ölmühle, nur in der Toskana
       pal: palNeu(), // Reitstall und Pferderennen, nur in der Toskana
-      tru: truNeu() // Trüffelwald und Hund, nur in der Toskana
+      tru: truNeu(), // Trüffelwald und Hund, nur in der Toskana
+      gast: gastNeu() // Feriengäste in der Villa, nur in der Toskana
     };
     if (keep) {
       for (const k of ['total', 'ren', 'rp', 'renBase', 'sold', 'awards', 'clog', 'perk', 'sid']) S[k] = keep[k];
@@ -2125,6 +2211,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
       if (keep.haf) S.haf.n = keep.haf.n; // der Hafen bleibt beim Neustart stehen
       if (keep.pal) S.pal = keep.pal; // Pferd, Training und Banner bleiben beim Neustart
       if (keep.tru) S.tru = keep.tru; // Hund, Training und Trüffelbuch auch
+      if (keep.gast) S.gast = keep.gast; // Zimmer, Gästebuch und Sterne auch
       if (keep.reg) S.reg = keep.reg;
       if (keep.alt) S.alt = keep.alt; // das andere Weingut läuft beim Neustart einfach weiter
       if (keep.boss) S.boss = Object.assign({}, keep.boss, { log: [], t: 0 });
@@ -2530,7 +2617,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     if (S.festT > 0) S.festT = Math.max(0, S.festT - dt);
     if (S.festCd > 0) S.festCd = Math.max(0, S.festCd - dt);
     kutStep(S, dt, rev);
-    if (S.reg === 'it') { oelStep(S, dt); truStep(S, dt); if (!offline && S.pal.da && S.pal.t > 0) S.pal.t = Math.max(0, S.pal.t - dt); }
+    if (S.reg === 'it') { oelStep(S, dt); truStep(S, dt); gastStep(S, dt); if (!offline && S.pal.da && S.pal.t > 0) S.pal.t = Math.max(0, S.pal.t - dt); }
     S.t += dt;
     if (S.up.leiter && S.boss && S.boss.on && !offline) {
       // Solange man weg ist, baut er nichts aus (Valentin, 22.12.2026).
@@ -3092,7 +3179,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     const got = renGain(S) + renBonus(S);
     return newState({
       total: S.total, ren: S.ren + got, rp: S.rp + got, renBase: renPotential(S), sold: S.sold,
-      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, pal: S.pal, tru: S.tru, reg: S.reg, alt: S.alt, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
+      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, pal: S.pal, tru: S.tru, gast: S.gast, reg: S.reg, alt: S.alt, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
     });
   }
   const perkLv = (S, id) => (S.perk && S.perk[id]) || 0;
@@ -3445,9 +3532,67 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   function truStart(S) { const Q = S.tru; if (!Q.da || Q.v < 1) return false; Q.v--; Q.n++; return true; }
 
 
+  // ---------- Feriengäste in der Villa (Valentin, 25.12.2026: „Alle drei, nacheinander“, Teil 3) ----------
+  // Gäste ziehen in die Zimmer der Villa ein und wünschen sich ein Abendessen: ein Gericht, etwas dazu und ein Getränk. Die Wünsche sind kleine Rätsel.
+  // Für jeden Treffer gibt es ein Herz. Wer drei Herzen gibt, steht im Gästebuch, und mit dem Gästebuch wachsen die Sterne der Villa.
+  // S.gast: n = offene Zimmer (0 = noch geschlossen), b = beste Herzen je Gast, k = Zimmergeld in der Kasse (in Sekunden Gewinn, damit der Wert mitwächst), a = Abendessen
+  // z = Zimmer: lv = Ausstattung, f = Wandfarbe, g = Gast (-1 leer), t = Zeit bis zum Einzug oder Auszug, w = Wunsch [Gericht, Dazu, Getränk], s = welcher Satz, h = Herzen (-1 = wartet aufs Essen)
+  // Alles bleibt beim Neustart. Die Uhr läuft auch beim Wegsein: Wartende Gäste warten einfach, es geht nichts verloren.
+  const GA_C0 = 1e6, GA_F = 2.1, GA_Z = 6, GA_LV = 4, GA_PAUSE = 120, GA_BLEIB = 480, GA_STERN = [3, 6, 10, 14, 18], GA_GRAMM = 20, GA_LITER = 1;
+  // s = ab so vielen Sternen kommt der Gast, l = trinkt nur Limonade, x = spricht in Rätseln
+  const GAESTE = [{ s: 0 }, { s: 0 }, { s: 0, l: 1 }, { s: 0 }, { s: 0 }, { s: 0 }, { s: 1 }, { s: 1 }, { s: 1 }, { s: 2 }, { s: 2 }, { s: 2 }, { s: 3, x: 1 }, { s: 3, x: 1 }, { s: 3, x: 1 }, { s: 4, x: 1 }, { s: 4, x: 1 }, { s: 4, x: 1 }];
+  const GA_GERICHTE = 8, GA_KRAUT = 0, GA_CHILI = 1, GA_KAESE = 2, GA_OEL = 3, GA_TRUE = 4, GA_LIMO = 4, GA_TRANK = ['Weißwein', 'Rotwein', 'Sekt', 'edelsüß'];
+  const gastNeu = () => ({ n: 0, b: {}, k: 0, a: 0, z: Array.from({ length: GA_Z }, (_, q) => ({ lv: 0, f: q, g: -1, t: 0, w: [0, 0, 0], s: [0, 0, 0], h: -1 })) });
+  const gastBuch = S => Object.values(S.gast.b).filter(h => h >= 3).length;
+  const gastStern = S => GA_STERN.filter(n => gastBuch(S) >= n).length;
+  const gastKost = S => GA_C0 * Math.pow(GA_F, S.gast.n + S.gast.z.reduce((a, z) => a + z.lv, 0));
+  function gastZimmer(S) { // nächstes Zimmer öffnen
+    const Q = S.gast, c = gastKost(S); if (S.reg !== 'it' || Q.n >= GA_Z || S.money < c) return false;
+    S.money -= c; Q.z[Q.n].t = Q.n ? 20 : 1; Q.z[Q.n].g = -1; Q.n++; return true;
+  }
+  function gastAusbau(S, r) {
+    const Q = S.gast, c = gastKost(S); if (!(r < Q.n) || Q.z[r].lv >= GA_LV || S.money < c) return false;
+    S.money -= c; Q.z[r].lv++; return true;
+  }
+  // Was es gerade geben kann: Öl nur mit Ölmühle, Trüffel nur mit Hund, Weine nur, wenn die Sorte angebaut wird
+  const gastDazu = S => [GA_KRAUT, GA_CHILI, GA_KAESE, ...(S.oel.lv >= 0 ? [GA_OEL] : []), ...(S.tru.da ? [GA_TRUE] : [])];
+  const gastTrank = S => [...GA_TRANK.map((k, q) => WINES.some(w => w.k === k && S.unl[w.id]) ? q : -1).filter(q => q >= 0), GA_LIMO];
+  const gastDa = (S, q) => q === GA_OEL ? S.oel.l >= GA_LITER : q === GA_TRUE ? S.tru.g[0] + S.tru.g[1] + S.tru.g[2] >= GA_GRAMM : true;
+  function gastEinzug(S, z, zufall = Math.random) {
+    const Q = S.gast, st = gastStern(S), da = Q.z.map(x => x.g), L = GAESTE.map((_, k) => k).filter(k => GAESTE[k].s <= st && !da.includes(k)), wahl = A => A[Math.floor(zufall() * A.length)];
+    const T = []; for (const k of L) for (let q = 0; q < ((Q.b[k] || 0) >= 3 ? 1 : k === z.a ? 1 : 4); q++) T.push(k); // neue Gesichter kommen öfter
+    if (!T.length) { z.t = 30; return; }
+    const g = wahl(T), x = GAESTE[g].x ? 2 : 0; z.g = g; z.a = g; z.h = -1; z.t = 0;
+    z.w = [Math.floor(zufall() * GA_GERICHTE), wahl(gastDazu(S)), GAESTE[g].l ? GA_LIMO : wahl(gastTrank(S))]; z.s = [0, 1, 2].map(() => x + Math.floor(zufall() * 2));
+  }
+  const gastPreis = (S, z) => 8 * (1 + .15 * z.lv) * (1 + .1 * gastStern(S)) * [.4, .6, .8, 1][Math.max(0, z.h)]; // Zimmergeld in Sekunden Gewinn
+  function gastStep(S, dt) {
+    const Q = S.gast; if (!Q || !Q.n) return;
+    for (let r = 0; r < Q.n; r++) {
+      const z = Q.z[r]; if (z.g >= 0 && z.h < 0) continue; // wartet aufs Essen
+      if ((z.t -= dt) > 0) continue;
+      if (z.g < 0) gastEinzug(S, z); else { Q.k += gastPreis(S, z); z.g = -1; z.h = -1; z.t = GA_PAUSE * (.7 + .6 * Math.random()); }
+    }
+  }
+  const gastKasse = S => S.gast.k > 0 ? Math.max(1, Math.round(kutInc * S.gast.k)) : 0;
+  function gastLeeren(S) { const v = gastKasse(S); if (!v || !oelBereit()) return 0; S.gast.k = 0; S.money += v; S.life += v; S.total += v; return v; }
+  const gastHunger = S => S.gast.z.filter((z, r) => r < S.gast.n && z.g >= 0 && z.h < 0).length;
+  // Essen servieren. m = [Gericht, Dazu, Getränk]. Im Menü ist das Öl und der Trüffel anderthalbmal so viel wert wie beim Verkauf
+  function gastServ(S, r, m) {
+    const Q = S.gast, z = Q.z[r]; if (!z || r >= Q.n || z.g < 0 || z.h >= 0 || m.some(x => !(x >= 0)) || !gastDa(S, m[1])) return null;
+    const ok = m.map((x, k) => x === z.w[k]), h = ok.filter(Boolean).length, st = gastStern(S), alt = Q.b[z.g] || 0, kasse = !oelBereit(); let geld = kasse ? 0 : kutInc * (2 + 1.5 * h), zut = 0; if (kasse) Q.k += 2 + 1.5 * h; // noch kein Messwert (gerade angekommen): Trinkgeld geht in die Kasse
+    if (m[1] === GA_OEL) { zut = oelPreis(S) * GA_LITER; S.oel.l -= GA_LITER; }
+    if (m[1] === GA_TRUE) { let g = GA_GRAMM; for (let k = 0; k < 3 && g > 0; k++) { const n = Math.min(g, S.tru.g[k]); if (n > 0) { zut += truWert(S, k, n); S.tru.g[k] -= n; g -= n; } } }
+    geld = Math.round(geld + zut * (ok[1] ? 1.5 : 1));
+    z.h = h; z.t = GA_BLEIB; Q.a++; Q.b[z.g] = Math.max(alt, h); S.money += geld; S.life += geld; S.total += geld;
+    return { ok, h, geld, kasse: kasse && !geld, w: z.w.slice(), neu: h === 3 && alt < 3, stern: gastStern(S) > st ? gastStern(S) : 0 };
+  }
+
+
   G.Rebenreich = {
     PAL: { TR: PAL_TR, TAKT: PAL_TAKT, SIEGE: PAL_SIEGE, RUNDEN: PAL_RUNDEN }, PALIO, BAHN, bahnTeil, palKost, palBau, palTrain, palPreis, palEnde, palBonus, rennNeu, rennTipp, rennStep, rennPlatz,
     TRU: { TR: TRU_TR, TAKT: TRU_TAKT, VOR: TRU_VOR, RANG: TRU_RANG }, TRUEFFEL, WALD, truKost, truKauf, truTrain, truGes, truStufe, truWert, truKorb, truVerkauf, truSuche, truRiech, truAus, truWeg, truFund, truStart,
+    GA: { Z: GA_Z, LV: GA_LV, STERN: GA_STERN, GERICHTE: GA_GERICHTE, OEL: GA_OEL, TRUE: GA_TRUE, BLEIB: GA_BLEIB }, GAESTE, gastKost, gastZimmer, gastAusbau, gastBuch, gastStern, gastDazu, gastTrank, gastDa, gastKasse, gastLeeren, gastHunger, gastServ,
     ORT, TOS_REN, region, messWeg, reiseOffen, travel, altLauf, altRev, simAlt: () => simAlt,
     OEL: { MAX: OEL_MAX, REIF: OEL_REIF, HELFER: OEL_HELFER, STEINE: OEL_STEINE, GOLD: OEL_GOLD }, oelN, oelKg, oelCap, oelTempo, oelKost, oelMarkt, oelPreis, oelReif, oelVoll, oelBereit, oelSchuettel, oelVerkauf, oelBau,
     DORF, dorfSt, dorfDem, HAFEN, HAF_REN, HAF_PAY, HAF_TAKT, hafSt, hafLoad,
@@ -5168,7 +5313,7 @@ function renderPre() {
   $('p-pre').innerHTML = `<div class="r fyorte"><span class="fyorte-i">${REISE_I[weg ? da : 'it']}</span><div><b>Meine Weingüter</b><span>${!weg ? `Ab ${R.TOS_REN} Renommee kannst du ein zweites in der Toskana gründen.` : S.alt ? `Dein zweites Weingut ${R.ORT[da].wo} arbeitet weiter.` : 'In der Toskana wartet dein zweites Weingut.'}</span></div><button class="btn gold" data-map="reise">Ansehen</button></div>
     <div class="goal"><b>Ziel dieses Weinguts:</b> Baue alle ${R.WINES.length} Rebsorten an, bis hin ${inIt('zur Trockenbeerenauslese', 'zum Brunello')}. Belohnung: doppeltes Renommee beim Neustart.
       <div class="meter"><i style="width:${have / R.WINES.length * 100}%"></i></div>${S.goal ? 'Geschafft! Dein nächster Neustart bringt doppeltes Renommee.' : `${have} von ${R.WINES.length} Rebsorten`}</div>
-    <p>Beim Neustart verkaufst du dein Weingut und fängst mit einem neuen an. Geld, Weinberge, Gefäße, Rebsorten, Personal und Forschung sind dann weg. Du behältst Renommee, Medaillen${S.reg === 'it' && S.pal.da ? ', dein Pferd' : ''}${S.reg === 'it' && S.tru.da ? ', deinen Hund' : ''} und alles aus dem Stammhaus.${S.alt || S.reg === 'it' ? ` Dein Weingut ${R.ORT[da].wo} bleibt, wie es ist.` : ''} Jeder Renommee-Punkt, den du je bekommen hast, hebt alle Preise dauerhaft: die ersten ${R.REN_CAP} Punkte um je ${R.REN_BONUS * 100} %, jeder weitere um ${R.REN_BONUS2 * 100} %.</p>
+    <p>Beim Neustart verkaufst du dein Weingut und fängst mit einem neuen an. Geld, Weinberge, Gefäße, Rebsorten, Personal und Forschung sind dann weg. Du behältst Renommee, Medaillen${S.reg === 'it' && S.pal.da ? ', dein Pferd' : ''}${S.reg === 'it' && S.tru.da ? ', deinen Hund' : ''}${S.reg === 'it' && S.gast.n ? ', die Gästezimmer' : ''} und alles aus dem Stammhaus.${S.alt || S.reg === 'it' ? ` Dein Weingut ${R.ORT[da].wo} bleibt, wie es ist.` : ''} Jeder Renommee-Punkt, den du je bekommen hast, hebt alle Preise dauerhaft: die ersten ${R.REN_CAP} Punkte um je ${R.REN_BONUS * 100} %, jeder weitere um ${R.REN_BONUS2 * 100} %.</p>
     <div class="big"><div><small>Renommee gesamt</small><b>${S.ren}</b></div><div><small>Beim Neustart dazu</small><b id="rgain">+${g + bonus}</b></div><div><small>Gesamtumsatz</small><b id="rtot">${eur(S.total)}</b></div></div>
     <p class="ct" id="rnext"></p>
     <div class="row">${preAsk
@@ -5450,6 +5595,11 @@ function act(a) {
   else if (k === 'oels') { oelTipp(+v); return; }
   else if (k === 'palrenn') { palRennen(false); return; }
   else if (k === 'trulos') { truSuchen(); return; }
+  else if (k === 'gaessen') { gastKueche(+v); return; }
+  else if (k === 'gazimmer') { const n = S.gast.n; ok = R.gastZimmer(S); if (ok) { fySel.gast = n; if (!n) toast('Deine Villa hat jetzt ein Gästezimmer und einen Pool! Der erste Gast ist schon unterwegs.'); } else toast('Dafür reicht dein Geld noch nicht.'); }
+  else if (k === 'gaausbau') ok = R.gastAusbau(S, +v);
+  else if (k === 'gawand') { S.gast.z[gastWahl()].f = +v; ok = true; }
+  else if (k === 'gakasse') { const g = R.gastLeeren(S); ok = g > 0; if (ok) toast(`Zimmergeld eingesammelt: ${eur(g)}!`); }
   else if (k === 'trutr') ok = R.truTrain(S, +v);
   else if (k === 'trufe') { S.tru.fell = +v; ok = true; }
   else if (k === 'trutu') { S.tru.tuch = +v; ok = true; }
@@ -8328,7 +8478,7 @@ const TOSK = (() => {
   // ----- Was sich beim Spielen nicht ändert -----
   const merk = new Map();
   function fest() {
-    const key = (ST.lit ? 'U' : 'T') + gelaende();
+    const key = (ST.lit ? 'U' : 'T') + gelaende() + (S.gast.n ? 'P' : '');
     if (merk.has(key)) { const m = merk.get(key); SH.push(m.sh); GL.push(m.gl); for (const o of m.ob) OB.push(o); return m.bg; }
     const [s0, g0, b0] = [SH, GL, OB]; SH = []; GL = []; OB = [];
     let bg = '';
@@ -8381,7 +8531,7 @@ const TOSK = (() => {
     // Villa mit Garten (das Schild kommt in bild)
     ins(0, () => {
       const n = TOP.length; V.villa(6.2, 1.6); TOP.length = n; V.brunnen(8.6, 7.2);
-      V.garten(4.7, 5.9); V.garten(10.9, 5.9);
+      V.garten(4.7, 5.9); if (!S.gast.n) V.garten(10.9, 5.9); // sonst liegt hier der Pool der Feriengäste
       [[5.4, 5.3], [12.9, 5.3], [7.1, 5.4], [10.3, 5.4]].forEach(([i, j]) => topf(i, j));
       [[4, 1], [4, 2.4], [4, 3.8], [13.6, .8], [13.7, 2.2], [13.8, 3.6]].forEach(([i, j]) => cyp(i, j, 1.05));
     });
@@ -8535,6 +8685,7 @@ const TOSK = (() => {
     ins(1, oelhof);
     ins(2.7, stallhof);
     ins(.9, truWald);
+    ins(0, gaeste);
     // Büros
     const C = ST.roofs, buero = (n, key, i, j, o) => st(i, j, () => casa(i, j, 2.2, 1.9, { key, tag: n, label: n + ' öffnen', ...o }));
     buero('Weinkontor', 'wines', 31.4, 14.9, { wall: V.rosa, h: 44, note: 'wines', extra: L => hangSign(L, .8, 24, ICON.bottle('#7a1a33')) });
@@ -8790,6 +8941,28 @@ const TOSK = (() => {
     const reihe2 = v; v = ''; for (let q = 0, X = X0; X < X1 + .8; X += .85, q++) { const n = rand.length; busch_(X, by + 2.700 + z(q + 160) * .7, 1.500, q * 2 + 1); v += rand[n][1]; const [x, y] = T(X + .4, by + 2.100 + z(q + 190) * .5); if (q % 2) v += farn(x, y, 1.400, l ? '#5a7a3a' : '#5f9a42'); }
     dinge.vorn = `<g ${OL()}>${v}${reihe2}</g>`;
     return [s.join(''), dinge];
+  }
+  // ----- Feriengäste: Pool mit Liegen auf der Terrasse der Villa, anstelle des rechten Gartenbeets -----
+  const POOL = [10.7, 5.75];
+  function gaeste() {
+    const Q = S.gast, [i, j] = POOL; if (!Q) return;
+    const schild = (sub, cl) => an(i + 1, j + 1, () => { const [x, y] = P(i + 1.3, j + 1.2, Q.n ? 66 : 24); TOP.push(nameTag(x, y, 'Feriengäste', sub, 'gast', 'Feriengäste öffnen', Q.n ? '' : null, cl)); });
+    if (!Q.n) { schild('Öffnen · ' + eur(R.gastKost(S)), 'kbuy'); return; }
+    const da = Q.z.filter((z, k) => k < Q.n && z.g >= 0).length, l = ST.lit, lab = 'Feriengäste öffnen';
+    an(i + 1, j + 1, () => {
+      const w = 2.55, d = 1.75, [wa, wb] = l ? ['#2f7fa8', '#7fd6e8'] : ['#4fc3ea', '#a6e6f7'], e = .16;
+      let s = tile(i, j, w, d, '#fff6e2') + tile(i + e, j + e, w - 2 * e, d - 2 * e, wa) + poly([P(i + e, j + e), P(i + w - e, j + e), P(i + w - e, j + e, -5), P(i + e, j + e, -5)], dk(wa, .22), NO) + poly([P(i + e, j + e), P(i + e, j + d - e), P(i + e, j + d - e, -5), P(i + e, j + e, -5)], dk(wa, .12), NO);
+      const wel = [[.6, .5], [1.4, .45], [.9, 1], [1.8, 1.05], [1.3, 1.35]].map(([a, b]) => { const [x, y] = P(i + a, j + b); return `M${r1(x - 6)} ${r1(y)}q3 -2.500 6 0t6 0`; }).join('');
+      s += `<path d="${wel}" stroke="${wb}" stroke-width="1.800" fill="none"/>`; put(i + j - .2, s, 'gast', lab);
+      if (l) { const [x, y] = P(i + w / 2, j + d / 2); FX.push(ell(x, y, 46, 22, 'url(#kglow)')); }
+      // Gäste im Wasser und Schwimmring
+      const kopf = (a, b, h, c) => { const [x, y] = P(i + a, j + b); return `<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="8.500" ry="4" fill="${c}"/><ellipse cx="${r1(x)}" cy="${r1(y - .6)}" rx="4.600" ry="2" fill="${wa}"/><circle cx="${r1(x)}" cy="${r1(y - 6.500)}" r="4.600" fill="#f1c7a0"/><path d="M${r1(x - 4.700)} ${r1(y - 7)}a4.700 4.700 0 0 1 9.400 0q-4.700 -2.500 -9.400 0z" fill="${h}"/>`; };
+      const im = [[.75, .75, '#5a3424', '#ff8fa8'], [1.75, .95, '#e9bd5a', '#ffd54a'], [1.25, .5, '#2a2028', '#8fd05a']].slice(0, Math.min(3, Math.ceil(da / 2))); if (im.length) put(i + j + .6, im.map(q => kopf(...q)).join(''), 'gast', lab);
+      const liege = (a, b, c) => { shBlob(a + .4, b + .2, 12, 5); let g = box(a, b, .9, .4, 5, '#c98a52') + tile(a + .02, b + .02, .86, .36, c, '', 5.5); g += poly([P(a, b, 5), P(a, b + .4, 5), P(a - .2, b + .4, 15), P(a - .2, b, 15)], c); put(a + b + .8, g, 'gast', lab); };
+      const n = Math.min(4, Q.n + 1); [[i + .3, j + 1.95, '#e8505a'], [i + 1.65, j + 1.95, '#3b86d8'], [i + 2.8, j + .3, '#ffc52e'], [i + 2.8, j + 1.15, '#3f9a55']].slice(0, n).forEach(q => liege(...q));
+    });
+    schirm(i + 1.35, j + 2.1, '#e04a3a'); if (Q.n >= 3) schirm(i + 3, j + .95, '#3b86d8');
+    schild(da ? da + (da === 1 ? ' Gast' : ' Gäste') + ' da' : 'Zimmer frei');
   }
   // ----- Kleine Häuser für die Weltkarte „Meine Weingüter“: die Stelle (i, j) liegt bei 0/0, immer in Tagesfarben -----
   function weltTeil(i, j, malen_) {
@@ -9047,7 +9220,7 @@ function weltAuf(ort) {
     $('we-sc').innerHTML = WELT.schild('de', 500, 196, 'Deutschland', sub('de'), wahl === 'de') + WELT.schild('it', 478, 520, 'Toskana', sub('it'), wahl === 'it', offen() ? '' : WELT.SCHLOSS) + WELT.schild('neu', 520, 806, 'Unbekanntes Land', 'Unter den Wolken', wahl === 'neu');
   };
   const chip = (i, t) => `<div>${i}<span>${t}</span></div>`;
-  const wartet = () => `<div class="we-c">${chip(FXI.grape('#4b1838'), 'Zehn neue Reben')}${chip(FYI.store, 'Läden auf der Piazza')}${chip(OEL_I.olive, 'Eigene Ölmühle')}${chip(PAL_I.huf, 'Pferde\u00adrennen')}${chip(TRU_I.tr(0), 'Trüffel\u00adsuche')}</div>`;
+  const wartet = () => `<div class="we-c">${chip(FXI.grape('#4b1838'), 'Zehn neue Reben')}${chip(FYI.store, 'Läden auf der Piazza')}${chip(OEL_I.olive, 'Eigene Ölmühle')}${chip(PAL_I.huf, 'Pferde\u00adrennen')}${chip(TRU_I.tr(0), 'Trüffel\u00adsuche')}${chip(FYI.house, 'Ferien\u00adgäste')}</div>`;
   const zahlen = r => `<div class="we-z"><div>${FYI.coin}<p><small>In der Kasse</small><b id="we-m"></b></p></div><div>${FYI.chart}<p><small>Verdienst</small><b id="we-r"></b></p></div></div>`;
   const knopf = (cl, t, sub) => `<button class="btn gold ${cl}">${t}${sub ? `<small>${sub}</small>` : ''}</button>`;
   // Kartenausschnitt so schieben, dass der gewählte Ort frei zwischen Titel und Tafel liegt. Ist die Toskana noch zu, möglichst mit dem ganzen Weg dorthin
@@ -9575,6 +9748,314 @@ function fyTruTick() {
   setTxt($('tru-pt'), Q.v >= R.TRU.VOR ? 'ausgeruht' : `Nächste in ${rest}`);
   setTxt($('tru-lt'), auf ? 'In den Wald' : `Ausruhen, noch ${rest}`); setTxt($('tru-ls'), auf ? `${Q.v} ${Q.v === 1 ? 'Suche' : 'Suchen'} möglich` : `${huName()} braucht eine Pause`);
   if ($('tru-vp')) { setTxt($('tru-vp'), da ? fyNb(eur(R.truKorb(S))) : '…'); if ($('tru-vk').disabled === da) $('tru-vk').disabled = !da; }
+}
+
+// ---------- Feriengäste: Köpfe, Gerichte, Gläser und Zimmer ----------
+const GA_O = 'stroke="#2a1a0a" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"', GA_HAUT = ['#f8d8ba', '#efbe95', '#d79a6c', '#a86f4a', '#7a4d34'];
+// Aussehen: sk Haut, h Haarfarbe, f Frisur, c Kleidung, d zweite Farbe, x Zubehör
+const GA_KOPF = [
+  { n: 'Signora Rosa', t: 'Oma aus Siena', sk: 1, h: '#d9d4cc', f: 'dutt', c: '#c2486a', d: '#fff4e0', x: ['brille', 'ohrring'], q: 'So gut kocht sonst nur meine Schwester. Sagen Sie ihr das bloß nicht!' },
+  { n: 'Pit', t: 'Wandert quer durch Italien', sk: 0, h: '#c9742e', f: 'wild', c: '#4f8a3f', d: '#e8c25a', x: ['stoppel', 'rucksack'], q: 'Für dieses Essen laufe ich morgen noch einmal vierzig Kilometer.' },
+  { n: 'Emma', t: '9 Jahre, mit Mama und Papa da', sk: 0, h: '#e9bd5a', f: 'zoepfe', c: '#ffb52e', d: '#e8364f', x: ['zahn'], q: 'Papa sagt, wir bleiben für immer hier. Das Essen war sooo gut!' },
+  { n: 'Professor Bruno', t: 'Sucht ständig seine Brille', sk: 1, h: '#efece6', f: 'professor', c: '#6a7f9a', d: '#c94a3a', x: ['schnauz', 'brilleoben', 'fliege'], q: 'Ich habe drei Bücher über Genuss geschrieben. Heute habe ich ihn verstanden.' },
+  { n: 'Carla', t: 'Malt am liebsten Hügel', sk: 2, h: '#3a231a', f: 'bob', c: '#3f8fb0', d: '#ffd75a', x: ['baske', 'farbe'], q: 'Ich wollte den Teller malen. Leider war er zu schnell leer.' },
+  { n: 'Kapitän Olaf', t: 'Zum ersten Mal ohne Schiff', sk: 1, h: '#f2efe8', f: 'kurz', c: '#22406a', d: '#ffd54a', x: ['bart', 'kapitaen'], q: 'Vierzig Jahre auf See, und die beste Küche liegt auf einem Hügel.' },
+  { n: 'Yuki', t: 'Fotografin aus Osaka', sk: 0, h: '#2a2028', f: 'lang', c: '#8a62b8', d: '#ffe3ef', x: ['kamera'], q: 'Zweihundert Fotos vom Essen, kein einziges von der Aussicht.' },
+  { n: 'Toni', t: 'Fährt nur Rennrad', sk: 2, h: '#2b1d16', f: 'kurz', c: '#e8364f', d: '#fff4e0', x: ['helm', 'stoppel'], q: 'Damit komme ich jeden Berg hoch. Und danach wieder hierher.' },
+  { n: 'Amara', t: 'Ärztin aus Nairobi', sk: 4, h: '#23161a', f: 'afro', c: '#2aa198', d: '#fff4e0', x: ['ohrring', 'kette'], q: 'Als Ärztin verordne ich mir dieses Abendessen dreimal täglich.' },
+  { n: 'DJ Luna', t: 'Schläft bis mittags', sk: 3, h: '#e0559a', f: 'undercut', c: '#2b2a44', d: '#5fe0d0', x: ['kopfhoerer', 'ohrring'], q: 'Der Teller hatte mehr Bass als meine ganze Anlage.' },
+  { n: 'Lady Primrose', t: 'Reist mit elf Koffern', sk: 0, h: '#c98f4a', f: 'welle', c: '#e58fb0', d: '#fffaf0', x: ['sonnenhut', 'kette'], q: 'Exquisit! Ich lasse den zwölften Koffer kommen und bleibe.' },
+  { n: 'Don Alfredo', t: 'Singt unter der Dusche', sk: 1, h: '#2b1d16', f: 'glatze', c: '#2b2430', d: '#fffaf0', x: ['schnauz', 'fliege', 'schal'], q: 'Ein Menü in drei Akten, und bei jedem wollte ich Zugabe rufen!' },
+  { n: 'Kommissarin Blum', t: 'Ermittelt auch im Urlaub', sk: 1, h: '#8a3f22', f: 'bob', c: '#c2a06a', d: '#7a5a34', x: ['detektiv', 'lupe'], q: 'Der Fall ist gelöst: Der Koch ist schuldig, und zwar am besten Abend des Jahres.' },
+  { n: 'Zauberer Fidelio', t: 'Sein Kaninchen isst mit', sk: 0, h: '#e9e6f2', f: 'lang', c: '#5a4ab0', d: '#ffd54a', x: ['bart', 'zauberhut'], q: 'Ich habe das Essen verschwinden lassen. Ganz ohne Trick.' },
+  { n: 'Astronautin Nova', t: 'War schon auf dem Mond', sk: 3, h: '#33211c', f: 'locken', c: '#f4f4f0', d: '#f47a2a', x: ['astro'], q: 'Im Weltall kommt das Essen aus der Tube. Ich fliege nie wieder weg.' },
+  { n: 'Gina Gloria', t: 'Filmstar, streng geheim', sk: 1, h: '#f1d06a', f: 'welle', c: '#c41f3a', d: '#ffd54a', x: ['sonnenbrille', 'ohrring', 'kette'], q: 'Für diese Rolle als Gast hätte ich einen Preis verdient. Und Sie erst!' },
+  { n: 'Herr Griesgram', t: 'Restaurantkritiker', sk: 0, h: '#6f6a66', f: 'seite', c: '#4a4a52', d: '#8a8a92', x: ['monokel', 'schnauz', 'braue'], q: 'Ich habe nach einem Fehler gesucht. Drei Teller lang. Fünf Sterne.' },
+  { n: 'Königin Ottilie', t: 'Möchte nicht erkannt werden', sk: 0, h: '#f4f0ea', f: 'dutt', c: '#6a3a9a', d: '#ffd54a', x: ['krone', 'kette', 'ohrring'], q: 'Im Schloss kocht man für mich. Hier kocht man für Menschen. Wunderbar!' }];
+// Kopf und Schultern, 120 x 130. laune: 'wartet', 'froh', 'verliebt', 'naja', 'kaut'
+function gastKopf(k, laune = 'wartet') {
+  const G_ = GA_KOPF[k], sk = GA_HAUT[G_.sk], sd = mix(sk, '#7a2f3a', .22), h = G_.h, hd = mix(h, '#2a1030', .28), hl = lt(h, .3), hat = q => G_.x.includes(q), kind = k === 2, N = 'stroke="none"', p = (d, f, ex = '') => `<path d="${d}" fill="${f}" ${ex}/>`, li = (d, c, w, ex = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+  const hut = hat('kapitaen') || hat('helm') || hat('zauberhut') || hat('detektiv') || hat('sonnenhut'); let s = '';
+  // Haare hinten
+  const F = G_.f;
+  if (hat('rucksack')) s += p('M22 92C16 100 14 116 14 134H40V92ZM98 92C104 100 106 116 106 134H80V92Z', '#b5562f');
+  if (F === 'lang') s += p('M27 52C24 20 96 20 93 52C97 74 97 92 92 104H28C23 92 23 74 27 52Z', h);
+  if (F === 'welle') s += p('M28 48C20 14 100 14 92 48C102 58 90 66 98 78C102 92 90 100 80 98H40C30 100 18 92 22 78C30 66 18 58 28 48Z', h);
+  if (F === 'bob') s += p('M29 50C24 20 96 20 91 50C95 62 95 74 90 82H30C25 74 25 62 29 50Z', h);
+  if (F === 'afro') s += `<circle cx="60" cy="44" r="38" fill="${h}"/>`;
+  if (F === 'locken') s += `<g fill="${h}">${[[32, 50, 13], [30, 66, 12], [88, 50, 13], [90, 66, 12], [40, 32, 14], [60, 25, 15], [80, 32, 14]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}"/>`).join('')}</g><g fill="${h}" ${N}><path d="M32 30H88V70H32Z"/></g>`;
+  if (F === 'dutt') s += `<circle cx="60" cy="17" r="13" fill="${h}"/>` + li('M53 14q7 -5 13 1', hd, 2);
+  if (F === 'zoepfe') s += [-1, 1].map(q => { const x = 60 + q * 35; return p(`M${x - q * 6} 52C${x + q * 12} 50 ${x + q * 15} 74 ${x + q * 6} 88C${x - q * 5} 82 ${x - q * 8} 66 ${x - q * 6} 52Z`, h) + `<circle cx="${x - q * 3}" cy="53" r="4.500" fill="${G_.d}"/>`; }).join('');
+  if (F === 'professor') s += p('M32 60C16 62 14 48 24 44C14 36 24 24 34 30H86C96 24 106 36 96 44C106 48 104 62 88 60Z', h);
+  if (hat('astro')) s += `<circle cx="60" cy="54" r="44" fill="#dff0f6"/>`;
+  // Hals und Kleidung
+  s += p('M51 76H69V98C69 104 51 104 51 98Z', sd);
+  s += p('M12 134C12 108 26 98 48 94C52 103 68 103 72 94C94 98 108 108 108 134Z', G_.c);
+  if (hat('schal')) s += p('M44 95C50 108 48 122 46 134H36C36 118 38 104 44 95ZM76 95C70 108 72 122 74 134H84C84 118 82 104 76 95Z', '#fffaf0');
+  if (k === 5) s += p('M48 94L60 116L72 94C78 95 82 96 84 98L62 134H58L36 98C38 96 42 95 48 94Z', '#fffaf0') + p('M54 100H66L63 134H57Z', '#22406a') + `<circle cx="34" cy="120" r="2.600" fill="${G_.d}"/><circle cx="86" cy="120" r="2.600" fill="${G_.d}"/>`;
+  if (k === 0) s += p('M46 94C48 108 56 112 60 113C64 112 72 108 74 94L82 97C80 114 68 122 60 123C52 122 40 114 38 97Z', G_.d);
+  if (k === 7) s += p('M30 101C28 112 28 124 28 134H40C39 120 40 108 43 96ZM90 101C92 112 92 124 92 134H80C81 120 80 108 77 96Z', G_.d) + li('M60 103V134', '#2a1a0a', 1.800);
+  if (k === 12) s += p('M46 94L58 118L50 126L32 100ZM74 94L62 118L70 126L88 100Z', G_.d);
+  if (k === 13) s += [[28, 118], [44, 126], [78, 124], [94, 116], [60, 130]].map(([a, b]) => fyStar(a, b, 5, G_.d, `stroke="#2a1a0a" stroke-width="1.200"`)).join('');
+  if (k === 14) s += p('M36 98C40 112 80 112 84 98C92 100 92 106 88 110C78 120 42 120 32 110C28 106 28 100 36 98Z', '#cfd8de') + `<rect x="30" y="121" width="16" height="9" rx="2" fill="${G_.d}"/><circle cx="84" cy="126" r="4.500" fill="#2f7fd6"/>`;
+  if (k === 16) s += p('M46 94L60 124L74 94L82 97L64 134H56L38 97Z', '#fffaf0') + p('M56 102H64L66 128L60 134L54 128Z', '#7a1a33');
+  if (k === 17) s += p('M22 104C40 96 40 104 60 116C80 104 80 96 98 104C92 120 76 126 60 127C44 126 28 120 22 104Z', '#fffaf0') + `<g fill="#2a1a0a" ${N}>${[[36, 108], [48, 116], [60, 121], [72, 116], [84, 108]].map(([a, b]) => `<ellipse cx="${a}" cy="${b}" rx="1.600" ry="2.600"/>`).join('')}</g>`;
+  if (k === 11) s += p('M48 94L60 122L72 94C80 95 84 97 86 99L64 134H56L34 99C36 97 40 95 48 94Z', '#fffaf0');
+  if (k === 1) s += li('M30 100C34 112 34 124 34 134M90 100C86 112 86 124 86 134', '#7a3a1c', 5.500);
+  if (k === 9) s += li('M34 118H86', G_.d, 4) + li('M36 126H84', '#e0559a', 3);
+  if (hat('farbe')) s += `<circle cx="32" cy="116" r="4" fill="#e8364f"/><circle cx="84" cy="122" r="5" fill="#ffd75a"/><circle cx="74" cy="112" r="3" fill="#8fd05a"/>`;
+  // Kopf
+  s += [-1, 1].map(q => `<ellipse cx="${60 + q * 28}" cy="58" rx="6" ry="7.500" fill="${sk}"/>`).join('') + p('M32 50C31 24 89 24 88 50C89 72 78 87 60 87C42 87 31 72 32 50Z', sk);
+  s += p('M88 50C89 72 78 87 60 87C54 87 49 85.500 45 83C66 84 80 66 78 36C84 40 88 44 88 50Z', sd, `${N} opacity=".5"`);
+  if (hat('stoppel')) s += p('M36 64C38 80 48 86 60 86C72 86 82 80 84 64C78 72 70 71 60 71C50 71 42 72 36 64Z', mix(sk, h, .38), N);
+  // Gesicht
+  const froh = laune === 'froh' || laune === 'verliebt', by = (froh ? -2 : laune === 'naja' ? 1 : 0) + 44, br = hat('braue') ? 4.200 : 2.800, bc = G_.h === '#f2efe8' || F === 'dutt' || k === 13 || k === 3 ? '#8a8078' : hd;
+  if (!hat('sonnenbrille')) {
+    s += [-1, 1].map(q => { const x = 60 + q * 12.500; return li(laune === 'naja' || hat('braue') && !froh ? `M${x - 5.500} ${by + (q < 0 ? -1 : 3) + (hat('braue') ? q * -1 : 0)}Q${x} ${by - 1} ${x + 5.500} ${by + (q < 0 ? 3 : -1)}` : `M${x - 5.500} ${by + 1}Q${x} ${by - 4} ${x + 5.500} ${by + 1}`, bc, br) + (laune === 'verliebt' ? p(`M${x} ${61}C${x - 9} 54 ${x - 5} 48 ${x} 52C${x + 5} 48 ${x + 9} 54 ${x} 61Z`, '#e8364f', 'stroke-width="1.600"') : laune === 'kaut' ? li(`M${x - 4.500} 55Q${x} 50 ${x + 4.500} 55`, '#2a1a0a', 2.800) : `<ellipse cx="${x}" cy="54" rx="${kind ? 4 : 3.500}" ry="${kind ? 5 : 4.400}" fill="#2a1a0a" ${N}/><circle cx="${x - 1.200}" cy="52.300" r="1.400" fill="#fff" ${N}/>`); }).join('');
+  }
+  s += [-1, 1].map(q => `<ellipse cx="${60 + q * 19}" cy="65" rx="5.500" ry="3.600" fill="#f0556a" opacity="${froh ? .5 : .28}" ${N}/>`).join('') + li('M58 60Q56 66 61 66', mix(sk, '#5a1a1a', .45), 2.200);
+  if (kind) s += [[48, 62], [52, 64.500], [68, 64.500], [72, 62]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1" fill="#c97a4e" ${N}/>`).join('');
+  const bart = hat('bart'), mund = { wartet: 'M54 75Q60 78 66 75', naja: 'M53 77Q60 72.500 67 77' }[laune];
+  if (bart) s += p('M33 60C34 68 40 70 46 69C52 66 68 66 74 69C80 70 86 68 87 60C92 82 80 ' + (k === 13 ? '128 60 130C40 128' : '104 60 105C40 104') + ' 28 82 33 60Z', G_.h);
+  if (laune === 'kaut') s += `<ellipse cx="62" cy="76" rx="5" ry="3.600" fill="#8a2a34" stroke-width="2"/>`; else if (froh) s += p('M50 72Q60 74 70 72C70 82 50 82 50 72Z', '#8a2a34', 'stroke-width="2.200"') + p('M52.500 73.200Q60 75 67.500 73.200L66.500 76H53.500Z', '#fff', N) + (hat('zahn') ? `<rect x="58" y="73" width="4" height="4" fill="#8a2a34" ${N}/>` : ''); else s += li(mund, '#2a1a0a', 2.800);
+  if (hat('schnauz')) s += p('M60 68C54 64 46 68 42 74C50 76 56 75 60 71C64 75 70 76 78 74C74 68 66 64 60 68Z', k === 3 ? G_.h : k === 16 ? '#6f6a66' : '#2b1d16', 'stroke-width="2"');
+  // Haare vorn
+  const vorn = { kurz: 'M31 50C28 26 46 18 62 19C80 19 92 28 89 50C86 42 84 38 80 36C66 40 50 38 40 35C36 39 33 43 31 50Z', wild: 'M31 52C26 38 30 30 28 24L38 27L42 15L52 23L62 12L70 22L82 16L83 28L93 30C90 36 92 42 89 52C86 44 82 40 78 38C64 44 48 40 42 38C36 42 34 46 31 52Z',
+    dutt: 'M31 52C28 28 44 22 60 22C76 22 92 28 89 52C84 40 72 34 60 33C48 34 36 40 31 52Z', zoepfe: 'M31 54C27 28 44 20 60 20C76 20 93 28 89 54C86 44 80 38 74 36C60 46 44 44 40 38C35 42 33 48 31 54Z', bob: 'M31 56C26 26 46 20 60 20C76 20 94 26 89 56C88 46 86 42 82 38C68 44 48 42 38 38C34 44 32 48 31 56Z',
+    lang: 'M31 56C26 26 46 20 60 20C76 20 94 26 89 56C88 46 84 38 60 30C38 38 32 46 31 56Z', welle: 'M31 54C24 26 46 18 58 20C78 16 96 30 89 54C88 40 76 36 66 31C56 40 38 40 31 54Z', seite: 'M31 52C28 26 50 18 66 20C82 21 92 30 89 50C86 42 84 36 78 33C62 33 46 38 38 40C34 44 32 48 31 52Z',
+    afro: 'M31 50C32 30 88 30 89 50C82 38 72 36 60 36C48 36 38 38 31 50Z', locken: 'M31 52C30 34 38 28 46 33C52 24 66 24 72 32C82 28 90 38 89 52C84 46 82 42 76 42C70 46 64 42 60 40C54 46 46 44 42 42C36 44 34 48 31 52Z', undercut: 'M33 40C36 16 82 8 92 30C96 40 92 52 88 58C88 46 84 40 76 38C62 38 46 40 33 40Z' }[F];
+  if (vorn && !(hut && F !== 'welle' && F !== 'lang' && F !== 'bob')) s += p(vorn, h);
+  if (F === 'undercut') s += p('M31 54C31 46 32 42 34 40L38 41C36 46 35 50 35 56Z', hd, N);
+  if (F === 'glatze') s += p('M31 58C27 50 30 40 35 38C37 44 36 52 35 58ZM89 58C93 50 90 40 85 38C83 44 84 52 85 58Z', h) + li('M50 30q8 -4 16 0', lt(sk, .5), 3);
+  if (F === 'professor') s += li('M52 28q6 -8 8 0M62 28q4 -8 8 -1', h, 4);
+  if (hut && F === 'kurz') s += p('M31 56C30 48 32 42 35 40L38 44C36 48 35 52 35 57ZM89 56C90 48 88 42 85 40L82 44C84 48 85 52 85 57Z', h);
+  // Zubehör
+  const B = c => `<g fill="none" stroke="${c}" stroke-width="2.600"><circle cx="47" cy="54" r="8.500"/><circle cx="73" cy="54" r="8.500"/><path d="M55.500 53Q60 50 64.500 53M38.500 52L32 50M81.500 52L88 50"/></g>`;
+  if (hat('brille')) s += B('#a8324a'); if (hat('brilleoben')) s += `<g transform="translate(0 -24)">${B('#5a4030')}</g>`;
+  if (hat('sonnenbrille')) s += p('M36 48H58C58 60 54 65 47 65C40 65 36 59 36 48ZM62 48H84C84 59 80 65 73 65C66 65 62 60 62 48Z', '#3a2430') + li('M57 49H63M36 50L31 48M84 50L89 48', '#2a1a0a', 3) + li('M41 52l6 6M67 52l6 6', '#fff', 2, 'opacity=".5"');
+  if (hat('monokel')) s += `<circle cx="73" cy="54" r="9" fill="#dff4ff" fill-opacity=".4" stroke="#c98f1a" stroke-width="3"/>` + li('M81 59C88 70 88 86 82 100', '#c98f1a', 1.800);
+  if (hat('ohrring')) s += [-1, 1].map(q => `<circle cx="${60 + q * 29}" cy="69" r="3.300" fill="#ffd54a" stroke-width="1.600"/>`).join('');
+  if (hat('kette')) s += `<g fill="${k === 8 || k === 17 ? '#ffd54a' : '#fffaf0'}" stroke-width="1.400">${[[46, 97], [50, 102], [55, 105.500], [60, 107], [65, 105.500], [70, 102], [74, 97]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="3"/>`).join('')}</g>`;
+  if (hat('fliege')) s += p('M60 101L46 94V109ZM60 101L74 94V109Z', k === 3 ? G_.d : '#e8364f') + `<circle cx="60" cy="101.500" r="3.500" fill="${k === 3 ? '#8a2a20' : '#a8182c'}"/>`;
+  if (hat('kamera')) s += li('M40 97L46 114M80 97L74 114', '#3a2a22', 3) + `<rect x="42" y="110" width="36" height="22" rx="4" fill="#3a3540"/><circle cx="60" cy="121" r="8" fill="#8fc6e8"/><circle cx="60" cy="121" r="3.500" fill="#2a3a5a" ${N}/><rect x="47" y="106" width="9" height="5" fill="#c9d2d8"/>`;
+  if (hat('lupe')) s += li('M90 118L98 132', '#7a4a2a', 6) + `<circle cx="86" cy="110" r="10" fill="#dff4ff" fill-opacity=".85"/>` + li('M81 107q3 -4 7 -3', '#fff', 2);
+  if (hat('baske')) s += p('M30 36C24 20 50 8 74 12C94 14 100 28 90 34C70 28 48 30 30 36Z', '#c2283a') + li('M66 12q0 -5 3 -6', '#2a1a0a', 3.500);
+  if (hat('kapitaen')) s += p('M28 32C24 16 40 10 60 10C80 10 96 16 92 32C82 26 38 26 28 32Z', '#fffaf0') + p('M30 32C40 26 80 26 90 32L89 40C80 35 40 35 31 40Z', '#22406a') + p('M36 39C44 35 76 35 84 39C80 47 40 47 36 39Z', '#2b2430') + `<circle cx="60" cy="24" r="5" fill="#ffd54a" stroke-width="1.800"/>`;
+  if (hat('helm')) s += p('M28 42C24 18 44 8 62 9C84 10 96 24 92 42C80 36 40 36 28 42Z', '#ffc52e') + p('M40 32C42 22 50 16 58 15L56 31ZM64 15C74 16 82 23 83 32L68 31Z', '#7a4a1a', 'stroke-width="1.800"') + li('M34 42C34 60 42 80 58 88', '#3a2a22', 2.600);
+  if (hat('sonnenhut')) s += `<ellipse cx="60" cy="33" rx="54" ry="14" fill="#f3dca0"/>` + p('M36 32C36 6 84 6 84 32C72 38 48 38 36 32Z', '#f8e8bc') + p('M36 32C36 28 36 26 37 23C50 29 70 29 83 23C84 26 84 28 84 32C72 38 48 38 36 32Z', '#e0559a') + `<circle cx="78" cy="29" r="6" fill="#fff"/><circle cx="78" cy="29" r="2.400" fill="#ffc52e" ${N}/>`;
+  if (hat('zauberhut')) s += p('M36 32C44 14 52 2 70 -8C66 4 78 18 84 32C72 38 48 38 36 32Z', '#5a4ab0') + `<ellipse cx="60" cy="34" rx="40" ry="9" fill="#6f5ec8"/>` + p('M38 29C50 35 70 35 82 28L84 33C72 39 48 39 36 33Z', '#ffd54a', 'stroke-width="1.800"') + fyStar(60, 15, 6, '#ffd54a', 'stroke="#2a1a0a" stroke-width="1.400"');
+  if (hat('detektiv')) s += p('M30 34C28 12 44 6 60 6C76 6 92 12 90 34C78 28 42 28 30 34Z', '#b08a54') + li('M45 10Q42 22 43 30M60 6V28M75 10Q78 22 77 30', '#7a5a34', 1.800) + p('M22 40C28 30 40 28 60 28C80 28 92 30 98 40C84 34 76 36 60 36C44 36 36 34 22 40Z', '#8f6c3e');
+  if (hat('krone')) s += p('M36 30L32 6L46 17L60 0L74 17L88 6L84 30C72 25 48 25 36 30Z', '#ffd54a') + `<circle cx="60" cy="19" r="4" fill="#e8364f" stroke-width="1.600"/><circle cx="44" cy="22" r="2.800" fill="#2f7fd6" stroke-width="1.400"/><circle cx="76" cy="22" r="2.800" fill="#2f9a55" stroke-width="1.400"/>`;
+  if (hat('kopfhoerer')) s += li('M29 54C26 10 94 10 91 54', '#2a1a0a', 9) + li('M29 54C26 10 94 10 91 54', '#5fe0d0', 4.500) + `<rect x="21" y="46" width="13" height="24" rx="6" fill="#5fe0d0"/><rect x="86" y="46" width="13" height="24" rx="6" fill="#5fe0d0"/>`;
+  if (hat('astro')) s += `<circle cx="60" cy="54" r="44" fill="none" stroke="#2a1a0a" stroke-width="9"/><circle cx="60" cy="54" r="44" fill="none" stroke="#f4f4f0" stroke-width="4.500"/>` + li('M30 34C35 24 42 18 50 16', '#fff', 5);
+  return `<g ${GA_O}>${s}</g>`;
+}
+const gastSvg = (k, laune, cl = '') => `<svg viewBox="0 -10 120 140"${cl ? ` class="${cl}"` : ''} aria-hidden="true">${gastKopf(k, laune)}</svg>`;
+
+// Gerichte auf dem Teller (128 x 84, Mitte 0/0). d = was darüber kommt
+const GA_ESSEN = ['Bruschetta', 'Salat', 'Pizza', 'Pici-Nudeln', 'Ribollita', 'Fisch', 'Bistecca', 'Risotto'], GA_DAZU = ['Kräuter', 'Peperoncino', 'Parmesan', 'Olivenöl', 'Trüffel'], GA_GLAS = ['Weißwein', 'Rotwein', 'Spumante', 'Vin Santo', 'Limonade'];
+const gaBlatt = (x, y, w, c = '#4f9a3c', k = 1) => `<path transform="translate(${x} ${y}) rotate(${w}) scale(${k})" d="M-6 0C-3 -5 4 -5 7 0C4 4 -3 4 -6 0Z" fill="${c}" stroke-width="1.500"/>`;
+function gaGericht(g) {
+  const O = (x, y, a, b, f, ex = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${ex}/>`, N = 'stroke="none"', li = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  return [
+    () => [[-26, 2, -8], [24, -6, 6], [4, 10, -2]].map(([x, y, w]) => `<g transform="translate(${x} ${y}) rotate(${w})"><path d="M-24 2C-26 -10 -10 -15 4 -14C20 -14 27 -6 25 3C22 11 -20 12 -24 2Z" fill="#c9833e"/><path d="M-20 -1C-21 -9 -8 -12 4 -11C17 -11 22 -6 21 0C18 6 -17 7 -20 -1Z" fill="#f3cf8c" stroke-width="1.400"/>${[[-11, -3], [-2, -7], [7, -4], [1, 0], [13, -2], [-8, 2]].map(([a, b]) => `<rect x="${a - 4}" y="${b - 3}" width="8" height="6.500" rx="2" fill="#e8442f" stroke-width="1.200"/>`).join('')}</g>`).join(''),
+    () => O(0, 2, 42, 20, '#7fbf4a') + [[-26, -4, 20], [-10, -13, -30], [10, -14, 24], [27, -4, -16], [-18, 8, -10], [16, 9, 12], [0, 0, 0]].map(([x, y, w], q) => `<path transform="translate(${x} ${y}) rotate(${w})" d="M-15 3C-17 -8 -8 -13 0 -10C9 -14 17 -6 14 3C8 10 -9 10 -15 3Z" fill="${['#8fd052', '#6cb03e', '#a6dc68'][q % 3]}" stroke-width="1.600"/>`).join('') + [[-20, -2], [4, -8], [22, 4], [-4, 8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#e8442f" stroke-width="1.500"/><circle cx="${x - 1.500}" cy="${y - 1.500}" r="1.200" fill="#fff" ${N}/>`).join('') + [[-9, -3], [14, -3]].map(([x, y]) => O(x, y, 6, 4, '#e8f4b0', 'stroke-width="1.400"')).join(''),
+    () => O(0, 0, 52, 25, '#d1843a') + O(0, -1, 44, 20, '#e8502f', 'stroke-width="1.600"') + [[-24, -4, 9, 5], [-6, -11, 9, 4.500], [17, -8, 10, 5], [27, 5, 8, 4], [2, 3, 10, 5], [-18, 9, 9, 4]].map(([x, y, a, b]) => O(x, y, a, b, '#fff0c4', 'stroke-width="1.200"')).join('') + li('M0 -1L0 24M0 -1L46 8M0 -1L38 -15M0 -1L-14 -24M0 -1L-48 -6M0 -1L-34 17', '#a8401f', 1.800),
+    () => O(0, 6, 40, 17, '#f0c868') + li('M-34 4C-20 -14 4 20 32 0M-30 10C-10 -8 12 16 34 6M-26 -4C-8 -16 10 6 28 -8M-20 -9C0 -20 16 -2 20 -13M-36 2C-26 22 20 26 36 8M-14 -14C2 -22 12 -14 8 -8', '#a8742a', 7.500) + li('M-34 4C-20 -14 4 20 32 0M-30 10C-10 -8 12 16 34 6M-26 -4C-8 -16 10 6 28 -8M-20 -9C0 -20 16 -2 20 -13M-36 2C-26 22 20 26 36 8M-14 -14C2 -22 12 -14 8 -8', '#f8dd8c', 4.800) + '<path d="M-16 -9C-14 -18 14 -20 17 -9C12 -2 -11 -1 -16 -9Z" fill="#d8402a"/>',
+    () => '<path d="M-48 -8C-46 22 -26 28 0 28C26 28 46 22 48 -8Z" fill="#c9583a"/><path d="M-42 6C-20 14 20 14 42 6" fill="none" stroke="#f3cf8c" stroke-width="3"/>' + O(0, -8, 48, 17, '#e07a50') + O(0, -7, 41, 13, '#c98a2e', 'stroke-width="1.600"') + [[-22, -8], [-6, -13], [12, -11], [25, -6], [2, -4], [-14, -2]].map(([x, y], q) => q % 2 ? O(x, y, 5, 3.500, '#fff0d0', 'stroke-width="1.200"') : `<rect x="${x - 4}" y="${y - 3}" width="9" height="6" rx="1.500" fill="#f08a2e" stroke-width="1.200"/>`).join('') + gaBlatt(18, -3, 20, '#3f7f33', 1.100) + gaBlatt(-12, -10, -30, '#3f7f33', 1.100),
+    () => '<path d="M-46 0C-30 -20 8 -22 26 -4L46 -16C42 -4 42 6 46 16L26 6C8 22 -30 18 -46 0Z" fill="#8fb6c8"/><path d="M-46 0C-30 16 8 18 26 6C10 14 -26 10 -46 0Z" fill="#dcebf0" stroke="none"/><circle cx="-34" cy="-3" r="3" fill="#fff" stroke-width="1.500"/><circle cx="-34" cy="-3" r="1.200" fill="#2a1a0a" stroke="none"/>' + li('M-24 -12Q-19 0 -24 11M-8 -9q4 4 0 8M4 -8q4 4 0 8M14 -5q3 3 0 6', '#5a8296', 2) + [[-6, 20], [16, 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#ffe04a" stroke-width="1.600"/><path d="M${x} ${y - 6}V${y + 6}M${x - 6} ${y}H${x + 6}" stroke="#fff6c0" stroke-width="1.600"/>`).join(''),
+    () => '<path d="M-44 4C-48 -14 -26 -22 -4 -20C20 -26 46 -16 44 2C42 20 18 24 0 20C-20 26 -42 20 -44 4Z" fill="#8a4a2a"/><path d="M-38 0C-40 -12 -24 -17 -4 -15C18 -20 38 -12 37 0C36 11 16 14 0 11C-18 16 -36 12 -38 0Z" fill="#c4643c" stroke="none"/>' + li('M-28 -13L-16 12M-12 -16L0 11M6 -17L18 11M22 -15L32 6', '#5a2a16', 3.500) + '<path d="M-10 -20C-6 -8 -8 4 -4 20" fill="none" stroke="#fff0d8" stroke-width="7"/><path d="M-24 -21C-12 -27 0 -26 8 -21L4 -14C-4 -18 -12 -18 -20 -14Z" fill="#fff4e0"/>',
+    () => '<path d="M-42 8C-44 -8 -22 -22 0 -21C24 -22 44 -8 42 8C36 22 -36 22 -42 8Z" fill="#f6dc92"/>' + [[-28, 4], [-20, -7], [-10, 6], [-6, -12], [2, -2], [12, -12], [14, 8], [24, -3], [32, 6], [-16, 13], [4, 14], [22, 14], [-32, 10]].map(([x, y], q) => `<ellipse cx="${x}" cy="${y}" rx="4.600" ry="2.400" transform="rotate(${q * 47 % 180} ${x} ${y})" fill="#fff6d4" stroke="#c99c44" stroke-width="1.200"/>`).join('') + [[-24, -2], [8, 4], [20, -9]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#7fbf4a" stroke-width="1.200"/>`).join('')
+  ][g]();
+}
+function gaDrauf(d) {
+  if (d === 0) return [[-22, -10, 20], [4, -14, -24], [24, -2, 40], [-6, 4, 0], [12, 12, -14], [-28, 8, -40]].map(([x, y, w], q) => gaBlatt(x, y, w, q % 2 ? '#3f8a34' : '#5fb044', 1.250)).join('');
+  if (d === 1) return '<path d="M-26 -4C-14 -18 10 -20 26 -10C32 -7 32 -3 27 -4C12 -10 -8 -8 -20 2C-26 5 -30 1 -26 -4Z" fill="#e02a24"/><path d="M27 -5C31 -10 35 -10 37 -8" fill="none" stroke="#3f8a34" stroke-width="4"/>' + [[-12, 8], [4, 5], [16, 8], [-2, 13], [24, 3], [-24, 11]].map(([x, y]) => `<rect x="${x - 2.500}" y="${y - 1.500}" width="5" height="3.200" rx="1" fill="#ff5a3a" stroke-width="1"/>`).join('');
+  if (d === 2) return '<path d="M-20 0C-24 -9 -12 -17 0 -16C13 -18 24 -9 20 0C14 6 -14 6 -20 0Z" fill="#fff6d8"/>' + [[-28, 6, 20], [-14, 11, -15], [2, 9, 30], [18, 9, -25], [29, 3, 12], [-24, -7, 60], [25, -9, -50]].map(([x, y, w]) => `<rect x="-6" y="-1.800" width="12" height="3.600" rx="1.500" transform="translate(${x} ${y}) rotate(${w})" fill="#fff6d8" stroke-width="1.200"/>`).join('') + '<path d="M-12 -5l8 -5M-2 -3l9 -6M8 -2l6 -5" stroke="#e0c070" stroke-width="1.600"/>';
+  if (d === 3) return '<path d="M-32 2C-22 -14 -14 12 -4 -4C4 -16 12 10 20 -6C24 -13 32 -8 33 0" fill="none" stroke="#2a1a0a" stroke-width="7"/><path d="M-32 2C-22 -14 -14 12 -4 -4C4 -16 12 10 20 -6C24 -13 32 -8 33 0" fill="none" stroke="#c9c22e" stroke-width="4"/>' + [[-24, 11, 4], [0, 12, 5], [24, 9, 4], [12, -14, 3]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r * 1.300}" ry="${r * .8}" fill="#dcd84a" stroke-width="1.300"/>`).join('');
+  return [[-22, -4, -12], [-8, -11, 8], [8, -8, -6], [22, -2, 14], [-14, 7, 10], [4, 5, -10], [18, 10, 4]].map(([x, y, w]) => `<g transform="translate(${x} ${y}) rotate(${w})"><ellipse rx="9.500" ry="5.600" fill="#4a3a36"/><ellipse rx="7" ry="3.800" fill="#b99a86" stroke="none"/><path d="M-5 0q3 -3 5 0t5 -1M-3 2q3 -1 6 0" fill="none" stroke="#fff0e0" stroke-width="1"/></g>`).join('');
+}
+function gaTeller(g, d) { // Teller von schräg oben, mit oder ohne Essen
+  const sup = g === 4;
+  return `<g ${GA_O}>${sup ? '' : '<ellipse cx="0" cy="5" rx="66" ry="32" fill="#fffaf0"/><ellipse cx="0" cy="3" rx="50" ry="23" fill="#f3e6cc" stroke="#d9b98a" stroke-width="1.600"/>'}${g >= 0 ? gaGericht(g) : ''}${d >= 0 ? `<g transform="translate(0 ${sup ? -8 : g < 0 ? 2 : 0}) scale(${sup ? .85 : 1})">${gaDrauf(d)}</g>` : ''}</g>`;
+}
+function gaGlas(t) { // 40 x 78, Fuß bei 0/0
+  const st = '<path d="M0 -30V-4" fill="none" stroke-width="4"/><ellipse cx="0" cy="-3" rx="12" ry="4" fill="#eaf6fa"/>', bl = L => L.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.700" fill="#fff" stroke="none"/>`).join('');
+  return `<g ${GA_O}>${t < 0 ? st + '<path d="M-14 -72C-17 -46 -10 -31 0 -30C10 -31 17 -46 14 -72Z" fill="#eaf6fa" fill-opacity=".8"/>' : [
+    () => st + '<path d="M-13 -72C-16 -46 -9 -31 0 -30C9 -31 16 -46 13 -72Z" fill="#eaf6fa" fill-opacity=".85"/><path d="M-14.300 -56C-14 -42 -8 -32.500 0 -31.500C8 -32.500 14 -42 14.300 -56Z" fill="#f3e27a" stroke-width="1.400"/>',
+    () => st + '<path d="M-16 -72C-20 -46 -12 -31 0 -30C12 -31 20 -46 16 -72Z" fill="#eaf6fa" fill-opacity=".85"/><path d="M-17.700 -56C-17 -42 -10 -32.500 0 -31.500C10 -32.500 17 -42 17.700 -56Z" fill="#9a1a34" stroke-width="1.400"/>',
+    () => st + '<path d="M-9 -78C-10 -52 -7 -31 0 -30C7 -31 10 -52 9 -78Z" fill="#eaf6fa" fill-opacity=".85"/><path d="M-9.300 -68C-9 -48 -6 -32.500 0 -31.500C6 -32.500 9 -48 9.300 -68Z" fill="#f8e28a" stroke-width="1.400"/>' + bl([[-3, -62], [3, -56], [-2, -48], [2, -42], [0, -70], [4, -65]]) + '<circle cx="-5" cy="-84" r="2" fill="#fff" stroke-width="1.200"/><circle cx="4" cy="-87" r="2.500" fill="#fff" stroke-width="1.200"/>',
+    () => '<path d="M0 -24V-4" fill="none" stroke-width="4"/><ellipse cx="0" cy="-3" rx="10" ry="3.500" fill="#eaf6fa"/><path d="M-10 -54C-13 -36 -8 -25 0 -24C8 -25 13 -36 10 -54Z" fill="#eaf6fa" fill-opacity=".85"/><path d="M-11 -44C-11 -33 -6 -26 0 -25.500C6 -26 11 -33 11 -44Z" fill="#e0922a" stroke-width="1.400"/>',
+    () => '<path d="M6 -62L14 -82" stroke="#2a1a0a" stroke-width="6"/><path d="M6 -62L14 -82" stroke="#e8364f" stroke-width="3"/><path d="M-14 -62H14L11 -4C6 -1 -6 -1 -11 -4Z" fill="#eaf6fa" fill-opacity=".85"/><path d="M-13.400 -51H13.400L11 -5C6 -2.500 -6 -2.500 -11 -5Z" fill="#fff08a" stroke-width="1.400"/><rect x="-8" y="-46" width="9" height="9" rx="2" fill="#fff" fill-opacity=".8" stroke-width="1.200" transform="rotate(-12 -4 -42)"/><circle cx="-13" cy="-62" r="8.500" fill="#ffe04a"/><circle cx="-13" cy="-62" r="5" fill="#fff6b0" stroke-width="1"/>'
+  ][t]()}</g>`;
+}
+const gaIcon = (art, k) => art === 0 ? `<svg viewBox="-68 -34 136 76" aria-hidden="true">${gaTeller(k, -1)}</svg>` : art === 1 ? `<svg viewBox="-42 -28 84 50" aria-hidden="true"><g ${GA_O}>${gaDrauf(k)}</g></svg>` : `<svg viewBox="-30 -92 60 94" aria-hidden="true">${gaGlas(k)}</svg>`;
+
+// Wünsche der Gäste: je Eintrag zwei leichte Sätze (0, 1) und zwei zum Knobeln (2, 3). Jeder Satz passt nur auf einen Eintrag seiner Reihe
+const GA_SATZ = [[
+  ['Geröstetes Brot mit Tomaten, das wäre fein.', 'Ich hätte gern etwas auf knusprigem Brot.', 'Drei kleine Scheiben, und jeder Bissen kracht.', 'Gestern war es ein Laib, heute liegen Tomaten darauf.'],
+  ['Einen frischen Salat, bitte.', 'Heute bitte nur etwas Grünes.', 'Ein Kaninchen wäre neidisch auf meinen Teller.', 'Bitte etwas, das nie einen Herd gesehen hat.'],
+  ['Bitte etwas Rundes aus dem Holzofen.', 'Eine Pizza, was sonst?', 'Ich nehme acht gleiche Stücke, bitte.', 'Rund wie ein Wagenrad und heiß wie ein Vulkan.'],
+  ['Ich habe Lust auf Pasta!', 'Lange Nudeln, bitte.', 'Etwas, das ich um die Gabel wickeln kann.', 'Jeden Faden hat der Koch einzeln gerollt.'],
+  ['Eine warme Suppe wäre schön.', 'Einen Eintopf mit Bohnen, bitte.', 'Bitte etwas, in das ich mein Brot tunken kann.', 'Aus dem großen Topf, bis ich den Boden der Schüssel sehe.'],
+  ['Heute ist Fischtag.', 'Am liebsten etwas aus dem Meer.', 'Gestern konnte mein Essen noch schwimmen.', 'Bitte mit Zitrone, aber ohne Gräten.'],
+  ['Ein großes Steak, bitte!', 'Ich habe Hunger auf richtig viel Fleisch.', 'Außen dunkel vom Grill, innen rosa.', 'Den Knochen nehme ich für meinen Hund mit.'],
+  ['Etwas Cremiges mit Reis, bitte.', 'Ein Reisgericht wäre wunderbar.', 'Tausend kleine Körner, alle schön sämig.', 'Dafür muss der Koch zwanzig Minuten lang rühren.']
+], [
+  ['Mit frischen Kräutern darüber.', 'Bitte ein paar grüne Blätter obendrauf.', 'Es soll nach dem Beet hinter der Küche duften.', 'Was darauf kommt, haben Sie eben erst gepflückt.'],
+  ['Und gern richtig scharf!', 'Mit Peperoncino, ich vertrage das!', 'Danach brauche ich vermutlich die Feuerwehr.', 'Klein, rot und mit viel Temperament.'],
+  ['Mit viel geriebenem Käse.', 'Bitte Parmesan darüber, nicht sparen!', 'Darauf soll es schneien.', 'Reiben Sie ruhig weiter, ich sage Stopp.'],
+  ['Mit einem Schuss Olivenöl.', 'Etwas Goldgrünes darüber, bitte.', 'Einen dünnen Faden aus Ihrer eigenen Mühle.', 'Das Beste daran hing neulich noch am Baum.'],
+  ['Heute gönne ich mir Trüffel.', 'Mit Trüffeln, wenn Sie welche haben.', 'Es soll nach Wald duften.', 'Bitte das, was Ihr Hund gefunden hat.']
+], [
+  ['Dazu ein Glas Weißwein.', 'Einen kühlen, hellen Wein ohne Bläschen.', 'Mein Hemd ist neu, also nichts Rotes. Nicht süß und ohne Bläschen.', 'Ein Wein, hell wie Morgenlicht. Er soll weder prickeln noch süß sein.'],
+  ['Dazu ein Glas Rotwein.', 'Einen kräftigen, dunklen Wein.', 'Bitte einen Wein in der Farbe von Kirschen.', 'Man darf es nachher ruhig an meinen Lippen sehen.'],
+  ['Einen Wein mit Bläschen, bitte!', 'Ein Glas Spumante für mich.', 'Der Korken soll knallen!', 'Ich habe etwas zu feiern. Es soll im Glas perlen.'],
+  ['Einen süßen Wein, bitte.', 'Dazu ein kleines Glas Vin Santo.', 'Für mich bitte Wein und Nachtisch in einem.', 'Flüssiges Gold im kleinsten Glas, das Sie haben.'],
+  ['Nur eine Limonade, bitte.', 'Eine kalte Zitronenlimo, bitte!', 'Ich fahre später noch Vespa.', 'Bitte mit Eiswürfeln und Strohhalm.']
+]];
+const GA_HALLO = ['Buonasera, mein Schatz!', 'Hallo! Meine Füße haben Feierabend.', 'Ich darf heute selbst bestellen!', 'Haben Sie zufällig meine Brille gesehen?', 'Dieses Licht! Das male ich morgen.', 'Ahoi! Der Boden wackelt hier ja gar nicht.', 'Moment, erst noch ein Foto.', 'Hundert Kilometer, und alles bergauf!', 'Endlich Urlaub. Mein Handy ist aus.', 'Guten Morgen! Ach, es ist schon Abend?', 'Ich habe nur das Nötigste dabei. Elf Koffer.', 'Guten Aaaabend!', 'Ich habe da ein paar Fragen zur Küche.', 'Simsalabim, ich habe Hunger!', 'Hier schwebt das Essen ja gar nicht weg.', 'Psst! Sie haben mich nie gesehen.', 'Überraschen Sie mich. Das schafft sonst niemand.', 'Wir haben Hunger. Also, ich habe Hunger.'];
+const GA_ECHO = ['Das war leider gar nicht meins.', 'Nun ja, ein Teil davon war richtig gut.', 'Sehr lecker! Fast genau, was ich wollte.'];
+
+// ---------- Feriengäste: die Küche (Vollbild) ----------
+// Der Gast sitzt abends auf der Terrasse und sagt drei Wünsche. Unten stellt man Gericht, Dazu und Getränk zusammen, auf dem Tisch sieht man sofort, was es gibt.
+const GA_I = {
+  herz: (f = '#e8364f') => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 1.500 10.500 3 6.500C4.500 3 9.500 2.500 12 7C14.500 2.500 19.500 3 21 6.500C22.500 10.500 20 15 12 21Z" fill="${f}" stroke="#2a1a0a" stroke-width="2.200" stroke-linejoin="round"/></svg>`,
+  art: ['<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="17" rx="10" ry="4" fill="#fffaf0" stroke="#2a1a0a" stroke-width="2"/><path d="M4.500 15C4.500 5 19.500 5 19.500 15Z" fill="#c9d2d8" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="6" r="1.800" fill="#ffd54a" stroke="#2a1a0a" stroke-width="1.500"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.500H16L17.500 21H6.500Z" fill="#fffaf0" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.500C8 3 16 3 16 9.500Z" fill="#c9d2d8" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><path d="M10.500 7h.1M13.400 7h.1M12 5.600h.1" stroke="#2a1a0a" stroke-width="1.800" stroke-linecap="round"/><path d="M9.500 14h5" stroke="#4f9a3c" stroke-width="2.200" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.500H17C18.500 9 16 13.500 12 13.500S5.500 9 7 2.500Z" fill="#eaf6fa" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><path d="M6.700 7.500H17.300C17 11 15 12.500 12 12.500S7 11 6.700 7.500Z" fill="#9a1a34"/><path d="M12 13.500V20.500M7.500 21H16.500" stroke="#2a1a0a" stroke-width="2.200" stroke-linecap="round"/></svg>']
+};
+const GA_ARTN = ['Gericht', 'Dazu', 'Getränk'], GA_LISTE = [GA_ESSEN, GA_DAZU, GA_GLAS];
+// Hintergrund: Terrasse im Abendlicht mit Hügeln, Zypressen, Geländer und Lichterkette
+function gaTerrasse() {
+  const O = 'stroke="#2a1a0a" stroke-width="2.600" stroke-linejoin="round"', zyp = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -92C9 -66 12 -30 8 -10Q0 -2 -8 -10C-12 -30 -9 -66 0 -92Z" fill="#5a6f3a" ${O}/>`;
+  const birne = (x, y) => `<circle cx="${x}" cy="${y + 10}" r="17" fill="#ffe9a0" opacity=".35"/><path d="M${x - 3} ${y}h6v5h-6z" fill="#5a4030"/><circle cx="${x}" cy="${y + 10}" r="6.500" fill="#fff1b0" stroke="#2a1a0a" stroke-width="1.800"/>`, kette = (x0, x1, y, t) => `<path d="M${x0} ${y}Q${(x0 + x1) / 2} ${y + 2 * t} ${x1} ${y}" fill="none" stroke="#5a4030" stroke-width="2.600"/>${fxN(5).map(k => { const f = (k + .5) / 5; return birne(r1(x0 + (x1 - x0) * f), r1(y + 4 * t * f * (1 - f))); }).join('')}`;
+  const sph = x => `<path d="M${x - 8} 432V424h16v8zM${x - 7} 424C${x - 15} 412 ${x - 7} 404 ${x - 4} 392h8C${x + 7} 404 ${x + 15} 412 ${x + 7} 424Z" fill="#f3dcb4" ${O}/>`;
+  return `<svg class="ga-h" viewBox="0 0 800 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="gaH" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f58a5a"/><stop offset=".45" stop-color="#ffbf74"/><stop offset=".8" stop-color="#ffe6ae"/></linearGradient></defs><rect x="0" y="-600" width="800" height="1121" fill="#f58a5a"/><rect width="800" height="521" fill="url(#gaH)"/>
+    <circle cx="265" cy="262" r="62" fill="#fff1b8" opacity=".6"/><circle cx="265" cy="262" r="42" fill="#fff3c4"/>
+    <path d="M0 330C90 270 170 300 260 296S430 250 540 290S720 262 800 300V520H0Z" fill="#c98a72"/><path d="M0 352C110 310 210 352 330 330S560 306 660 336S760 330 800 322V520H0Z" fill="#c79a55" ${O}/><path d="M0 384C120 350 260 392 400 362S680 352 800 380V520H0Z" fill="#a8923f" ${O}/>
+    ${zyp(236, 366, .8)}${zyp(262, 372, .95)}${zyp(560, 352, .85)}${zyp(585, 356, 1)}${zyp(120, 372, 1)}${zyp(700, 366, .9)}
+    <rect x="0" y="430" width="800" height="92" fill="#e2bd86"/><path d="M0 430H800" stroke="#2a1a0a" stroke-width="2.600"/>${fxN(18).map(k => sph(22 + k * 45)).join('')}<rect x="-4" y="380" width="808" height="14" rx="4" fill="#fbe9c8" ${O}/><rect x="-4" y="428" width="808" height="13" rx="4" fill="#fbe9c8" ${O}/>
+    ${kette(-20, 270, 96, 26)}${kette(270, 540, 96, 26)}${kette(540, 820, 96, 26)}</svg>`;
+}
+function gastKueche(r) {
+  const Q = S.gast, z = Q.z[r]; if (palRennt || !z || r >= Q.n || z.g < 0 || z.h >= 0) return;
+  palRennt = true; closeSheet(); $('toast').hidden = true;
+  const G_ = GA_KOPF[z.g], w = z.w.slice(), satz = z.s.slice(), wahl = [-1, -1, -1], still = wegStill(), g0 = z.g, T = []; let art = 0, fertig = false, weg = false;
+  const el = document.createElement('div'); el.className = 'palv gav'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Abendessen für ' + G_.n);
+  el.innerHTML = `<div class="ga-o"><div class="ga-s">${gaTerrasse()}<div class="ga-bl"><b>${GA_HALLO[g0]}</b>${fxN(3).map(k => `<p id="ga-w${k}">${GA_I.art[k]}<span>${GA_SATZ[k][w[k]][satz[k]]}</span><i></i></p>`).join('')}</div>
+      <svg class="ga-t" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g transform="translate(93 22) scale(1.700)" id="ga-k"></g><path d="M-900 236H1300V330H-900Z" fill="#fffaf0"/><path d="M-900 236H1300" stroke="#2a1a0a" stroke-width="3"/>${fxN(46).map(k => `<path d="M${-900 + k * 48} 237.500h24l-3 64h-24z" fill="#e8505a" opacity=".85"/>`).join('')}<path d="M-900 262H1300" stroke="#e8505a" stroke-width="15" opacity=".45"/><g id="ga-e" transform="translate(172 258) scale(1.120)"></g><g id="ga-g" transform="translate(302 284) scale(1.080)"></g></svg></div>
+    <button class="pal-x" aria-label="Küche verlassen">×</button></div>
+    <div class="ga-u"><div class="ga-r" role="tablist">${GA_ARTN.map((n, k) => `<button role="tab" data-r="${k}">${GA_I.art[k]}<span>${n}</span></button>`).join('')}</div><div class="ga-l" id="ga-l"></div><button class="btn gold ga-los" id="ga-los" disabled>Servieren</button></div><div class="pal-k" id="ga-m"></div>`;
+  document.body.appendChild(el);
+  const $$ = q => el.querySelector(q), gesicht = l => { $$('#ga-k').innerHTML = gastKopf(g0, l); };
+  const offen = () => [fxN(R.GA.GERICHTE), R.gastDazu(S), R.gastTrank(S)], teller = () => { $$('#ga-e').innerHTML = gaTeller(wahl[0], wahl[1]); $$('#ga-g').innerHTML = gaGlas(wahl[2]); };
+  const grund = k => art === 1 ? (k === R.GA.OEL ? (S.oel.lv < 0 ? 'Ölmühle fehlt' : 'Kein Öl da') : k === R.GA.TRUE ? (!S.tru.da ? 'Hund fehlt' : 'Keine da') : '') : art === 2 ? 'Rebe fehlt' : '';
+  const liste = () => {
+    const L = offen()[art];
+    el.querySelectorAll('.ga-r button').forEach((b, k) => { b.classList.toggle('an', k === art); b.setAttribute('aria-selected', k === art); b.classList.toggle('da', wahl[k] >= 0); });
+    $$('#ga-l').className = 'ga-l a' + art;
+    $$('#ga-l').innerHTML = GA_LISTE[art].map((n, k) => { const zu = !L.includes(k) || art === 1 && !R.gastDa(S, k); return `<button data-k="${k}" class="${wahl[art] === k ? 'an' : ''}"${zu ? ' disabled' : ''} aria-pressed="${wahl[art] === k}">${gaIcon(art, k)}<b>${n}</b>${zu ? `<small>${grund(k)}</small>` : ''}</button>`; }).join('');
+    $$('#ga-los').disabled = fertig || wahl.some(k => k < 0);
+  };
+  const spaeter = (f, t) => T.push(setTimeout(() => { if (!weg) f(); }, still ? Math.min(t, 300) : t));
+  const zu = auf => { if (weg) return; weg = true; T.forEach(clearTimeout); removeEventListener('keydown', taste, true); el.classList.add('weg'); setTimeout(() => { el.remove(); palRennt = false; if (auf >= 0) gastKueche(auf); else if (auf !== false) openSheet('gast'); }, still ? 0 : 250); };
+  const taste = e => { if (e.key === 'Escape') { e.stopPropagation(); zu(); } };
+  const servieren = () => {
+    if (fertig || wahl.some(k => k < 0)) return;
+    if (z.g !== g0 || z.h >= 0) { zu(); return; }
+    const e = R.gastServ(S, r, wahl); if (!e) { liste(); return; }
+    fertig = true; save(); el.classList.add('isst'); gesicht('kaut'); $$('.pal-x').hidden = true;
+    fxN(3).forEach(k => spaeter(() => { const p = $$('#ga-w' + k), ok = e.ok[k]; p.classList.add(ok ? 'ok' : 'nein'); p.querySelector('i').innerHTML = ok ? GA_I.herz() : GA_I.herz('#d8cdb8'); if (!ok) p.querySelector('span').innerHTML += `<em>Gemeint war: ${GA_LISTE[k][e.w[k]]}</em>`; }, 900 + k * 620));
+    const laune = ['naja', 'wartet', 'froh', 'verliebt'][e.h];
+    spaeter(() => gesicht(laune), 900 + 3 * 620);
+    spaeter(() => {
+      const naechst = fxN(Q.n).find(q => q !== r && Q.z[q].g >= 0 && Q.z[q].h < 0), st = e.stern;
+      $$('#ga-m').innerHTML = `<div class="pal-kk ga-kk"><div class="ga-f">${gastSvg(g0, laune)}</div><div class="ga-hz" role="img" aria-label="${e.h} von 3 Herzen">${fxN(3).map(k => GA_I.herz(k < e.h ? '#e8364f' : '#d8cdb8')).join('')}</div><h2>${G_.n}</h2><p class="ga-q">„${e.h === 3 ? G_.q : GA_ECHO[e.h]}“</p>${e.kasse ? '<p class="pal-kl">Das Geld liegt in der Kasse deiner Villa.</p>' : `<div class="pal-geld">+ ${fyNb(eur(e.geld))}</div>`}
+        ${e.neu ? `<div class="pal-auf"><b>Neu im Gästebuch!</b>${st ? `Deine Villa hat jetzt ${st} ${st === 1 ? 'Stern' : 'Sterne'}. ${st < 5 ? 'Jetzt kommen auch besondere Gäste, und alle zahlen mehr.' : 'Mehr geht nicht: Alle zahlen den höchsten Preis!'}` : R.gastBuch(S) + ' von ' + GA_KOPF.length + ' Gästen haben sich eingetragen.'}</div>` : ''}
+        <p class="pal-kl">${e.h === 3 ? 'Bleibt noch ein paar Minuten und zahlt dann das volle Zimmergeld.' : 'Bleibt noch ein paar Minuten. Mehr Herzen bringen mehr Zimmergeld.'}</p><div class="pal-kn">${naechst >= 0 ? `<button class="btn ghost ga-z" type="button">Fertig</button><button class="btn gold ga-n" type="button">Nächster Gast</button>` : '<button class="btn gold ga-z" type="button">Weiter</button>'}</div></div>`;
+      $$('#ga-m').classList.add('an'); $$('.ga-z').addEventListener('click', () => zu()); if (naechst >= 0) $$('.ga-n').addEventListener('click', () => zu(naechst)); $$('.pal-kn .gold').focus({ preventScroll: true });
+    }, 900 + 3 * 620 + 850);
+  };
+  addEventListener('keydown', taste, true);
+  $$('.pal-x').addEventListener('click', () => zu());
+  $$('.ga-r').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !fertig) { art = +b.dataset.r; liste(); } });
+  $$('#ga-l').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled || fertig) return;
+    wahl[art] = +b.dataset.k; teller(); const n = [1, 2, 0].map(d => (art + d) % 3).find(k => wahl[k] < 0); if (n !== undefined && n !== art) { liste(); const a0 = art; spaeter(() => { if (art === a0 && !fertig) { art = n; liste(); } }, 260); } else liste();
+  });
+  $$('#ga-los').addEventListener('click', servieren);
+  gesicht('wartet'); teller(); liste(); $$('.pal-x').focus({ preventScroll: true });
+}
+
+// ---------- Feriengäste: Feld unten (Villa als Puppenhaus, Zimmergeld, Gästebuch) ----------
+const GA_WAND = ['#f6d9a0', '#a9d3c4', '#f1b7a8', '#b9c9ec', '#e9e0c8', '#d9b3dc'], GA_AUS = ['Einfach', 'Gemütlich', 'Schön', 'Vornehm', 'Fürstlich'];
+const gastHinweis = () => S.reg === 'it' && S.gast.n && R.gastHunger(S) ? 'Hunger!' : '';
+const gastWahl = () => { const Q = S.gast; if (fySel.gast === null || fySel.gast === undefined || +fySel.gast >= Q.n) { const h = Q.z.findIndex((z, k) => k < Q.n && z.g >= 0 && z.h < 0); fySel.gast = Math.max(0, h); } return +fySel.gast; };
+const gastLaune = z => z.h < 0 ? 'wartet' : ['naja', 'wartet', 'froh', 'verliebt'][z.h];
+const gastBild = () => S.gast.n + '|' + S.gast.z.map(z => [z.g, z.h, z.lv]).join() + (S.money >= R.gastKost(S) ? 1 : 0);
+let gastSah = '';
+// Ein Zimmer, 108 x 86. Je Ausstattung (0 bis 4) kommt etwas dazu
+function gaZimmer(z) {
+  const O = 'stroke="#2a1a0a" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"', c = GA_WAND[z.f] || GA_WAND[0], l = z.lv, N = 'stroke="none"', gold = l >= 4 ? '#ffd54a' : l >= 3 ? '#e8b84a' : '#b7773f', decke = ['#8fa9b8', '#5b9ad0', '#d9544a', '#7a4fb0', '#b0183a'][l]; let s = `<rect width="108" height="86" fill="${c}"/>`;
+  if (l >= 2) s += `<path d="${fxN(9).map(k => `M${6 + k * 12} 0V60`).join('')}" stroke="${l >= 3 ? '#fff' : dk(c, .1)}" stroke-width="${l >= 3 ? 3 : 2}" opacity=".4"/>`;
+  if (l >= 3) s += `<path d="M0 3H108" stroke="${gold}" stroke-width="5"/><path d="M0 6H108" stroke="#2a1a0a" stroke-width="1"/>`;
+  s += `<rect y="66" width="108" height="20" fill="${l >= 1 ? '#c98a52' : '#b9a58c'}"/><path d="M0 66H108M0 73H108M22 66V73M64 66V73M44 73V86M88 73V86" stroke="#2a1a0a" stroke-opacity=".35" stroke-width="1.200"/><path d="M0 66H108" stroke="#2a1a0a" stroke-width="1.700"/>`;
+  s += `<path d="M44 40V22a10 10 0 0 1 20 0V40Z" fill="#ffd9a0" ${O}/><path d="M44 34Q50 28 55 32T64 30V40H44Z" fill="#b8a04a" ${N}/><path d="M54 12V40M44 26H64M44 40V22a10 10 0 0 1 20 0V40Z" fill="none" ${O}/>`;
+  if (l >= 1) s += `<path d="M40 12C40 24 42 34 38 44H46C48 32 46 22 48 12ZM68 12C68 24 66 34 70 44H62C60 32 62 22 60 12Z" fill="${decke}" ${O}/><path d="M36 11.500H72" stroke="${gold}" stroke-width="3.500" stroke-linecap="round"/>`;
+  if (l >= 1) s += `<ellipse cx="60" cy="78" rx="${l >= 3 ? 40 : 28}" ry="5.500" fill="${decke}" ${O}/><ellipse cx="60" cy="78" rx="${l >= 3 ? 33 : 21}" ry="3.500" fill="none" stroke="#fff6dc" stroke-width="1.500"/>`;
+  // Bett links
+  if (l >= 3) s += `<path d="M2 22V72M38 24V72" stroke="${gold}" stroke-width="3.500"/><path d="M-2 26C8 14 32 14 42 26C36 24 32 30 27 25C22 31 17 31 13 25C8 30 4 24 -2 26Z" fill="${decke}" ${O}/>`;
+  s += `<path d="M2 ${l >= 2 ? 40 : 46}H10V72H2Z" fill="${gold}" ${O}/><path d="M6 56H42V70H6Z" fill="#fffaf0" ${O}/><path d="M18 55H42Q44 55 44 58V69H18Z" fill="${decke}" ${O}/><path d="M8 57C8 51 19 51 19 57Z" fill="#fff" ${O}/><path d="M4 70H44V${l >= 2 ? 74 : 72}H4Z" fill="${gold}" ${O}/>`;
+  if (l >= 2) s += `<rect x="13" y="${l >= 3 ? 32 : 26}" width="17" height="13" fill="#cfe8f2" stroke="${gold}" stroke-width="2.600"/><path d="M14 ${l >= 3 ? 43 : 37}l5 -5l4 3l3 -3l3 3v2z" fill="#6fa648" ${N}/>`;
+  if (l === 1 || l === 2) s += `<path d="M100 66V36" stroke="#2a1a0a" stroke-width="2.200"/><path d="M93 37L96 26H104L107 37Z" fill="#ffe27a" ${O}/>`;
+  if (l >= 3) s += `<path d="M81 0V9" stroke="#2a1a0a" stroke-width="1.600"/><path d="M69 10Q81 22 93 10" fill="none" stroke="${gold}" stroke-width="3"/>${[69, 81, 93].map((x, k) => `<circle cx="${x}" cy="${k === 1 ? 17 : 9}" r="${l >= 4 ? 3.600 : 2.800}" fill="#fff3b0" ${O}/>`).join('')}`;
+  if (l >= 4) s += `<path d="M99 66L97 50H107L105 66Z" fill="${gold}" ${O}/><g fill="#e8364f" stroke="#2a1a0a" stroke-width="1.200"><circle cx="98" cy="46" r="4"/><circle cx="106" cy="45" r="4"/><circle cx="102" cy="40" r="4.300"/></g><g fill="#fff">${[[28, 9], [98, 22], [50, 62]].map(([x, y]) => `<path d="M${x} ${y - 4}l1.200 2.800l2.800 1.200l-2.800 1.200l-1.200 2.800l-1.200 -2.800l-2.800 -1.200l2.800 -1.200z"/>`).join('')}</g>`;
+  // Gast im Sessel, mit Blase
+  const sessel = l >= 2 ? decke : '#a8744a';
+  if (z.g >= 0) {
+    s += `<path d="M58 72V46Q58 38 66 38H90Q98 38 98 46V72Z" fill="${dk(sessel, .12)}" ${O}/><svg x="55" y="19" width="46" height="54" viewBox="0 -10 120 140">${gastKopf(z.g, gastLaune(z))}</svg><path d="M54 60Q54 55 59 55T64 60V66H92V60Q92 55 97 55T102 60V78H54Z" fill="${sessel}" ${O}/><path d="M58 78v3M98 78v3" ${O}/>`;
+    s += z.h < 0 ? `<g class="gazb"><path d="M70 19L76 25L78 17Z" fill="#fffaf0" ${O}/><rect x="60" y="2" width="33" height="18" rx="9" fill="#fffaf0" ${O}/><g transform="translate(68.500 3) scale(.66)">${GA_I.art[0].replace(/<\/?svg[^>]*>/g, '')}</g></g>` : `<g transform="translate(${77 - z.h * 5.500} 3)">${fxN(z.h).map(k => `<g transform="translate(${k * 11} 0) scale(.46)">${GA_I.herz().replace(/<\/?svg[^>]*>/g, '')}</g>`).join('')}</g>`;
+  } else s += `<path d="M58 72V46Q58 38 66 38H90Q98 38 98 46V72Z" fill="${dk(sessel, .12)}" ${O}/><path d="M54 60Q54 55 59 55T64 60V66H92V60Q92 55 97 55T102 60V78H54Z" fill="${sessel}" ${O}/><path d="M58 78v3M98 78v3" ${O}/>`;
+  return s;
+}
+function gaHaus(sel) {
+  const Q = S.gast, O = 'stroke="#2a1a0a" stroke-width="2.600" stroke-linejoin="round"', X = k => 14 + (k % 3) * 116, Y = k => k < 3 ? 152 : 58, k0 = R.gastKost(S);
+  const zimmer = fxN(R.GA.Z).map(k => {
+    const da = k < Q.n, kauf = k === Q.n, x = X(k), y = Y(k), z = Q.z[k];
+    const inn = da ? gaZimmer(z) : `<rect width="108" height="86" fill="#6a5648"/><path d="M0 66H108" stroke="#2a1a0a" stroke-opacity=".5" stroke-width="1.700"/><path d="M44 42V24a10 10 0 0 1 20 0V42Z" fill="#53433a" stroke="#2a1a0a" stroke-width="1.700"/><path d="M42 27H66M42 35H66" stroke="#8a6a4a" stroke-width="4"/>${kauf ? `<g transform="translate(54 58)"><rect x="-46" y="-15" width="92" height="35" rx="10" fill="${S.money >= k0 ? '#ffd54a' : '#e6d6b2'}" stroke="#2a1a0a" stroke-width="2.200"/><text y="-1" class="gazt">Öffnen</text><text y="14" class="gazt k">${eur(k0)}</text></g>` : `<g transform="translate(43 48)">${WELT.SCHLOSS}</g>`}`;
+    const G_ = z.g >= 0 && da ? GA_KOPF[z.g].n + (z.h < 0 ? ', hat Hunger' : '') : 'frei';
+    return `<svg x="${x}" y="${y}" width="108" height="86" viewBox="0 0 108 86">${inn}</svg><rect x="${x}" y="${y}" width="108" height="86" fill="#fff" fill-opacity="0" ${da && k === sel ? 'stroke="#2a1a0a" stroke-width="7"' : 'stroke="#2a1a0a" stroke-width="2.600"'}${da ? ` data-act="fysel:gast:${k}" role="button" tabindex="0" aria-label="Zimmer ${k + 1}: ${G_}"` : kauf ? ` data-act="gazimmer" role="button" tabindex="0" aria-label="Zimmer ${k + 1} öffnen für ${eur(k0)}"` : ''} class="gaz"/>${da && k === sel ? `<rect x="${x}" y="${y}" width="108" height="86" fill="none" stroke="#ffd54a" stroke-width="3.600" pointer-events="none"/>` : ''}`;
+  }).join('');
+  const st = R.gastStern(S);
+  return `<svg class="gahaus" viewBox="-3 -14 374 277" role="group" aria-label="Deine Villa mit ${Q.n} Zimmern"><rect x="6" y="50" width="356" height="200" fill="#eebd72" ${O}/><path d="M-1 54L34 14H334L369 54Z" fill="#dd7a48" ${O}/><path d="M12 44H356M22 33H346M30 23H338" stroke="#b5552c" stroke-width="2.400"/><path d="M112 14L184 -10L256 14Z" fill="#c9653a" ${O}/>
+    <g transform="translate(184 24)"><rect x="-62" y="-13" width="124" height="29" rx="12" fill="#7a1a33" ${O}/>${fxN(5).map(k => fyStar(-44 + k * 22, 2, 9, k < st ? '#ffd54a' : '#a85a6c', 'stroke="#2a1a0a" stroke-width="1.500" stroke-linejoin="round"')).join('')}</g>
+    ${zimmer}<path d="M0 249H368V262H0Z" fill="#a9bf4c"/><path d="M0 249H368" stroke="#2a1a0a" stroke-width="2.600"/></svg>`;
+}
+function fyGast() {
+  const Q = S.gast, k0 = R.gastKost(S); gastSah = gastBild();
+  if (!Q.n) return ['Feriengäste', `<div class="fyw fydorfw"><div class="fyhero fystall gaheld"><div class="gar">${[17, 4, 0, 5, 13].map((k, q) => gastSvg(k, ['wartet', 'froh', 'froh', 'froh', 'wartet'][q])).join('')}</div><div class="fyplate"><b>Feriengäste</b><span>Noch ist niemand da</span></div></div>
+    <div class="fyunl"><div class="fyunl-h">Mach Zimmer in deiner Villa auf!</div><p class="fyhint">Gäste aus aller Welt ziehen ein. Jeder wünscht sich ein Abendessen: Hör gut zu, dann stell Gericht, Zutat und Getränk zusammen. Wer rundum glücklich ist, schreibt in dein Gästebuch. Dein Öl und deine Trüffel kommen hier auf den Teller.</p>
+      <button class="btn gold fxbuy" data-act="gazimmer" data-cost="${k0}"><span class="fxbuy-l">Erstes Zimmer öffnen<small>Der erste Gast kommt sofort</small></span><span class="fxbuy-p">${fyNb(eur(k0))}</span></button></div></div>`];
+  const r = gastWahl(), z = Q.z[r], G_ = z.g >= 0 ? GA_KOPF[z.g] : null, n = R.gastBuch(S), st = R.gastStern(S), nx = R.GA.STERN[st], hung = z.g >= 0 && z.h < 0;
+  const kopf = G_ ? `<div class="gag"><span class="gagk">${gastSvg(z.g, gastLaune(z))}</span><div><b>${G_.n}</b><small>${G_.t}</small><small id="gast-t"></small></div></div>${hung ? `<button class="btn gold fxbuy" data-act="gaessen:${r}"><span class="fxbuy-l">Abendessen machen<small>${GA_HALLO[z.g]}</small></span></button>` : ''}` : `<div class="gag"><span class="gagk leer">${FYI.house}</span><div><b>Zimmer ${r + 1} ist frei</b><small id="gast-t"></small></div></div>`;
+  const voll = z.lv >= R.GA.LV, ausbau = `<div class="fyfl paltr"><span class="fxi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7V27M29 18V27M3 23H29" stroke="#2a1a0a" stroke-width="3.500" stroke-linecap="round"/><path d="M5 15H26Q29 15 29 18V23H5Z" fill="#e8505a" stroke="#2a1a0a" stroke-width="2.200" stroke-linejoin="round"/><path d="M5 15Q5 10 10 10T15 15Z" fill="#fffaf0" stroke="#2a1a0a" stroke-width="2.200" stroke-linejoin="round"/></svg></span><div class="fyfl-m"><b>${GA_AUS[z.lv]} eingerichtet</b><small>${voll ? 'Schöner geht es nicht' : `${GA_AUS[z.lv + 1]}: 15 % mehr Zimmergeld`}</small><div class="palpip" role="img" aria-label="Stufe ${z.lv} von ${R.GA.LV}">${fxN(R.GA.LV).map(q => `<i class="${q < z.lv ? 'da' : ''}"></i>`).join('')}</div></div>${voll ? '<b class="palvoll">Voll</b>' : `<button class="btn sm" data-act="gaausbau:${r}" data-cost="${k0}" aria-label="Zimmer schöner einrichten für ${eur(k0)}">${fyNb(eur(k0))}</button>`}</div>`;
+  const wand = `<div class="palaus gawl"><small>Wandfarbe</small><div class="palw">${GA_WAND.map((c, k) => `<button class="${k === z.f ? 'an' : ''}" data-act="gawand:${k}" aria-label="Wandfarbe ${k + 1}"${k === z.f ? ' aria-pressed="true"' : ''}><i style="background:${c}"></i></button>`).join('')}</div></div>`;
+  const b = fySel.gbuch === null || fySel.gbuch === undefined ? -1 : +fySel.gbuch, seite = b >= 0 && (Q.b[b] || 0) >= 0 && Q.b[b] !== undefined ? `<div class="gaq"><b>${GA_KOPF[b].n}</b>${Q.b[b] >= 3 ? `„${GA_KOPF[b].q}“` : `War schon da, hat sich aber noch nicht eingetragen. Bester Abend: ${Q.b[b]} von 3 Herzen.`}</div>` : '';
+  return ['Feriengäste', `<div class="fyw fydorfw">${gaHaus(r)}
+    <button class="btn gold fxbuy gakasse" id="gast-k" data-act="gakasse"><span class="fxbuy-l">Zimmergeld einsammeln<small id="gast-ks"></small></span><span class="fxbuy-p" id="gast-kv"></span></button>
+    <div class="fyflow">${kopf}${ausbau}${wand}</div>
+    <div class="fyflow"><div class="palue"><b>Gästebuch</b><small>${n} von ${GA_KOPF.length} eingetragen</small></div><div class="gab">${GA_KOPF.map((g, k) => { const h = Q.b[k]; return h === undefined ? `<div class="zu">${gastSvg(k, 'wartet')}<small>${R.GAESTE[k].s <= st ? '???' : 'Ab ' + R.GAESTE[k].s + (R.GAESTE[k].s === 1 ? ' Stern' : ' Sternen')}</small></div>` : `<button class="${h >= 3 ? 'da' : ''}${b === k ? ' an' : ''}" data-act="fysel:gbuch:${k}" aria-label="${g.n}, ${h} von 3 Herzen">${gastSvg(k, h >= 3 ? 'froh' : 'wartet')}<small>${fxN(3).map(q => GA_I.herz(q < h ? '#e8364f' : '#d8cdb8')).join('')}</small></button>`; }).join('')}</div>${seite}
+      <p class="fyhint">${nx ? `Drei Herzen bringen einen Eintrag. Mit ${nx} Einträgen bekommt deine Villa den ${st + 1}. Stern: Alle Gäste zahlen 10 % mehr${st < 4 ? ', und neue Gäste kommen' : ''}.` : 'Alle Gäste stehen im Buch, deine Villa hat fünf Sterne. Großartig!'}</p></div>
+    <p class="ct">Zimmer, Gästebuch und Sterne bleiben auch nach einem Neustart.</p></div>`];
+}
+function fyGastTick() {
+  if (!S.gast.n) return;
+  if (gastBild() !== gastSah && !pointerDown) renderSheet(); // Gast ist gekommen oder abgereist
+  const r = gastWahl(), z = S.gast.z[r], t = $('gast-t'), v = R.gastKasse(S), da = R.oelBereit(); if (!t) return;
+  setTxt(t, z.g < 0 ? `Nächster Gast in ${palZeit(z.t)}` : z.h < 0 ? 'Hat Hunger und wartet aufs Essen' : `Zahlt bei der Abreise in ${palZeit(z.t)}`);
+  const k = $('gast-k'), leer = !(v > 0) || !da; if (k.disabled !== leer) k.disabled = leer;
+  setTxt($('gast-kv'), v > 0 ? da ? fyNb(eur(v)) : '…' : ''); setTxt($('gast-ks'), v > 0 ? 'Von abgereisten Gästen' : 'Noch leer, Gäste zahlen bei der Abreise');
 }
 
 function drawOut() {
@@ -10983,7 +11464,7 @@ function fyHafenTick() {
   setTxt(el, o.run ? `Deine Flaschen gehen jetzt zuerst aufs Schiff. Es legt in ${trMs(o.t)} ab.` : `Beim Beladen gehen deine Flaschen zuerst aufs Schiff. Es wartet noch ${trMs(o.t)}.`);
 }
 const HAF_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v11" stroke="#6b4226" stroke-width="2"/><path d="M12.500 3.500c4 2 5.500 5 5.500 9h-5.500z" fill="#fff3d8" stroke="#2a1a0a" stroke-width="1.300"/><path d="M9.800 6c-2.500 1.500-4 3.700-4.300 6.500h4.300z" fill="#c8405a" stroke="#2a1a0a" stroke-width="1.300"/><path d="M3 15h18l-3 5.500H6.500z" fill="#9a5a30" stroke="#2a1a0a" stroke-width="1.400" stroke-linejoin="round"/></svg>';
-const FYS = { tru: fyTru, stall: fyStall, ciao: fyCiao, oel: fyOel, hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
+const FYS = { gast: fyGast, tru: fyTru, stall: fyStall, ciao: fyCiao, oel: fyOel, hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
 
 // Laufende Anzeige in diesen Feldern (aus update)
 function fyTick(f) {
@@ -10993,6 +11474,7 @@ function fyTick(f) {
   else if (k === 'oel') fyOelTick();
   else if (k === 'stall') fyStallTick();
   else if (k === 'tru') fyTruTick();
+  else if (k === 'gast') fyGastTick();
   else if (k === 'shop') {
     const h = $('fys-hero'); if (h) h.classList.toggle('selling', f.sold > 0.01);
     const sd = $('fys-dem'); if (sd) { setTxt(sd, '×' + fmt(M.dem, M.dem < 100 ? 2 : 0)); setTxt($('fys-pri'), fyNb('+' + Math.round((R.shopPri(S) - 1) * 100) + ' %')); setTxt($('fys-now'), fyNb(fmt(f.sold, f.sold < 100 ? 1 : 0) + ' Fl./s')); }
@@ -11135,7 +11617,7 @@ function updateMap(st, bn, f, waiting) {
     const s = $('kbs' + k);
     if (s) setTxt(s, b.st === 'run' ? `Gärt · ${pct(b.pr)}` : b.st === 'out' ? (free < 1 ? 'Wartet auf Platz im Lager' : S.up.km ? 'Wird abgefüllt' : 'Fertig: Abfüllen') : STATUS.wait);
   });
-  oelZeig(); badge('oel', oelHinweis()); badge('stall', palHinweis()); badge('tru', truHinweis());
+  oelZeig(); badge('oel', oelHinweis()); badge('stall', palHinweis()); badge('tru', truHinweis()); badge('gast', gastHinweis());
   updateHud();
 }
 
