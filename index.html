@@ -1156,7 +1156,8 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .karte #sheet .fyhero.closed .fyplate{background:linear-gradient(#ffe27a,#f2b01e);color:#2a1a0a;text-shadow:none}
 .karte #sheet .fyshop .fyhero+.fyhint{margin-top:-2px}
 @media(max-height:760px){.karte .sheet:has(.fyshop){max-height:94vh}.karte #sheet .fyshop .fyhero{display:grid;align-items:center;height:104px}}
-.karte #sheet .fyunl .fxbuy+.fy2{margin-top:12px}
+.karte #sheet .fyunl :is(.fxbuy,.fyprice-lock)+.fy2{margin-top:12px}
+@media(max-height:760px){.karte .sheet:has(.fywines,.fycomp){max-height:94vh}.karte #sheet .fycomp>.fysec:first-child{display:none}}
 @media(max-height:600px){.karte #sheet .fyshop .fyhero{height:88px}}
 /* Werbung und Anzeige */
 .karte #sheet .fyad{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:linear-gradient(#eef7ff,#d9ecf9);border:2.5px solid #2a1a0a;border-radius:16px;padding:9px 10px;box-shadow:0 3px 0 rgba(42,26,10,.2)}
@@ -12317,13 +12318,13 @@ function fyWines() {
     body = `<div class="fxtop lock">${nl}<span class="fxlock">${fxGrape(id, 72)}${FXI.lock}</span>${nr}<div class="fxtop-n"><b>${fyHy(w.n)}</b><span>${w.k} · Sorte ${i + 1} von ${n}</span></div></div>
       <div class="fyunl${isNx ? '' : ' off'}">
         <div class="fyunl-h">${isNx ? 'Neue Rebsorte anpflanzen' : `Erst ${nx ? nx.n : ''} freischalten`}</div>
-        <div class="fy2">${fyC(FYI.coin, 'Preis je Flasche', eur(R.unitPrice(S, id, M)), '', ' fxc-hi')}${more ? fyC(FXI.grape(w.grape), 'Weinberge', '+2 Plätze') : fyC(FXI.bottle(w.col), 'Bisher bester', eur(best) + ' je Fl.')}</div>
-        ${comp ? `<div class="fxc fxc-wide"><span class="fxi">${fySeal(comp.id, 34)}</span><div><small>Öffnet</small><b>${comp.n}</b></div></div>` : ''}
         ${isNx ? `<button class="btn gold fxbuy" data-act="unl:${id}" data-cost="${w.u}"><span class="fxbuy-l">Anpflanzen<small>Danach Weinberge und Gefäße umstellen</small></span><span class="fxbuy-p">${fyNb(eur(w.u))}</span></button>`
           : `<div class="fyprice-lock">${FXI.lock}<span>Kostet ${eur(w.u)}</span></div>`}
+        <div class="fy2">${fyC(FYI.coin, 'Preis je Flasche', eur(R.unitPrice(S, id, M)), '', ' fxc-hi')}${more ? fyC(FXI.grape(w.grape), 'Weinberge', '+2 Plätze') : fyC(FXI.bottle(w.col), 'Bisher bester', eur(best) + ' je Fl.')}</div>
+        ${comp ? `<div class="fxc fxc-wide"><span class="fxi">${fySeal(comp.id, 34)}</span><div><small>Öffnet</small><b>${comp.n}</b></div></div>` : ''}
       </div>`;
   }
-  return ['Weinkontor', `<div class="fyw fywines">${strip}${Object.keys(S.unl).length > 1 ? fyCard(id) : ''}${body}</div>`];
+  return ['Weinkontor', `<div class="fyw fywines">${strip}${body}${Object.keys(S.unl).length > 1 ? fyCard(id) : ''}</div>`];
 }
 
 // ----- Verkaufsstellen -----
@@ -12378,14 +12379,14 @@ function fyComp() {
   const score = `<div class="fyscore"><div class="fyseal"><small>Punkte</small><b id="fyc-pts"></b></div><div class="fyscore-r"><b>${w.n}</b><div class="fyparts" id="fyc-parts"></div><span class="fyscore-s" id="fyc-stock"></span></div></div>`;
   const [nl, nr] = fyNav('cc', R.COMPS.map(x => x.id), cid, 'Prämierung');
   let det = `<div class="fxtop">${nl}${fySeal(cid, 72)}${nr}<div class="fxtop-n"><b>${fyHy(c.n)}</b><span>${c.diff ? `Schwierigkeit −${c.diff} Punkte` : 'Ohne Punktabzug'} · Verkostung ${dur(c.dur)}</span></div></div>`;
-  if (!isOpen) det += `<div class="fyunl off"><div class="fyunl-h">Öffnet mit ${R.W[c.req].n}</div><div class="fyprice-lock">${FXI.lock}<span>Erst ${R.W[c.req].n} im Weinkontor freischalten</span></div></div>`;
-  else det += `<div class="fychance">${fySec('Deine Chancen mit ' + w.n)}<div class="fycoins">${[-1, 0, 1, 2].map(l => `<div class="fycn" id="fyc-k${l + 1}">${fyCoin(l, 44)}<small>${l < 0 ? 'Keine' : R.MEDALS[l].n}</small><b id="fyc-c${l + 1}"></b>${l >= 0 ? `<span>Preis +${Math.round((c.mult[l] - 1) * 100)} %</span>` : '<span>&nbsp;</span>'}</div>`).join('')}</div>
-      <p class="fyhint">Eine Medaille hebt den Preis von ${w.n} für immer, auch nach einem Neustart. Die Jury schwankt um bis zu 6 Punkte.</p></div>
-      <div class="fyjury" id="fyc-run" ${run ? '' : 'hidden'}><span class="fxi">${FYI.hourglass}</span><div><b id="fyc-rt"></b><div class="fybar fyt"><i id="fyc-rb"></i></div></div></div>
-      <button class="btn gold fxbuy" id="fyc-b" data-act="enter:${cid}"><span class="fxbuy-l">Einreichen<small id="fyc-why"></small></span><span class="fxbuy-p" id="fyc-fee"></span></button>`;
+  if (!isOpen) det += `<div class="fyunl off"><div class="fyunl-h">Öffnet mit ${R.W[c.req].n}</div><div class="fyprice-lock">${FXI.lock}<span>Erst ${R.W[c.req].n} im Weinkontor freischalten</span></div></div>` + score;
+  else det += `<button class="btn gold fxbuy" id="fyc-b" data-act="enter:${cid}"><span class="fxbuy-l">Einreichen<small id="fyc-why"></small></span><span class="fxbuy-p" id="fyc-fee"></span></button>
+      <div class="fyjury" id="fyc-run" ${run ? '' : 'hidden'}><span class="fxi">${FYI.hourglass}</span><div><b id="fyc-rt"></b><div class="fybar fyt"><i id="fyc-rb"></i></div></div></div>${score}
+      <div class="fychance">${fySec('Deine Chancen mit ' + w.n)}<div class="fycoins">${[-1, 0, 1, 2].map(l => `<div class="fycn" id="fyc-k${l + 1}">${fyCoin(l, 44)}<small>${l < 0 ? 'Keine' : R.MEDALS[l].n}</small><b id="fyc-c${l + 1}"></b>${l >= 0 ? `<span>Preis +${Math.round((c.mult[l] - 1) * 100)} %</span>` : '<span>&nbsp;</span>'}</div>`).join('')}</div>
+      <p class="fyhint">Eine Medaille hebt den Preis von ${w.n} für immer, auch nach einem Neustart. Die Jury schwankt um bis zu 6 Punkte.</p></div>`;
   const aw = un.filter(x => R.medal(S, x.id));
   const shelf = `${fySec('Deine Medaillen')}<div class="fyshelf">${aw.length ? aw.map(x => { const m = R.medal(S, x.id); return `<div class="fyaw">${fxGrape(x.id, 40)}${fyCoin(m.l, 30)}<b>${x.n}</b><small>${m.c.s} · +${Math.round((m.m - 1) * 100)} %</small></div>`; }).join('') : '<p class="ct">Noch keine. Die ' + R.COMPS[0].n + ' ist ein guter Anfang.</p>'}</div>`;
-  return ['Prämierungen', `<div class="fyw fycomp">${fySec('Welchen Wein schickst du hin?')}${wstrip}${score}${cstrip}${det}${shelf}</div>`];
+  return ['Prämierungen', `<div class="fyw fycomp">${fySec('Welchen Wein schickst du hin?')}${wstrip}${cstrip}${det}${shelf}</div>`];
 }
 
 // ----- Personalhaus -----
