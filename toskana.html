@@ -9620,13 +9620,13 @@ function palRennen(ueb) {
   const $$ = q => el.querySelector(q), welt = $$('.pal-w'), cv = $$('canvas'), c = cv.getContext('2d'), M = PF_C(c), A = R.BAHN.A / 2, ra = R.BAHN.B + 1.5, ri = R.BAHN.B - 1.36;
   let phase = 'vor', t = 0, last = 0, cam = null, raf = 0, weg = false, warte = 0, erg = null, w = 0, h = 0, z = 1, oy = 0, dpr = 1, cy0 = 0;
   // E = das Rennen in 3D (SP3D.RN3), sobald alles geladen ist. Bis dahin wartet der Start ein paar Sekunden, danach geht es gemalt los. Mitten im Rennen wird nie gewechselt
-  let E = null, cv3 = null, warten = sp3Will(), willLos = false, mt = 0, mn = 0; const rart = rnArt();
+  let E = null, cv3 = null, warten = sp3Will(), willLos = false; const rart = rnArt();
   const staub = [], konf = [], frei = [], popt = [], sprite = new Map();
   // Größe: Die Bahn füllt die Höhe zwischen Anzeige oben und Knopf unten, zur Seite fährt die Kamera mit
   let bildB = 0;
   const mass = () => {
     w = el.clientWidth; h = el.clientHeight; dpr = Math.min(2.5, devicePixelRatio || 1);
-    if (E) { E.mass(w, h, devicePixelRatio || 1); return; } if (warten) return;
+    if (E) { E.mass(w, h, devicePixelRatio || 1); sp3Fein(E, 1); return; } if (warten) return;
     const oben = 96, unten = Math.min(230, h * .27), frei_ = h - oben - unten;
     z = Math.max(.62, Math.min(1.5, frei_ / 430)); oy = oben + frei_ - 158 * z;
     const b = Math.max(680, w / 2 / z + 60);
@@ -9792,7 +9792,7 @@ function palRennen(ueb) {
     for (let k = staub.length - 1; k >= 0; k--) if ((staub[k].t += dt) > staub[k].d) staub.splice(k, 1);
     for (let k = popt.length - 1; k >= 0; k--) if ((popt[k].t += dt) > 1.15) popWeg(popt.splice(k, 1)[0]);
     for (let k = konf.length - 1; k >= 0; k--) { const p = konf[k]; p.x += p.vx * dt; p.y += p.vy * dt; p.d += p.v * dt; if (p.y > h + 20) konf.splice(k, 1); }
-    if (E) { malen3(dt); if (roh > 0 && roh < .2) { mt += roh; if (++mn >= 40) { if (mt / mn > .026 && E.s.dpr > 1) { E.s.dpr = Math.max(1, E.s.dpr * .8); E.groesse(); } mt = mn = 0; } } } // wird es zäh, etwas gröber zeichnen
+    if (E) { sp3Flott(E, roh); malen3(dt); }
     else if (!warten) malen(dt); anzeige();
     if (phase === 'ziel' && (warte += dt) > (still ? .8 : 2.1)) fertig();
   };
@@ -9845,7 +9845,7 @@ function fyStallTick() {
 // Pferdemarkt, Pferderennen, Trüffelsuche und Küche. Die Hintergründe sind fertige Bilder (mit Blender gerechnet wie die Karte), Tiere und Menschen
 // zeichnet die Grafikkarte live (WebGL2, Teil SP3D). Alle Dateien liegen unter bilder/1/spiele/. Kann ein Gerät kein WebGL2, fehlen die Bilder
 // oder steht in den Einstellungen „Gemalt“, bleibt überall die gemalte Fassung.
-const SP3 = { gl: null, J: {}, B: {} };
+const SP3 = { gl: null, J: {}, B: {}, mal: 1, alt: 0, fest: false, D: [] };
 const sp3Pfad = n => D3.pfad + 'spiele/' + n;
 // Einmal nachsehen, ob WebGL2 da ist, und den Platz auf der Grafikkarte gleich wieder freigeben
 const sp3Gl = () => {
@@ -9860,6 +9860,15 @@ const sp3Json = n => SP3.J[n] || (SP3.J[n] = sp3Holen(n + '.json').then(r => r.j
 const sp3Bild = n => SP3.B[n] || (SP3.B[n] = sp3Holen(n + '.webp').then(r => r.blob()).then(async b => { const im = new Image(); im.src = URL.createObjectURL(b); await im.decode(); return im; }).catch(e => { delete SP3.B[n]; throw e; }));
 // Immer nur die großen Hintergründe eines Spiels behalten: Alles, was nicht mit einem der Namen beginnt, wird freigegeben
 const sp3Weg = (...nur) => { for (const n in SP3.B) if (/^(rennen|wald|stall|terrasse)-/.test(n) && !nur.some(q => n.startsWith(q))) { const p = SP3.B[n]; delete SP3.B[n]; p.then(im => URL.revokeObjectURL(im.src), () => {}); } };
+// Wird es zäh, etwas gröber zeichnen. Immer VOR dem Malen aufrufen: Beim Ändern der Größe ist die Zeichenfläche leer, sonst blitzt es schwarz.
+// Hilft es nicht (im Stromsparmodus zeigt das Handy immer nur 30 Bilder je Sekunde), kommt die volle Schärfe zurück und bleibt
+const sp3Fein = (E, neu) => { if (neu) E.voll = E.s.dpr; const r = Math.max(1, E.voll * SP3.mal); if (r !== E.s.dpr) { E.s.dpr = r; E.groesse(); } };
+const sp3Flott = (E, d) => {
+  if (SP3.fest || !(d > 0 && d < .5) || SP3.D.push(d) < 40) return;
+  const m = SP3.D.sort((a, b) => a - b)[20]; SP3.D = []; // die Mitte von 40 Bildern, einzelne Hänger zählen nicht
+  if (SP3.alt && m > SP3.alt * .92) { SP3.fest = true; SP3.mal /= .7; sp3Fein(E); return; }
+  SP3.alt = 0; if (m > .026 && E.s.dpr > 1.05) { SP3.alt = m; SP3.mal *= .7; sp3Fein(E); }
+};
 const sp3Zeit = () => LICHT.abend ? 'abend' : 'tag';
 // Schon laden, während das Feld offen ist, dann geht es nach dem Tippen sofort los. Ohne Netz erst nach 20 Sekunden wieder versuchen
 // Solange die großen Bilder laden, steht schon ein winziges, unscharfes Bild vom selben Ort da. Ohne Namen kommt es wieder weg
@@ -10747,7 +10756,7 @@ function palMarkt(start) {
     <button class="pfm-n l" aria-label="Pferd davor">${FXCH(0)}</button><button class="pfm-n r" aria-label="Nächstes Pferd">${FXCH(1)}</button>
     <div class="pfm-p" aria-live="polite"></div><div class="pfm-u"><div class="pfm-w"></div><div class="pfm-k"></div></div>`;
   document.body.appendChild(el);
-  const $$ = q => el.querySelector(q), cv = $$('canvas'), unten = $$('.pfm-u'), karte = $$('.pfm-k'), reihe = $$('.pfm-w'), ruf = $$('.pfm-p');
+  let cv = el.querySelector('canvas'), verloren = 0; const $$ = q => el.querySelector(q), unten = $$('.pfm-u'), karte = $$('.pfm-k'), reihe = $$('.pfm-w'), ruf = $$('.pfm-p');
   let n = Math.max(0, L.findIndex(p => p.id === start)), E = null, weg = false, raf = 0, last = 0, t = 0, geldT = 0, w = 0, h = 0, soll = null, zug = null, neu = -1, sz = 0;
   if (!start) { const a = pfAkt(), k = a ? L.findIndex(p => p.id === a.id) : 0; n = Math.max(0, k); }
 
@@ -10784,7 +10793,7 @@ function palMarkt(start) {
     soll = { ox: br / 2 - 5 * z, oy: oben + frei * .5 + 34 * z, z }; const my = oben + frei * .56 - 29;
     for (const b of el.querySelectorAll('.pfm-n')) b.style.top = my + 'px';
     ruf.style.top = oben + 8 + 'px'; $$('.pfm-2').style.height = (quer ? h : u.top + 30) + 'px'; $$('.pfm-2').style.right = quer ? w - br + 'px' : '0';
-    if (E) { if (sz !== w * 1e4 + h) { sz = w * 1e4 + h; E.mass(w, h, devicePixelRatio || 1, soll.ox, soll.oy, soll.z); } }
+    if (E) { if (sz !== w * 1e4 + h) { sz = w * 1e4 + h; E.mass(w, h, devicePixelRatio || 1, soll.ox, soll.oy, soll.z); sp3Fein(E, 1); } }
     if (!raf && E) bild1();
   };
   const bild1 = () => { if (E) { Object.assign(E.s, soll); E.male(.001); } };
@@ -10804,16 +10813,13 @@ function palMarkt(start) {
       clearTimeout(spaet); E.zeig(pfSchau(L[n], L[n].f), 0); sz = 0; platz(); Object.assign(E.s, soll); E.male(.016); el.classList.add('da'); setTimeout(() => sp3Vorbild(el), 700); raf = requestAnimationFrame(lauf);
     }).catch(() => { laedt = false; if (!weg && !E) { clearTimeout(spaet); gemalt(); } });
   };
-  // Bilder pro Sekunde messen: Wird es zäh, etwas gröber zeichnen
-  let mt = 0, mn = 0;
   const lauf = now => {
     if (weg) return; raf = requestAnimationFrame(lauf);
     const d0 = (now - (last || now)) / 1000, d = Math.min(.05, Math.max(0, d0)); last = now; t += d;
     const k = still ? 1 : Math.min(1, d * 7), hoch = E.da && E.da.tut === 'steigt' ? .85 : 1; // Beim Steigen etwas weiter weg, sonst stößt der Kopf an die Schrift
     E.s.ox += (soll.ox - E.s.ox) * k; E.s.oy += (soll.oy - E.s.oy) * k; E.s.z += (soll.z * hoch - E.s.z) * k;
     if (still && t > .3 && !zug && !E.s.muss) return; // Bewegung reduzieren: Das Bild steht, bis etwas passiert
-    E.male(d); E.s.muss = false;
-    if (d0 > 0 && d0 < .2) { mt += d0; if (++mn >= 45) { if (mt / mn > .027 && E.s.dpr > 1.2) { E.s.dpr = Math.max(1, E.s.dpr * .8); E.groesse(); } mt = mn = 0; } }
+    sp3Flott(E, d0); E.male(d); E.s.muss = false;
   };
   const uhr = setInterval(geld, 250);
 
@@ -10832,10 +10838,15 @@ function palMarkt(start) {
     else if (b.dataset.tr !== undefined) train(+b.dataset.tr);
     else if (b.dataset.reit !== undefined) { if (R.palWahl(S, P.h.indexOf(pfMein(L[n].id)))) { save(); update(); baue(); rufe(`${pfName(pfAkt())} läuft ab jetzt für dich!`, 'kl'); if (E) E.runde(); } }
   });
-  cv.addEventListener('pointerdown', e => { if (!E || zug) return; zug = { id: e.pointerId, x: e.clientX, x0: e.clientX, t: performance.now(), v: 0 }; E.s.haelt = true; E.s.schwung = 0; try { cv.setPointerCapture(e.pointerId); } catch (e_) {} });
-  cv.addEventListener('pointermove', e => { if (!zug || e.pointerId !== zug.id) return; const d = e.clientX - zug.x, dt = Math.max(8, performance.now() - (zug.l || zug.t)); zug.x = e.clientX; zug.l = performance.now(); E.s.dreh += d * .011; zug.v = zug.v * .6 + d * .011 / dt * 1000 * .4; });
+  const greif = () => {
+    cv.addEventListener('pointerdown', e => { if (!E || zug) return; zug = { id: e.pointerId, x: e.clientX, x0: e.clientX, t: performance.now(), v: 0 }; E.s.haelt = true; E.s.schwung = 0; try { cv.setPointerCapture(e.pointerId); } catch (e_) {} });
+    cv.addEventListener('pointermove', e => { if (!zug || e.pointerId !== zug.id) return; const d = e.clientX - zug.x, dt = Math.max(8, performance.now() - (zug.l || zug.t)); zug.x = e.clientX; zug.l = performance.now(); E.s.dreh += d * .011; zug.v = zug.v * .6 + d * .011 / dt * 1000 * .4; });
+    cv.addEventListener('pointerup', los); cv.addEventListener('pointercancel', los);
+    // Das Handy darf die Zeichenfläche wegnehmen, zum Beispiel nach einer langen Pause im Hintergrund. Dann kommt eine neue, und die Bühne baut sich neu auf
+    cv.addEventListener('webglcontextlost', () => { if (weg || !E) return; cancelAnimationFrame(raf); raf = 0; E = zug = null; const c = cv.cloneNode(); cv.replaceWith(c); cv = c; greif(); el.classList.remove('da'); if (++verloren < 4) lade(); else gemalt(); });
+  };
   const los = e => { if (!zug || e.pointerId !== zug.id) return; const z_ = zug; zug = null; if (!E) return; E.s.haelt = false; E.s.muss = true; if (Math.abs(z_.x - z_.x0) < 7 && performance.now() - z_.t < 350) { E.steigen(); return; } E.s.schwung = performance.now() - (z_.l || 0) < 90 ? Math.max(-9, Math.min(9, z_.v)) : 0; };
-  cv.addEventListener('pointerup', los); cv.addEventListener('pointercancel', los);
+  greif();
   const taste = e => { if (e.key === 'Escape') { e.stopPropagation(); raus(); } else if (e.key === 'ArrowLeft') schritt(-1); else if (e.key === 'ArrowRight') schritt(1); };
   addEventListener('keydown', taste, true);
   const aufMass = () => platz(); addEventListener('resize', aufMass);
@@ -10883,11 +10894,11 @@ function truSuchen() {
   const hu = { X: 0, Y: BY - .8, th: Math.PI * .25, tut: 'sitzt', ph: 0, zX: 0, zY: 0, bl: 0 }, sau = { an: false, war: Math.random() < .55 ? 3 + Math.floor(Math.random() * 3) : 99, X: 0, Y: 0, th: 0, ph: 0, l: 0, weg: 0, sch: 0, ziel: null, wu: 0 };
   const erde = [], popt = [], loch = [], funde = []; let marke = null, grab = null, warte = 0, dingV = [];
   // E = die Suche in 3D (SP3D.TR3), sobald alles geladen ist. Bis dahin wartet der Hund ein paar Sekunden, danach geht es gemalt los. Mitten in der Suche wird nie gewechselt
-  let E = null, E3 = null, cv3 = null, warten = sp3Will(), willLos = false, breit = false, mt = 0, mn = 0; const wart = rnArt();
+  let E = null, E3 = null, cv3 = null, warten = sp3Will(), willLos = false, breit = false; const wart = rnArt();
   // Größe: Der Suchplatz füllt den Platz zwischen Anzeige oben und Hinweis unten
   const mass = () => {
     w = el.clientWidth; H_ = el.clientHeight; dpr = Math.min(2.5, devicePixelRatio || 1);
-    if (E) { if (E.mass(w, H_, devicePixelRatio || 1) && !breit) { breit = true; sp3Bild(`wald-${wart}-weit`).then(im => { if (E && !weg) E.setzeWeit(im); }).catch(() => {}); } z = E.s.z; oy = E.s.oy; return; } if (warten) return; // breite Schirme brauchen auch den Wald links und rechts
+    if (E) { if (E.mass(w, H_, devicePixelRatio || 1) && !breit) { breit = true; sp3Bild(`wald-${wart}-weit`).then(im => { if (E && !weg) E.setzeWeit(im); }).catch(() => {}); } sp3Fein(E, 1); z = E.s.z; oy = E.s.oy; return; } if (warten) return; // breite Schirme brauchen auch den Wald links und rechts
     const ob = Math.min(150, H_ * .2), un = Math.min(150, H_ * .24), hh = H_ - ob - un;
     z = Math.max(.5, Math.min(1.9, (w - 20) / ((2 * BX + .9) * W.x), hh / ((2 * BY + 1) * W.y))); oy = ob + hh / 2 + 8;
     const X = w / 2 / z / W.x + .3, Y0 = -oy / z / W.y - .3, Y1 = (H_ - oy) / z / W.y + .3, [boden, d] = TOSK.waldBild(-X, X, Y0, Y1), box = `viewBox="${r1(-w / 2 / z)} ${r1(-oy / z)} ${r1(w / z)} ${r1(H_ / z)}" width="${w}" height="${H_}" aria-hidden="true"`;
@@ -11035,7 +11046,7 @@ function truSuchen() {
   };
   const bild = now => {
     if (weg) return; raf = requestAnimationFrame(bild); const roh = (now - (last || now)) / 1000, dt = Math.min(.05, Math.max(0, roh)); last = now; t += dt; schritt_(dt);
-    if (E) { malen3(dt); if (roh > 0 && roh < .2) { mt += roh; if (++mn >= 40) { if (mt / mn > .026 && E.s.dpr > 1) { E.s.dpr = Math.max(1, E.s.dpr * .8); E.groesse(); } mt = mn = 0; } } } // wird es zäh, etwas gröber zeichnen
+    if (E) { sp3Flott(E, roh); malen3(dt); }
     else if (!warten) malen();
   };
   anz(); el._tru = { E: () => E, los, h, hu, sau, sauLos, phase: () => phase, grab: () => grab, ort: (X, Y) => [sx(X), sy(Y)], zu };
