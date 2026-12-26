@@ -1,7 +1,7 @@
 // Rebenreich 2: Spiel auch ohne Internet starten. Immer zuerst die neueste Version holen.
 // Eigener Cache-Name; beim Aufraeumen nur eigene alte Caches loeschen (die alte Seite liegt auf derselben Adresse).
 const PREFIX = 'rebenreich2-';
-const CACHE = PREFIX + 'v32';
+const CACHE = PREFIX + 'v33';
 // Die 3D-Bilder (bilder/1/...) aendern sich nie: einmal geladen, kommen sie immer aus dem Speicher. Neue Bilder bekommen einen neuen Ordner (bilder/2/...)
 const BILDER = PREFIX + 'bilder-1';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];

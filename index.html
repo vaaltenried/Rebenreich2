@@ -1155,6 +1155,9 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 .karte #sheet .fyplate span{flex:none;font:900 12px/1 "Nunito Sans",system-ui,sans-serif;background:rgba(0,0,0,.25);border-radius:99px;padding:3px 7px}
 .karte #sheet .fyhero.closed .fyplate{background:linear-gradient(#ffe27a,#f2b01e);color:#2a1a0a;text-shadow:none}
 .karte #sheet .fyshop .fyhero+.fyhint{margin-top:-2px}
+@media(max-height:760px){.karte .sheet:has(.fyshop){max-height:94vh}.karte #sheet .fyshop .fyhero{display:grid;align-items:center;height:104px}}
+.karte #sheet .fyunl .fxbuy+.fy2{margin-top:12px}
+@media(max-height:600px){.karte #sheet .fyshop .fyhero{height:88px}}
 /* Werbung und Anzeige */
 .karte #sheet .fyad{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;background:linear-gradient(#eef7ff,#d9ecf9);border:2.5px solid #2a1a0a;border-radius:16px;padding:9px 10px;box-shadow:0 3px 0 rgba(42,26,10,.2)}
 .karte #sheet .fyad small{display:block;font-size:11.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#2f6f8f}
@@ -3885,17 +3888,17 @@ function neediest() {
 
 function renderPress() {
   $('pp-press').innerHTML = `<div class="fybau">${kopfBild('press', 'Kelterhaus', 'Stufe ' + S.press)}
+    ${fyBau(S.press, 'press', R.pressCost(S), 'Größere Presse', `Schafft dann ${fyNb(fmt(R.pressCap({ ...S, press: S.press + 1 }, M), 1) + ' kg/s')}`, 'kelter', [inIt('Dachgauben und Korbpresse', 'Höherer Turm und Korbpresse'), 'Ein Stockwerk mehr und Mosttanks', 'Alles glänzt in Gold', 'Dein Kelterhaus glänzt in Gold. Schöner geht es nicht!'])}
     <div class="fy2">${fyC(FYI.press, 'Presse schafft', fmt(R.pressCap(S, M), 1) + ' kg/s')}${fyC(FYI.chart, 'Ausgelastet', '0 %', ' id="kuse"')}</div>
     <div class="fystand"><p class="ct"><b>Traubenannahme</b> <span id="gtxt"></span></p><div class="meter"><i id="gbar"></i></div><p class="ct warn" id="gwarn"></p>
       <p class="ct"><b>Mosttank</b> <span id="mtxt"></span></p><div class="meter" id="mbar"></div><p class="ct" id="mlist"></p><p class="ct warn" id="mwarn"></p></div>
-    ${fyBau(S.press, 'press', R.pressCost(S), 'Größere Presse', `Schafft dann ${fyNb(fmt(R.pressCap({ ...S, press: S.press + 1 }, M), 1) + ' kg/s')}`, 'kelter', [inIt('Dachgauben und Korbpresse', 'Höherer Turm und Korbpresse'), 'Ein Stockwerk mehr und Mosttanks', 'Alles glänzt in Gold', 'Dein Kelterhaus glänzt in Gold. Schöner geht es nicht!'])}
     <p class="fyhint">Jede Stufe presst 55 % mehr. Hier werden die Trauben entrappt, gemahlen und gepresst. Heraus kommt Most, also süßer Traubensaft. Bei Rotwein gärt die Maische vorher mit den Schalen, daher kommt die rote Farbe.</p></div>`;
 }
 function renderLag() {
   $('pp-lag').innerHTML = `<div class="fybau">${kopfBild('lag', 'Lager und Versand', 'Stufe ' + S.lag)}
+    ${fyBau(S.lag, 'lag', R.lagCost(S), 'Lager ausbauen', `Dann ${fyNb(fmt(R.lagCap({ ...S, lag: S.lag + 1 }, M)) + ' Fl.')} Platz, ${fyNb(fmt(R.shipCap({ ...S, lag: S.lag + 1 }, M), 1) + ' Fl./s')}`, 'lager', [inIt('Seilzug und Gabelstapler', 'Gabelstapler und Paletten'), 'Ein Stockwerk mehr und eine zweite Halle', 'Alles glänzt in Gold', 'Dein Lager glänzt in Gold. Schöner geht es nicht!'])}
     <div class="fy2">${fyC(FYI.box, 'Platz', fmt(R.lagCap(S, M)) + ' Fl.')}${fyC(FYI.truck, 'Versand schafft', fmt(R.shipCap(S, M), 1) + ' Fl./s')}</div>
     <div class="fystand"><p class="ct"><b>Belegt</b> <span id="ltxt"></span></p><div class="meter" id="lbar"></div><p class="ct warn" id="lwarn"></p></div>
-    ${fyBau(S.lag, 'lag', R.lagCost(S), 'Lager ausbauen', `Dann ${fyNb(fmt(R.lagCap({ ...S, lag: S.lag + 1 }, M)) + ' Fl.')} Platz, ${fyNb(fmt(R.shipCap({ ...S, lag: S.lag + 1 }, M), 1) + ' Fl./s')}`, 'lager', [inIt('Seilzug und Gabelstapler', 'Gabelstapler und Paletten'), 'Ein Stockwerk mehr und eine zweite Halle', 'Alles glänzt in Gold', 'Dein Lager glänzt in Gold. Schöner geht es nicht!'])}
     <p class="fyhint">Jede Stufe: 60 % mehr Platz und 55 % mehr Versand. Abgefüllte Flaschen warten im Lager, bis sie verkauft und ausgeliefert werden. Ein größeres Lager fasst mehr Flaschen und hat mehr Laderampen, also mehr Lieferungen pro Sekunde.</p></div>`;
 }
 function stackBar(obj, cap) {
@@ -9135,14 +9138,14 @@ function fyOel() {
     : `<div class="fxlv"><div class="fxlv-n"><small>Stufe</small><b>${lv}</b></div><div class="fxlv-r"><span class="fxlv-x">${neu.length ? `Nächste Stufe: <b>${neu.join(' und ')}</b>` : `Jede Stufe: <b>mehr Oliven</b> an jedem Baum${nx ? `. Ab Stufe ${nx[0]}: ${nx[1]}` : ''}`}</span></div>
       <button class="btn fxbuy" data-act="oelbau" data-cost="${c}"><span class="fxbuy-l">Ausbauen<small>Je Baum ${fmt(R.oelKg(lv), 1)} → ${fmt(R.oelKg(lv + 1), 1)} kg</small></span><span class="fxbuy-p">${fyNb(eur(c))}</span></button></div>`;
   return ['Ölmühle', `<div class="fyw fydorfw">${bild(lv, false, 'Stufe ' + lv)}
+    ${stufe}
     <div class="fyflow">
       <div class="fyfl"><span class="fxi">${OEL_I.olive}</span><div class="fyfl-m"><small>Reife Bäume</small><div class="fyoelb" id="fyo-t">${fxN(n).map(k => `<i id="fyo-t${k}"><u></u></i>`).join('')}</div></div><button class="btn gold sm" id="fyo-alle" data-act="oelalle">Schütteln</button></div>
       <div class="fyfl"><span class="fxi">${OEL_I.krug}</span><div class="fyfl-m"><small id="fyo-lt">Öl in den Krügen</small><div class="fybar fyo"><i id="fyo-l"></i></div></div><b id="fyo-lv"></b></div>
       <p class="fyhint" id="fyo-h"></p>
     </div>
     <div class="fyoelp"><div class="fyoelp-h"><small>Preis je Liter</small><b id="fyo-p"></b><span id="fyo-m"></span></div><svg viewBox="0 0 300 74" id="fyo-k" aria-hidden="true"></svg>
-      <button class="btn gold fxbuy" id="fyo-v" data-act="oelverk"><span class="fxbuy-l">Öl verkaufen<small id="fyo-vt"></small></span><span class="fxbuy-p" id="fyo-ve"></span></button></div>
-    ${stufe}<p class="ct">Der Ölpreis geht alle paar Minuten rauf und runter. Das Öl läuft nicht weg, nur wenn die Krüge voll sind, macht die Mühle Pause.</p></div>`];
+      <button class="btn gold fxbuy" id="fyo-v" data-act="oelverk"><span class="fxbuy-l">Öl verkaufen<small id="fyo-vt"></small></span><span class="fxbuy-p" id="fyo-ve"></span></button></div><p class="ct">Der Ölpreis geht alle paar Minuten rauf und runter. Das Öl läuft nicht weg, nur wenn die Krüge voll sind, macht die Mühle Pause.</p></div>`];
 }
 function fyOelTick() {
   const O = S.oel, lv = O.lv; if (lv < 0 || !$('fyo-l')) return;
@@ -12078,11 +12081,11 @@ function fxPlot(i) {
     ${fxSortRow(p.w, 'p' + i)}${lvl}${foot}`;
   const seg = p.lv % 10, sup = grapeRate(p.w), need = fermNeed(p.w), n = S.plots.filter(x => x.w === p.w).length, [cls, txt] = fit(p.w);
   return `<div class="fxtop">${nl}${fxGrape(p.w, 72)}${nr}<div class="fxtop-n"><b>${w.n}</b><span>${w.k} · Weinberg ${i + 1} von ${S.plots.length}</span><button class="btn ghost sm" data-act="sortopen:p${i}">Sorte wechseln</button></div></div>
+    ${lvl}
     <div class="fxbody"><div class="fxtower" role="img" aria-label="Stufe ${p.lv}: ${seg} von 10 Schritten bis zur Verdopplung"><span class="fxx2">×2</span><div class="fxtw">${fxN(10).map(q => `<i${9 - q < seg ? ' class="on"' : ''}></i>`).join('')}</div><small>${seg} / 10</small></div>
       <div class="fxcards"><div class="fxc"><span class="fxi">${FXI.grape(w.grape)}</span><div><small>Ernte</small><b>${fmt(rate, 1)} kg/s</b></div></div>
         <div class="fxc"><span class="fxi">${FXI.bottle(w.col)}</span><div><small>Weinpreis</small><b>${eur(R.unitPrice(S, p.w, M))} je Fl.</b></div></div>
-        <div class="fxc fxc-w"><span class="fxi">${FXI.scale}</span><div><small>Alle ${w.n}</small><b>${n} ${n === 1 ? 'Weinberg' : 'Weinberge'}: ${fmt(sup, 1)} kg/s</b><span>Gärkeller braucht ${fmt(need, 1)} kg/s</span>${txt ? `<span class="fit fit-${cls}">${txt}</span>` : ''}</div></div></div></div>
-    ${lvl}${foot}`;
+        <div class="fxc fxc-w"><span class="fxi">${FXI.scale}</span><div><small>Alle ${w.n}</small><b>${n} ${n === 1 ? 'Weinberg' : 'Weinberge'}: ${fmt(sup, 1)} kg/s</b><span>Gärkeller braucht ${fmt(need, 1)} kg/s</span>${txt ? `<span class="fit fit-${cls}">${txt}</span>` : ''}</div></div></div></div>${foot}`;
 }
 // Gefäß-Feld
 function fxBarrel(k) {
@@ -12097,11 +12100,12 @@ function fxBarrel(k) {
     <div class="fxfill" style="--c:${w.col}"><div class="pbar"><i id="kbq${k}"></i></div><small id="kbx${k}"></small></div>${col}
     ${fxSortRow(b.w, 'b' + k)}<div class="fxc fxc-t fxc-wide">${rows}</div>${lvl}${foot}`;
   return `<div class="fxtop">${nl}${fxVessel(b.ty, w.col, 72, b.lv)}${nr}<div class="fxtop-n"><b>${w.n}</b><span>${T.n} · Gefäß ${k + 1} von ${S.barrels.length}</span><button class="btn ghost sm" data-act="sortopen:b${k}">Sorte wechseln</button></div></div>
+    ${lvl}${col}
     <div class="fxbody"><div class="fxgauge" id="kbg${k}" style="--c:${w.col}"><span class="fxgl">Gärung</span><div class="fxgt"><i id="kbq${k}" data-dir="v"></i><b class="fxb"></b><b class="fxb"></b><b class="fxb"></b></div><small id="kbx${k}"></small></div>
       <div class="fxcards"><div class="fxc"><span class="fxi">${FXI.bub}</span><div><small>Zustand</small><b id="kbs${k}"></b></div></div>
         <div class="fxc"><span class="fxi">${FXI.drop(w.col)}</span><div><small>Most im Tank</small><b id="kbm${k}"></b></div></div>
         <div class="fxc fxc-t">${rows}</div></div></div>
-    ${col}${fxFav(k)}${lvl}${foot}`;
+    ${fxFav(k)}${foot}`;
 }
 // Laufende Anzeige im Gefäß-Feld (aus updateMap)
 function fxTick(b, k, p) {
@@ -12343,21 +12347,21 @@ function fyShops() {
   let body;
   if (own) {
     const c = R.shopLvCost(S, id), pw = R.shopPower(S, id), gain = x.p * R.SHOP_LV;
-    body = `<p class="fyhint">${x.txt}</p>
+    body = `<div class="fxlv"><div class="fxlv-n"><small>Stufe</small><b>${lv}</b></div><div class="fxlv-r"><span class="fxlv-x">Jede Stufe: <b>+${Math.round(R.SHOP_LV * 100)} %</b> Kundschaft hier</span></div>
+        <button class="btn fxbuy" data-act="shopup:${id}" data-cost="${c}"><span class="fxbuy-l">Ausbauen<small>Kundschaft ×${fmt(pw, 2)} → ×${fmt(pw + gain, 2)}</small></span><span class="fxbuy-p">${fyNb(eur(c))}</span></button></div>
+    <p class="fyhint">${x.txt}</p>
       <div class="fy2">${fyC(FYI.people, 'Kundschaft', '×' + fmt(pw, 2))}${fyC(FYI.truck, 'Verkauft', '', ' id="fys-sold"')}${fyC(FYI.pie, 'Anteil', '', ' id="fys-share"')}${fyC(FYI.chart, 'Umsatz', '', ' id="fys-rev"')}</div>
-      ${x.pri > 1 ? `<div class="fxc fxc-wide fxc-hi"><span class="fxi">${FYI.tag}</span><div><small>Zahlt mehr</small><b>+${Math.round((x.pri - 1) * 100)} % je Flasche</b></div></div>` : ''}
-      <div class="fxlv"><div class="fxlv-n"><small>Stufe</small><b>${lv}</b></div><div class="fxlv-r"><span class="fxlv-x">Jede Stufe: <b>+${Math.round(R.SHOP_LV * 100)} %</b> Kundschaft hier</span></div>
-        <button class="btn fxbuy" data-act="shopup:${id}" data-cost="${c}"><span class="fxbuy-l">Ausbauen<small>Kundschaft ×${fmt(pw, 2)} → ×${fmt(pw + gain, 2)}</small></span><span class="fxbuy-p">${fyNb(eur(c))}</span></button></div>`;
+      ${x.pri > 1 ? `<div class="fxc fxc-wide fxc-hi"><span class="fxi">${FYI.tag}</span><div><small>Zahlt mehr</small><b>+${Math.round((x.pri - 1) * 100)} % je Flasche</b></div></div>` : ''}`;
   } else if (nx && nx.id === id) {
     body = `<p class="fyhint">${x.txt}</p>
       <div class="fyunl"><div class="fyunl-h">Neue Verkaufsstelle</div>
-        <div class="fy2">${fyC(FYI.people, 'Kundschaft', '×' + fmt(x.p, 2))}${fyC(FYI.tag, 'Je Flasche', x.pri > 1 ? `+${Math.round((x.pri - 1) * 100)} %` : 'Normaler Preis')}</div>
-        <button class="btn gold fxbuy" data-act="shopopen:${id}" data-cost="${x.c}"><span class="fxbuy-l">Eröffnen<small>Steht danach auch auf der Karte</small></span><span class="fxbuy-p">${fyNb(eur(x.c))}</span></button></div>`;
+        <button class="btn gold fxbuy" data-act="shopopen:${id}" data-cost="${x.c}"><span class="fxbuy-l">Eröffnen<small>Steht danach auch auf der Karte</small></span><span class="fxbuy-p">${fyNb(eur(x.c))}</span></button>
+    <div class="fy2">${fyC(FYI.people, 'Kundschaft', '×' + fmt(x.p, 2))}${fyC(FYI.tag, 'Je Flasche', x.pri > 1 ? `+${Math.round((x.pri - 1) * 100)} %` : 'Normaler Preis')}</div></div>`;
   } else body = `<p class="fyhint">${x.txt}</p><div class="fyunl off"><div class="fyunl-h">Erst ${nx ? nx.n : ''} eröffnen</div><div class="fyprice-lock">${FXI.lock}<span>Kostet ${eur(x.c)}</span></div></div>`;
   const mc = R.mktCost(S);
   const ad = `<div class="fyad"><span class="fxi">${FYI.mega}</span><div><small>Werbung</small><b>Kundschaft überall +15 %</b><span>${S.mkt ? `Schon ${S.mkt} ${S.mkt === 1 ? 'Kampagne' : 'Kampagnen'}` : 'Noch keine Kampagne'}</span></div>
     <button class="btn" data-act="mkt" data-cost="${mc}">${eur(mc)}</button></div>`;
-  return ['Verkaufsstellen', `<div class="fyw fyshop">${stat}${strip}${hero}${body}${ad}</div>`];
+  return ['Verkaufsstellen', `<div class="fyw fyshop">${strip}${hero}${body}${stat}${ad}</div>`];
 }
 
 // ----- Prämierungen -----
