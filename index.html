@@ -3243,6 +3243,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   function prestige(S) {
     // Neustart geht immer, auch ohne Renommee. Als Neustart für die Perk-Freischaltung zählt er nur mit Renommee.
     const got = renGain(S) + renBonus(S);
+    messNeu();
     return newState({
       total: S.total, ren: S.ren + got, rp: S.rp + got, renBase: renPotential(S), sold: S.sold,
       awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, pal: S.pal, tru: S.tru, gast: S.gast, reg: S.reg, alt: S.alt, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
@@ -3330,7 +3331,10 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
     WINES.forEach(weinFertig);
     regNow = r;
   }
-  const messWeg = () => { delete MESS.de; delete MESS.it; Object.assign(flow, MESS0().f); flow.bw = {}; for (const k in bwAcc) delete bwAcc[k]; kutInc = kutIncT = 0; }; // neuer Spielstand: alle Messwerte vergessen
+  // Messwerte des Weinguts vergessen, auf dem man gerade ist. Nach dem Neustart nötig: Kutsche, Preisgeld, Öl und Trüffel richten sich nach dem
+  // gemessenen Gewinn. Ohne das rechneten sie noch eine Minute lang mit dem alten Weingut, und die erste Kutsche schenkte viel zu viel.
+  const messNeu = () => { Object.assign(flow, MESS0().f); flow.bw = {}; for (const k in bwAcc) delete bwAcc[k]; kutInc = kutIncT = 0; };
+  const messWeg = () => { delete MESS.de; delete MESS.it; messNeu(); }; // neuer Spielstand: alle Messwerte vergessen, auch die des anderen Weinguts
   // Gemeinsames vom Weingut S auf das Weingut A übertragen (Treuer Kellermeister und Marktgespür gelten sofort auch dort)
   function teile(S, A) {
     for (const k of TEIL) A[k] = S[k];
