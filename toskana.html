@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#6b1428">
 <link rel="icon" type="image/png" href="icon-192.png">
-<meta name="claude:search" content="Rebenreich ist ein Idle- und Tycoon-Spiel im Browser, in dem man ein kleines Weingut zu einem Weinimperium ausbaut. Eine frei wischbare Karte schräg von oben zeigt den ganzen Gutshof mit Weinbergen, Kelterhaus, begehbarem Gärkeller voller Fässer, Lager und Verkaufsstellen; man baut jede Station aus, eröffnet Verkaufsstellen vom Hofladen über Weinbar und Vinothek bis zum Sternerestaurant, wählt Rebsorten, setzt Preise, stellt Personal ein, forscht auf einer Forschungs-Insel und reicht Weine bei Prämierungen ein. Ein geführtes Tutorial erklärt am Anfang jede Station und den Engpass, Aufträge mit Belohnungen zeigen den nächsten Schritt. Ein Neustart mit dauerhaften Perks (Rebirth, Prestige) bringt Renommee, ein Werksleiter baut auf Wunsch die schwächste Station von selbst aus.">
+<meta name="claude:search" content="Rebenreich ist ein Idle- und Tycoon-Spiel im Browser, in dem man ein kleines Weingut zu einem Weinimperium ausbaut. Eine frei wischbare Karte schräg von oben zeigt den ganzen Gutshof mit Weinbergen, Kelterhaus, begehbarem Gärkeller voller Fässer, Lager und Verkaufsstellen; man baut jede Station aus, eröffnet Verkaufsstellen vom Hofladen über Weinbar und Vinothek bis zum Sternerestaurant, wählt Rebsorten, setzt Preise, stellt Personal ein, forscht auf einer Forschungs-Insel und reicht Weine bei Prämierungen ein. Ein geführtes Tutorial erklärt am Anfang jede Station und den Engpass, Aufträge mit Belohnungen zeigen den nächsten Schritt. Ein Neustart mit dauerhaften Perks (Rebirth, Prestige) bringt Renommee, ein Werksleiter baut auf Wunsch von selbst aus, was dem Weingut am meisten bringt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
 <style>
@@ -1271,7 +1271,41 @@ html:has(body.karte),body.karte{touch-action:pan-x pan-y}
 /* Werksleiter-Büro */
 .karte #sheet .fyintro{margin:0 2px 12px;font-size:14px;line-height:1.45;color:#5a4433}
 .karte #sheet .fynow{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:10px;background:linear-gradient(#eef7ff,#d9ecf9);border:2.5px solid #2a1a0a;border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 rgba(42,26,10,.2);font-size:13.5px;font-weight:800;line-height:1.35;color:#24465a}
+.karte #sheet .fynow small{display:block;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#2f6f8f}
+.karte #sheet .fynow b{display:block;font:900 15.5px/1.25 "Nunito Sans",system-ui,sans-serif;color:#2b1a10}
+.karte #sheet .fynow div>span{display:block;font-size:12.5px;font-weight:700;color:#4a6678}
+.karte #sheet .fynow div>span:empty{display:none}
 .karte #sheet .fynow .fxi{width:36px;height:36px}
+/* Frage des Werksleiters */
+.karte #sheet .fyfr{display:grid;gap:8px;margin:0 0 12px;padding:11px 12px 12px;background:linear-gradient(#fff6d6,#ffe59a);border:2.5px solid #2a1a0a;border-radius:16px;box-shadow:0 3px 0 rgba(42,26,10,.25)}
+.karte #sheet .fyfr-h{display:flex;align-items:center;gap:10px}
+.karte #sheet .fyfr-h small{display:block;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#b0500e}
+.karte #sheet .fyfr-h b{display:block;font:900 17px/1.2 "Nunito Sans",system-ui,sans-serif;color:#2b1a10}
+.karte #sheet .fyfr-q{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#ffb020;border:2.5px solid #2a1a0a;font:900 22px/1 "Nunito Sans",system-ui,sans-serif;color:#2b1a10}
+.karte #sheet .fyfr p{margin:0;font-size:14px;line-height:1.42;color:#5a3c1a}
+.karte #sheet .fyfr .fxask-b .btn{padding-left:8px;padding-right:8px}
+.karte #sheet .fyfr.ok{grid-template-columns:32px minmax(0,1fr);align-items:center;background:linear-gradient(#f2fbe9,#dff2cc)}
+.karte #sheet .fyfr.ok .fxi{width:32px;height:32px}
+.karte #sheet .fyfr.ok p{font-weight:700;color:#2f5a1a}
+/* Sein Plan je Sorte */
+.karte #sheet .fypl{list-style:none;margin:0;padding:2px 12px;background:#fffdf6;border:2.5px solid #2a1a0a;border-radius:14px;box-shadow:0 3px 0 rgba(42,26,10,.2)}
+.karte #sheet .fypl li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1.5px dashed rgba(42,26,10,.22)}
+.karte #sheet .fypl li:last-child{border-bottom:0}
+.karte #sheet .fypl b{display:block;font:900 14.5px/1.2 "Nunito Sans",system-ui,sans-serif;color:#2b1a10}
+.karte #sheet .fypl small{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:#8a6a4a}
+.karte #sheet .fypl-r{display:flex;gap:14px;margin-top:3px}
+.karte #sheet .fypl-z{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:900;color:#4a3626;white-space:nowrap}
+.karte #sheet .fypl-z i{display:block;width:18px;height:18px}
+.karte #sheet .fypl-z i svg{display:block;width:18px;height:18px}
+.karte #sheet .fypl-z em{font-style:normal;color:#2f7a1a}
+.karte #sheet .fypl-z em.ab{color:#b0500e}
+.karte #sheet .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.karte #sheet .fylog em{display:inline-block;margin-left:6px;font-style:normal;font-size:11.5px;font-weight:900;color:#2f7a1a;background:#e4f4d4;border-radius:99px;padding:0 7px;white-space:nowrap}
+/* Schalter im Weinberg- und Gefäß-Feld */
+.karte #sheet .fxchef{margin:12px 0 0}
+.karte #sheet .fxchef small{display:block;margin-top:1px;font-size:12px;font-weight:700;color:#8a6a4a}
+.karte #sheet .fxchef .an,.karte #sheet .fxchef:has(input:checked) .aus{display:none}
+.karte #sheet .fxchef:has(input:checked) .an{display:block}
 .karte #sheet .fynow .fxi svg{width:24px;height:24px}
 .karte #sheet .fyabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .karte #sheet .fyab{position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i . s" "n n n";align-items:center;gap:6px 8px;padding:9px 10px;background:#fffdf6;border:2.5px solid #2a1a0a;border-radius:14px;box-shadow:0 3px 0 rgba(42,26,10,.2);cursor:pointer}
@@ -2262,7 +2296,7 @@ body.weg .schau{display:none}
     { id: 'km',     br: 'auto',   n: 'Kellermeister einstellen',    txt: 'Fertige Gefäße im Gärkeller werden von selbst abgefüllt, auch wenn das Spiel zu ist', c: 450 },
     { id: 'draht',  br: 'vine',   n: 'Drahtrahmen im Weinberg',     txt: 'Weinberge +30 %',                           c: 900,   vine: 1.3 },
     { id: 'schnitt',br: 'vine',   pre: ['draht'],   n: 'Rebschnitt-Kurs', txt: 'Weinberge +20 %, Gärung 20 % schneller', c: 1500, spd: 1.2, vine: 1.2 },
-    { id: 'leiter', br: 'auto',   n: 'Werksleiter einstellen',      txt: 'Baut von selbst die schwächste Station aus. Einstellen und ausbilden kannst du ihn im Werksleiter-Büro', c: 8000 },
+    { id: 'leiter', br: 'auto',   n: 'Werksleiter einstellen',      txt: 'Baut von selbst aus, was deinem Weingut am meisten bringt. Einstellen und ausbilden kannst du ihn im Werksleiter-Büro', c: 8000 },
     { id: 'barr',   br: 'cellar', pre: ['kelter'],  n: 'Barrique-Keller', txt: 'Schaltet Barrique-Fässer frei',     c: 12000 },
     { id: 'markt',  br: 'auto',   pre: ['km'],      n: 'Marktanalyse', txt: 'Preise stellen sich pro Wein automatisch ein', c: 20000 },
     { id: 'pneu',   br: 'tech',   n: 'Pneumatische Presse',         txt: 'Kelterhaus +50 %',                         c: 30000, press: 1.5 },
@@ -2411,7 +2445,7 @@ body.weg .schau{display:none}
       if (keep.gast) S.gast = keep.gast; // Zimmer, Gästebuch und Sterne auch
       if (keep.reg) S.reg = keep.reg;
       if (keep.alt) S.alt = keep.alt; // das andere Weingut läuft beim Neustart einfach weiter
-      if (keep.boss) S.boss = Object.assign({}, keep.boss, { log: [], t: 0 });
+      if (keep.boss) { S.boss = Object.assign({}, keep.boss, { log: [], t: 0, nein: {}, frT: 0 }); for (const k of ['um', 'fr', 'ja']) delete S.boss[k]; }
       S.runs = keep.runs + 1;
       const P = S.perk;
       S.money = startMoney(P.kapital || 0);
@@ -2846,36 +2880,249 @@ body.weg .schau{display:none}
     return rev;
   }
 
-  // ---------- Werksleiter: baut automatisch die schwächste Station aus ----------
+  // ---------- Werksleiter: rechnet vorher aus, was ein Zug bringt ----------
+  // Valentin, 26.12.2026: „muss viel viel schlauer werden, der wechselt Sachen sehr komisch“ und „er muss sich auch an den Spieler anpassen“.
+  // bild(S) fasst das Weingut in ein paar Zahlen je Sorte zusammen, gewinn(B) sagt daraus voraus, wie viel Geld pro Sekunde auf Dauer herauskommt
+  // (nachgemessen: 2 bis 5 % genau). autoPlan probiert damit alles durch, was möglich ist, und nimmt den Zug, der im Verhältnis zu Preis und Zeit am meisten bringt.
+  // Weinfest und Kutsche zählen dabei nicht mit, sie sind gleich wieder vorbei.
+  // Wem ein Weinberg oder Gefäß gehört: m = 1 heißt, der Werksleiter hat es gekauft oder darf es umstellen. Alles andere gehört dem Spieler:
+  // Das baut er aus, stellt es aber nie von selbst um, sondern fragt vorher (bossFrage). h = der Spieler hat die Sorte selbst gewählt
+  // (Wert: so viele Sorten gab es da). z = Zeit der letzten Umstellung durch den Werksleiter.
   const AUTO_ST = ['vine', 'press', 'ferm', 'ship', 'dem'];
   const ST_NAME = { vine: 'Weinberge', press: 'Kelterhaus', ferm: 'Gärkeller', ship: 'Lager und Versand', dem: 'Verkauf' };
+  const NW = WINES.length, UM_RUHE = 600, UM_PAUSE = 20, ZIEL_T = 400, ZIEL_MUEHE = 0.01, ZIEL_ALT = 900, UM_ZEIT = 1800, UM_VOR = 1.5, SPAR_MAX = 1800, FRAGE_AB = 0.05, LOG155 = Math.log(1.55);
   function fermRate(S, id, M) { let r = 0; for (const b of S.barrels) if (b.w === id) r += batch(S, b, M) / cycle(S, b, M); return r; }
-  function autoChoices(S, k, M) {
-    const c = [];
-    const slow = (own, other) => { const a = Object.keys(S.unl).filter(id => own(S, id, M) > 0 && own(S, id, M) < other(S, id, M)); return id => !a.length || a.includes(id); };
-    if (k === 'vine') {
-      const ok = slow(vineRate, fermRate);
-      S.plots.forEach((p, i) => ok(p.w) && c.push({ c: plotLvCost(S, i), f: () => plotUp(S, i), txt: `Weinberg ${i + 1} gepflegt, jetzt Stufe ${p.lv + 1}` }));
-      if (S.plots.length < plotMax(S)) c.push({ c: plotCost(S), f: () => buyPlot(S), txt: `Neuen Weinberg gekauft (${W[best(S)].n})` });
-    } else if (k === 'press') c.push({ c: pressCost(S), f: () => pressUp(S), txt: `Kelterhaus ausgebaut, jetzt Stufe ${S.press + 1}` });
-    else if (k === 'ferm') {
-      const ok = slow(fermRate, vineRate);
-      S.barrels.forEach((b, i) => ok(b.w) && c.push({ c: levelCost(S, i), f: () => levelUp(S, i), txt: `${TYPES[b.ty].n} (${W[b.w].n}) ausgebaut, jetzt Stufe ${b.lv + 1}` }));
-      if (S.barrels.length < MAXB) {
-        // Neues Gefäß für die Sorte mit den meisten übrigen Trauben
-        let w = best(S), gap = -Infinity;
-        for (const id in S.unl) { const g = vineRate(S, id, M) - fermRate(S, id, M); if (S.plots.some(p => p.w === id) && g > gap) { gap = g; w = id; } }
-        const ty = typeOpen(S, W[w].fav) ? W[w].fav : 'stahl';
-        c.push({ c: barrelCost(S, ty), f: () => buyBarrel(S, ty, w), txt: `${TYPES[ty].n} für ${W[w].n} gekauft` });
-      }
-    } else if (k === 'ship') c.push({ c: lagCost(S), f: () => lagUp(S), txt: `Lager ausgebaut, jetzt Stufe ${S.lag + 1}` });
-    else if (k === 'dem') {
-      for (const id in S.shops) c.push({ c: shopLvCost(S, id), f: () => shopUp(S, id), txt: `${SM[id].n} ausgebaut, jetzt Stufe ${S.shops[id] + 1}` });
-      const ns = nextShop(S);
-      if (ns) c.push({ c: ns.c, f: () => openShop(S, ns.id), txt: `${ns.n} eröffnet` });
-      c.push({ c: mktCost(S), f: () => marketing(S), txt: 'Werbekampagne gestartet' });
+  // Faktoren ohne Weinfest und ohne doppelte Ernte aus der Kutsche
+  function ruhig(S) {
+    const f = S.festT, k = S.kut ? S.kut.b : 0;
+    S.festT = 0; if (S.kut) S.kut.b = 0;
+    try { return mul(S); } finally { S.festT = f; if (S.kut) S.kut.b = k; }
+  }
+  const LVW = [], P155 = []; for (let l = 0; l < 400; l++) { LVW.push((1 + 0.25 * l) * milestone(l)); P155.push(1.55 ** l / 0.55); } // Tabellen, damit das Vorausrechnen schnell geht
+  const lvW = lv => LVW[lv] || LVW[399];
+  const nUnl = S => { let n = 0; for (const id in S.unl) n++; return n; };
+  // Preis der Stufen a bis b-1 für einen Weinberg (ty leer) oder ein Gefäß mit Sorte i
+  const stufenPreis = (i, ty, a, b) => { const w = WINES[i]; return (ty ? 15 * TYPES[ty].c : 10) * w.b * w.p / w.t * (P155[Math.min(399, b)] - P155[Math.min(399, a)]); };
+  // Das beste Gefäß, das es für eine Sorte schon gibt
+  const TY_WERT = { stahl: 1, gross: 0.96, barr: 1.13, amph: 1.15 };
+  function typFuer(S, i) {
+    if (typeOpen(S, WINES[i].fav)) return WINES[i].fav;
+    return Object.keys(TYPES).filter(t => typeOpen(S, t)).reduce((a, b) => (TY_WERT[b] * (b === 'barr' && S.up.barr2 ? 1.25 : 1) > TY_WERT[a] * (a === 'barr' && S.up.barr2 ? 1.25 : 1) ? b : a));
+  }
+  // Das Weingut in Zahlen. V = Trauben je Sekunde, F = Gären je Sekunde, Q = F mal Qualität, nP und nB = Zahl der Weinberge und Gefäße, je Sorte
+  function bild(S) {
+    const M = ruhig(S), nul = () => new Float64Array(NW);
+    const B = { M, P: pressCap(S, M), H: shipCap(S, M), L: lagCap(S, M), dem: M.dem, lohn: 1 - wageShare(S), n: S.plots.length, V: nul(), F: nul(), Q: nul(), nP: nul(), nB: nul(), X: nul(), wp: nul(), pf: nul(), da: nul() };
+    B.pri = M.pri / cardMul(cardWines(S).length);
+    WINES.forEach((w, i) => { const md = medal(S, w.id); B.wp[i] = w.p * (md ? md.m : 1); B.da[i] = S.unl[w.id] ? 1 : 0; B.pf[i] = S.auto[w.id] && S.up.markt ? 0 : S.pf[w.id] || 1; });
+    for (const p of S.plots) { const i = W[p.w].i; B.V[i] += plotRate(S, p, M); B.nP[i]++; }
+    for (const b of S.barrels) { const i = W[b.w].i, r = batch(S, b, M) / cycle(S, b, M); B.F[i] += r; B.Q[i] += r * quality(S, b.ty, b.w); B.nB[i]++; }
+    B.kv = WINES.map(w => w.b / w.t * 1.15 * M.vine); B.kf = WINES.map(w => w.b / w.t * M.bat * M.spd);
+    return B;
+  }
+  const kopie = B => Object.assign({}, B, { V: B.V.slice(), F: B.F.slice(), Q: B.Q.slice(), nP: B.nP.slice(), nB: B.nB.slice(), X: new Float64Array(NW) });
+  // Geld pro Sekunde auf Dauer. Schreibt nebenbei in B.X, wie viel je Sorte durch die Kelter läuft
+  function gewinn(B) {
+    const { V, F, Q, X } = B, need = Math.max(1, Math.ceil(B.n * CARD_SHARE - 1e-9));
+    let sum = 0, karte = 0, art = 0;
+    for (let i = 0; i < NW; i++) { const x = X[i] = V[i] > 0 ? (F[i] > 0 ? Math.min(V[i], F[i]) : V[i]) : 0; sum += x; if (x > 0) art++; if (B.da[i] && B.nP[i] >= need && B.nB[i]) karte++; }
+    if (sum > B.P) { // Die Kelter schafft nicht alles: Jede Sorte bekommt gleich viel, kleine Mengen kommen ganz durch
+      let rest = B.P, n = art, zu = 0;
+      for (let q = 0; q < NW && n > 0; q++) { const g = rest / n; let neu = false; for (let i = 0; i < NW; i++) if (X[i] > 0 && !(zu >> i & 1) && X[i] <= g) { zu |= 1 << i; rest -= X[i]; n--; neu = true; } if (!neu) { for (let i = 0; i < NW; i++) if (X[i] > 0 && !(zu >> i & 1)) X[i] = g; break; } }
     }
-    return c.sort((a, b) => a.c - b.c);
+    let sb = 0, rev = 0, saft = 0, stau = false;
+    for (let i = 0; i < NW; i++) if (F[i] > 0) sb += X[i];
+    const eng = sb > B.H, teil = eng ? B.H / sb : 1;
+    for (let i = 0; i < NW; i++) {
+      const x = X[i]; if (x <= 0) continue;
+      if (!(F[i] > 0)) { saft += x * WINES[i].p * 0.15; continue; } // ohne Gefäß wird nur Traubensaft daraus
+      const D = WINES[i].d * B.dem, prod = Math.min(F[i], V[i]) + (eng ? B.L * x / sb / 30 : 0);
+      const pf = B.pf[i] || Math.min(3, Math.max(0.5, Math.pow(D / prod, 1 / ELAST))), kauf = D * Math.pow(pf, -ELAST);
+      if (x * teil > kauf * 1.001 && art > 1) stau = true;
+      rev += Math.min(x * teil, kauf) * B.wp[i] * pf * Q[i] / F[i];
+    }
+    return (rev * B.pri * cardMul(karte) * (stau ? 0.95 : 1) + saft) * B.lohn; // stau: Unverkauftes füllt das Lager und bremst auch die anderen Weine
+  }
+
+  // Darf er dieses Feld umstellen? Und liegt die letzte Umstellung lange genug zurück?
+  const umDarf = (S, o) => !!o.m && o.st !== 'out' && (o.z === undefined || S.t - o.z >= UM_RUHE || o.zn !== nUnl(S));
+  // Reihenfolge der Ausbauten, die bei Sorte i am günstigsten mehr Trauben (art 'v') oder mehr Gärung (art 'f') bringen, mit Summen für Preis c, Züge n und Leistung r.
+  // Er sieht dabei bis zur nächsten Verdopplung voraus. Neue Felder zählen mit.
+  function reihe(S, B, i, art) {
+    const key = art + i; if (B.R[key]) return B.R[key];
+    const vine = art === 'v', w = WINES[i], k0 = vine ? B.kv[i] : B.kf[i], out = [], qm = vine ? 1 : B.F[i] > 0 ? B.Q[i] / B.F[i] : 1;
+    let r = vine ? B.V[i] : B.F[i], q = B.Q[i], c = 0, n = 0; const ziel = Math.max(r, B.V[i], B.F[i], 1e-9) * Math.max(2.6, B.gm[i] * 1.05);
+    const fest = [];
+    (vine ? S.plots : S.barrels).forEach((o, j) => { if (o.w === w.id) { const T = vine ? null : TYPES[o.ty], qu = vine ? 1 : quality(S, o.ty, o.w); fest.push({ j, lv: o.lv, a: vine ? k0 : k0 * T.b / T.t, ty: vine ? '' : o.ty, q: qu, g: vine ? 1 : Math.max(0.05, (qu / qm - 0.625) / 0.375) }); } });
+    // Ein neues Feld, gleich mit der Stufe gerechnet, bei der es am meisten fürs Geld bringt
+    const neu = [], ty = vine ? '' : typFuer(S, i), a = vine ? k0 : k0 * TYPES[ty].b / TYPES[ty].t, qn = vine ? 1 : quality(S, ty, w.id);
+    const best0 = kauf => { let b = null, cs = kauf; for (let l = 0; l < 45; l++) { const v = a * lvW(l) / (cs * B.kap + (1 + l) * B.zug + 1); if (!b || v > b.v) b = { v, l, c: cs }; else if (l > (b.l | 0) + 11) break; cs += stufenPreis(i, ty, l, l + 1); } b.n = 1 + b.l; return b; };
+    if (vine ? S.plots.length < plotMax(S) : S.barrels.length < MAXB) { const kauf = vine ? plotCost(S) : barrelCost(S, ty); neu.push({ ...best0(kauf), s: { t: vine ? 'pneu' : 'fneu', i, ty, c: kauf } }); }
+    for (let z = 0; z < 90 && r < ziel; z++) {
+      let b = null;
+      for (const f of fest) {
+        const c1 = stufenPreis(i, f.ty, f.lv, f.lv + 1), v1 = f.a * (lvW(f.lv + 1) - lvW(f.lv)) * f.g / (c1 * B.kap + B.zug);
+        if (!b || v1 > b.v) b = { v: v1, f, m: 1, c: c1 };
+        const m = 10 - f.lv % 10; if (m > 1 && m <= 9) { const cm = stufenPreis(i, f.ty, f.lv, f.lv + m), vm = f.a * (lvW(f.lv + m) - lvW(f.lv)) * f.g / (cm * B.kap + m * B.zug); if (vm > b.v) b = { v: vm, f, m, c: cm }; }
+      }
+      let nb = null; for (const x of neu) if (!x.weg && (!b || x.v > b.v) && (!nb || x.v > nb.v)) nb = x;
+      if (nb) { nb.weg = true; c += nb.c; n += nb.n; r += a * lvW(nb.l); q += a * lvW(nb.l) * qn; out.push({ c, n, r, q, s: nb.s }); fest.push({ j: -1, lv: nb.l, a, ty, q: qn, g: 1 }); continue; }
+      if (!b) break;
+      const d = b.f.a * (lvW(b.f.lv + b.m) - lvW(b.f.lv));
+      c += b.c; n += b.m; r += d; q += d * b.f.q;
+      out.push({ c, n, r, q, s: { t: vine ? 'plv' : 'flv', j: b.f.j, c: stufenPreis(i, b.f.ty, b.f.lv, b.f.lv + 1) } });
+      b.f.lv += b.m;
+    }
+    return B.R[key] = out;
+  }
+  // Die ganze Kette für die Sorten in ids auf das g-fache bringen: Was kostet es zusammen, und was muss zuerst passieren?
+  function kette(S, B, x0, ids, g) {
+    const N = kopie(B), eng = []; let c = 0, n = 0, sum = 0;
+    for (let i = 0; i < NW; i++) sum += ids.includes(i) ? x0[i] * g : x0[i];
+    for (const i of ids) for (const art of ['v', 'f']) {
+      const hat = art === 'v' ? B.V[i] : B.F[i], ziel = x0[i] * g; if (hat >= ziel * 0.9999) continue;
+      if (!S.boss.st[art === 'v' ? 'vine' : 'ferm']) return null;
+      const R = reihe(S, B, i, art), z = R.find(y => y.r >= ziel); if (!z) return null;
+      c += z.c; n += z.n; if (art === 'v') N.V[i] = z.r; else { N.F[i] = z.r; N.Q[i] = z.q; }
+      eng.push([hat / ziel, R[0].s]);
+    }
+    for (const [k, hat, lv, c0] of [['press', B.P, S.press, 80], ['ship', B.H, S.lag, 60]]) {
+      if (hat >= sum * 0.9999) continue;
+      if (!S.boss.st[k]) return null;
+      const m = Math.ceil(Math.log(sum / hat) / Math.log(1.55) - 1e-9);
+      for (let l = 0; l < m; l++) c += c0 * 2.25 ** (lv + l);
+      n += m; if (k === 'press') N.P *= 1.55 ** m; else { N.H *= 1.55 ** m; N.L *= 1.6 ** m; }
+      eng.push([hat / sum, { t: k, c: k === 'press' ? pressCost(S) : lagCost(S) }]);
+    }
+    // Reicht die Kundschaft? (nur ohne Marktanalyse oder beim niedrigsten Preis)
+    let d = 1; for (const i of ids) { const pf = B.pf[i] || 0.5, k = WINES[i].d * B.dem * Math.pow(pf, -ELAST); d = Math.max(d, x0[i] * g / k); }
+    if (d > 1.0001) {
+      if (!S.boss.st.dem) return null;
+      let f = 1; const L = B.VK; for (let z = 0; f < d; z++) { if (z >= L.length) return null; f = L[z].f; if (f >= d) { c += L[z].c; n += z + 1; } }
+      N.dem *= f; eng.push([1 / d, L[0].s]);
+    }
+    if (!eng.length) return null;
+    eng.sort((a, b) => a[0] - b[0]);
+    return { c, n, N, s: eng[0][1] };
+  }
+  // Nach einer Umstellung oder einem neuen Wein läuft mehr durch Kelter und Versand. Was muss dort vorher noch ausgebaut werden, damit nichts stecken bleibt?
+  function nachziehen(S, N) {
+    let sum = 0, c = 0, n = 0, s = null; for (let i = 0; i < NW; i++) if (N.F[i] > 0 && N.V[i] > 0) sum += Math.min(N.V[i], N.F[i]);
+    for (const [k, hat, lv, c0] of [['press', N.P, S.press, 80], ['ship', N.H, S.lag, 60]]) {
+      if (hat >= sum || !S.boss.st[k]) continue;
+      const m = Math.min(4, Math.ceil(Math.log(sum / hat) / LOG155 - 1e-9));
+      for (let l = 0; l < m; l++) c += c0 * 2.25 ** (lv + l);
+      n += m; if (k === 'press') N.P *= 1.55 ** m; else { N.H *= 1.55 ** m; N.L *= 1.6 ** m; }
+      s = s || { t: k, c: k === 'press' ? pressCost(S) : lagCost(S) };
+    }
+    return { c, n, s };
+  }
+  // Verkauf: Was bringt mehr Kundschaft fürs Geld? Mit Summen (f = Faktor auf die Nachfrage)
+  function verkaufsReihe(S, B) {
+    const T = { ...S.shops }, tot = shopTotal(S), out = []; let mk = S.mkt, t = tot, c = 0, f = 1;
+    const auf = SHOPS.find(x => T[x.id] === undefined); let offen = false;
+    for (let z = 0; z < 14; z++) {
+      const voll = c => c * B.kap + B.zug + 1; let b = { v: Math.log(1.15) / voll(100 * 2.1 ** mk), c: 100 * 2.1 ** mk, t: 'wer' };
+      for (const id in T) { const cc = Math.max(25, SM[id].c * 0.25) * 1.7 ** T[id], v = Math.log(1 + SM[id].p * SHOP_LV / t) / voll(cc); if (v > b.v) b = { v, c: cc, t: 'lad', id }; }
+      if (auf && !offen) { const v = Math.log(1 + SM[auf.id].p / t) / voll(auf.c); if (v > b.v) b = { v, c: auf.c, t: 'auf', id: auf.id }; }
+      if (b.t === 'wer') { mk++; f *= 1.15; } else { const p = b.t === 'auf' ? SM[b.id].p : SM[b.id].p * SHOP_LV; f *= (t + p) / t; t += p; if (b.t === 'auf') { offen = true; T[b.id] = 0; } else T[b.id]++; }
+      c += b.c; out.push({ f, c, s: { t: b.t, id: b.id, c: b.c } });
+    }
+    return out;
+  }
+  // Das Ziel: Welche Weine, wie viele Weinberge und Gefäße je Wein sind auf Dauer am besten?
+  // Dafür denkt er sich ein Weingut, in dem jede nächste Stufe gleich viel kostet (ZIEL_T Sekunden Gewinn), und verteilt die Felder so lange um, bis nichts mehr besser wird.
+  // Jedes umgestellte Feld muss sich dabei lohnen (ZIEL_MUEHE), sonst bleibt es, wie es ist. frei(o) sagt, welche Felder er dabei anfassen darf.
+  function zielbild(S, B, E0, frei, mehr) {
+    const cs = Math.max(E0 * ZIEL_T, 50), N = kopie(B), v = new Float64Array(NW), f = new Float64Array(NW), q = new Float64Array(NW), glatt = c => { const L = Math.max(0, Math.log(cs / c) / LOG155); return 0.72 * (1 + 0.25 * L) * 2 ** (L / 10); };
+    N.P *= 1.55 ** (Math.log(cs / 80) / Math.log(2.25) - S.press); const h = 1.55 ** (Math.log(cs / 60) / Math.log(2.25) - S.lag); N.H *= h; N.L *= h;
+    N.dem *= 1.15 ** (Math.log(cs / 100) / Math.log(2.1) - S.mkt); N.pf = new Float64Array(NW);
+    const n = N.nP, m = N.nB, n0 = B.nP, m0 = B.nB, fn = new Float64Array(NW), fm = new Float64Array(NW), da = [];
+    WINES.forEach((w, i) => { const k = w.b * w.p / w.t, ty = typFuer(S, i), T = TYPES[ty]; v[i] = B.kv[i] * glatt(10 * k); f[i] = B.kf[i] * T.b / T.t * glatt(15 * T.c * k); q[i] = quality(S, ty, w.id); if (B.da[i]) da.push(i); });
+    for (const o of S.plots) if (!S.boss.st.vine || !frei(o)) fn[W[o.w].i]++;
+    for (const o of S.barrels) if (!S.boss.st.ferm || !frei(o)) fm[W[o.w].i]++;
+    // Neue Felder, die er bald kaufen kann, plant er schon mit ein
+    const top = da[da.length - 1], dn = S.boss.st.vine ? Math.min(2, plotMax(S) + (mehr || 0) - S.plots.length) : 0, dm = S.boss.st.ferm ? Math.min(2, MAXB - S.barrels.length) : 0;
+    N.n = B.n + dn;
+    const wert = () => {
+      let zu = 0, a = 0, b = 0, ra = 0, rb = 0; // ra, rb = so viele Felder müssten auf eine einfachere Sorte zurück, das macht er nur sehr ungern
+      for (let i = 0; i < NW; i++) { N.V[i] = n[i] * v[i]; N.F[i] = m[i] * f[i]; N.Q[i] = N.F[i] * q[i]; zu += Math.max(0, n0[i] - n[i]) + Math.max(0, m0[i] - m[i]); a += n[i] - n0[i]; b += m[i] - m0[i]; ra = Math.max(ra, i < top ? a - dn : 0); rb = Math.max(rb, i < top ? b - dm : 0); }
+      const e = gewinn(N); return { e, z: Math.log(e + 1e-9) - ZIEL_MUEHE * (zu + 3 * (ra + rb)) };
+    };
+    const ziele = da.slice(-6), suche = () => {
+      let b = wert();
+      for (let it = 0; it < 60; it++) {
+        let x = null;
+        const pr = (k, l, a, a2, c) => { n[a] -= k; n[c] += k; m[a2] -= l; m[c] += l; const y = wert(); if (y.z > b.z + 1e-6 && (!x || y.z > x.y.z)) x = { y, k, l, a, a2, c }; n[a] += k; n[c] -= k; m[a2] += l; m[c] -= l; };
+        for (const c of ziele) for (let a = 0; a < NW; a++) {
+          if (a === c) continue; const kn = n[a] - fn[a];
+          if (m[a] > fm[a]) pr(0, 1, a, a, c);
+          for (let k = 1; k <= 3 && k <= kn; k++) { pr(k, 0, a, a, c); for (let a2 = 0; a2 < NW; a2++) if (a2 !== c && m[a2] > fm[a2]) pr(k, 1, a, a2, c); }
+        }
+        if (!x) break;
+        n[x.a] -= x.k; n[x.c] += x.k; m[x.a2] -= x.l; m[x.c] += x.l; b = x.y;
+      }
+      return { n: Array.from(n), m: Array.from(m), e: b.e, z: b.z };
+    };
+    n[top] += dn; m[top] += dm;
+    let b = suche();
+    // Zweiter Versuch von einer anderen Seite: die beste Sorte bekommt fast alles, drei weitere das Nötigste für die Weinkarte
+    const need = Math.ceil(N.n * CARD_SHARE - 1e-9), vier = da.slice(-CARD_MAX); let rn = N.n, rm = S.barrels.length + dm;
+    for (let i = 0; i < NW; i++) { n[i] = fn[i]; m[i] = fm[i]; rn -= fn[i]; rm -= fm[i]; }
+    for (const i of vier) { const k = Math.min(rn, Math.max(0, need - n[i])), l = m[i] ? 0 : Math.min(rm, 1); n[i] += k; rn -= k; m[i] += l; rm -= l; }
+    n[top] += rn; m[top] += rm;
+    const c = suche(); if (c.z > b.z) b = c;
+    return b;
+  }
+  // Das Ziel bleibt stehen, bis sich etwas Wichtiges ändert (neue Rebsorte, neue Felder, Eingriff des Spielers), sonst schaut er alle 15 Minuten neu
+  let zielMerk = null;
+  function ziel(S, B, E0, um) {
+    const key = [nUnl(S), S.plots.length, S.barrels.length, um ? 1 : 0, S.boss.st.vine, S.boss.st.ferm, S.plots.map(o => o.m ? '' : o.w).join(), S.barrels.map(o => o.m ? '' : o.w).join()].join('|'), z = zielMerk;
+    if (z && z.S === S && z.key === key && S.t >= z.t && S.t - z.t < ZIEL_ALT && E0 < z.E0 * 5) return z.b;
+    const frei = um ? o => !!o.m : () => false, b = zielbild(S, B, E0, frei), nx = WINES.find(w => !S.unl[w.id]);
+    // Was wäre die nächste Rebsorte wert? Dasselbe noch einmal, als hätte er sie schon
+    b.wert = 0; if (nx) { const da = B.da.slice(); da[nx.i] = 1; b.wert = zielbild(S, Object.assign({}, B, { da }), E0, frei, nUnl(S) < 7 ? 2 : 0).z - b.z; }
+    zielMerk = { S, key, t: S.t, E0, b };
+    return b;
+  }
+  // Umstellen auf dem Weg zum Ziel: mehrere Weinberge und Gefäße zusammen auf eine Sorte. Die Stufen für die neue Sorte bezahlt er. darf(o) sagt, welche Felder in Frage kommen, zeit, nach wie vielen Sekunden es sich spätestens bezahlt gemacht haben muss.
+  // e = Gewinn gleich danach, g = wie viel es bringt, wenn Kelter, Lager und Verkauf nachgezogen sind, vor = Ausbau, der vorher nötig ist
+  // senk(o): Bei diesen Feldern hat der Spieler zugestimmt, dass die Stufen dabei sinken dürfen.
+  function umzug(S, B, E0, Z, iv, darf, zeit, senk) {
+    const pool = (L, ist, soll) => { const da = {}, out = []; L.forEach((o, j) => { if (darf(o)) (da[W[o.w].i] = da[W[o.w].i] || []).push({ o, j, lv: o.lv, e: W[o.w].i }); }); for (const e in da) out.push(...da[e].sort((a, b) => a.lv - b.lv).slice(0, Math.max(0, ist[e] - soll[e]))); return out; };
+    const P0 = S.boss.st.vine ? pool(S.plots, B.nP, Z.n) : [], G0 = S.boss.st.ferm ? pool(S.barrels, B.nB, Z.m) : [], nB1 = barrelCost(S, 'stahl') / 2.15, weit = N => { const x = N.P, y = N.H, l = N.L, d = N.dem; N.P *= 2.4; N.H *= 2.4; N.L *= 2.4; N.dem *= 1.5; const e = gewinn(N); N.P = x; N.H = y; N.L = l; N.dem = d; return e; };
+    if (!P0.length && !G0.length) return null;
+    const neuS = nUnl(S), W0 = weit(kopie(B)), auf = (a, b) => a.lv - b.lv, ab = (a, b) => b.lv - a.lv, zahl = (n, L) => { const m = Math.max(0, Math.min(n, L.length)); return m > 4 ? [0, 1, 2, 3, m] : Array.from({ length: m + 1 }, (_, i) => i); }; let best = null;
+    const arten = [...P0, ...G0].some(x => senk(x.o)) ? [false, true] : [false]; // true: nur Felder, deren Stufen sinken dürfen
+    for (let i = 0; i < NW; i++) for (const senken of arten) {
+      // Nie zurück auf die Sorte, von der er ein Feld gerade erst umgestellt hat (außer es gibt inzwischen eine neue Rebsorte)
+      const nz = x => (x.o.vw !== WINES[i].id || x.o.zn !== neuS) && (!senken || senk(x.o)), P1 = P0.filter(nz), G1 = G0.filter(nz), dp = zahl(Z.n[i] - B.nP[i], P1), dg = zahl(Z.m[i] - B.nB[i], G1); if (dp.length + dg.length < 3) continue;
+      const ty = typFuer(S, i), T = TYPES[ty], qu = quality(S, ty, WINES[i].id), kf = B.kf[i] * T.b / T.t;
+      for (const [sp, sg] of [[auf, auf], [ab, ab], [auf, ab]]) { const P = P1.slice().sort(sp), G = G1.slice().sort(sg); for (const k of dp) for (const l of dg) {
+        if (!k && !l) continue;
+        // Die Stufen bleiben. Nur wenn der Spieler zugestimmt hat und es sonst länger als zehn Minuten Gewinn kosten würde, senkt er sie um d
+        const N = kopie(B), preis = d => { let c = 0; for (let x = 0; x < k; x++) c += stufenPreis(i, '', 0, Math.max(0, P[x].lv - d)); for (let x = 0; x < l; x++) c += stufenPreis(i, ty, 0, Math.max(0, G[x].lv - d)) + (G[x].o.ty !== ty ? nB1 * T.c : 0); return c; };
+        let c = preis(0), d = 0; if (senken && c > E0 * 600) { d = Math.ceil(Math.log(c / (E0 * 300)) / LOG155); c = preis(d); }
+        const Lp = [], Lg = [];
+        for (let x = 0; x < k; x++) { const o = P[x], L = Math.max(0, o.lv - d); N.V[o.e] -= B.kv[o.e] * lvW(o.lv); N.nP[o.e]--; N.V[i] += B.kv[i] * lvW(L); N.nP[i]++; Lp.push(L); }
+        for (let x = 0; x < l; x++) { const o = G[x], t = TYPES[o.o.ty], L = Math.max(0, o.lv - d), r0 = B.kf[o.e] * t.b / t.t * lvW(o.lv), r = kf * lvW(L); N.F[o.e] -= r0; N.Q[o.e] -= r0 * quality(S, o.o.ty, o.o.w); N.nB[o.e]--; N.F[i] += r; N.Q[i] += r * qu; N.nB[i]++; Lg.push(L); }
+        for (let y = 0; y < NW; y++) { if (!N.nP[y]) N.V[y] = 0; if (!N.nB[y]) N.F[y] = N.Q[y] = 0; }
+        const nimm = (v, e, g, c, vor) => { if (!best || (d ? 1 : 0) < (best.d ? 1 : 0) || (!d === !best.d && v > best.v)) best = { v, e, g, c, i, ty, d, pl: P.slice(0, k), gs: G.slice(0, l), vor }; };
+        const g = weit(N), M = kopie(N), z = nachziehen(S, N), e = gewinn(N);
+        if (e >= E0 * (d ? 1.03 : 0.98) && g >= W0 * (d ? 1.03 : 1.004) && c + z.c <= (g / W0 - 1) * E0 * zeit) nimm(Math.log(g / W0) / ((c + z.c) / E0 * B.kap + (1 + z.n) * iv), e, g / W0, c, z.s);
+        // Felder mit kleiner Stufe bringen erst etwas, wenn er sie danach ausbaut. Das rechnet er mit ein (alle auf mindestens Stufe X)
+        if (e < E0 * 0.88 || d) continue;
+        for (const X of [6, 12, 20, 26]) {
+          const O = kopie(M); let n = 0, cx = 0;
+          for (const L of Lp) if (L < X) { O.V[i] += B.kv[i] * (lvW(X) - lvW(L)); n += X - L; cx += stufenPreis(i, '', L, X); }
+          for (const L of Lg) if (L < X) { const r = kf * (lvW(X) - lvW(L)); O.F[i] += r; O.Q[i] += r * qu; n += X - L; cx += stufenPreis(i, ty, L, X); }
+          if (!n || n * iv + (c + cx) / E0 > 1200) continue;
+          const y = nachziehen(S, O), f = gewinn(O); if (f < E0 * 1.03 || c + cx + y.c > (f - E0) * zeit) continue;
+          nimm(Math.log(f / E0) / ((c + cx + y.c) / E0 * B.kap + (1 + n + y.n) * iv), e, f / E0, c, e < E0 * 0.98 ? z.s : null);
+        }
+      } }
+    }
+    return best;
   }
   // ---------- Werksleiter-Stufen ----------
   // iv = Sekunden Pause nach jedem Zug, c = Preis der Stufe (Stufe 1 ist die Forschung „Werksleiter einstellen“), ab = neue Fähigkeit
@@ -2885,7 +3132,7 @@ body.weg .schau{display:none}
   ];
   const BOSS_AB = {
     unl:   { n: 'Neue Rebsorten kaufen',   txt: 'Kauft die nächste Rebsorte, sobald genug Geld in der Kasse ist.' },
-    swap:  { n: 'Sorten und Fässer umstellen', txt: 'Stellt Weinberge auf die beste Sorte um, hält dabei bis zu vier Weine auf der Weinkarte und tauscht Gefäße gegen Lieblingsfässer.' },
+    swap:  { n: 'Sorten und Fässer umstellen', txt: 'Stellt Weinberge und Gefäße um, wenn es sich lohnt. Die Stufen bleiben. Was du selbst gewählt oder ausgebaut hast, lässt er in Ruhe und fragt dich vorher.' },
     trade: { n: 'Händler beliefern',        txt: 'Nimmt Händler-Bestellungen von selbst an.' },
     fest:  { n: 'Weinfeste feiern',         txt: 'Startet das Weinfest, sobald es wieder geht.' }
   };
@@ -2901,130 +3148,211 @@ body.weg .schau{display:none}
     S.blv = bossLv(S) + 1; return true;
   }
 
-  // Geld pro Sekunde eines Weinbergs mit Sorte w auf Stufe lv (ohne die Faktoren, die für alle Sorten gleich sind)
-  const plotVal = (S, w, lv) => { const md = medal(S, w); return W[w].b / W[w].t * (1 + 0.25 * lv) * milestone(lv) * W[w].p * (md ? md.m : 1); };
-  const plotLvCostW = (w, lv) => Math.round(10 * (W[w].b * W[w].p / W[w].t) * 1.55 ** lv);
-  // So viele Weine nimmt der Werksleiter auf die Karte: bei wenigen Weinbergen weniger, damit genug für die beste Sorte bleibt
-  const bossCard = S => WINES.filter(w => S.unl[w.id]).slice(-Math.min(CARD_MAX, 1 + Math.floor(S.plots.length / 4))).map(w => w.id).reverse();
-  const plotCount = (S, id) => S.plots.filter(p => p.w === id).length;
-  // Einen fehlenden Wein auf die Weinkarte bringen: einen Weinberg und, wenn nötig, ein Gefäß der besten Sorte abgeben.
-  // Beide behalten ihre Stufe, dafür bezahlt er die Pflege und den Ausbau der neuen Sorte.
-  function cardSwap(S, share) {
-    const need = cardNeed(S), card = bossCard(S), b = card[0];
-    const low = (a, ok) => a.reduce((x, o) => (ok(o) && (!x || o.lv < x.lv) ? o : x), null);
-    for (const w of card.slice(1)) {
-      const missP = plotCount(S, w) < need, missB = !S.barrels.some(x => x.w === w);
-      if (!missP && !missB) continue;
-      const p = missP && plotCount(S, b) > need ? low(S.plots, o => o.w === b) : null;
-      if (missP && !p) continue;
-      const g = missB && S.barrels.filter(x => x.w === b).length > 1 ? low(S.barrels, o => o.w === b && o.st !== 'out') : null;
-      if (missB && !g) continue;
-      const pl = p ? p.lv : 0, gl = g ? g.lv : 0;
-      let c = 0;
-      for (let l = 0; l < pl; l++) c += plotLvCostW(w, l);
-      for (let l = 0; l < gl; l++) c += barrelLvCost(w, g.ty, l);
-      if (c > S.money * share) continue;
-      return { k: 'swap', c, txt: `${W[w].n} auf die Weinkarte gesetzt`, f: () => {
-        if ((p && p.w !== b) || (g && (g.w !== b || g.st === 'out')) || !pay(S, c)) return false;
-        if (p) { setPlotWine(S, S.plots.indexOf(p), w); p.lv = pl; }
-        if (g) { setWine(S, S.barrels.indexOf(g), w); g.lv = gl; }
-        return true;
-      } };
+  // Einen Schritt in einen Kauf übersetzen: k = Station, c = Preis, f = tun, txt = Eintrag für „Zuletzt erledigt“, kurz = was er vorhat
+  function schritt(S, s) {
+    const wn = i => WINES[i].n, P = j => `Weinberg ${j + 1}`, G = j => `Gefäß ${j + 1}`, o = s.j >= 0 ? (s.t[0] === 'p' ? S.plots : S.barrels)[s.j] : null;
+    switch (s.t) {
+      case 'plv': return { k: 'vine', c: plotLvCost(S, s.j), f: () => plotUp(S, s.j), txt: `${P(s.j)} (${W[o.w].n}) gepflegt, jetzt Stufe ${o.lv + 1}`, kurz: `${P(s.j)} auf Stufe ${o.lv + 1}` };
+      case 'flv': return { k: 'ferm', c: levelCost(S, s.j), f: () => levelUp(S, s.j), txt: `${G(s.j)} (${W[o.w].n}) ausgebaut, jetzt Stufe ${o.lv + 1}`, kurz: `${G(s.j)} auf Stufe ${o.lv + 1}` };
+      case 'pneu': return { k: 'vine', c: plotCost(S), f: () => buyPlot(S, WINES[s.i].id), txt: `Neuen Weinberg gekauft (${wn(s.i)})`, kurz: `Neuer Weinberg für ${wn(s.i)}` };
+      case 'fneu': return { k: 'ferm', c: barrelCost(S, s.ty), f: () => buyBarrel(S, s.ty, WINES[s.i].id), txt: `${TYPES[s.ty].n} für ${wn(s.i)} gekauft`, kurz: `Neues Gefäß für ${wn(s.i)}` };
+      case 'press': return { k: 'press', c: pressCost(S), f: () => pressUp(S), txt: `Kelterhaus ausgebaut, jetzt Stufe ${S.press + 1}`, kurz: `Kelterhaus auf Stufe ${S.press + 1}` };
+      case 'ship': return { k: 'ship', c: lagCost(S), f: () => lagUp(S), txt: `Lager ausgebaut, jetzt Stufe ${S.lag + 1}`, kurz: `Lager auf Stufe ${S.lag + 1}` };
+      case 'wer': return { k: 'dem', c: mktCost(S), f: () => marketing(S), txt: 'Werbekampagne gestartet', kurz: 'Neue Werbekampagne' };
+      case 'lad': return { k: 'dem', c: shopLvCost(S, s.id), f: () => shopUp(S, s.id), txt: `${SM[s.id].n} ausgebaut, jetzt Stufe ${S.shops[s.id] + 1}`, kurz: `${SM[s.id].n} auf Stufe ${S.shops[s.id] + 1}` };
+      case 'auf': return { k: 'dem', c: SM[s.id].c, f: () => openShop(S, s.id), txt: `${SM[s.id].n} eröffnet`, kurz: `${SM[s.id].n} eröffnen` };
+      case 'sorte': return { k: 'unl', c: WINES[s.i].u, f: () => unlock(S, WINES[s.i].id), txt: `Neue Rebsorte gekauft: ${wn(s.i)}`, kurz: `Neue Rebsorte ${wn(s.i)}` };
+      case 'typ': return { k: 'swap', c: swapCost(S, s.j, s.ty), f: () => { if (!setType(S, s.j, s.ty)) return false; S.boss.um = S.t; return true; }, txt: `${G(s.j)} gegen ${TYPES[s.ty].n} getauscht, das Lieblingsfass für ${W[o.w].n}`, kurz: `${G(s.j)} gegen Lieblingsfass tauschen` };
+      case 'pum': case 'fum': s = { t: 'paket', i: s.i, c: s.c, ty: s.ty, pl: s.t === 'pum' ? [{ j: s.j, lv: s.L }] : [], gs: s.t === 'fum' ? [{ j: s.j, lv: s.L }] : [] }; // falls through
+      case 'paket': {
+        const id = WINES[s.i].id, pl = s.pl.map(x => S.plots[x.j]), gs = s.gs.map(x => S.barrels[x.j]), und = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' und ' + L[L.length - 1] : L[0];
+        const was = und([pl.length > 1 ? `${pl.length} Weinberge` : pl.length ? P(s.pl[0].j) : '', gs.length > 1 ? `${gs.length} Gefäße` : gs.length ? G(s.gs[0].j) : ''].filter(Boolean)), von = und([...new Set([...pl, ...gs].map(o => W[o.w].n))]);
+        return { k: 'swap', c: Math.round(s.c), kurz: `${was} auf ${wn(s.i)} umstellen`, txt: `${was} auf ${wn(s.i)} umgestellt (vorher ${von}), ${s.d ? `${s.d} Stufen niedriger, weil die Sorte teurer ist` : 'Stufen behalten'}`, f: () => {
+          if ([...pl, ...gs].some(o => !o.m || o.st === 'out' || (s.d && !o.s)) || !pay(S, Math.round(s.c))) return false;
+          const neu = (o, lv, vw) => { o.vw = vw; o.lv = Math.max(0, lv - (s.d || 0)); o.m = 1; o.z = S.t; o.zn = nUnl(S); delete o.s; };
+          for (const o of pl) { const lv = o.lv, vw = o.w; if (o.w !== id) setPlotWine(S, S.plots.indexOf(o), id); neu(o, lv, vw); }
+          for (const o of gs) { const lv = o.lv, vw = o.w; if (o.w !== id) setWine(S, S.barrels.indexOf(o), id); o.ty = s.ty || o.ty; neu(o, lv, vw); }
+          S.boss.um = S.t; return true;
+        } };
+      }
+    }
+  }
+  // Ein Wunsch des Spielers, dem noch etwas fehlt: Er hat ein Gefäß auf eine Sorte gestellt, für die kein Weinberg da ist, oder umgekehrt.
+  // Dann baut der Werksleiter das Gegenstück dazu, auch wenn es rechnerisch nicht das Beste wäre (höchstens 3 % weniger Gewinn).
+  function wunsch(S, B, E0, geld, um) {
+    const probe = (N, s, c) => { for (let q = 0; q < NW; q++) { if (!N.nP[q]) N.V[q] = 0; if (!N.nB[q]) N.F[q] = N.Q[q] = 0; } const e = gewinn(N); return c <= geld && e >= E0 * 0.97 ? { s, c, n: 1, e, c1: c, v: 1, wunsch: true } : null; };
+    for (const o of [...S.plots, ...S.barrels]) {
+      const i = W[o.w].i; if (!o.h || (B.nP[i] && B.nB[i])) continue;
+      const vine = !B.nP[i], ty = vine ? '' : typFuer(S, i), st = S.boss.st[vine ? 'vine' : 'ferm'];
+      if (st && (vine ? S.plots.length < plotMax(S) : S.barrels.length < MAXB)) { const c = vine ? plotCost(S) : barrelCost(S, ty), N = kopie(B); if (c <= geld) return { s: { t: vine ? 'pneu' : 'fneu', i, ty, c }, c, n: 1, e: E0, c1: c, v: 1, wunsch: true }; }
+      if (!um || !st) continue;
+      let b = null;
+      (vine ? S.plots : S.barrels).forEach((x, j) => {
+        const e = W[x.w].i, T = vine ? null : TYPES[x.ty]; if (!umDarf(S, x)) return;
+        const N = kopie(B), L = x.lv, r0 = (vine ? B.kv[e] : B.kf[e] * T.b / T.t) * lvW(L), c = stufenPreis(i, ty, 0, L) + (!vine && x.ty !== ty ? barrelCost(S, ty) / 2.15 : 0);
+        if (vine) { N.V[e] -= r0; N.nP[e]--; N.V[i] += B.kv[i] * lvW(L); N.nP[i]++; }
+        else { const r = B.kf[i] * TYPES[ty].b / TYPES[ty].t * lvW(L); N.F[e] -= r0; N.Q[e] -= r0 * quality(S, x.ty, x.w); N.nB[e]--; N.F[i] += r; N.Q[i] += r * quality(S, ty, WINES[i].id); N.nB[i]++; }
+        const p = probe(N, { t: vine ? 'pum' : 'fum', i, j, ty, L, c }, c);
+        if (p && (!b || p.e > b.e)) b = p;
+      });
+      if (b) return b;
     }
     return null;
   }
-  // Ein Gefäß gegen das Lieblingsfass seiner Sorte tauschen, wenn es wenig kostet
-  function favSwap(S, share) {
-    let pick = null;
-    S.barrels.forEach((b, i) => {
-      const ty = W[b.w].fav;
-      if (b.ty === ty || b.st === 'out' || !typeOpen(S, ty)) return;
-      const c = swapCost(S, i, ty);
-      if (c <= S.money * share && c <= flow.rev * 120 && (!pick || c < pick.c)) pick = { i, b, ty, c };
-    });
-    if (!pick) return null;
-    const { i, b, ty, c } = pick;
-    return { k: 'swap', c, f: () => S.barrels[i] === b && setType(S, i, ty), txt: `Gefäß ${i + 1} gegen ${TYPES[ty].n} getauscht, das Lieblingsfass für ${W[b.w].n}` };
-  }
-  // Weinberg auf die beste Sorte umstellen. Er pflegt ihn sofort so weit, dass er mindestens so viel Geld bringt wie vorher,
-  // und macht das nur, wenn er diese Pflege bezahlen kann. Die neuen Trauben brauchen Gefäße: entweder sind schon genug da,
-  // oder es gibt ein Gefäß, das er umstellen kann.
-  function plotSwap(S, M, share) {
-    const b = best(S), card = bossCard(S), need = cardNeed(S);
-    let pick = null;
-    S.plots.forEach((p, i) => {
-      if (p.w === b || (card.includes(p.w) && plotCount(S, p.w) <= need)) return; // Weine der Weinkarte bleiben
-      const now = plotVal(S, p.w, p.lv);
-      let L = 0, c = 0;
-      while (plotVal(S, b, L) < now && L < 400) { c += plotLvCostW(b, L); L++; }
-      if (c > S.money * share) return;
-      if (!pick || p.lv < pick.lv || (p.lv === pick.lv && c < pick.c)) pick = { i, L, c, lv: p.lv, from: p.w };
-    });
-    if (!pick) return null;
-    const { i, L, c, from } = pick;
-    // Platz im Gärkeller für die neuen Trauben?
-    const add = plotRate(S, { w: b, lv: L }, M), room = fermRate(S, b, M) - vineRate(S, b, M);
-    if (room < add * 0.999 && !barrelFree(S, M, from) && S.barrels.length >= MAXB) return null;
-    return { k: 'swap', c, f: () => { if (!S.plots[i] || S.plots[i].w !== from || !pay(S, c)) return false; setPlotWine(S, i, b); S.plots[i].lv = L; return true; },
-      txt: `Weinberg ${i + 1} von ${W[from].n} auf ${W[b].n} umgestellt` + (L ? `, gleich auf Stufe ${L} gepflegt` : '') };
-  }
-  // Ein Gefäß, das gerade nichts zu tun hat: Seine Sorte hat auch ohne es genug Gefäße (oder gar keine Trauben mehr)
-  function barrelFree(S, M, onlyW) {
-    let pick = -1;
-    S.barrels.forEach((b, i) => {
-      if (b.st === 'out' || (onlyW && b.w !== onlyW)) return;
-      const spare = fermRate(S, b.w, M) - vineRate(S, b.w, M) - (S.must[b.w] || 0) / 60;
-      if (spare >= batch(S, b, M) / cycle(S, b, M) * 0.999 && (pick < 0 || b.lv < S.barrels[pick].lv)) pick = i;
-    });
-    return pick >= 0 ? pick : null;
-  }
-  // Gefäß auf die Sorte umstellen, deren Trauben gerade nicht alle verarbeitet werden
-  function barrelSwap(S, M) {
-    let need = null, gap = 0;
-    for (const id in S.unl) { const g = vineRate(S, id, M) - fermRate(S, id, M); if (g > gap) { gap = g; need = id; } }
-    if (!need) return null;
-    let i = null;
-    S.barrels.forEach((b, j) => {
-      if (b.w === need || b.st === 'out') return;
-      const spare = fermRate(S, b.w, M) - vineRate(S, b.w, M) - (S.must[b.w] || 0) / 60;
-      if (spare >= batch(S, b, M) / cycle(S, b, M) * 0.999 && (i === null || b.lv < S.barrels[i].lv)) i = j;
-    });
-    if (i === null) return null;
-    const b = S.barrels[i], from = b.w;
-    return { k: 'swap', c: 0, f: () => S.barrels[i] === b && setWine(S, i, need), txt: `${TYPES[b.ty].n} von ${W[from].n} auf ${W[need].n} umgestellt` };
-  }
 
-  // Was der Werksleiter gerade vorhat (für die Anzeige)
+  // Was der Werksleiter als Nächstes tut, oder worauf er wartet. ch = der Zug, why = warum er noch wartet (leer: es geht gleich los),
+  // plus = so viel mehr Gewinn bringt es (0.12 = 12 %), n = nach so vielen Schritten (1: gleich), warte = Sekunden, bis das Geld reicht
+  // kap = wie knapp das Geld ist: 1 heißt, jeder Euro zählt. Liegt viel mehr in der Kasse, als seine Züge kosten, zählt die Zeit mehr als das Geld,
+  // dann nimmt er lieber wenige große Ausbauten als viele kleine.
+  let kap = 1;
   function autoPlan(S) {
-    const B = S.boss, M = mul(S), C = caps(S, M);
-    const nx = WINES.find(w => !S.unl[w.id]);
-    const saving = B.save && nx && S.money < nx.u && nx.u <= flow.rev * 300;
-    // Fähigkeiten aus höheren Stufen kommen vor dem normalen Ausbau
-    if (bossOn(S, 'unl') && nx && S.money >= nx.u) return { k: 'unl', ab: true, ch: { c: nx.u, f: () => unlock(S, nx.id), txt: `Neue Rebsorte gekauft: ${nx.n}` }, why: '' };
-    if (bossOn(S, 'trade') && S.tr && S.tr.o && !S.tr.o.run) return { k: 'trade', ab: true, ch: { c: 0, f: () => trAccept(S), txt: `Bestellung von ${S.tr.o.who} angenommen` }, why: '' };
-    if (bossOn(S, 'fest') && S.festT <= 0 && S.festCd <= 0) return { k: 'fest', ab: true, ch: { c: 0, f: () => fest(S), txt: 'Weinfest gestartet' }, why: '' };
-    if (bossOn(S, 'swap')) {
-      const sw = barrelSwap(S, M) || (!saving && (plotSwap(S, M, B.share) || cardSwap(S, B.share) || favSwap(S, B.share)));
-      if (sw) return { k: 'swap', ab: true, ch: sw, why: '' };
+    let p = planen(S); for (; p.warte > 0 && kap < 1; p = planen(S)) kap = Math.min(1, kap * 4);
+    return p;
+  }
+  // Das Suchen nach Umstellungen ist der teuerste Teil, deshalb gilt das Ergebnis bis zum nächsten Zug, höchstens 10 Sekunden
+  let umMerk = null;
+  function umzugMerk(S, B, E0, Z, iv, ja) {
+    const m = umMerk; if (m && m.S === S && m.Z === Z && m.n === S.boss.n && m.kap === kap && m.ja === ja && S.t >= m.t && S.t - m.t < 10 && (!m.p || [...m.p.pl, ...m.p.gs].every(x => umDarf(S, x.o)))) return m.p;
+    umMerk = { S, Z, n: S.boss.n, kap, ja, t: S.t, p: umzug(S, B, E0, Z, iv, o => umDarf(S, o), ja ? UM_ZEIT * 3 : UM_ZEIT, o => !!o.s) };
+    return umMerk.p;
+  }
+  function planen(S) {
+    const O = S.boss, iv = bossIv(S), nx = WINES.find(w => !S.unl[w.id]);
+    if (bossOn(S, 'trade') && S.tr && S.tr.o && !S.tr.o.run) return { k: 'trade', ab: true, ch: { c: 0, f: () => trAccept(S), txt: `Bestellung von ${S.tr.o.who} angenommen`, kurz: 'Bestellung annehmen' }, why: '' };
+    if (bossOn(S, 'fest') && S.festT <= 0 && S.festCd <= 0) return { k: 'fest', ab: true, ch: { c: 0, f: () => fest(S), txt: 'Weinfest gestartet', kurz: 'Weinfest feiern' }, why: '' };
+    const B = bild(S), E0 = Math.max(gewinn(B), 0.01), x0 = Array.from(B.X), st = O.st, share = O.share;
+    let wert = 0; for (let i = 0; i < NW; i++) if (B.F[i] > 0) wert += x0[i] * B.wp[i];
+    B.gm = x0.map((x, i) => (x > 0 ? Math.min(64, wert / (x * B.wp[i])) : 0)); // kleine Weine dürfen in einem Zug weiter wachsen als große
+    B.R = {}; B.kap = kap; B.zug = iv * E0; B.VK = st.dem ? verkaufsReihe(S, B) : [];
+    const um = bossOn(S, 'swap') && S.t - (O.um === undefined ? -1e9 : O.um) >= UM_PAUSE, V = [], need = Math.max(1, Math.ceil(B.n * CARD_SHARE - 1e-9));
+    const dazu = (s, c, n, e, c1) => { if (e > E0 * 1.0003) V.push({ s, c, n, e, c1, v: Math.log(e / E0) / (c / E0 * kap + n * iv) }); };
+    // 1. Die ganze Kette vergrößern, für eine Sorte allein oder für alle zusammen
+    const Z = ziel(S, B, E0, bossOn(S, 'swap')), an = []; for (let i = 0; i < NW; i++) if (x0[i] > 0 && B.F[i] > 0 && Z.n[i] > 0 && Z.m[i] > 0) an.push(i);
+    const mengen = an.map(i => [i]); if (an.length > 1) mengen.push(an);
+    for (const ids of mengen) for (const g of [1.04, 1.12, 1.25, 1.45, 1.8, 2.4, 4, 8, 16, 32, 64]) { if (g > 2.5 && (ids.length > 1 || g > B.gm[ids[0]])) break; const p = kette(S, B, x0, ids, g); if (p) dazu(p.s, p.c, p.n, gewinn(p.N), p.s.c); }
+    // 2. Einen Wein neu aufbauen: Es fehlen Weinberge für die Weinkarte oder ein Gefäß, und dafür ist noch Platz
+    for (let i = 0; i < NW; i++) {
+      const fP = Math.max(0, need - B.nP[i]), fB = B.nB[i] ? 0 : 1; if (!B.da[i] || !(fP || fB) || B.nP[i] + fP > Z.n[i] || B.nB[i] + fB > Z.m[i]) continue;
+      if ((fP && (!st.vine || S.plots.length + fP > plotMax(S))) || (fB && (!st.ferm || S.barrels.length >= MAXB))) continue;
+      const ty = typFuer(S, i);
+      for (const L of [0, 3, 6, 10, 15, 20, 25, 30]) {
+        const N = kopie(B); let c = 0;
+        for (let q = 0; q < fP; q++) { c += plotCost(S) * 3 ** q + stufenPreis(i, '', 0, L); N.V[i] += B.kv[i] * lvW(L); N.nP[i]++; N.n++; }
+        if (fB) { c += barrelCost(S, ty) + stufenPreis(i, ty, 0, L); const r = B.kf[i] * TYPES[ty].b / TYPES[ty].t * lvW(L); N.F[i] += r; N.Q[i] += r * quality(S, ty, WINES[i].id); N.nB[i]++; }
+        const z = nachziehen(S, N), s = z.s || (fP ? { t: 'pneu', i, c: plotCost(S) } : { t: 'fneu', i, ty, c: barrelCost(S, ty) });
+        dazu(s, c + z.c, (fP + fB) * (1 + L) + z.n, gewinn(N), s.c);
+      }
     }
-    const on = AUTO_ST.filter(k => B.st[k]);
-    if (!on.length) return { k: null, why: 'Keine Station ausgewählt' };
-    const k = on.reduce((a, b) => (C[a] <= C[b] ? a : b));
-    const ch = autoChoices(S, k, M)[0];
-    if (saving) return { k, ch, saving: nx, why: `Spart für ${nx.n}` };
-    if (!ch) return { k, why: 'Alles ausgebaut' };
-    return { k, ch, why: ch.c > S.money * B.share ? 'Wartet auf genug Geld' : '' };
+    // 3. Mehr Kundschaft
+    if (st.dem) {
+      const t = shopTotal(S), pr = shopPri(S), N = kopie(B), probe = (s, d, p) => { N.dem = B.dem * d; N.pri = B.pri * p; dazu(s, s.c, 1, gewinn(N), s.c); };
+      probe({ t: 'wer', c: mktCost(S) }, 1.15, 1);
+      const nl = nextShop(S);
+      for (const x of SHOPS) { const auf = nl === x; if (!auf && S.shops[x.id] === undefined) continue; const p = auf ? x.p : x.p * SHOP_LV; probe({ t: auf ? 'auf' : 'lad', id: x.id, c: auf ? x.c : shopLvCost(S, x.id) }, (t + p) / t, (t * pr + p * x.pri) / (t + p) / pr); }
+    }
+    // 4. Umstellen auf dem Weg zum Ziel, immer mehrere Felder zusammen. Und Gefäße gegen Lieblingsfässer tauschen
+    if (um) {
+      const ja = S.t - (O.ja === undefined ? -1e9 : O.ja) < 600, p = umzugMerk(S, B, E0, Z, iv, ja);
+      if (p) V.push({ s: p.vor || { t: 'paket', i: p.i, ty: p.ty, c: p.c, d: p.d, pl: p.pl, gs: p.gs }, c: p.c, n: 1, e: E0 * p.g, c1: p.vor ? p.vor.c : p.c, v: p.v * UM_VOR, ja }); // nach einem Ja des Spielers darf er dafür die ganze Kasse nehmen
+      if (st.ferm) S.barrels.forEach((b, j) => {
+        const i = W[b.w].i, ty = W[b.w].fav; if (!umDarf(S, b) && !(b.m && b.st !== 'out') || b.ty === ty || !typeOpen(S, ty)) return;
+        const N = kopie(B), T = TYPES[b.ty], U = TYPES[ty], r0 = B.kf[i] * T.b / T.t * lvW(b.lv), r1 = B.kf[i] * U.b / U.t * lvW(b.lv), c = swapCost(S, j, ty);
+        N.F[i] += r1 - r0; N.Q[i] += r1 * quality(S, ty, b.w) - r0 * quality(S, b.ty, b.w);
+        dazu({ t: 'typ', j, ty, c }, c, 1, gewinn(N), c);
+      });
+    }
+    // 5. Die nächste Rebsorte. Er spart höchstens SPAR_MAX Sekunden darauf (länger lohnt sich nicht, nachgemessen). Darf er sie nicht selbst kaufen, hält er das Geld dafür bereit
+    const kauft = bossOn(S, 'unl'), nah = nx && nx.u <= E0 * 300;
+    if (nx && (S.money >= nx.u || (nx.u - S.money) / E0 < SPAR_MAX) && (kauft ? O.save || S.money >= nx.u : O.save && nah)) V.push({ s: { t: 'sorte', i: nx.i, c: nx.u }, c: nx.u, n: 1, e: E0, c1: nx.u, v: kauft ? Math.max(Z.wert, O.save && nah ? 0.3 : 0.1) / (nx.u / E0 * kap + 6 * iv) : 1, sorte: nx });
+    const w0 = um || bossOn(S, 'swap') ? wunsch(S, B, E0, S.money * share, um) : null;
+    if (w0) V.push(w0);
+    if (!V.length) return { k: null, why: AUTO_ST.some(k => st[k]) ? 'Alles ausgebaut' : 'Keine Station ausgewählt' };
+    V.sort((a, b) => b.v - a.v);
+    const geld = x => (x.sorte || x.ja ? S.money : S.money * share), mehr = x => (x.sorte ? Math.exp(Math.max(0, Z.wert)) : x.e / E0) - 1;
+    let b = V[0], warte = 0;
+    if (b.c1 > geld(b) || (b.sorte && !kauft)) {
+      // Dafür muss er sparen. So lange macht er nur, was sich bis dahin schon bezahlt gemacht hat
+      warte = Math.max(0, (b.sorte || b.ja ? b.c1 : b.c1 / share) - S.money) / E0;
+      const frei = b.sorte && !kauft && warte === 0 ? S.money - b.c1 : S.money, z = V.find(x => x !== b && !x.sorte && x.c1 <= frei * share && (warte === 0 || x.c / (x.e - E0) + x.n * iv < warte * 0.6));
+      if (!z) { const ch = schritt(S, b.s); return { k: ch.k, ch, saving: b.sorte || null, warte, plus: mehr(b), n: b.n, why: b.sorte ? (warte > 0 ? `Spart für ${b.sorte.n}` : `Hält das Geld für ${b.sorte.n} bereit`) : 'Wartet auf genug Geld' }; }
+      b = z;
+    }
+    const ch = schritt(S, b.s);
+    return { k: ch.k, ab: ch.k === 'swap' || ch.k === 'unl', ch, why: '', plus: mehr(b), n: b.n, wunsch: !!b.wunsch };
   }
   // Ein Zug des Werksleiters: genau ein Kauf oder eine Umstellung
   function autoBuy(S) {
     const p = autoPlan(S);
     if (!p.ch || p.why) return false;
-    const txt = p.ch.txt;
-    if (!p.ch.f()) return false;
+    const txt = p.ch.txt, k = S.money, c = p.ch.c, e0 = gewinn(bild(S));
+    chef = true;
+    try { if (!p.ch.f()) return false; } finally { chef = false; }
+    if (!p.ab || p.k === 'swap') kap = c < k * 0.1 ? Math.max(0.02, kap * 0.7) : c > k * 0.4 ? Math.min(1, kap * 1.5) : kap;
     S.boss.n++;
-    S.boss.log.unshift({ t: S.t, k: p.k, txt });
+    S.boss.log.unshift({ t: S.t, k: p.k, txt, g: e0 > 0 ? Math.round((gewinn(bild(S)) / e0 - 1) * 1000) / 1000 : 0 }); // g = so viel mehr Gewinn brachte genau dieser Zug
     if (S.boss.log.length > 8) S.boss.log.length = 8;
     return true;
+  }
+  // Derselbe Plan für die Anzeige: Er wird höchstens einmal pro Sekunde neu gerechnet
+  let planMerk = null;
+  function bossPlan(S) {
+    const m = planMerk;
+    if (m && m.S === S && m.n === S.boss.n && S.t >= m.t && S.t - m.t < 1 && m.geld <= S.money * 1.0001) return m.p;
+    planMerk = { S, n: S.boss.n, t: S.t, geld: S.money, p: autoPlan(S) };
+    return planMerk.p;
+  }
+  // Frage an den Spieler: Seine Felder stellt der Werksleiter nur um, wenn er es erlaubt. Er fragt nach einer ganzen Sorte, und nur wenn es sich auf Dauer deutlich lohnt.
+  // Was der Spieler ausdrücklich gewählt hat (h), bleibt ohne Frage, bis es eine neue Rebsorte gibt. Nach einem Nein fragt er zu dieser Sorte auch erst dann wieder.
+  // Weil das Nachrechnen ein paar Millisekunden dauert, prüft er bei jedem Aufruf nur eine Sorte.
+  let frMerk = null;
+  function bossFrage(S) {
+    const O = S.boss; if (!S.up.leiter || !O.on || !bossOn(S, 'swap')) return null;
+    const n = nUnl(S), nein = O.nein || {}, darf = o => !o.m && !(o.h >= n) && !(nein[o.w] >= n);
+    const zahl = id => ({ w: id, np: S.plots.filter(o => o.w === id && darf(o)).length, nb: S.barrels.filter(o => o.w === id && darf(o)).length });
+    if (O.fr) { const z = zahl(O.fr.w); if (z.np + z.nb && S.t >= O.fr.t && O.fr.n === n) return { ...z, plus: O.fr.g, i: O.fr.i, d: O.fr.d, up: Math.min(z.np, O.fr.up), ub: Math.min(z.nb, O.fr.ub), nur: O.fr.nur, karte: O.fr.k, dauer: O.fr.dauer }; delete O.fr; }
+    let ab = 0; for (const id in nein) if (nein[id] >= n) ab++;
+    if (S.t < (O.frT || 0) || ab >= 2) return null; // zweimal Nein: Dann gibt er Ruhe, bis es eine neue Rebsorte gibt
+    const key = [n, S.plots.map(o => o.w + (o.m ? 1 : 0)).join(), S.barrels.map(o => o.w + (o.m ? 1 : 0)).join()].join('|'); let M = frMerk;
+    if (!M || M.S !== S || M.key !== key || S.t < M.t || S.t - M.t > 600) {
+      const L = WINES.filter(w => { const z = zahl(w.id); return z.np + z.nb; }).map(w => w.id); if (!L.length) return null;
+      const B = bild(S), E0 = Math.max(gewinn(B), 0.01); frMerk = { S, key, t: S.t, L, B, E0, Z: zielbild(S, B, E0, o => !!o.m), b: null };
+      return null;
+    }
+    if (!M.L.length) return null;
+    const id = M.L.pop(), Y = zielbild(S, M.B, M.E0, o => !!o.m || (o.w === id && darf(o))), i = W[id].i;
+    if (Y.z - M.Z.z > FRAGE_AB && Y.n[i] + Y.m[i] < M.Z.n[i] + M.Z.m[i] && (!M.b || Y.z > M.b.z)) {
+      // Nur fragen, wenn er danach auch wirklich etwas tun kann
+      const p = umzug(S, Object.assign(M.B, { kap: 1 }), M.E0, Y, bossIv(S), o => umDarf(S, o) || (o.w === id && o.st !== 'out' && darf(o)), UM_ZEIT, o => o.w === id && darf(o));
+      if (p && [...p.pl, ...p.gs].some(x => x.e === i)) { // dauer: Der erste Schritt bringt noch wenig, das meiste kommt erst, wenn er dort weiter ausbaut
+        const need = Math.max(1, Math.ceil(S.plots.length * CARD_SHARE - 1e-9)), karte = X => WINES.filter((w, q) => X.n[q] >= need && X.m[q] > 0).length, dazu = WINES.filter((w, q) => Y.n[q] + Y.m[q] > M.Z.n[q] + M.Z.m[q]);
+        M.b = { w: id, z: Y.z, g: Math.max(p.g, Math.exp(Y.z - M.Z.z)) - 1, dauer: Math.log(p.g) < Y.z - M.Z.z, i: WINES[p.i].id, d: p.d, up: Math.max(0, M.Z.n[i] - Y.n[i]), ub: Math.max(0, M.Z.m[i] - Y.m[i]), nur: dazu.length < 2, k: Math.min(CARD_MAX, karte(Y)) > karte(M.Z) };
+      }
+    }
+    if (!M.L.length && M.b) { const { z, g, ...b } = M.b; O.fr = { ...b, g: Math.round(g * 100) / 100, t: S.t, n }; }
+    return null;
+  }
+  function bossAntwort(S, w, ja) {
+    if (!W[w]) return false;
+    const n = nUnl(S), O = S.boss, d = O.fr && O.fr.w === w ? O.fr.d : 0; O.nein = O.nein || {};
+    if (ja) { delete O.nein[w]; O.ja = S.t; delete O.um; for (const o of [...S.plots, ...S.barrels]) if (o.w === w && !o.m && !(o.h >= n)) { o.m = 1; delete o.h; if (d) o.s = 1; } } // s = die Stufen dürfen sinken, das stand in der Frage
+    else O.nein[w] = n;
+    delete O.fr; O.frT = S.t + (ja ? 120 : 300);
+    return true;
+  }
+  // Ein einzelnes Feld freigeben oder festhalten (Schalter im Weinberg- und Gefäß-Feld)
+  function feldFrei(S, o, frei) { if (!o) return false; if (frei) { o.m = 1; delete o.h; } else { delete o.m; delete o.s; o.h = nUnl(S); } return true; }
+  // Dasselbe für alle Felder einer Sorte (Schalter im Werksleiter-Büro)
+  function sorteFrei(S, w, frei) {
+    if (!W[w]) return false;
+    const O = S.boss; for (const o of [...S.plots, ...S.barrels]) if (o.w === w) feldFrei(S, o, frei);
+    if (frei && O.nein) delete O.nein[w];
+    if (O.fr && O.fr.w === w) delete O.fr;
+    return true;
+  }
+  // Für die Anzeige, je Sorte: Weinberge und Gefäße jetzt (np, nb), sein Ziel (zp, zb) und wie viele davon dem Spieler gehören (sp, sb)
+  function bossZiel(S) {
+    const B = bild(S), Z = ziel(S, B, Math.max(gewinn(B), 0.01), bossOn(S, 'swap')), zahl = (L, id) => L.filter(o => o.w === id && !o.m).length;
+    return WINES.map((w, i) => ({ w: w.id, np: B.nP[i], nb: B.nB[i], zp: Z.n[i], zb: Z.m[i], sp: zahl(S.plots, w.id), sb: zahl(S.barrels, w.id) })).filter(x => x.np + x.nb + x.zp + x.zb > 0);
   }
 
   // ---------- Aufträge ----------
@@ -3282,10 +3610,13 @@ body.weg .schau{display:none}
   const resCost = (S, r) => Math.round(r.c * (1 - 0.15 * ((S.perk && S.perk.genoss) || 0)));
 
   function pay(S, c) { if (S.money < c) return false; S.money -= c; return true; }
+  let chef = false; // true, während der Werksleiter selbst etwas tut
+  const spieler = (S, o, wahl) => { if (chef) return; delete o.m; delete o.s; if (wahl) o.h = nUnl(S); }; // der Spieler hat Hand angelegt (wahl: die Sorte selbst gewählt)
   function buyBarrel(S, ty, w) {
     if (S.barrels.length >= MAXB || !TYPES[ty] || !typeOpen(S, ty)) return false;
     if (!pay(S, barrelCost(S, ty))) return false;
     S.barrels.push({ w: w && S.unl[w] ? w : best(S), ty, lv: 0, st: 'wait', pr: 0, amt: 0, out: 0, q: 1 });
+    if (chef) S.barrels[S.barrels.length - 1].m = 1;
     return true;
   }
   const barrelLvCost = (w, ty, lv) => Math.round(15 * (W[w].b * W[w].p / W[w].t) * TYPES[ty].c * 1.55 ** lv);
@@ -3300,20 +3631,20 @@ body.weg .schau{display:none}
     const b = S.barrels[i];
     if (!b || !TYPES[ty] || b.ty === ty || !typeOpen(S, ty) || b.st === 'out' || !pay(S, swapCost(S, i, ty))) return false;
     if (b.st === 'run') S.must[b.w] = (S.must[b.w] || 0) + b.amt; // Most geht zurück in den Tank
-    b.ty = ty; b.st = 'wait'; b.pr = 0;
+    b.ty = ty; b.st = 'wait'; b.pr = 0; spieler(S, b, true);
     return true;
   }
   function levelCost(S, i) {
     const b = S.barrels[i], w = W[b.w];
     return Math.round(15 * (w.b * w.p / w.t) * TYPES[b.ty].c * 1.55 ** b.lv);
   }
-  function levelUp(S, i) { if (!S.barrels[i] || !pay(S, levelCost(S, i))) return false; S.barrels[i].lv++; return true; }
+  function levelUp(S, i) { if (!S.barrels[i] || !pay(S, levelCost(S, i))) return false; S.barrels[i].lv++; spieler(S, S.barrels[i]); return true; }
   function setWine(S, i, id) {
     const b = S.barrels[i];
     if (!b || !S.unl[id] || b.w === id) return false;
     if (b.st === 'run') S.must[b.w] = (S.must[b.w] || 0) + b.amt; // Most geht zurück in den Tank
     if (b.st === 'out') return false;                            // erst abfüllen
-    b.w = id; b.st = 'wait'; b.pr = 0; b.lv = 0;                 // neue Sorte: Ausbau fängt wieder bei Stufe 0 an
+    b.w = id; b.st = 'wait'; b.pr = 0; b.lv = 0; spieler(S, b, true); // neue Sorte: Ausbau fängt wieder bei Stufe 0 an
     return true;
   }
   function collect(S, i) {
@@ -3321,16 +3652,16 @@ body.weg .schau{display:none}
     if (!b || b.st !== 'out') return false;
     return unload(S, b, mul(S)) > 0;
   }
-  function buyPlot(S) {
+  function buyPlot(S, w) {
     if (S.plots.length >= plotMax(S) || !pay(S, plotCost(S))) return false;
-    S.plots.push({ w: best(S), lv: 0 });
+    S.plots.push(chef ? { w: S.unl[w] ? w : best(S), lv: 0, m: 1 } : { w: best(S), lv: 0 });
     return true;
   }
-  function plotUp(S, i) { if (!S.plots[i] || !pay(S, plotLvCost(S, i))) return false; S.plots[i].lv++; return true; }
+  function plotUp(S, i) { if (!S.plots[i] || !pay(S, plotLvCost(S, i))) return false; S.plots[i].lv++; spieler(S, S.plots[i]); return true; }
   function setPlotWine(S, i, id) {
     const p = S.plots[i];
     if (!p || !S.unl[id] || p.w === id) return false;
-    p.w = id; p.lv = 0; return true;                             // neue Sorte: Pflege fängt wieder bei Stufe 0 an
+    p.w = id; p.lv = 0; spieler(S, p, true); return true;         // neue Sorte: Pflege fängt wieder bei Stufe 0 an
   }
   function pressUp(S) { if (!pay(S, pressCost(S))) return false; S.press++; return true; }
   function lagUp(S) { if (!pay(S, lagCost(S))) return false; S.lag++; return true; }
@@ -3839,10 +4170,10 @@ body.weg .schau{display:none}
     score, chances, compOpen, entryFee, canEnter, enter,
     roleName, effect, salary, wageShare, staffFx, hireFee, trainCost, slotCost, adCost, hire, train, fire, buySlot, advertise, refreshApps,
     best, typeOpen, barrelCost, buyBarrel, levelCost, levelUp, setWine, setType, swapCost, collect,
-    FAV_Q, CARD_BONUS, CARD_MAX, cardNeed, cardWines, cardMul, bossCard,
+    FAV_Q, CARD_BONUS, CARD_MAX, cardNeed, cardWines, cardMul,
     plotCost, plotMax, plotLvCost, buyPlot, plotUp, setPlotWine, pressCost, pressUp, lagCost, lagUp, resCost,
     unlock, research, RESM, resPre, resMade, resNeed, resCan, resAny, areaPlots, plotFull, MAXP_ALL, mktCost, marketing, fest,
-    AUTO_ST, ST_NAME, autoPlan, autoBuy, fermRate,
+    AUTO_ST, ST_NAME, autoPlan, autoBuy, bossPlan, bossFrage, bossAntwort, bossZiel, feldFrei, sorteFrei, bild, gewinn, typFuer, fermRate,
     BOSS, BOSS_AB, bossLv, bossIv, bossNext, bossCost, bossAbLv, bossHas, bossOn, bossUp,
     QUESTS, questList, questVal, questDone, questReward, claimQuest, nice,
     TR_PROD, TR_TIME, TR_PAY, TR_OFFER, trOpen, trRate, trNew, trStep, trAccept, trDecline,
@@ -5495,10 +5826,31 @@ function tutFrame() {
 const ST_UNIT = { vine: 'kg/s', press: 'kg/s', ferm: 'Fl./s', ship: 'Fl./s', dem: 'Fl./s' };
 // Werksleiter-Stufen: Er macht alle paar Sekunden einen Zug. Ausbilden macht ihn schneller und bringt neue Fähigkeiten.
 const ivText = iv => iv > 1 ? `alle ${fmt(iv)} Sekunden` : iv === 1 ? 'jede Sekunde' : `${Math.round(1 / iv)}-mal pro Sekunde`;
-const AB_NOW = { unl: 'kauft gleich eine neue Rebsorte', trade: 'nimmt gleich die Händler-Bestellung an', fest: 'feiert gleich ein Weinfest', swap: 'stellt gleich auf eine bessere Sorte um' };
+const mehrG = x => x < 0.005 ? 'ein bisschen mehr Gewinn' : x < 1 ? `etwa ${Math.max(1, Math.round(x * 100))} % mehr Gewinn` : `etwa ${fmt(1 + x, 1)}-mal so viel Gewinn`;
+const etwa = s => s < 50 ? `noch etwa ${Math.max(5, Math.ceil(s / 5) * 5)} Sekunden` : s < 90 ? 'noch etwa 1 Minute' : s < 5400 ? `noch etwa ${Math.round(s / 60)} Minuten` : `noch etwa ${fmt(Math.round(s / 1800) / 2, 1)} Stunden`;
+// Was der Werksleiter gerade vorhat: Zeichen, kleine Überschrift, was, Erklärung
+function bossJetzt() {
+  const B = S.boss, p = R.bossPlan(S), c = p.ch, preis = c && c.c ? `Kostet ${eur(c.c)}. ` : '';
+  if (!B.on) return ['pause', 'Pause', 'Er macht gerade nichts', 'Schalte ihn oben ein, dann arbeitet er weiter.'];
+  if (!c) return Object.values(B.st).some(Boolean) ? ['ok', 'Alles gut', 'Gerade lohnt sich kein Ausbau', 'Sobald etwas mehr Gewinn bringt, macht er weiter.'] : ['pause', 'Pause', 'Keine Station ausgewählt', 'Tippe unten an, was er ausbauen darf.'];
+  if (p.saving && !(p.warte > 0)) return [p.k, 'Geld liegt bereit', c.kurz, 'Kaufen musst du sie selbst im Weinkontor. Das Geld dafür rührt er nicht an.'];
+  if (p.why) return [p.k, p.saving ? 'Er spart' : 'Wartet auf Geld', c.kurz, preis + etwa(p.warte).replace('n', 'N') + '.'];
+  const iv = R.bossIv(S), art = `Als Nächstes · in ${Math.max(1, Math.ceil(iv - B.t))} s`;
+  const mehr = p.k === 'trade' || p.k === 'fest' ? '' : p.wunsch ? 'Das fehlt noch für die Sorte, die du gewählt hast.' : p.k === 'unl' ? `Bringt auf Dauer ${mehrG(p.plus)}.` : p.n > 1 ? `Schritt 1 von ${p.n}, zusammen ${mehrG(p.plus)}.` : `Bringt ${mehrG(p.plus)}.`;
+  return [p.k, art, c.kurz, preis + mehr];
+}
+// Offene Frage des Werksleiters, höchstens einmal pro Sekunde geprüft. Bei einer neuen Frage kommt eine Meldung
+let frage, frageT = 0, frageS = null, frageOk = null;
+function frageHolen() {
+  if (frageS === S && (performance.now() - frageT < 1000 || (!sheet && (ptrN() > 0 || performance.now() - mapTouchT < 1200)))) return; // beim Wischen nicht rechnen
+  const alt = frageS === S ? frage : undefined; frageS = S; frageT = performance.now(); frage = R.bossFrage(S);
+  if (frage && alt === null && !(sheet && sheet.k === 'auto') && $('toast').hidden && !(S.tut >= 0)) toast('Dein Werksleiter hat eine Frage an dich. Tippe auf das Werksleiter-Büro.');
+}
+const undL = L => L.length > 1 ? L.slice(0, -1).join(', ') + ' und ' + L[L.length - 1] : L[0] || '';
+const felderText = (p, b) => undL([p ? (p === 1 ? '1 Weinberg' : p + ' Weinberge') : '', b ? (b === 1 ? '1 Gefäß' : b + ' Gefäße') : ''].filter(Boolean));
 function bossIntro(has) {
   const lv = R.bossLv(S), n = R.BOSS.length;
-  return `<div class="goal boss"><b>Werksleiter${has ? ` · Stufe ${lv} von ${n}` : ''}</b><br>Schaut ${has ? ivText(R.bossIv(S)) : `anfangs ${ivText(R.BOSS[0].iv)}`}, welche Station am schwächsten ist, und baut dort das Günstigste aus: Weinberge pflegen, Kelter vergrößern, Gefäße kaufen, Lager ausbauen oder Verkaufsstellen eröffnen.${has ? '' : ' Danach bildest du ihn hier weiter aus: Dann arbeitet er schneller und lernt neue Sachen.'}${has ? `<div class="meter"><i style="width:${lv / n * 100}%"></i></div>` : ''}</div>`;
+  return `<div class="goal boss"><b>Werksleiter${has ? ` · Stufe ${lv} von ${n}` : ''}</b><br>Rechnet ${has ? ivText(R.bossIv(S)) : `anfangs ${ivText(R.BOSS[0].iv)}`} aus, was deinem Weingut am meisten bringt, und macht genau das: Weinberge pflegen, Kelter vergrößern, Gefäße kaufen, Lager ausbauen oder Verkaufsstellen eröffnen.${has ? '' : ' Danach bildest du ihn hier weiter aus: Dann arbeitet er schneller und lernt neue Sachen.'}${has ? `<div class="meter"><i style="width:${lv / n * 100}%"></i></div>` : ''}</div>`;
 }
 function bossLevels() {
   const nx = R.bossNext(S), lv = R.bossLv(S), c = R.bossCost(S);
@@ -5535,10 +5887,11 @@ function renderAuto() {
     <div class="rlist">${others.map(a => `<div class="r${a.on ? '' : ' off'}"><div><b>${a.n}</b><span>${a.on ? 'Läuft' : a.how}</span></div><em>${a.on ? 'An' : 'Aus'}</em></div>`).join('')}</div>`;
 }
 function updateAuto() {
-  if (!$('b-now')) return;
-  const p = R.autoPlan(S), B = S.boss;
-  const iv = R.bossIv(S), wait = iv >= 2 && p.ch && !p.why ? `Nächster Zug in ${Math.max(1, Math.ceil(iv - B.t))} s · ` : '';
-  setTxt($('b-now'), !B.on ? 'Pausiert' : wait + (p.ab ? AB_NOW[p.k] : !p.k ? p.why : `Engpass: ${R.ST_NAME[p.k]} · ${p.saving ? p.why : p.ch ? `als Nächstes: ${p.ch.txt.split(',')[0].replace(/ (gepflegt|ausgebaut|gekauft|eröffnet|gestartet).*/, '')} für ${eur(p.ch.c)}` : p.why}${p.why && !p.saving && p.ch ? ` (${p.why.charAt(0).toLowerCase() + p.why.slice(1)})` : ''}`));
+  const B = S.boss; frageHolen();
+  if (!$('b-now') || (shownView === 'karte' && !(sheet && sheet.k === 'auto'))) return; // das Büro ist zu
+  const [ico, art, was, mehr] = bossJetzt();
+  if ($('b-was')) { setTxt($('b-art'), art); setTxt($('b-was'), was); setTxt($('b-mehr'), mehr); const e = $('b-ico'); if (e._k !== ico) { e._k = ico; e.innerHTML = (FYJETZT[ico] || FYJETZT.pause)(); } }
+  else setTxt($('b-now'), `${art}: ${was}. ${mehr}`);
   const bl = B.log.length ? B.log.map(l => `<li><small>vor ${dur(Math.max(0, S.t - l.t))}</small> ${l.txt}</li>`).join('') : '<li class="ct">Noch nichts. Sobald genug Geld da ist, legt er los.</li>'; if ($('b-log')._h !== bl) $('b-log').innerHTML = $('b-log')._h = bl;
 }
 
@@ -5864,6 +6217,11 @@ function act(a) {
     const b = ok && R.BOSS[R.bossLv(S) - 1];
     if (b && b.ab) toast(`Dein Werksleiter ist jetzt auf Stufe ${R.bossLv(S)} und kann etwas Neues: ${R.BOSS_AB[b.ab].n}. ${R.BOSS_AB[b.ab].txt} Ausschalten kannst du das im Werksleiter-Büro.`);
   }
+  else if (k === 'bja' || k === 'bnein') {
+    const ja = k === 'bja'; if (!R.bossAntwort(S, v, ja)) return;
+    frage = null; frageOk = { t: performance.now(), txt: ja ? `Alles klar! ${wn(v)} stelle ich um, sobald es sich am meisten lohnt.` : `Alles klar, ${wn(v)} bleibt so. Dazu frage ich erst wieder, wenn es eine neue Rebsorte gibt.` };
+    renderSheet(); update(); save(); return;
+  }
   else if (k === 'tutnext') { S.tut++; tutStep(); save(); return; }
   else if (k === 'tutskip') { const b = q1('#tut [data-act="tutskip"]'); if (!tutSkipAsk) { tutSkipAsk = true; b.textContent = 'Wirklich beenden? Nochmal tippen'; b.classList.add('ask'); clearTimeout(tutSkipT); tutSkipT = setTimeout(tutSkipReset, 4000); return; } tutSkipReset(); S.tut = -1; tutStep(); save(); return; }
   else if (k === 'tutrestart') { if (S.reg === 'it') { closeSheet(); toast('Das Tutorial gibt es an deinem Weingut in Deutschland. Reise dafür zurück.'); return; } S.tut = 0; tutShown = -2; if (sheet) closeSheet(); if (shownView === 'karte') { setScene('out'); delete cam.out; camApply(); } tutStep(); scrollTo({ top: 0 }); return; }
@@ -5896,7 +6254,9 @@ document.addEventListener('change', e => {
   else if (t.dataset.pw !== undefined) { if (R.setPlotWine(S, +t.dataset.pw, t.value)) { renderAll(); update(); } }
   else if (t.dataset.auto) { S.auto[t.dataset.auto] = t.checked; update(); }
   else if (t.dataset.bst) { S.boss.st[t.dataset.bst] = t.checked; update(); }
-  else if (t.dataset.bab) { S.boss.ab[t.dataset.bab] = t.checked; update(); }
+  else if (t.dataset.bab) { S.boss.ab[t.dataset.bab] = t.checked; if (sheet && t.dataset.bab === 'swap') { frageT = 0; renderSheet(); } update(); }
+  else if (t.dataset.bfeld) { R.feldFrei(S, (t.dataset.bfeld[0] === 'p' ? S.plots : S.barrels)[+t.dataset.bfeld.slice(1)], t.checked); update(); save(); }
+  else if (t.dataset.bwahl) { R.sorteFrei(S, t.dataset.bwahl, t.checked); frageT = 0; update(); save(); }
   else if (t.id === 'b-on') { S.boss.on = t.checked; renderAutos(); drawScene(); update(); }
   else if (t.id === 'b-share') { S.boss.share = +t.value; update(); }
   else if (t.id === 'b-save') { S.boss.save = t.checked; update(); }
@@ -6779,6 +7139,7 @@ function hof() {
     front: (L, R_, i, j, w, d, h) => { const [x, y] = P(i + w / 2, j + d / 2, h + 34); return `<g transform="translate(${r1(x)} ${r1(y)})"><path d="M-7 -12h14v4c0 6 -3 9 -7 9s-7 -3 -7 -9z" fill="#ffd54a"/><path d="M-2 1h4v5h-4zM-6 6h12v3h-12z" fill="#e0a020"/></g>` + [[i - 0.1, j + d + 0.1, '#e04a3a'], [i + w + 0.1, j + d + 0.1, '#3b86d8']].map(([a, b, c]) => { const [fx, fy] = P(a, b); shBlob(a, b, 3, 40); return `<path d="M${r1(fx)} ${r1(fy)}v-40" stroke="#6a5a4a" stroke-width="1.8"/><path d="M${r1(fx)} ${r1(fy - 40)}l14 4l-14 4z" fill="${c}"/>`; }).join(''); }
   });
   hofHouse('auto', 'Werksleiter-Büro', 17.2, 18, {
+    note: 'auto',
     roof: ST.roofs.dark, wall: '#e4e8ec', along: false,
     body: (L, R_) => door(L, 0.4, 0.6, 20, { col: '#3a4250' }) + win(L, 0.08, 0.32, 12, 24, { cross: false }) + win(L, 0.68, 0.92, 12, 24, { cross: false }) + win(R_, 0.2, 0.8, 14, 24, { cross: false }),
     front: (L, R_, i, j, w, d, h) => { const [x, y] = P(i + w * 0.75, j + d / 2, h + 24), [gx, gy] = L(0.5, 28); return `<g transform="translate(${r1(x)} ${r1(y)})"><path d="M0 0v-16" stroke="#6a7480" stroke-width="2"/><circle cy="-17" r="2.6" fill="#ff5a5a"/></g><g transform="translate(${r1(gx)} ${r1(gy)})"><circle r="6.5" fill="#ffd54a"/><g stroke="#ffd54a" stroke-width="3"><path d="M0 -9V9M-9 0H9M-6.4 -6.4L6.4 6.4M-6.4 6.4L6.4 -6.4"/></g><circle r="2.4" fill="#3a4250"/></g>`; }
@@ -8941,7 +9302,7 @@ const TOSK = (() => {
     buero('Personalhaus', 'staff', 36, 14.7, { wall: V.creme, shut: '#3f7f9a', fl: '#ff6f91', note: 'staff' });
     buero('Forschungslabor', 'res', 31.4, 19.500, { wall: '#eee6d6', shut: '#7a8f9a', roof: C.c3, note: 'res' });
     buero('Prämierungen', 'comp', 36.4, 19.4, { wall: V.gelb, shut: '#b8862e', roof: C.c4 });
-    buero('Werksleiter-Büro', 'auto', 33.6, 24.4, { wall: V.siena, shut: '#3a4a5a' });
+    buero('Werksleiter-Büro', 'auto', 33.6, 24.4, { wall: V.siena, shut: '#3a4a5a', note: 'auto' });
     verkehr(); fest2();
     const kut = kutsche();
     OB.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
@@ -11978,7 +12339,7 @@ function laeden3() {
 }
 // Häuser rund um den Hof: Schlüssel, Name, Bild, i, j, Breite, Tiefe, Höhe des Schilds, Traufe, First längs, Hinweis-Ecke
 const HOF3 = [['wines', 'Weinkontor', 'kontor', 13.6, 13.8, 2.1, 2, 96, 46, true, 'wines'], ['staff', 'Personalhaus', 'personal', 17.2, 13.8, 2.1, 2, 90, 40, false, 'staff'], ['res', 'Forschungslabor', 'labor', 20.8, 13.8, 2.1, 2, 90, 42, true, 'res'],
-  ['comp', 'Prämierungen', 'praemien', 13.6, 18, 2.1, 2, 90, 40, true], ['auto', 'Werksleiter-Büro', 'werk', 17.2, 18, 2.1, 2, 90, 42, false], ['pre', 'Gutshaus', 'guts', 20.6, 17.8, 2.6, 2.6, 128, 52, true]];
+  ['comp', 'Prämierungen', 'praemien', 13.6, 18, 2.1, 2, 90, 40, true], ['auto', 'Werksleiter-Büro', 'werk', 17.2, 18, 2.1, 2, 90, 42, false, 'auto'], ['pre', 'Gutshaus', 'guts', 20.6, 17.8, 2.6, 2.6, 128, 52, true]];
 function hof3() {
   for (const [key, name, bild, i, j, w, d, hoch, h, along, note] of HOF3) {
     const t = i + j + w / 2 + d / 2 + 1, [x, y] = P(i + w / 2, j + d / 2, hoch);
@@ -12223,7 +12584,7 @@ function gaeste3() {
 }
 // ----- Büros am Hang rechts: Schlüssel, Name, Bild, Ecke, Ebene, Dachhöhe, Hinweis-Ecke -----
 const BUERO3 = [['wines', 'Weinkontor', 'kontor', 31.4, 14.9, 2, 86, 'wines'], ['staff', 'Personalhaus', 'personal', 36, 14.7, 2.6, 92, 'staff'], ['res', 'Forschungslabor', 'labor', 31.4, 19.5, 2, 85, 'res'],
-  ['comp', 'Prämierungen', 'praemien', 36.4, 19.4, 2.6, 87], ['auto', 'Werksleiter-Büro', 'werk', 33.6, 24.4, 2.6, 84]];
+  ['comp', 'Prämierungen', 'praemien', 36.4, 19.4, 2.6, 87], ['auto', 'Werksleiter-Büro', 'werk', 33.6, 24.4, 2.6, 84, 'auto']];
 function buero3() {
   for (const [key, name, bild, i, j, b, dach, note] of BUERO3) {
     const [x, y] = haus3(bild, i, j, 2.2, 1.9, b, dach + 11, { key, label: name + ' öffnen' });
@@ -13436,11 +13797,13 @@ function fxBarrelScene(k, b) {
   });
   return `<svg viewBox="0 0 ${VW} ${VH}" aria-hidden="true">${defs}${body}</svg>`;
 }
+// Schalter: Darf der Werksleiter hier die Sorte wechseln? Nur zu sehen, wenn er das schon kann
+const fxChef = (who, o) => !R.bossOn(S, 'swap') ? '' : `<label class="fysw wide fxchef"><input type="checkbox" data-bfeld="${who}" ${o.m ? 'checked' : ''}><span class="fysw-t"></span><b>Werksleiter darf hier umstellen<small class="an">Er wechselt die Sorte, wenn es sich lohnt</small><small class="aus">Diese Sorte bleibt so, wie du sie willst</small></b></label>`;
 // Weinberg-Feld
 function fxPlot(i) {
   const p = S.plots[i], w = R.W[p.w], rate = R.plotRate(S, p, M), nx = R.plotRate(S, { w: p.w, lv: p.lv + 1 }, M);
   const lvl = fxLevel(p.lv, 'plv:' + i, R.plotLvCost(S, i), 'Pflegen', `+${fmt(nx - rate, 1)} kg Trauben/s`, FXV === 'B');
-  const foot = fxFoot('Pflege macht deine Leute schneller. Alle 10 Stufen verdoppelt sich die Ernte.');
+  const foot = fxChef('p' + i, p) + fxFoot('Pflege macht deine Leute schneller. Alle 10 Stufen verdoppelt sich die Ernte.');
   const [nl, nr] = fxNav('plot', i, S.plots.length, 'Weinberg');
   if (FXV === 'B') return `<div class="fxstage">${fxPlotScene(i, p)}${nl}${nr}<span class="fxbadge lv"><small>Stufe</small><b>${p.lv}</b></span><span class="fxbadge rt">${FXI.grape(w.grape)}${fmt(rate, 1)} kg/s</span></div>
     ${fxSortRow(p.w, 'p' + i)}${lvl}${foot}`;
@@ -13457,7 +13820,7 @@ function fxBarrel(k) {
   const b = S.barrels[k], w = R.W[b.w], T = R.TYPES[b.ty], bt = R.batch(S, b, M), cy = R.cycle(S, b, M), nb = R.batch(S, Object.assign({}, b, { lv: b.lv + 1 }), M);
   const ready = b.st === 'out' && !S.up.km;
   const lvl = fxLevel(b.lv, 'lvl:' + k, R.levelCost(S, k), 'Ausbauen', `+${fmt(nb - bt)} Flaschen pro Gärung`);
-  const foot = fxFoot('Ein größeres Gefäß macht mehr Wein pro Gärung. Alle 10 Stufen verdoppelt sich die Menge.');
+  const foot = fxChef('b' + k, b) + fxFoot('Ein größeres Gefäß macht mehr Wein pro Gärung. Alle 10 Stufen verdoppelt sich die Menge.');
   const col = `<button class="btn gold fxcol" id="kbd${k}" data-act="col:${k}" ${ready ? '' : 'hidden'}>Abfüllen</button>`;
   const [nl, nr] = fxNav('barrel', k, S.barrels.length, 'Gefäß');
   const rows = `<div class="fxrow"><span>${FXI.bottle(w.col)}Pro Gärung</span><b>${fmt(bt)} Fl.</b></div><div class="fxrow"><span>${FXI.clock}Dauer</span><b>${dur(cy)}</b></div><div class="fxrow"><span>${FXI.star}Qualität</span><b>${pct(R.quality(S, b.ty, b.w))}</b></div>`;
@@ -13823,6 +14186,26 @@ function fyQuests() {
 }
 
 // ----- Werksleiter-Büro -----
+const FYJETZT = { vine: () => FXI.grape('#4b1838'), press: () => FYI.press, ferm: () => FYI.barrel, ship: () => FYI.box, dem: () => FYI.store, unl: () => FYI.grapeplus, swap: () => FYI.swap, trade: () => FYI.truck, fest: () => FYI.party, ok: () => FYI.check, pause: () => FXI.clock };
+let fyFrK = '';
+const fyFrKey = () => frage ? [frage.w, frage.np, frage.nb, frage.i].join() : frageOk && performance.now() - frageOk.t < 9000 ? 'ok' : '';
+// Seine Frage: Darf er Felder des Spielers umstellen?
+function fyFrage() {
+  fyFrK = fyFrKey(); if (!fyFrK) return '';
+  if (fyFrK === 'ok') return `<div class="fyfr ok" role="status"><span class="fxi">${FYI.check}</span><p>${frageOk.txt}</p></div>`;
+  const f = frage;
+  return `<div class="fyfr" role="group" aria-label="Frage vom Werksleiter"><div class="fyfr-h"><span class="fyfr-q" aria-hidden="true">?</span><div><small>Er fragt dich</small><b>Darf ich ${wn(f.w)} umstellen?</b></div></div>
+    <p>Du hast ${felderText(f.np, f.nb)} mit ${wn(f.w)}. ${f.up + f.ub >= f.np + f.nb ? (f.np + f.nb > 1 ? 'Ich würde alle' : 'Ich würde es') : 'Davon würde ich ' + felderText(f.up, f.ub)}${f.nur ? ` auf ${wn(f.i)} umstellen` : ` umstellen, vor allem auf ${wn(f.i)}`}. Dann ${f.karte ? 'steht ein Wein mehr auf deiner Weinkarte, und dein Weingut macht' : 'macht dein Weingut'}${f.dauer ? ' auf Dauer' : ''} ${mehrG(f.plus)}. ${f.d ? `Die Stufen sinken dabei um etwa ${f.d}, weil ${wn(f.i)} viel teurer ist.` : 'Die Stufen bleiben.'}</p>
+    <div class="fxask-b"><button class="btn gold" data-act="bja:${f.w}">Ja, mach das</button><button class="btn ghost" data-act="bnein:${f.w}">Nein, so lassen</button></div></div>`;
+}
+// Sein Plan: Weinberge und Gefäße je Sorte, jetzt und Ziel. Der Schalter sagt, ob er die Sorte umstellen darf
+function fyPlan() {
+  const z = (ico, a, b, n) => `<span class="fypl-z" title="${n}"><i>${ico}</i>${a}${a === b ? '' : `<em${a < b ? '' : ' class="ab"'}>→ ${b}</em>`}<span class="vh">${n}${a === b ? '' : `, Ziel ${b}`}</span></span>`;
+  return R.bossZiel(S).reverse().map(x => {
+    const dein = x.sp + x.sb, alle = x.np + x.nb;
+    return `<li>${fxGrape(x.w, 40)}<div><b>${wn(x.w)}</b><span class="fypl-r">${z(FXI.grape('#4b1838'), x.np, x.zp, 'Weinberge')}${z(FYI.barrel, x.nb, x.zb, 'Gefäße')}</span>${dein ? `<small>${dein === alle ? 'Gehört dir, bleibt so' : `${felderText(x.sp, x.sb)} von dir, ${dein === 1 ? 'das bleibt' : 'die bleiben'} so`}</small>` : ''}</div>${alle ? `<label class="fysw"><input type="checkbox" data-bwahl="${x.w}" ${dein ? '' : 'checked'} aria-label="Werksleiter darf ${wn(x.w)} umstellen"><span class="fysw-t"></span></label>` : ''}</li>`;
+  }).join('');
+}
 function fyAuto() {
   const B = S.boss, has = !!S.up.leiter, lv = R.bossLv(S), n = R.BOSS.length, C = R.caps(S, M), res = R.RES.find(x => x.id === 'leiter');
   const abs = `<div class="fyabs">${Object.keys(R.BOSS_AB).map(k => {
@@ -13834,7 +14217,7 @@ function fyAuto() {
   if (!has) {
     const c = R.resCost(S, res);
     return ['Werksleiter-Büro', `<div class="fyw fyauto"><div class="fxtop fytop1 off">${fyBoss(72, false)}<div class="fxtop-n"><b>Werksleiter</b><span>Noch nicht eingestellt</span></div></div>
-      <p class="fyintro">Er schaut ${ivText(R.BOSS[0].iv)}, welche Station am schwächsten ist, und baut dort das Günstigste aus. Danach bildest du ihn hier weiter aus: Dann arbeitet er schneller und lernt neue Sachen.</p>
+      <p class="fyintro">Er rechnet ${ivText(R.BOSS[0].iv)} aus, was deinem Weingut am meisten bringt, und baut genau das aus. Danach bildest du ihn hier weiter aus: Dann arbeitet er schneller und lernt neue Sachen.</p>
       <button class="btn gold fxbuy fywide" data-act="res:leiter" data-cost="${c}"><span class="fxbuy-l">Einstellen<small>Baut dann von selbst aus</small></span><span class="fxbuy-p">${fyNb(eur(c))}</span></button>
       ${fySec('Was er später lernt')}${abs}${helpers}</div>`];
   }
@@ -13842,14 +14225,15 @@ function fyAuto() {
   fyLog = '';
   const top = `<div class="fxtop fytop1">${fyBoss(72, B.on)}<div class="fxtop-n"><b>Werksleiter</b><span>Stufe ${lv} von ${n} · ${ivText(R.bossIv(S))} ein Zug</span></div>
     <label class="fysw fybig"><input type="checkbox" id="b-on" ${B.on ? 'checked' : ''}><span class="fysw-t"></span><b class="fysw-on">Arbeitet</b><b class="fysw-off">Pause</b></label></div>`;
-  const now = `<div class="fynow"><span class="fxi">${FXI.clock}</span><span id="b-now"></span></div><p class="fyhint fysub">Solange du weg bist, macht er Pause.</p>`;
+  const now = `<div class="fynow" id="b-now"><span class="fxi" id="b-ico"></span><div><small id="b-art"></small><b id="b-was"></b><span id="b-mehr"></span></div></div><p class="fyhint fysub">Solange du weg bist, macht er Pause.</p>`;
+  const plan = R.bossOn(S, 'swap') ? `${fySec('Sein Plan für deine Sorten')}<p class="fyhint fysub">So viele Weinberge und Gefäße möchte er je Sorte haben. Wo der Schalter aus ist, stellt er nichts um.</p><ul class="fypl" id="fyb-plan">${fyPlan()}</ul>` : '';
   const lvb = `<div class="fxlv"><div class="fxlv-n"><small>Stufe</small><b>${lv}</b></div><div class="fxlv-r"><div class="fxpips" role="img" aria-label="Stufe ${lv} von ${n}">${fxN(n).map(q => `<i${q < lv ? ' class="on"' : ''}></i>`).join('')}</div><span class="fxlv-x">${nx ? `Stufe ${lv + 1}: ${ivText(nx.iv)} ein Zug` : 'Höchste Stufe erreicht'}</span></div>
     ${nx ? `<button class="btn fxbuy" data-act="boss:up" data-cost="${c}"><span class="fxbuy-l">Ausbilden<small>${nx.ab ? 'Lernt: ' + R.BOSS_AB[nx.ab].n : 'Arbeitet dann schneller'}</small></span><span class="fxbuy-p">${fyNb(eur(c))}</span></button>` : ''}</div>`;
   const sts = `<div class="fysts">${R.AUTO_ST.map(k => `<label class="fyst" id="fyst-${k}"><input type="checkbox" data-bst="${k}" ${B.st[k] ? 'checked' : ''}><span class="fxi">${FYST[k][1]()}</span><b>${FYST[k][0]}</b><small>${fmt(C[k], 1)} ${ST_UNIT[k]}</small><i class="fyck">${FYI.check}</i></label>`).join('')}</div>`;
   const seg = `<div class="fyseg" role="group" aria-label="Pro Kauf höchstens">${[[0.1, '10 %'], [0.25, '25 %'], [0.5, '50 %'], [1, '100 %']].map(([v, t]) => `<button data-act="fyshare:${v}" aria-pressed="${B.share === v}">${t}</button>`).join('')}</div>`;
-  return ['Werksleiter-Büro', `<div class="fyw fyauto">${top}${now}${lvb}${fySec('Was er kann')}${abs}${fySec('Wo er ausbauen darf')}<p class="fyhint fysub">Tippe eine Station an, um sie an- oder auszuschalten.</p>${sts}
+  return ['Werksleiter-Büro', `<div class="fyw fyauto">${top}${fyFrage()}${now}${lvb}${fySec('Zuletzt erledigt')}<ul class="fylog" id="fyb-log"></ul>${plan}${fySec('Was er kann')}${abs}${fySec('Wo er ausbauen darf')}<p class="fyhint fysub">Tippe eine Station an, um sie an- oder auszuschalten.</p>${sts}
     ${fySec('Wie viel er pro Kauf ausgeben darf')}${seg}<label class="fysw wide"><input type="checkbox" id="b-save" ${B.save ? 'checked' : ''}><span class="fysw-t"></span><b>Für die nächste Rebsorte sparen, wenn sie bald bezahlbar ist</b></label>
-    ${fySec('Zuletzt erledigt')}<ul class="fylog" id="fyb-log"></ul>${helpers}</div>`];
+    ${helpers}</div>`];
 }
 // ----- Winzerdorf -----
 // Bild vom Dorf auf einer Stufe, mit denselben Bausteinen wie die Karte (gleiche Lage, der Ausschnitt kommt über viewBox)
@@ -13965,7 +14349,9 @@ function fyTick(f) {
   } else if (k === 'auto') {
     for (const s of R.AUTO_ST) { const t = $('fyst-' + s); if (t) t.classList.toggle('bn', s === lastBn); }
     const lg = $('fyb-log'); if (!lg) return;
-    const B = S.boss, h = B.log.length ? B.log.slice(0, 3).map(l => `<li><small>vor ${dur(Math.max(0, S.t - l.t))}</small>${l.txt}</li>`).join('') : '<li class="ct">Noch nichts. Sobald genug Geld da ist, legt er los.</li>';
+    if (fyFrKey() !== fyFrK && !pointerDown) { renderSheet(); update(); return; }
+    const pl = $('fyb-plan'); if (pl && !pointerDown) { const h = fyPlan(); if (pl._h !== h) { if (pl._h) pl.innerHTML = h; pl._h = h; } }
+    const B = S.boss, h = B.log.length ? B.log.slice(0, 4).map(l => `<li><small>vor ${dur(Math.max(0, S.t - l.t))}</small><span>${l.txt}${l.g >= 0.005 ? `<em>${l.g < 1 ? `+${Math.max(1, Math.round(l.g * 100))} % Gewinn` : `${fmt(1 + l.g, 1)}-facher Gewinn`}</em>` : ''}</span></li>`).join('') : '<li class="ct">Noch nichts. Sobald genug Geld da ist, legt er los.</li>';
     if (h !== fyLog) { fyLog = h; lg.innerHTML = h; }
   }
 }
@@ -14049,6 +14435,7 @@ function updateMap(st, bn, f, waiting) {
   badge('wines', can('p-wines', '[data-act^="unl:"]') ? 'Neue Sorte!' : '');
   badge('res', R.resAny(S) ? 'Forschung!' : '');
   badge('staff', can('p-staff', '[data-act^="hire:"]') ? 'Bewerbung' : '');
+  badge('auto', frage ? 'Frage!' : '');
   const pb = $('mplotbuy'); if (pb) pb.classList.toggle('poor', S.money < R.plotCost(S));
   if (sheet && sheet.k === 'plot') $('sheet-b').classList.toggle('picking', f.pick > 0.01);
   const free = R.lagCap(S, M) - R.stockTotal(S);
