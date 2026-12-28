@@ -4033,7 +4033,7 @@ body.weg .schau{display:none}
   // n = Suchen, g = Gramm im Korb je Sorte, f = gefunden je Sorte, r = schwerster Fund je Sorte, k = Knochen. Alles bleibt beim Neustart.
   // Je mehr Trüffel gefunden sind, desto größer wird die Hütte und desto mehr zahlt der Händler (TRU_RANG, je Stufe 10 % mehr).
   // Der Wald wächst auch nach, während man weg ist, es werden aber nie mehr als TRU_VOR Suchen auf Vorrat.
-  const TRU_C0 = 4e5, TRU_T0 = 1e5, TRU_F = 2.05, TRU_TR = 10, TRU_TAKT = 480, TRU_VOR = 3, TRU_ANZ = 3;
+  const TRU_C0 = 4e5, TRU_T0 = 1e5, TRU_F = 9.5, TRU_TR = 10, TRU_TAKT = 480, TRU_VOR = 3, TRU_ANZ = 3;
   // w = Wert von 50 Gramm in Sekunden Gewinn, p und q = Häufigkeit ohne und mit vollem Gespür
   const TRUEFFEL = [
     { n: 'Sommertrüffel', w: 13, p: .66, q: .34 },
@@ -4041,15 +4041,16 @@ body.weg .schau{display:none}
     { n: 'Weißer Trüffel', w: 75, p: .07, q: .24 }
   ];
   const truNeu = () => ({ da: 0, fell: 0, tuch: 0, name: 0, tr: [0, 0, 0], v: TRU_VOR, t: 0, n: 0, g: [0, 0, 0], f: [0, 0, 0], r: [0, 0, 0], k: 0 });
-  const truSum = S => S.tru.tr[0] + S.tru.tr[1] + S.tru.tr[2];
-  const truKost = S => S.tru.da ? TRU_T0 * Math.pow(TRU_F, truSum(S)) : TRU_C0;
+  // Erst der Hund, danach der nächste Schritt der Fähigkeit k. Es zählt nur ihre eigene Stufe (Valentin, 28.12.2026).
+  // 9,5 je Stufe: alles zusammen kostet so viel wie vorher mit dem gemeinsamen Preis (2,05 je Stufe über alle drei)
+  const truKost = (S, k) => S.tru.da ? TRU_T0 * Math.pow(TRU_F, S.tru.tr[k]) : TRU_C0;
   function truKauf(S) {
     const Q = S.tru; if (!Q || S.reg !== 'it' || Q.da || S.money < TRU_C0) return false;
     S.money -= TRU_C0; Q.da = 1; Q.v = TRU_VOR; Q.t = 0; return true;
   }
   function truTrain(S, k) {
     const Q = S.tru; if (!Q || !Q.da || !(k in Q.tr) || Q.tr[k] >= TRU_TR) return false;
-    const c = truKost(S); if (S.money < c) return false;
+    const c = truKost(S, k); if (S.money < c) return false;
     S.money -= c; Q.tr[k]++; return true;
   }
   function truStep(S, dt) {
@@ -11431,7 +11432,7 @@ function fyTru() {
   const korb = `<div class="fyflow trukb"><div class="palue"><b>Dein Korb</b><small id="tru-kw"></small></div>${voll ? `<div class="truk">${R.TRUEFFEL.map((x, k) => Q.g[k] ? `<span>${TRU_I.tr(k)}<b>${fyNb(fmt(Q.g[k]) + ' g')}</b></span>` : '').join('')}</div><button class="btn gold fxbuy" data-act="truverk" id="tru-vk"><span class="fxbuy-l">Trüffel verkaufen<small>${st ? `Der Händler zahlt dir ${st * 10} % mehr` : 'An den Trüffelhändler'}</small></span><span class="fxbuy-p" id="tru-vp"></span></button>` : '<p class="fyhint">Noch leer. Was ihr findet, kommt hier hinein.</p>'}</div>`;
   const buch = `<div class="fyflow"><div class="palue"><b>Trüffelbuch</b><small>${n} Trüffel gefunden</small></div><div class="trub">${R.TRUEFFEL.map((x, k) => `<div class="${Q.f[k] ? 'da' : ''}">${TRU_I.tr(k)}<b>${Q.f[k] ? x.n.replace('trüffel', '\u00adtrüffel') : '???'}</b><small>${Q.f[k] ? `${Q.f[k]} mal<br>Rekord ${fyNb(Q.r[k] + ' g')}` : 'Noch nicht gefunden'}</small></div>`).join('')}</div>
     <p class="fyhint">${nx ? `Mit ${nx} Trüffeln wächst deine Hütte, und der Händler zahlt dir ${st ? 'noch einmal ' : ''}10 % mehr.` : 'Deine Hütte ist voll ausgebaut. Der Händler zahlt dir 30 % mehr.'}</p></div>`;
-  const tr = TRU_TR_.map((x, k) => { const l = Q.tr[k], vo = l >= R.TRU.TR; return `<div class="fyfl paltr"><span class="fxi"><svg viewBox="0 0 32 32" aria-hidden="true">${x.i}</svg></span><div class="fyfl-m"><b>${x.n}</b><small>${x.s}</small><div class="palpip" role="img" aria-label="Stufe ${l} von ${R.TRU.TR}">${fxN(R.TRU.TR).map(q => `<i class="${q < l ? 'da' : ''}"></i>`).join('')}</div></div>${vo ? '<b class="palvoll">Voll</b>' : `<button class="btn sm" data-act="trutr:${k}" data-cost="${c}" aria-label="${x.n} trainieren für ${eur(c)}">${fyNb(eur(c))}</button>`}</div>`; }).join('');
+  const tr = TRU_TR_.map((x, k) => { const l = Q.tr[k], c = R.truKost(S, k), vo = l >= R.TRU.TR; return `<div class="fyfl paltr"><span class="fxi"><svg viewBox="0 0 32 32" aria-hidden="true">${x.i}</svg></span><div class="fyfl-m"><b>${x.n}</b><small>${x.s}</small><div class="palpip" role="img" aria-label="Stufe ${l} von ${R.TRU.TR}">${fxN(R.TRU.TR).map(q => `<i class="${q < l ? 'da' : ''}"></i>`).join('')}</div></div>${vo ? '<b class="palvoll">Voll</b>' : `<button class="btn sm" data-act="trutr:${k}" data-cost="${c}" aria-label="${x.n} trainieren für ${eur(c)}">${fyNb(eur(c))}</button>`}</div>`; }).join('');
   const wahl = (L, akt, a, f) => `<div class="palw">${L.map((x, k) => `<button class="${k === akt ? 'an' : ''}" data-act="${a}:${k}" aria-label="${x.n}"${k === akt ? ' aria-pressed="true"' : ''}>${f(x)}</button>`).join('')}</div>`;
   return ['Trüffelwald', `<div class="fyw fydorfw">${bild(false, huName(), n ? `Hat schon ${n} Trüffel gefunden` : 'Wartet auf die erste Suche')}
     <div class="palrn"><div class="palrn-h"><div><small>Ausflug in den Wald</small><b>Trüffelsuche</b></div><span class="palrn-s"><span class="trupf" id="tru-pf">${fxN(R.TRU.VOR).map(k => `<i id="tru-p${k}">${TRU_I.pfote()}</i>`).join('')}</span><small id="tru-pt"></small></span></div>
