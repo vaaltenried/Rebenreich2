@@ -2371,7 +2371,7 @@ body.weg .schau{display:none}
     { id: 'kunden',  n: 'Stammkundschaft',       max: 10, cost: l => 2 + l * 2, txt: l => `Nachfrage +${l * 20} %` },
     { id: 'km',      n: 'Treuer Kellermeister',  max: 1,  cost: () => 3,        txt: () => 'Kellermeister ist von Anfang an da' },
     { id: 'markt',   n: 'Marktgespür',           max: 1,  cost: () => 6,        txt: () => 'Marktanalyse ist von Anfang an da' },
-    { id: 'nacht',   n: 'Nachtschicht',          max: 4,  cost: l => 4 + l * 4, txt: l => `Beim Wegsein +${l * 40} % Ertrag` },
+    { id: 'nacht',   n: 'Nachtschicht',          max: 4,  cost: l => [10, 25, 50, 100][l], txt: l => `Beim Wegsein +${l * 50} % Ertrag` },
     { id: 'sorten',  n: 'Rebschule',             max: 4,  cost: l => 4 + l * 4, txt: l => `Startet mit ${l} weiteren Rebsorten` },
     { id: 'rezept',  n: 'Familienrezept',        max: 5,  cost: l => 3 + l * 3, txt: l => `Prämierungen +${l * 2} Punkte` },
     { id: 'genoss',  n: 'Weinbaugenossenschaft', max: 3,  cost: l => 6 + l * 6, txt: l => `Forschung ${l * 15} % günstiger` },
@@ -2399,8 +2399,9 @@ body.weg .schau{display:none}
 
   const MAXB = 16, MAXP = 16, FEST_T = 45, FEST_CD = 240, OFF_MAX = 8 * 3600, ELAST = 1.6, REN_BONUS = 0.05, REN_CAP = 50, REN_BONUS2 = 0.01;
   // Solange man weg ist (simulate): offPay(S) vom Ertrag, höchstens OFF_MAX Sekunden am Stück, der Werksleiter macht Pause.
-  // Grundwert OFF_PAY (Valentin, 22.12.2026: 25 % statt vorher 65 %), jede Stufe „Nachtschicht“ im Stammhaus gibt OFF_PERK dazu.
-  const OFF_PAY = 0.25, OFF_PERK = 0.1;
+  // Grundwert OFF_PAY (Valentin, 22.12.2026: 25 % statt vorher 65 %; 28.12.2026: noch viel zu viel, jetzt 10 %),
+  // jede Stufe „Nachtschicht“ im Stammhaus gibt OFF_PERK dazu (seit 28.12.2026 weniger und teurer).
+  const OFF_PAY = 0.10, OFF_PERK = 0.05;
   const offPay = S => OFF_PAY + OFF_PERK * perkLv(S, 'nacht');
   let offline = false;
   // Renommee-Bonus auf alle Preise: +5 % für die ersten 50 Punkte, danach +1 % pro Punkt
@@ -2842,7 +2843,7 @@ body.weg .schau{display:none}
     }
     rev += juiceRev;
     rev *= 1 - wageShare(S);
-    if (offline) rev *= offPay(S); // weg: nur ein Teil vom normalen Ertrag (25 %, mit Nachtschicht mehr)
+    if (offline) rev *= offPay(S); // weg: nur ein Teil vom normalen Ertrag (10 %, mit Nachtschicht mehr)
     S.money += rev; S.life += rev; S.total += rev;
     if (S.qc) { S.qc.sold += sold; S.qc.earn += rev; }
     for (const cid in S.comps) { S.comps[cid].t -= dt; if (S.comps[cid].t <= 0) judge(S, cid); }
