@@ -3889,7 +3889,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   // w = Siege, n = Rennen, t = Sekunden bis zum nächsten Rennen, b = Banner. Pferde, Training und Banner bleiben beim Neustart.
   // fell, name und tr [Tempo, Ausdauer, Kurven] gehören immer dem Pferd, das gerade läuft (siehe palSpiegel).
   // Während man weg ist, steht die Uhr still, wie beim Hafen: Ein Rennen gibt es nur, wenn man selbst reitet.
-  const PAL_C0 = 15e4, PAL_T0 = 5e4, PAL_F = 2.05, PAL_TR = 10, PAL_TAKT = 900, PAL_SIEGE = 3, PAL_RUNDEN = 3, PAL_BANNER = 0.02;
+  const PAL_C0 = 15e4, PAL_T0 = 5e4, PAL_TR = 10, PAL_TAKT = 900, PAL_SIEGE = 3, PAL_RUNDEN = 3, PAL_BANNER = 0.02;
   // Preise in Sekunden Gewinn, je Klasse für Platz 1 bis 5
   const PALIO = [
     { n: 'Dorfrennen', im: 'im Dorfrennen', p: [90, 45, 25, 8, 5], f: 1.035 },
@@ -3901,27 +3901,28 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   // Pferdemarkt (Valentin, 26.12.2026: „… das man sich Pferde kaufen muss die sind auch extrem teuer und nicht einfach auswählen? Und dann muss man sie trainieren!“)
   // c = Preis, a = Stufen in [Tempo, Ausdauer, Kurven], die das Pferd schon mitbringt, m = so weit kann man es trainieren (höchstens PAL_MAX).
   // f = Fell, mae = Mähne, st = Statur [Länge, Breite, Höhe], hf = Farbe des Halfters, na = Name (Nummer in PF_NAMEN)
-  const PAL_MAX = 12, PF_TK = 0.02, PF_TF = 1.28; // Training: erster Schritt = 2 % vom Kaufpreis, jeder weitere 28 % teurer
+  const PAL_MAX = 12, PF_TK = 0.02, PF_TF = 9.5; // Training: erster Schritt jeder Fähigkeit = 2 % vom Kaufpreis, jeder weitere tg-mal so teuer (altes Pferd: PF_TF).
+  // Es zählt nur die eigene Stufe der Fähigkeit (Valentin, 29.12.2026). tg ist so gewählt, dass das ganze Training so viel kostet wie vorher mit dem gemeinsamen Preis
   const PFERDE = [
-    { id: 'haf', n: 'Haflinger', c: 2e6, a: [0, 0, 0], m: [4, 5, 4], f: 0, na: 11, mae: 'lang', st: [.97, 1.14, .93], hf: '#5a3520', txt: 'Gemütlich, treu und immer hungrig. Der perfekte Anfang.' },
-    { id: 'mar', n: 'Maremma-Pferd', c: 5e9, a: [1, 4, 2], m: [5, 9, 6], f: 4, na: 5, mae: 'mittel', st: [1, 1.06, .98], hf: '#3f281a', txt: 'Das Pferd der toskanischen Hirten. Wird kaum müde.' },
-    { id: 'ber', n: 'Berber', c: 2.5e11, a: [3, 3, 5], m: [7, 7, 11], f: 3, na: 9, mae: 'kurz', st: [.97, .98, 1], hf: '#4a2f1e', txt: 'Flink wie eine Katze. Nimmt jede Kurve.' },
-    { id: 'ara', n: 'Araber', c: 8e12, a: [6, 4, 4], m: [10, 8, 8], f: 1, na: 2, mae: 'mittel', st: [.97, .96, 1.02], hf: '#3b2820', txt: 'Schnell wie der Wind und stolz wie ein König.' },
-    { id: 'vol', n: 'Vollblut', c: 1.5e14, a: [7, 6, 6], m: [11, 10, 10], f: 2, na: 1, mae: 'kurz', st: [1.04, .97, 1.06], hf: '#6a4226', txt: 'Zum Siegen geboren. Die größten Rennställe reißen sich darum.' },
-    { id: 'tek', n: 'Achal-Tekkiner', c: 2e15, a: [8, 8, 8], m: [12, 12, 12], f: 5, na: 7, mae: 'kurz', st: [1.03, .92, 1.07], hf: '#5a3520', txt: 'Fell wie reifer Weizen. So ein Pferd gibt es nur einmal.' }
+    { id: 'haf', tg: 2.25, n: 'Haflinger', c: 2e6, a: [0, 0, 0], m: [4, 5, 4], f: 0, na: 11, mae: 'lang', st: [.97, 1.14, .93], hf: '#5a3520', txt: 'Gemütlich, treu und immer hungrig. Der perfekte Anfang.' },
+    { id: 'mar', tg: 2.25, n: 'Maremma-Pferd', c: 5e9, a: [1, 4, 2], m: [5, 9, 6], f: 4, na: 5, mae: 'mittel', st: [1, 1.06, .98], hf: '#3f281a', txt: 'Das Pferd der toskanischen Hirten. Wird kaum müde.' },
+    { id: 'ber', tg: 2.1, n: 'Berber', c: 2.5e11, a: [3, 3, 5], m: [7, 7, 11], f: 3, na: 9, mae: 'kurz', st: [.97, .98, 1], hf: '#4a2f1e', txt: 'Flink wie eine Katze. Nimmt jede Kurve.' },
+    { id: 'ara', tg: 2.35, n: 'Araber', c: 8e12, a: [6, 4, 4], m: [10, 8, 8], f: 1, na: 2, mae: 'mittel', st: [.97, .96, 1.02], hf: '#3b2820', txt: 'Schnell wie der Wind und stolz wie ein König.' },
+    { id: 'vol', tg: 2.35, n: 'Vollblut', c: 1.5e14, a: [7, 6, 6], m: [11, 10, 10], f: 2, na: 1, mae: 'kurz', st: [1.04, .97, 1.06], hf: '#6a4226', txt: 'Zum Siegen geboren. Die größten Rennställe reißen sich darum.' },
+    { id: 'tek', tg: 2.35, n: 'Achal-Tekkiner', c: 2e15, a: [8, 8, 8], m: [12, 12, 12], f: 5, na: 7, mae: 'kurz', st: [1.03, .92, 1.07], hf: '#5a3520', txt: 'Fell wie reifer Weizen. So ein Pferd gibt es nur einmal.' }
   ];
   // Das Pferd aus der Zeit vor dem Pferdemarkt. Es behält sein Fell (x.f) und die alten Trainingspreise
   const PF_ALT = { id: 'alt', n: 'Dein erstes Pferd', c: 0, a: [0, 0, 0], m: [PAL_TR, PAL_TR, PAL_TR], mae: 'mittel', st: [1, 1, 1], hf: '#4a2f1e', txt: 'Es war von Anfang an dabei.' };
   const pfArt = x => PFERDE.find(p => p.id === x.id) || PF_ALT, pfStufe = (x, k) => pfArt(x).a[k] + x.tr[k];
-  const pfKost = x => { const n = x.tr[0] + x.tr[1] + x.tr[2]; return x.id === 'alt' ? PAL_T0 * Math.pow(PAL_F, n) : pfArt(x).c * PF_TK * Math.pow(PF_TF, n); };
+  const pfKost = (x, k) => x.id === 'alt' ? PAL_T0 * Math.pow(PF_TF, x.tr[k]) : pfArt(x).c * PF_TK * Math.pow(pfArt(x).tg, x.tr[k]);
   const palNeu = () => ({ da: 0, h: [], a: 0, fell: 0, hemd: 0, name: 0, tr: [0, 0, 0], kl: 0, si: 0, w: 0, n: 0, t: 0, b: 0 });
   // Fell, Name und Stufen des Pferds, das gerade läuft, in die Felder schreiben, die Karte und Rennen lesen
   function palSpiegel(P) {
     const x = P.h[P.a] || P.h[P.a = 0]; if (!x) return;
     const p = pfArt(x); P.tr = [0, 1, 2].map(k => pfStufe(x, k)); P.name = x.na; P.fell = x.f === undefined ? p.f : x.f;
   }
-  // Kosten im Reitstall: erst der Bau, danach der nächste Trainingsschritt des Pferds, das gerade läuft
-  const palKost = S => { const P = S.pal; return !P.da ? PAL_C0 : P.h[P.a] ? pfKost(P.h[P.a]) : PFERDE[0].c; };
+  // Kosten im Reitstall: erst der Bau, danach das billigste Pferd
+  const palKost = S => { const P = S.pal; return !P.da ? PAL_C0 : PFERDE[0].c; };
   const palBonus = S => S.reg === 'it' && S.pal ? 1 + PAL_BANNER * S.pal.b : 1;
   function palBau(S) {
     const P = S.pal; if (!P || S.reg !== 'it' || P.da || S.money < PAL_C0) return false;
@@ -3939,7 +3940,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
   }
   function palTrain(S, k, i = S.pal.a) {
     const P = S.pal, x = P && P.h[i]; if (!x || !(k in x.tr) || pfStufe(x, k) >= pfArt(x).m[k]) return false;
-    const c = pfKost(x); if (S.money < c) return false;
+    const c = pfKost(x, k); if (S.money < c) return false;
     S.money -= c; x.tr[k]++; palSpiegel(P); return true;
   }
   const palPreis = (S, platz, kl = S.pal.kl) => Math.max(500, Math.round(kutInc * PALIO[kl].p[platz - 1]));
@@ -10182,7 +10183,7 @@ function fyStall() {
       <p class="fyhint">Jedes Pferd hat eigene Stärken und eine eigene Grenze beim Training. Je teurer es ist, desto weiter kommst du damit beim Palio. Deine Pferde bleiben dir auch nach einem Neustart.</p></div></div>`];
   const p = R.pfArt(x), K_ = R.PALIO[Q.kl], ganz = Q.b >= max, mehr = Q.h.filter(y => y.id !== 'alt').length < R.PFERDE.length;
   const banner = `<div class="palban" role="img" aria-label="${Q.b} von ${max} Bannern">${R.PALIO.map((p, k) => `<i class="${k < Q.b ? 'da' : k === Q.kl && !ganz ? 'jetzt' : ''}" style="--a:${PF_HEMD[[2, 1, 4, 0, 3][k]].a};--b:${PF_HEMD[[2, 1, 4, 0, 3][k]].b}"><u></u><small>${p.n.replace('rennen', '\u00adrennen')}</small></i>`).join('')}</div>`;
-  const tr = PAL_TR_.map((q, k) => { const voll = R.pfStufe(x, k) >= p.m[k]; return `<div class="fyfl paltr"><span class="fxi">${pfSym(k)}</span><div class="fyfl-m"><b>${q.n}</b><small>${q.s}</small>${pfPip(p, k, x)}</div>${voll ? '<b class="palvoll">Voll</b>' : `<button class="btn sm" data-act="paltr:${k}" data-cost="${c}" aria-label="${q.n} trainieren für ${eur(c)}">${fyNb(eur(c))}</button>`}</div>`; }).join('');
+  const tr = PAL_TR_.map((q, k) => { const c = R.pfKost(x, k), voll = R.pfStufe(x, k) >= p.m[k]; return `<div class="fyfl paltr"><span class="fxi">${pfSym(k)}</span><div class="fyfl-m"><b>${q.n}</b><small>${q.s}</small>${pfPip(p, k, x)}</div>${voll ? '<b class="palvoll">Voll</b>' : `<button class="btn sm" data-act="paltr:${k}" data-cost="${c}" aria-label="${q.n} trainieren für ${eur(c)}">${fyNb(eur(c))}</button>`}</div>`; }).join('');
   const wahl = (L, akt, a, f) => `<div class="palw">${L.map((x, k) => `<button class="${k === akt ? 'an' : ''}" data-act="${a}:${k}" aria-label="${x.n}"${k === akt ? ' aria-pressed="true"' : ''}>${f(x, k)}</button>`).join('')}</div>`;
   return ['Reitstall', `<div class="fyw fydorfw">${bild(false, pfName(x), Q.w ? `${Q.w} ${Q.w === 1 ? 'Sieg' : 'Siege'} in ${Q.n} Rennen` : 'Wartet auf den ersten Sieg')}
     <div class="palrn"><div class="palrn-h"><div><small>Nächstes Rennen</small><b>${K_.n}</b></div>${ganz ? '<span class="palrn-s">Nummer eins der Toskana</span>' : `<span class="palrn-s">${palPunkte(Q.si)}<small>${Q.kl < max - 1 ? 'Siege bis zum Aufstieg' : 'Siege bis zum goldenen Banner'}</small></span>`}</div>
@@ -11127,13 +11128,13 @@ function palMarkt(start) {
     return `<p class="pfm-f">${pfBanner(a)}<span>Stark genug <b>${PAL_FUER[a]}</b>${b > a ? `, voll trainiert <b>${PAL_FUER[b]}</b>` : ''}</span></p>`;
   };
   const baue = () => {
-    const p = L[n], x = pfMein(p.id), laeuft = x && P.h[P.a] === x, c = x ? R.pfKost(x) : p.c, voll = x && [0, 1, 2].every(k => R.pfStufe(x, k) >= p.m[k]);
+    const p = L[n], x = pfMein(p.id), laeuft = x && P.h[P.a] === x, c = p.c, voll = x && [0, 1, 2].every(k => R.pfStufe(x, k) >= p.m[k]);
     reihe.classList.toggle('viele', L.length > 6);
     reihe.innerHTML = L.map((q, k) => { const y = pfMein(q.id); return `<button data-n="${k}" class="${k === n ? 'an' : ''}${y ? ' meins' : ''}" aria-label="${y ? pfName(y) : PF_NAMEN[q.na]}, ${q.n}${y ? ', gehört dir' : ''}"${k === n ? ' aria-pressed="true"' : ''}>${pfKopf(q.f)}<span>${y ? pfName(y) : PF_NAMEN[q.na]}</span>${y ? `<i>${PF_HAKEN}</i>` : ''}</button>`; }).join('');
     karte.innerHTML = `<div class="pfm-h"><div><h2>${x ? pfName(x) : PF_NAMEN[p.na]}</h2><small>${p.n}</small></div>${laeuft ? '<span class="pfm-s">Läuft für dich</span>' : x ? '<button class="pfm-r" data-reit>Mit ihm reiten</button>' : ''}</div>
       <p class="pfm-t">${p.txt}</p>
       ${PAL_TR_.map((q, k) => x
-        ? `<div class="pfm-z k">${pfSym(k)}<div><b>${q.n}</b>${pfPip(p, k, x, k === neu)}</div>${R.pfStufe(x, k) >= p.m[k] ? '<em>Voll</em>' : `<button data-tr="${k}" data-cost="${c}" aria-label="${q.n} trainieren für ${eur(c)}">${fyNb(eur(c))}</button>`}</div>`
+        ? `<div class="pfm-z k">${pfSym(k)}<div><b>${q.n}</b>${pfPip(p, k, x, k === neu)}</div>${R.pfStufe(x, k) >= p.m[k] ? '<em>Voll</em>' : `<button data-tr="${k}" data-cost="${R.pfKost(x, k)}" aria-label="${q.n} trainieren für ${eur(R.pfKost(x, k))}">${fyNb(eur(R.pfKost(x, k)))}</button>`}</div>`
         : `<div class="pfm-z">${pfSym(k)}<b>${q.n}</b>${pfPip(p, k)}</div>`).join('')}
       ${p.id === 'alt' ? '' : `<p class="pfm-l"><span><i class="a"></i>angeboren</span>${x ? '<span><i class="t"></i>trainiert</span>' : ''}<span><i></i>${x ? 'geht noch' : 'kannst du trainieren'}</span></p>`}
       ${fuer(p, x)}${x ? (voll ? '<p class="pfm-f"><b>Voll trainiert. Besser wird dieses Pferd nicht.</b></p>' : '') : `<button class="pfm-b" data-kauf data-cost="${c}"><span>Kaufen<small></small></span><span>${fyNb(eur(c))}</span></button>`}`;
