@@ -12122,7 +12122,7 @@ function drawCellar() {
 // drawOut3 stellt die Bilder genau dorthin, wo drawOut die gemalten Häuser hinstellt. Kamera, Wege, Schilder und Tippflächen sind dieselben.
 // Der Boden liegt als eigene Ebene (#map3) unter allem. Ohne Bilder (kein Netz oder „Einfach“ in den Einstellungen) bleibt die gemalte Karte.
 const D3 = { pfad: 'bilder/1/', satz: null, warte: false, alle: {}, kalt: new Set(), leer: new Set(), fig: {}, pen: {}, trocken: false, laedt: '', fehl: 0, wart: 0, seit: 0 };
-const D3_GR = {'fruehling-abend': {'boden': 4641866, 'dorf': 2185523, 'hafen': 1108156, 'hof': 2847302}, 'fruehling-tag': {'boden': 5500012, 'dorf': 2473593, 'hafen': 1252905, 'hof': 2843344}, 'herbst-abend': {'boden': 4105979, 'dorf': 2049727, 'hafen': 1054030, 'hof': 2806417}, 'herbst-tag': {'boden': 4946565, 'dorf': 2067109, 'hafen': 1094971, 'hof': 2955562}, 'it-fruehling-abend': {'boden': 3825431, 'hof': 4589973}, 'it-fruehling-tag': {'boden': 4609261, 'hof': 4307566}, 'it-herbst-abend': {'boden': 2985003, 'hof': 4448824}, 'it-herbst-tag': {'boden': 3257389, 'hof': 4295026}, 'it-schnee-abend': {'boden': 3785648, 'hof': 4872576}, 'it-schnee-tag': {'boden': 4128982, 'hof': 4773978}, 'it-sommer-abend': {'boden': 3584956, 'hof': 4760884}, 'it-sommer-tag': {'boden': 4184042, 'hof': 4657957}, 'it-winter-abend': {'boden': 2591236, 'hof': 4560023}, 'it-winter-tag': {'boden': 2710238, 'hof': 4241156}, 'sommer-abend': {'boden': 4084515, 'dorf': 2079290, 'hafen': 1063057, 'hof': 3224711}, 'sommer-tag': {'boden': 5205989, 'dorf': 2091196, 'hafen': 1200411, 'hof': 2910033}, 'winter-abend': {'boden': 3381843, 'dorf': 1495166, 'hafen': 916972, 'hof': 3119600}, 'winter-tag': {'boden': 3828297, 'dorf': 1491614, 'hafen': 936718, 'hof': 3119200}}; // Größe der Pakete in Bytes, für den Balken beim Laden
+const D3_GR = {'fruehling-abend': {'boden': 4641866, 'dorf': 2185523, 'hafen': 1108156, 'hof': 2847302, 'fahr': 1121744}, 'fruehling-tag': {'boden': 5500012, 'dorf': 2473593, 'hafen': 1252905, 'hof': 2843344, 'fahr': 1084530}, 'herbst-abend': {'boden': 4105979, 'dorf': 2049727, 'hafen': 1054030, 'hof': 2806417, 'fahr': 1101873}, 'herbst-tag': {'boden': 4946565, 'dorf': 2067109, 'hafen': 1094971, 'hof': 2955562, 'fahr': 1065888}, 'it-fruehling-abend': {'boden': 3825431, 'hof': 4589973, 'fahr': 1153416}, 'it-fruehling-tag': {'boden': 4609261, 'hof': 4307566, 'fahr': 1094100}, 'it-herbst-abend': {'boden': 2985003, 'hof': 4448824, 'fahr': 1140949}, 'it-herbst-tag': {'boden': 3257389, 'hof': 4295026, 'fahr': 1073329}, 'it-schnee-abend': {'boden': 3785648, 'hof': 4872576, 'fahr': 1165974}, 'it-schnee-tag': {'boden': 4128982, 'hof': 4773978, 'fahr': 1178551}, 'it-sommer-abend': {'boden': 3584956, 'hof': 4760884, 'fahr': 1174441}, 'it-sommer-tag': {'boden': 4184042, 'hof': 4657957, 'fahr': 1102182}, 'it-winter-abend': {'boden': 2591236, 'hof': 4560023, 'fahr': 1140382}, 'it-winter-tag': {'boden': 2710238, 'hof': 4241156, 'fahr': 1057266}, 'sommer-abend': {'boden': 4084515, 'dorf': 2079290, 'hafen': 1063057, 'hof': 3224711, 'fahr': 1114680}, 'sommer-tag': {'boden': 5205989, 'dorf': 2091196, 'hafen': 1200411, 'hof': 2910033, 'fahr': 1059295}, 'winter-abend': {'boden': 3381843, 'dorf': 1495166, 'hafen': 916972, 'hof': 3119600, 'fahr': 1170121}, 'winter-tag': {'boden': 3828297, 'dorf': 1491614, 'hafen': 936718, 'hof': 3119200, 'fahr': 1182903}}; // Größe der Pakete in Bytes, für den Balken beim Laden
 const D3_JAHR = ['winter', 'fruehling', 'sommer', 'herbst'], D3_JN = { winter: 'Winter', fruehling: 'Frühling', sommer: 'Sommer', herbst: 'Herbst' };
 const d3Lies = (k, d) => { try { return localStorage.getItem('rebenreich-' + k) || d; } catch (e) { return d; } };
 const d3Merk = (k, v) => { try { localStorage.setItem('rebenreich-' + k, v); } catch (e) {} };
@@ -12138,8 +12138,9 @@ const d3Da = () => !!D3.satz && d3It(D3.satz.art) === (S.reg === 'it'); // Bilde
 const d3An = () => d3Da() && mapScene !== 'cellar';
 const schneeSoll = () => !D3_JN[d3Lies('jahr', 'auto')] && schneeAm(new Date());
 const artVon = (abend, reg = S.reg) => (reg === 'it' ? 'it-' + (schneeSoll() ? 'schnee' : jahrSoll()) : jahrSoll()) + (abend ? '-abend' : '-tag');
+// fahr = Gefährte (Traktor, Lieferwagen, Kutsche, Ape, Vespa, Lager mit Stapler), neu seit 29.12.2026. Sie ersetzen die alten Bilder in hof.
 // Dorf und Hafen gibt es nur in Deutschland. Sie werden erst geladen, wenn sie gebaut sind. In der Toskana: leer = Reitstall ohne Pferde, gold = das goldene Pferd
-const d3Pakete = (s = S) => ['boden', 'hof', ...(s.reg !== 'it' && R.dorfSt(s) ? ['dorf'] : []), ...(s.reg !== 'it' && R.hafSt(s) ? ['hafen'] : []),
+const d3Pakete = (s = S) => ['boden', 'hof', 'fahr', ...(s.reg !== 'it' && R.dorfSt(s) ? ['dorf'] : []), ...(s.reg !== 'it' && R.hafSt(s) ? ['hafen'] : []),
   ...(s.reg === 'it' && s.pal ? [...(s.pal.h.length ? [] : ['leer']), ...(s.pal.h.some(x => x.id === 'tek') ? ['gold'] : [])] : [])];
 
 // ----- Laden -----
@@ -12159,8 +12160,9 @@ async function d3Hole(art, fort, P = d3Pakete()) {
 }
 const d3Ein = (s, p, fort) => s.P[p] || (s.P[p] = d3Paket(s.art, p, fort).then(H => {
   if (p === 'boden') { s.nebel = H.nebel; s.fern = H.fern; s.K = Object.values(H.kacheln); }
-  Object.assign(s.T, H.teile); s.da[p] = true;
-}, e => { delete s.P[p]; throw e; }));
+  if (p === 'fahr') s.neu = H.teile;
+  Object.assign(s.T, H.teile, s.neu); s.da[p] = true; // egal, was zuerst da ist: die neuen Gefährte gewinnen
+}, e => { delete s.P[p]; if (p === 'fahr') { s.da[p] = true; return; } throw e; })); // fehlen sie (kein Netz), fahren die alten
 const d3Bytes = t => { if (Uint8Array.fromBase64) return Uint8Array.fromBase64(t); const b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
 // Adresse eines Bildes (f = 'd') oder seines Schattens (f = 'e'), erst angelegt, wenn es gebraucht wird
 const d3Url = (t, f = 'd') => t['_' + f] || (t['_' + f] = URL.createObjectURL(new Blob([d3Bytes(t[f])], { type: 'image/webp' })));
@@ -12289,7 +12291,7 @@ function figur3(d, id, B) {
 }
 const zeig3 = (f, k) => { if (f && f.v !== k) { f.v = k; f.im.style.transform = `translateX(${-100 * k / f.n}%)`; } };
 // Figur auf einem Weg aus WEGE
-const WEG_BILD = { trac: 20, truck: 12, itrac: 20, iape: 12 }; // Einzelbilder je Kachel, Leute 23,5
+const WEG_BILD = { trac: 32, truck: 25, itrac: 32, iape: 32 }; // Einzelbilder je Kachel (passend zum Radumfang), Leute 23,5
 function weg3(id, hin, zur, tiefe, band) {
   const w = WEGE[id], st = wegState(id), [x, y] = P(...w.a, wegHoch(w, ...w.a));
   add(tiefe, `<g class="wg${st.back ? ' zur' : ''}${st.go ? ' wgo' : ''}" data-weg="${id}" transform="${wegT(st)}" pointer-events="none" data-f3="${id}">${rahmen3(id, x, y, [['h', hin], ['z', zur]])}</g>`, band);
