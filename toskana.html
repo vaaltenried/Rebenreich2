@@ -1895,6 +1895,76 @@ body:has(#tut:not([hidden]):not(.away)) #mapbn{animation:none}
 @media(prefers-reduced-motion:reduce){.g3-g,.g3-g.hopp,.g3-e.neu,.g3-k,.g3-zu{animation:none}}
 @media(prefers-reduced-motion:reduce){.ga-bl i,.ga-hz svg{animation-duration:.01s!important;animation-delay:0s!important}.ga-u>*{transition:none}}
 .karte #sheet #gast-kv:empty{display:none}
+/* ---------- Schlossberg (29.12.2026) ---------- */
+.kfah{transform-box:fill-box;transform-origin:0 0;animation:kfah 2.6s ease-in-out infinite}.mvs.kfah{transform-origin:0 50%}
+@keyframes kfah{0%,100%{transform:rotate(1.500deg) scaleX(1)}30%{transform:rotate(-3deg) scaleX(.93)}62%{transform:rotate(3deg) scaleX(.97)}82%{transform:rotate(-1deg) scaleX(.94)}}
+@media(prefers-reduced-motion:reduce){.kfah{animation:none}}
+.karte #sheet .fyburg svg{max-height:44vh}
+.karte #sheet .bufest{margin-bottom:12px}.karte #sheet .bufest{justify-content:flex-start;gap:12px}.karte #sheet .bufest .fxbuy-l{text-align:left}.bufest .fxi svg{width:38px;height:38px}
+.buknr{display:grid;gap:9px;margin:0 0 12px}.buknr.n1{grid-template-columns:1fr}.buknr.n2{grid-template-columns:1fr 1fr}.buknr.n3{grid-template-columns:repeat(3,1fr)}
+.buknr button{display:grid;justify-items:center;align-content:center;gap:1px;min-height:78px;padding:7px 4px;border:2.5px solid #2a1a0a;border-radius:16px;background:#fffaf0;color:#2a1a0a;box-shadow:0 3px 0 rgba(42,26,10,.2);font:800 13px/1.15 "Nunito Sans",system-ui,sans-serif}
+.buknr button:active:not(:disabled){transform:translateY(2px);box-shadow:none}.buknr button:disabled{background:#efe4cb;color:#6a5238}
+.buknr svg{height:38px;width:auto}.buknr b{font-weight:900;font-size:14px}.buknr small{font-size:13px;color:#7a4a1a}
+.buknr.n1 button{grid-template-columns:auto auto;gap:10px;justify-content:center;align-items:center;min-height:56px}
+.karte #sheet .bugoal>span{font-size:14px;font-weight:800}.karte #sheet .bugoal .fxbuy{margin-top:10px}
+.buz{display:block;margin:9px 0 5px;font-weight:800;font-size:14px}.buzl{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.karte #sheet .buzl .btn{display:grid;justify-items:center;min-height:52px;padding:5px 3px;font-size:14px;line-height:1.15}.karte #sheet .buzl small{font-size:12.500px;font-weight:800;opacity:.85}.karte #sheet .buzl b{color:inherit;font-weight:900}
+.buflow{padding:11px 13px!important}.bsieg{display:flex;justify-content:center;gap:6px;margin:7px 0 4px}.bsieg svg{width:38px;height:38px}
+.buaus{display:flex;align-items:center;gap:11px;padding:7px 0;min-height:46px}.buaus+.buaus{border-top:2px dashed rgba(42,26,10,.18)}.buaus .fxi svg{width:34px;height:34px}.buaus>div{flex:1}.buaus b{display:block;font-weight:900}.buaus small{font-size:14px;font-weight:700}.buaus .btn[hidden]{display:none}
+.wapp{display:block;filter:drop-shadow(0 3px 0 rgba(42,26,10,.25))}
+.wapo{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 12px}.wapo>.wapp{width:112px;height:130px}.wapo>div{display:grid;justify-items:center;gap:8px}.wapfl{width:118px;height:auto}.karte #sheet .wapo .btn{min-width:132px;min-height:48px;font-size:18px}
+.wapr{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:11px}
+.wapl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wapl.f{grid-template-columns:repeat(5,1fr)}
+.wapk{display:grid;place-items:center;gap:1px;min-height:66px;padding:5px 2px;border:2.5px solid #2a1a0a;border-radius:14px;background:#fffaf0;color:#2a1a0a;font:800 13px/1.1 "Nunito Sans",system-ui,sans-serif}
+.wapk svg{width:42px;height:42px}.wapk small{font-size:12.500px;font-weight:800}.wapk.an{background:#ffe27a;box-shadow:0 0 0 2.5px #2a1a0a}.wapk.zu{background:#efe4cb;border-color:#b8a888;color:#7a6648}
+.wapl.f .wapk{min-height:44px;padding:4px}.wapl.f i{display:block;width:100%;height:32px;border-radius:9px;border:2px solid rgba(42,26,10,.5)}
+.wapz{margin-bottom:10px}.wapz>small{display:block;margin-bottom:5px;font-size:14px;font-weight:900}
+/* Feier */
+.bfei{background:linear-gradient(#26385a,#8f1f38)}.bf-l i{position:absolute;top:-20px;width:11px;height:15px;border-radius:2px;background:var(--c);animation:bfk 4.6s linear var(--d) infinite}
+@keyframes bfk{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--w),108vh) rotate(620deg)}}
+.bfei .pal-k{background:none}.bf-b{margin:-6px -6px 0;border:2.5px solid #2a1a0a;border-radius:16px;overflow:hidden;background:#bfe6f5}.bf-b svg{display:block;width:100%;height:auto;max-height:44vh}.bf-w{width:62px;height:72px;margin:-34px auto 4px;position:relative}
+.bf-t{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.35}
+/* Festsaal */
+.bsf{display:flex;flex-direction:column;background:#8d7558}.bs-o{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(#b3a083,#8c7a66 60%,#6d2430)}
+.bs-b{position:absolute;inset:0;transition:opacity .28s}.bs-o.zu .bs-b,.bs-o.zu .ga-bl{opacity:0}.bs-o .ga-bl{transition:opacity .28s}.bs-o .ga-bl[hidden],.bs-ti[hidden]{display:none}
+.bs-r{position:absolute;left:50%;bottom:0;width:calc(var(--e)*1120);height:calc(var(--e)*900);margin-left:calc(var(--e)*-560)}
+.bs-i{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-select:none;user-select:none}
+.bs-ti .bs-wp{display:block;position:absolute;left:-30px;top:50%;width:46px;transform:translateY(-50%)}.bs-wp svg{width:100%;height:auto;display:block}.bs-ti:has(.bs-wp){padding-left:28px}
+.bs-ka{position:absolute;left:50%;top:calc(var(--e)*180);width:calc(var(--e)*330);height:calc(var(--e)*240);margin-left:calc(var(--e)*-165);background:radial-gradient(closest-side,rgba(255,176,84,.42),rgba(255,160,70,0));animation:g3ke 2.7s ease-in-out infinite;pointer-events:none}
+.bs-ti{position:absolute;z-index:2;left:50%;top:calc(env(safe-area-inset-top) + 10px);transform:translateX(-50%);max-width:calc(100% - 132px);text-align:center;background:linear-gradient(#fffdf6,#f5e8cb);border:2.5px solid #2a1a0a;border-radius:16px;padding:5px 15px 6px;box-shadow:0 3px 0 rgba(42,26,10,.3);pointer-events:none;white-space:nowrap}
+.bs-ti b{display:block;font:900 18px/1.15 "Fraunces",Georgia,serif}.bs-ti span{font-size:14px;font-weight:800;color:#7a4a1a}
+.bsf .pal-x,.bk .pal-x{position:absolute;z-index:2;right:12px;top:calc(env(safe-area-inset-top) + 10px)}.bsf .pal-x[hidden]{display:none}
+.bs-m{position:absolute;left:calc(50% + var(--e)*var(--x));top:calc(var(--e)*var(--y));width:calc(var(--e)*var(--d));height:calc(var(--e)*var(--d));margin:calc(var(--e)*var(--d)*-.5) 0 0 calc(var(--e)*var(--d)*-.5);padding:0;border:0;background:none;color:#2a1a0a;cursor:pointer}
+.bs-m>i{position:absolute;inset:0;border:3px solid #2a1a0a;border-radius:50%;background:radial-gradient(#ffe9bd,#e2b878);box-shadow:0 4px 0 rgba(20,8,4,.4)}
+.bs-m.frei>i{border-style:dashed;border-color:#fff6dc;background:rgba(42,20,12,.36);box-shadow:none}.bs-m>b{position:relative;color:#fff6dc;font:900 30px/1 "Nunito Sans",system-ui,sans-serif}
+.bs-m.ziel>i{background:rgba(255,214,110,.42);animation:bsz 1.3s ease-in-out infinite}@keyframes bsz{50%{transform:scale(1.070)}}
+.bs-m.ok>i{border-color:#2f7a20;background:radial-gradient(#eafbd2,#a7d777)}.bs-m.nein>i{border-color:#b3202f;background:radial-gradient(#ffe6dc,#eda08c)}.bs-m.an>i{box-shadow:0 0 0 4px #ffd54a,0 5px 0 rgba(20,8,4,.4)}
+.bs-m>span{position:absolute;left:3px;right:3px;bottom:3px;height:122%;overflow:hidden;border-radius:0 0 50% 50%/0 0 41% 41%}.bs-m .bukopf{position:absolute;left:3%;bottom:-3%;width:94%;height:auto}
+.bs-m em{position:absolute;right:-3px;bottom:-2px;display:grid;place-items:center;width:25px;height:25px;border:2.5px solid #2a1a0a;border-radius:50%;background:#7fce4c;font:900 14px/1 system-ui,sans-serif}.bs-m.nein em{background:#ff8f7a}
+.bs-m.neu>span{animation:palk .3s cubic-bezier(.2,1.5,.5,1)}
+.bsf .bs-u{transition:opacity .25s}.bs-u.aus{opacity:0;pointer-events:none}.bs-la{text-align:center;font-weight:800;padding:26px 0}
+.bs-l{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.bs-g{display:flex;align-items:center;gap:7px;min-height:56px;min-width:0;padding:3px 7px 3px 4px;border:2.5px solid #2a1a0a;border-radius:14px;background:#fffaf0;color:#2a1a0a;text-align:left;font-family:inherit}
+.bs-g .bukopf{flex:none;width:41px;height:48px}.bs-g span{min-width:0}.bs-g b{display:block;font-size:13px;font-weight:900;line-height:1.1}.bs-g small{display:block;font-size:13px;font-weight:700;line-height:1.15;color:#6a3f1c}
+.bs-g.sitzt{background:#f1e6cd}.bs-g.ok{background:#dff3c4}.bs-g.nein{background:#ffdccf}.bs-g.an{background:#ffe27a;box-shadow:0 0 0 2.5px #2a1a0a}
+.bsf .ga-los small{display:block;font-size:13px;font-weight:800;margin-top:2px}
+.bs-o.bw{background:#8d6f50}.bs-o.bw .ga-s{background:#8d6f50}
+.bs-e{display:block;font-size:14px;font-weight:700;color:#6a4c2c}.bsf .ga-bl p>i:empty{display:none}.bsf .ga-bl p>i{width:32px;height:32px}.bsf .ga-bl p>i svg{width:32px;height:32px}
+.bs-st{display:flex;justify-content:center;gap:7px}.bs-st span{display:grid;place-items:end center;width:42px;height:42px;overflow:hidden;border:2.5px solid #b8a888;border-radius:50%;background:#efe2c4}.bs-st .bukopf{width:37px;height:43px;margin-bottom:-4px}.bs-st .an{border-color:#2a1a0a;background:#ffe27a}.bs-st .ok{border-color:#2f7a20;background:#dff3c4}.bs-st .nein{border-color:#b3202f;background:#ffdccf}
+.bsf .bs-f{height:auto;grid-template-columns:repeat(4,1fr)}.bsf .bs-f button{height:auto;min-height:104px;align-content:start;padding-top:8px;font-size:13px;overflow-wrap:break-word;hyphens:manual}.bs-f svg{height:52px}.bsf .bs-f button:disabled svg{height:52px;filter:none;opacity:1}.bsf .bs-f button:disabled{opacity:.6}.bsf .bs-f button.recht{opacity:1;background:#dff3c4;border-color:#2f7a20;color:#2a1a0a}.bsf .bs-f button.an:not(.recht){opacity:1;background:#ffdccf;border-color:#b3202f;color:#2a1a0a}
+.bs-kk h2{margin-bottom:8px}.bs-en{display:flex;justify-content:center;gap:4px;margin-bottom:9px}.bs-en span{position:relative;width:50px;height:58px;opacity:.72}.bs-en span.ok{opacity:1}.bs-en .bukopf{width:50px;height:58px}.bs-en span>svg:last-child:not(.bukopf){position:absolute;right:-3px;bottom:-7px;width:26px;height:26px}
+.bs-sz{display:grid;justify-items:center;gap:2px;margin:12px 0 8px}.bs-sz img{width:min(210px,54vw,34vh);aspect-ratio:1;border:3px solid #2a1a0a;border-radius:20px;background:#5a3a30;animation:pale .6s cubic-bezier(.2,1.5,.5,1) both}.bs-sz.gross{margin:0 0 9px}.bs-sz.gross img{width:min(290px,70vw,42vh);animation:none}.bs-sz b{font:900 21px/1.2 "Fraunces",Georgia,serif;margin-top:6px}.bs-sz small,.bs-von{font-size:15px;font-weight:800;color:#8a4a1a;margin:0 0 6px}
+/* Schatzkammer */
+.bk{background:#2a1a12}.bk-w{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;opacity:0;cursor:grab}.bk.offen .bk-w{opacity:1}.bk-w>div{position:absolute;top:0;width:2513.270px;height:680px}.bk-w img{position:absolute;pointer-events:none;-webkit-user-select:none;user-select:none;max-width:none}.bk-r{top:0;width:629.300px;height:680px}
+.bk-w i{position:absolute;border-radius:40px 40px 8px 8px;outline-offset:2px}.bk-w i b{position:absolute;left:50%;top:-12px;transform:translateX(-50%);padding:2px 11px 3px;border:2px solid #2a1a0a;border-radius:12px;background:#ffd54a;font:900 15px/1.1 "Nunito Sans",system-ui,sans-serif}
+.bk-f{position:absolute;top:226px;width:92px;height:107px;opacity:.93}
+.bk-t i{position:absolute;top:0;bottom:0;width:50.500%;background:repeating-linear-gradient(90deg,#5a341f 0 42px,#4b2a18 42px 46px,#623a23 46px 90px,#4b2a18 90px 94px);box-shadow:inset 0 0 0 6px #33201a;transition:transform 1.1s cubic-bezier(.6,0,.3,1)}.bk-t i:first-child{left:0}.bk-t i:last-child{right:0}.offen .bk-t i:first-child{transform:translateX(-101%)}.offen .bk-t i:last-child{transform:translateX(101%)}.bk-t{pointer-events:none}
+.bk-p{position:absolute;z-index:1;bottom:calc(var(--sab,0px) + 12px);width:56px;height:54px;display:grid;place-items:center;border:2.5px solid #2a1a0a;border-radius:16px;background:rgba(255,250,240,.86);color:#2a1a0a;padding:0}.bk-p.l{left:8px}.bk-p.r{right:8px}.bk-p svg{width:24px;height:24px}
+.bk-h{position:absolute;left:50%;bottom:calc(var(--sab,0px) + 18px);transform:translateX(-50%);margin:0;padding:8px 18px;border:2.5px solid #2a1a0a;border-radius:18px;background:#fffaf0;font-size:16px;font-weight:900;white-space:nowrap;pointer-events:none;transition:opacity .5s}.bk-h.weg{opacity:0}
+.bk .pal-k,.bsf .pal-k{z-index:5}.bk-leer{width:92px;height:92px;margin:0 auto 10px;display:grid;place-items:center;border:3px dashed #a8977a;border-radius:50%;color:#a8977a;font:900 46px/1 "Fraunces",Georgia,serif}
+@media(max-height:560px) and (orientation:landscape),(min-width:1000px) and (max-height:620px),(min-width:1200px) and (max-height:690px),(min-width:1400px) and (max-height:750px),(min-width:1700px) and (max-height:850px),(min-width:2000px) and (max-height:1000px),(min-width:2400px) and (max-height:1150px){.bsf{flex-direction:row}.bsf .bs-u{width:46%}.bs-g{min-height:50px}}
+@media(max-height:700px) and (orientation:portrait){.bs-g{min-height:50px}.bs-g .bukopf{width:34px;height:40px}.bs-l{gap:5px}.bsf .bs-f button{min-height:88px}.bs-f svg,.bsf .bs-f button:disabled svg{height:40px}}
+.bs-ti{max-width:calc(100% - 172px);white-space:normal}
 </style>
 <style>
 /* Leiste zum Aussuchen, sie steht dort, wo im Spiel die Aufträge sind */
@@ -2434,6 +2504,7 @@ body.weg .schau{display:none}
       qc: { col: 0, sold: 0, earn: 0, fest: 0, trade: 0, kin: 0 }, qd: {}, qb: {}, qe: 0, tut: 0, tutV: 2, tutL: 'f',
       blv: 1, tr: { o: null, t: TR_FIRST, done: 0, last: null }, offT: 0,
       kut: { t: KUT_FIRST, b: 0, n: 0 }, haf: { t: HAF_FIRST, n: 0, o: null, last: null },
+      burg: burgNeu(), // Schlossberg, nur in Deutschland
       reg: 'de', alt: null, // Ort dieses Weinguts und Spielstand des anderen, siehe region und travel
       oel: oelNeu(), // Ölmühle, nur in der Toskana
       pal: palNeu(), // Reitstall und Pferderennen, nur in der Toskana
@@ -2444,6 +2515,7 @@ body.weg .schau{display:none}
       for (const k of ['total', 'ren', 'rp', 'renBase', 'sold', 'awards', 'clog', 'perk', 'sid']) S[k] = keep[k];
       for (const k of ['qc', 'qd', 'qb', 'qe', 'tut', 'tutV', 'tutL']) if (keep[k] !== undefined) S[k] = keep[k];
       if (keep.haf) S.haf.n = keep.haf.n; // der Hafen bleibt beim Neustart stehen
+      if (keep.burg) S.burg = keep.burg; // der Schlossberg bleibt, wie er ist, und wird weitergebaut
       if (keep.pal) S.pal = keep.pal; // Pferde, Training und Banner bleiben beim Neustart
       if (keep.tru) S.tru = keep.tru; // Hund, Training und Trüffelbuch auch
       if (keep.gast) S.gast = keep.gast; // Zimmer, Gästebuch und Sterne auch
@@ -2478,6 +2550,7 @@ body.weg .schau{display:none}
     if (!S.pal.h) { S.pal.h = S.pal.da ? [{ id: 'alt', tr: S.pal.tr.slice(), na: S.pal.name, f: S.pal.fell }] : []; S.pal.a = 0; }
     palSpiegel(S.pal);
     for (const k in d.qc) if (S.qc[k] === undefined) S.qc[k] = 0;
+    for (const k in d.burg) if (S.burg[k] === undefined) S.burg[k] = d.burg[k];
     if (!S.boss.ab) S.boss.ab = {};
     for (const id in S.unl) {
       if (S.pf[id] === undefined) S.pf[id] = 1;
@@ -3551,6 +3624,90 @@ body.weg .schau{display:none}
   }
   function hafLoad(S) { const o = S.haf && S.haf.o; if (!o || o.run) return false; return o.run = true; }
 
+  // ---------- Schlossberg (Valentin, 29.12.2026: „Ja, so einbauen“) ----------
+  // Eine Ruine am deutschen Weingut, die man mit sehr viel Geld in fünf Stufen zum Schloss ausbaut. Bringt kein Geld und kein Renommee,
+  // dafür Wappen, Ausguck, Festsaal, Schatzkammer und Königsbesuch. Einzahlen geht in Raten, gebaut wird in echter Zeit (Tage).
+  // S.burg bleibt beim Neustart: st = fertige Stufen, z = eingezahlt, bau = Zeitpunkt, an dem die laufende Stufe fertig ist (0 = keine),
+  // wap = eigenes Wappen, fest = Tag des letzten Festessens, n = Zahl der Feste, sieg = Siegel zum nächsten Schatz,
+  // sch = gefundene Schätze (Nummern), neu = Schätze, die man in der Kammer noch nicht gesehen hat, ko = der König war schon da.
+  const BURG = [
+    { n: 'Burgtor und Mauer', c: 1e11, tage: 1, neu: 'Dein eigenes Wappen weht auf den Türmen.' },
+    { n: 'Bergfried', c: 2e12, tage: 2, neu: 'Vom Ausguck siehst du, wann Kutsche und Schiff kommen.' },
+    { n: 'Festsaal', c: 2.5e13, tage: 2, neu: 'Einmal am Tag lädst du sechs Gäste zum Festessen ein.' },
+    { n: 'Schatzkammer', c: 1e14, tage: 3, neu: 'Zum Hineingehen: Hier stehen die Schätze, die deine Gäste mitbringen.' },
+    { n: 'Schloss', c: 2.5e14, tage: 3, neu: 'Der König kommt zu Besuch, und abends gibt es Feuerwerk.' }
+  ], BURG_KULANZ = 2 * 3600e3, BURG_SIEGEL = 6, BURG_SCHATZ = 24, BURG_KOENIG = 11;
+  const burgNeu = () => ({ st: 0, z: 0, bau: 0, wap: null, fest: '', n: 0, sieg: 0, sch: [], neu: [], ko: 0 });
+  const burgSt = S => S.reg === 'it' || !S.burg ? 0 : S.burg.st;
+  const burgZiel = S => S.burg.bau ? null : BURG[S.burg.st] || null;
+  const burgRest = S => { const b = burgZiel(S); return b ? Math.max(0, b.c - S.burg.z) : 0; };
+  // Zahlt v ein (höchstens, was fehlt und was da ist). Ist alles beisammen, beginnt der Bau
+  function burgZahl(S, v, jetzt) {
+    const b = burgZiel(S), Q = S.burg; if (S.reg === 'it' || !b) return 0;
+    v = Math.min(v, burgRest(S), S.money); if (!(v > 0)) return 0;
+    S.money = Math.max(0, S.money - v); Q.z += v;
+    if (b.c - Q.z < b.c * 1e-9) { Q.z = 0; Q.bau = (jetzt || Date.now()) + b.tage * 864e5 - BURG_KULANZ; } // zwei Stunden früher, damit es am selben Zeitpunkt am Tag sicher fertig ist
+    return v;
+  }
+  // Fertig? Dann steht die neue Stufe. Liefert ihre Nummer, sonst 0
+  function burgBau(S, jetzt) { const Q = S.burg; if (!Q || !Q.bau || (jetzt || Date.now()) < Q.bau) return 0; Q.bau = 0; return Q.st = Math.min(BURG.length, Q.st + 1); }
+  const burgTag = t => { const d = t ? new Date(t) : new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  const burgFestOffen = (S, jetzt) => burgSt(S) >= 3 && S.burg.fest !== burgTag(jetzt);
+  // Welche Schätze fehlen noch? Zwei bringt jeder Gast, die des Königs gibt es erst im fertigen Schloss
+  const burgFehlt = S => { const L = []; for (let k = 0; k < BURG_SCHATZ; k++) if (!S.burg.sch.includes(k) && (k >> 1 !== BURG_KOENIG || S.burg.st >= 5)) L.push(k); return L; };
+  const burgRnd = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ h >>> 15, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; };
+  const mische = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Sitze: 0 1 2 links von hinten (Kamin) nach vorn, 3 4 5 rechts. Wünsche: [Art, Gast]
+  const SITZ_NEBEN = (a, b) => (a < 3) === (b < 3) && Math.abs(a - b) === 1, SITZ_GEGEN = (a, b) => Math.abs(a - b) === 3;
+  // Ist der Wunsch von Gast g erfüllt? P = {Gast: Sitz}. true, false oder null (noch offen, weil jemand noch steht)
+  function festWunsch(w, g, P) {
+    const a = P[g]; if (a === undefined) return null;
+    const r = a % 3;
+    if (w[0] === 'kamin') return r === 0; if (w[0] === 'vorn') return r === 2; if (w[0] === 'mitte') return r === 1; if (w[0] === 'fenster') return a < 3; if (w[0] === 'ritter') return a > 2;
+    const b = P[w[1]]; if (b === undefined) return null;
+    return w[0] === 'neben' ? SITZ_NEBEN(a, b) : w[0] === 'gegen' ? SITZ_GEGEN(a, b) : !SITZ_NEBEN(a, b);
+  }
+  // Das Fest von heute: sechs Gäste, ihre Sitzwünsche und je vier Weine zur Wahl. Am selben Tag immer gleich.
+  // Erst wird eine Sitzordnung gelost und dann daraus gewünscht, so geht es immer auf
+  function festNeu(S, jetzt) {
+    const r = burgRnd(burgTag(jetzt) + '|' + S.burg.n), fehlt = burgFehlt(S), will = g => fehlt.some(k => k >> 1 === g), alle = [];
+    for (let g = 0; g < BURG_KOENIG; g++) alle.push(g);
+    let L = [...mische(alle.filter(will), r), ...mische(alle.filter(g => !will(g)), r)];
+    // Nicht immer nur die mit neuen Schätzen: zwei Plätze sind frei gelost
+    L = [...L.slice(0, 4), ...mische(L.slice(4), r).slice(0, 2)];
+    if (S.burg.st >= 5 && (!S.burg.ko || will(BURG_KOENIG) || r() < .4)) L[5] = BURG_KOENIG;
+    L = mische(L, r);
+    const sitz = mische([0, 1, 2, 3, 4, 5], r), P = {}; L.forEach((g, i) => { P[g] = sitz[i]; });
+    let W1;
+    for (let v = 0; v < 60; v++) {
+      const zahl = {}, art = [];
+      W1 = L.map(g => {
+        const M = [];
+        for (const k of ['kamin', 'vorn', 'mitte', 'fenster', 'ritter']) if (festWunsch([k], g, P)) M.push([k]);
+        for (const h of L) if (h !== g) { if (SITZ_NEBEN(P[g], P[h])) M.push(['neben', h], ['neben', h]); else if (SITZ_GEGEN(P[g], P[h])) M.push(['gegen', h], ['gegen', h]); else M.push(['nicht', h]); }
+        const w = mische(M, r).find(m => (zahl[m[0]] || 0) < (m[0] === 'neben' || m[0] === 'gegen' ? 2 : 1) && !(m.length > 1 && art.some(q => q[0] === m[0] && q[1] === g && q[2] === m[1]))) || M[0];
+        zahl[w[0]] = (zahl[w[0]] || 0) + 1; art.push([w[0], w[1], g]); return w;
+      });
+      if ((zahl.neben || 0) + (zahl.gegen || 0) >= 3) break;
+    }
+    const wein = mische(WINES.map(w => w.id), r).slice(0, L.length);
+    return { tag: burgTag(jetzt), g: L, w: W1, wein, satz: L.map(() => Math.floor(r() * 2)),
+      zur: wein.map(id => { const k = W[id].k, nah = mische(WINES.filter(w => w.id !== id && w.k === k), r), fern = mische(WINES.filter(w => w.k !== k), r); return mische([id, ...nah.slice(0, 2), ...fern, ...nah.slice(2)].slice(0, 4).map(w => w.id || w), r); }) };
+  }
+  // Fest zu Ende: ok = je Gast [Wunsch erfüllt, richtiger Wein]. Wer ganz zufrieden ist, gibt ein Siegel (der König zwei), sechs Siegel sind ein Schatz
+  function festEnde(S, F, ok, jetzt) {
+    const Q = S.burg; if (!burgFestOffen(S, jetzt) || F.tag !== burgTag(jetzt)) return null;
+    const froh = F.g.filter((g, i) => ok[i][0] && ok[i][1]), plus = froh.reduce((a, g) => a + (g === BURG_KOENIG ? 2 : 1), 0), neu = [], r = burgRnd(F.tag + '|s' + Q.n);
+    Q.fest = F.tag; Q.n++; if (F.g.includes(BURG_KOENIG)) Q.ko = 1;
+    Q.sieg += plus;
+    while (Q.sieg >= BURG_SIEGEL) {
+      const L = burgFehlt(S); if (!L.length) { Q.sieg = Math.min(Q.sieg, BURG_SIEGEL); break; }
+      const M = L.filter(k => froh.includes(k >> 1)), k = (M.length ? M : L)[Math.floor(r() * (M.length || L.length))];
+      Q.sieg -= BURG_SIEGEL; Q.sch.push(k); Q.neu.push(k); neu.push(k);
+    }
+    return { froh, plus, neu };
+  }
+
   // ---------- Überraschungs-Kutsche ----------
   // S.kut: t = Sekunden bis zur nächsten Kutsche (zählt nur, solange man spielt), b = Rest der doppelten Ernte, n = abgeholte Geschenke.
   // Geschenk: zur Hälfte Geld (KUT_GELD Sekunden Gewinn), sonst KUT_ERNTE Sekunden doppelte Ernte. Zusammen etwa ein Zehntel mehr
@@ -3715,7 +3872,7 @@ body.weg .schau{display:none}
     messNeu();
     return newState({
       total: S.total, ren: S.ren + got, rp: S.rp + got, renBase: renPotential(S), sold: S.sold,
-      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, pal: S.pal, tru: S.tru, gast: S.gast, reg: S.reg, alt: S.alt, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
+      awards: S.awards, clog: S.clog, perk: S.perk, sid: S.sid, boss: S.boss, haf: S.haf, burg: S.burg, pal: S.pal, tru: S.tru, gast: S.gast, reg: S.reg, alt: S.alt, qc: S.qc, qd: S.qd, qb: S.qb, qe: S.qe, tut: S.tut, tutV: S.tutV, tutL: S.tutL, runs: got >= 1 ? S.runs : S.runs - 1, staff: S.staff
     });
   }
   const perkLv = (S, id) => (S.perk && S.perk[id]) || 0;
@@ -4169,6 +4326,7 @@ body.weg .schau{display:none}
     ORT, TOS_REN, region, messWeg, reiseOffen, travel, altLauf, altRev, simAlt: () => simAlt,
     OEL: { MAX: OEL_MAX, REIF: OEL_REIF, HELFER: OEL_HELFER, STEINE: OEL_STEINE, GOLD: OEL_GOLD }, oelN, oelKg, oelCap, oelTempo, oelKost, oelMarkt, oelPreis, oelReif, oelVoll, oelBereit, oelSchuettel, oelVerkauf, oelBau,
     DORF, dorfSt, dorfDem, HAFEN, HAF_REN, HAF_PAY, HAF_TAKT, hafSt, hafLoad,
+    BURG, BURG_SIEGEL, BURG_SCHATZ, BURG_KOENIG, burgSt, burgZiel, burgRest, burgZahl, burgBau, burgFestOffen, burgFehlt, festNeu, festWunsch, festEnde,
     WINES, W, TYPES, RES, COMPS, CM, MEDALS, SAMPLE, ROLES, TRAITS, PERKS, PM, MAX_SLOTS, SALARY,
     MAX_SHARE, MAXB, MAXP, FEST_T, FEST_CD, OFF_MAX, OFF_PAY, OFF_PERK, offPay, REN_BONUS, REN_CAP, REN_BONUS2, renMul, LAST_WINE, flow,
     milestone, newState, fix, mul, medal, quality, cycle, batch, plotRate, pressCap, lagCap, shipCap, grapeCap, mustCap, stockTotal,
@@ -6107,7 +6265,7 @@ function tick() {
   const tl = S.tr && S.tr.last;
   if (trSeen === undefined) trSeen = tl ? tl.t : null;
   else if (tl && tl.t !== trSeen) { trSeen = tl.t; if (!R.bossOn(S, 'trade')) toast((tl.ok ? 'Bestellung geliefert! ' : '') + trLastText(tl)); }
-  hafMeld(); reiseMeld();
+  hafMeld(); burgMeld(); reiseMeld();
   if ((S.apps || []).map(a => a.id).join() !== appKey) dirty = true;
   if (S.boss.n !== bossN) { bossN = S.boss.n; autoDirty = true; }
   if (autoDirty && !pointerDown && performance.now() - mapTouchT > 1500 && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) { autoDirty = false; dirty = true; }
@@ -6195,6 +6353,11 @@ function act(a) {
   else if (k === 'quest') ok = R.claimQuest(S, v) > 0;
   else if (k === 'trade') ok = v === 'ok' ? R.trAccept(S) : R.trDecline(S);
   else if (k === 'hafen') ok = R.hafLoad(S);
+  else if (k === 'burgz') { const g = R.burgZahl(S, +v >= 1 ? 1e308 : S.money * +v); ok = g > 0; if (ok && S.burg.bau) { fySel.burg = null; toast(`Los geht es! ${R.BURG[S.burg.st].n}: Die Handwerker brauchen ${burgTage(R.BURG[S.burg.st].tage)}, auch wenn du nicht spielst.`); } }
+  else if (k === 'burgfest') { burgFest(); return; }
+  else if (k === 'burgkammer') { burgKammer(); return; }
+  else if (k === 'burgfw') { burgZuend(); return; }
+  else if (k === 'wap') { const n = a.split(':')[2]; S.burg.wap = { ...burgWap(), [v]: v === 's' ? n : +n }; ok = true; }
   else if (k === 'reise') { reise(); return; }
   else if (k === 'oels') { oelTipp(+v); return; }
   else if (k === 'palrenn') { palRennen(false); return; }
@@ -8437,7 +8600,7 @@ function ground() {
 </defs>`;
   if (ST.tag === 'A') s += `<rect x="-3000" y="-3000" width="8000" height="8000" fill="${ST.bg}"/><rect x="-3000" y="-3000" width="8000" height="8000" fill="url(#ktuft)" opacity=".6"/>`;
   if (ST.tag === 'B') { s += `<rect x="-3000" y="-3000" width="8000" height="8000" fill="${ST.bg}"/>`; for (let k = -30; k < 60; k++) { const a = P(-30, k), b = P(60, k); s += `<path d="M${r1(a[0])} ${r1(a[1])}L${r1(b[0])} ${r1(b[1])}" stroke="${k % 2 ? '#5e4866' : '#4f5458'}" stroke-width="10" opacity=".6"/>`; } }
-  s += landGround() + dorfGround(R.dorfSt(S));
+  s += landGround() + burgMalen(R.burgSt(S)) + dorfGround(R.dorfSt(S));
   const dep = 12;
   s += poly([P(0, N), P(N, N), P(N, N, -dep), P(0, N, -dep)], ST.edge[0]) + poly([P(N, N), P(N, 0), P(N, 0, -dep), P(N, N, -dep)], ST.edge[1]) + poly([P(0, N), P(N, N), P(N, N, -3), P(0, N, -3)], dk(ST.grass, .25)) + poly([P(N, N), P(N, 0), P(N, 0, -3), P(N, N, -3)], dk(ST.grass, .35));
   s += tile(0, 0, N, N, ST.tag === 'A' ? 'url(#kchk)' : ST.grass);
@@ -11909,7 +12072,7 @@ function drawOut() {
   const bg = ground();
   for (let k = 0; k < R.MAXP_ALL; k++) vinePlot(k);
   RING.push(poly([P(0.4, 0.4), P(11, 0.4), P(11, 11), P(0.4, 11)], 'none', 'class="mring" id="mring-vine"')); MAPPOS.vine = P(6, 6);
-  dorfObjects(R.dorfSt(S)); kelterhaus(); lager(); gaerkeller(); shops(); hof(); nature(); landObjects(); hafenDinge(R.hafSt(S)); weinfest(); vehicles(); const kut = kutsche();
+  dorfObjects(R.dorfSt(S)); kelterhaus(); lager(); gaerkeller(); shops(); hof(); nature(); landObjects(); hafenDinge(R.hafSt(S)); burgKarte(); weinfest(); vehicles(); const kut = kutsche();
   OB.sort((a, b) => a[2] - b[2] || a[0] - b[0]);
   const [vx, vy] = P(6, 0.3, 30);
   TOP.push(stTag(vx, vy - 10, 'vine', 'Weinberge', IC.vine, '#5a9a3a', 'vinelist', 'Weinberge öffnen'));
@@ -12127,7 +12290,7 @@ function drawCellar() {
 // drawOut3 stellt die Bilder genau dorthin, wo drawOut die gemalten Häuser hinstellt. Kamera, Wege, Schilder und Tippflächen sind dieselben.
 // Der Boden liegt als eigene Ebene (#map3) unter allem. Ohne Bilder (kein Netz oder „Einfach“ in den Einstellungen) bleibt die gemalte Karte.
 const D3 = { pfad: 'bilder/1/', satz: null, warte: false, alle: {}, kalt: new Set(), leer: new Set(), fig: {}, pen: {}, trocken: false, laedt: '', fehl: 0, wart: 0, seit: 0 };
-const D3_GR = {'fruehling-abend': {'boden': 4641866, 'dorf': 2185523, 'hafen': 1108156, 'hof': 2847302, 'fahr': 1121744}, 'fruehling-tag': {'boden': 5500012, 'dorf': 2473593, 'hafen': 1252905, 'hof': 2843344, 'fahr': 1084530}, 'herbst-abend': {'boden': 4105979, 'dorf': 2049727, 'hafen': 1054030, 'hof': 2806417, 'fahr': 1101873}, 'herbst-tag': {'boden': 4946565, 'dorf': 2067109, 'hafen': 1094971, 'hof': 2955562, 'fahr': 1065888}, 'it-fruehling-abend': {'boden': 3825431, 'hof': 4589973, 'fahr': 1153416, 'hang': 448521}, 'it-fruehling-tag': {'boden': 4609261, 'hof': 4307566, 'fahr': 1094100, 'hang': 395709}, 'it-herbst-abend': {'boden': 2985003, 'hof': 4448824, 'fahr': 1140949, 'hang': 445273}, 'it-herbst-tag': {'boden': 3257389, 'hof': 4295026, 'fahr': 1073329, 'hang': 388904}, 'it-schnee-abend': {'boden': 3785648, 'hof': 4872576, 'fahr': 1165974, 'hang': 474335}, 'it-schnee-tag': {'boden': 4128982, 'hof': 4773978, 'fahr': 1178551, 'hang': 463783}, 'it-sommer-abend': {'boden': 3584956, 'hof': 4760884, 'fahr': 1174441, 'hang': 447445}, 'it-sommer-tag': {'boden': 4184042, 'hof': 4657957, 'fahr': 1102182, 'hang': 389600}, 'it-winter-abend': {'boden': 2591236, 'hof': 4560023, 'fahr': 1140382, 'hang': 441151}, 'it-winter-tag': {'boden': 2710238, 'hof': 4241156, 'fahr': 1057266, 'hang': 384420}, 'sommer-abend': {'boden': 4084515, 'dorf': 2079290, 'hafen': 1063057, 'hof': 3224711, 'fahr': 1114680}, 'sommer-tag': {'boden': 5205989, 'dorf': 2091196, 'hafen': 1200411, 'hof': 2910033, 'fahr': 1059295}, 'winter-abend': {'boden': 3381843, 'dorf': 1495166, 'hafen': 916972, 'hof': 3119600, 'fahr': 1170121}, 'winter-tag': {'boden': 3828297, 'dorf': 1491614, 'hafen': 936718, 'hof': 3119200, 'fahr': 1182903}}; // Größe der Pakete in Bytes, für den Balken beim Laden
+const D3_GR = {'fruehling-abend': {'schloss0': 394737, 'schloss1': 400061, 'schloss2': 408617, 'schloss3': 408549, 'schloss4': 404865, 'schloss5': 411126, 'boden': 4641866, 'dorf': 2185523, 'hafen': 1108156, 'hof': 2847302, 'fahr': 1121744}, 'fruehling-tag': {'schloss0': 414398, 'schloss1': 430046, 'schloss2': 438341, 'schloss3': 434921, 'schloss4': 429753, 'schloss5': 437873, 'boden': 5500012, 'dorf': 2473593, 'hafen': 1252905, 'hof': 2843344, 'fahr': 1084530}, 'herbst-abend': {'schloss0': 390738, 'schloss1': 403942, 'schloss2': 412810, 'schloss3': 411257, 'schloss4': 411826, 'schloss5': 415274, 'boden': 4105979, 'dorf': 2049727, 'hafen': 1054030, 'hof': 2806417, 'fahr': 1101873}, 'herbst-tag': {'schloss0': 402794, 'schloss1': 421730, 'schloss2': 425054, 'schloss3': 422526, 'schloss4': 424498, 'schloss5': 428029, 'boden': 4946565, 'dorf': 2067109, 'hafen': 1094971, 'hof': 2955562, 'fahr': 1065888}, 'it-fruehling-abend': {'boden': 3825431, 'hof': 4589973, 'fahr': 1153416, 'hang': 448521}, 'it-fruehling-tag': {'boden': 4609261, 'hof': 4307566, 'fahr': 1094100, 'hang': 395709}, 'it-herbst-abend': {'boden': 2985003, 'hof': 4448824, 'fahr': 1140949, 'hang': 445273}, 'it-herbst-tag': {'boden': 3257389, 'hof': 4295026, 'fahr': 1073329, 'hang': 388904}, 'it-schnee-abend': {'boden': 3785648, 'hof': 4872576, 'fahr': 1165974, 'hang': 474335}, 'it-schnee-tag': {'boden': 4128982, 'hof': 4773978, 'fahr': 1178551, 'hang': 463783}, 'it-sommer-abend': {'boden': 3584956, 'hof': 4760884, 'fahr': 1174441, 'hang': 447445}, 'it-sommer-tag': {'boden': 4184042, 'hof': 4657957, 'fahr': 1102182, 'hang': 389600}, 'it-winter-abend': {'boden': 2591236, 'hof': 4560023, 'fahr': 1140382, 'hang': 441151}, 'it-winter-tag': {'boden': 2710238, 'hof': 4241156, 'fahr': 1057266, 'hang': 384420}, 'sommer-abend': {'schloss0': 375129, 'schloss1': 385537, 'schloss2': 396381, 'schloss3': 395081, 'schloss4': 391993, 'schloss5': 395354, 'boden': 4084515, 'dorf': 2079290, 'hafen': 1063057, 'hof': 3224711, 'fahr': 1114680}, 'sommer-tag': {'schloss0': 402193, 'schloss1': 418353, 'schloss2': 431497, 'schloss3': 427473, 'schloss4': 422385, 'schloss5': 425865, 'boden': 5205989, 'dorf': 2091196, 'hafen': 1200411, 'hof': 2910033, 'fahr': 1059295}, 'winter-abend': {'schloss0': 308444, 'schloss1': 332204, 'schloss2': 349225, 'schloss3': 349229, 'schloss4': 346217, 'schloss5': 355786, 'boden': 3381843, 'dorf': 1495166, 'hafen': 916972, 'hof': 3119600, 'fahr': 1170121}, 'winter-tag': {'schloss0': 318753, 'schloss1': 345933, 'schloss2': 361209, 'schloss3': 360425, 'schloss4': 354441, 'schloss5': 367118, 'boden': 3828297, 'dorf': 1491614, 'hafen': 936718, 'hof': 3119200, 'fahr': 1182903}}; // Größe der Pakete in Bytes, für den Balken beim Laden
 const D3_JAHR = ['winter', 'fruehling', 'sommer', 'herbst'], D3_JN = { winter: 'Winter', fruehling: 'Frühling', sommer: 'Sommer', herbst: 'Herbst' };
 const d3Lies = (k, d) => { try { return localStorage.getItem('rebenreich2-schau-' + k) || d; } catch (e) { return d; } };
 const d3Merk = (k, v) => { try { localStorage.setItem('rebenreich2-schau-' + k, v); } catch (e) {} };
@@ -12146,7 +12309,7 @@ const artVon = (abend, reg = S.reg) => (reg === 'it' ? 'it-' + (schneeSoll() ? '
 // fahr = Gefährte (Traktor, Lieferwagen, Kutsche, Ape, Vespa, Lager mit Stapler), neu seit 29.12.2026. Sie ersetzen die alten Bilder in hof.
 // Dorf und Hafen gibt es nur in Deutschland. Sie werden erst geladen, wenn sie gebaut sind. In der Toskana: leer = Reitstall ohne Pferde, gold = das goldene Pferd
 // hang = Traktor der Toskana in fünf Neigungen und die Terrassenkante, hinter der er vorbeifährt
-  const d3Pakete = (s = S) => ['boden', 'hof', 'fahr', ...(s.reg === 'it' ? ['hang'] : []), ...(s.reg !== 'it' && R.dorfSt(s) ? ['dorf'] : []), ...(s.reg !== 'it' && R.hafSt(s) ? ['hafen'] : []),
+  const d3Pakete = (s = S) => ['boden', 'hof', 'fahr', ...(s.reg === 'it' ? ['hang'] : []), ...(s.reg !== 'it' && R.dorfSt(s) ? ['dorf'] : []), ...(s.reg !== 'it' && R.hafSt(s) ? ['hafen'] : []), ...(s.reg !== 'it' ? ['schloss' + R.burgSt(s)] : []),
   ...(s.reg === 'it' && s.pal ? [...(s.pal.h.length ? [] : ['leer']), ...(s.pal.h.some(x => x.id === 'tek') ? ['gold'] : [])] : [])];
 
 // ----- Laden -----
@@ -12168,7 +12331,7 @@ const d3Ein = (s, p, fort) => s.P[p] || (s.P[p] = d3Paket(s.art, p, fort).then(H
   if (p === 'boden') { s.nebel = H.nebel; s.fern = H.fern; s.K = Object.values(H.kacheln); }
   if (p === 'fahr') s.neu = H.teile;
   Object.assign(s.T, H.teile, s.neu); s.da[p] = true; // egal, was zuerst da ist: die neuen Gefährte gewinnen
-}, e => { delete s.P[p]; if (p === 'fahr' || p === 'hang') { s.da[p] = true; return; } throw e; })); // fehlen sie (kein Netz), fahren die alten
+}, e => { delete s.P[p]; if (p === 'fahr' || p === 'hang' || p.startsWith('schloss')) { s.da[p] = true; return; } throw e; })); // fehlen sie (kein Netz), fahren die alten
 const d3Bytes = t => { if (Uint8Array.fromBase64) return Uint8Array.fromBase64(t); const b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
 // Adresse eines Bildes (f = 'd') oder seines Schattens (f = 'e'), erst angelegt, wenn es gebraucht wird
 const d3Url = (t, f = 'd') => t['_' + f] || (t['_' + f] = URL.createObjectURL(new Blob([d3Bytes(t[f])], { type: 'image/webp' })));
@@ -12730,7 +12893,7 @@ ${WF_LAMPEN.map((c, k) => `<radialGradient id="kb${k}" cx=".36" cy=".3" r=".8"><
 <radialGradient id="kblase" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#dff1ff" stop-opacity=".35"/></radialGradient></defs>`;
 const iso3 = () => { ISO = S.reg === 'it' ? { ...TOSK.O } : { ox: OUT_N * TWH + 60, oy: 150 }; ZOFF = 0; };
 // Alles, was auf dem Boden steht, für die Karte und für die Bilder in den Feldern unten
-function alles3() { reben3(); if (S.reg === 'it') toskana3(); else { dorf3(R.dorfSt(S)); haeuser3(); laeden3(); hof3(); natur3(); land3(); hafen3(R.hafSt(S)); } }
+function alles3() { reben3(); if (S.reg === 'it') toskana3(); else { dorf3(R.dorfSt(S)); haeuser3(); laeden3(); hof3(); natur3(); land3(); hafen3(R.hafSt(S)); burgKarte(); } }
 function drawOut3() {
   const it = S.reg === 'it'; iso3();
   SCHEIN = []; SH = []; OB = []; TOP = []; FX = []; GL = []; RING = []; MAPPOS = {}; D3.kalt = new Set(); D3.fig = {}; D3.pen = {};
@@ -12773,7 +12936,7 @@ function wellen3() {
 function d3BodenTeile(s) {
   if (S.reg === 'it') return [s.fern, ...s.K, S.up.nord && s.T.v_nord, S.up.fluss && s.T.v_fluss].filter(Boolean);
   const d = R.dorfSt(S), h = R.hafSt(S);
-  return [s.fern, ...s.K, ...[S.up.nord && 'v_nord1', d && (d > 1 ? 'v_dorf2' : 'v_dorf1'), h && (h > 1 ? 'v_hafen2' : 'v_hafen1')].map(n => n && s.T[n])].filter(Boolean);
+  return [s.fern, ...s.K, ...['v_burg' + R.burgSt(S), S.up.nord && 'v_nord1', d && (d > 1 ? 'v_dorf2' : 'v_dorf1'), h && (h > 1 ? 'v_hafen2' : 'v_hafen1')].map(n => n && s.T[n])].filter(Boolean);
 }
 function d3Boden() {
   let el = $('map3'); const s = D3.satz, L = d3BodenTeile(s);
@@ -12823,7 +12986,8 @@ const POST3 = {
   beet: () => { const k = S.plots.length, [i, j] = PLOT_AT(k); return { m: P(i + 1, j + 1, plotZ3(k) + 12), w: 330, h: 140 }; },
   shop: id => { const n = R.SHOPS.findIndex(x => x.id === id); return { m: P(1.4 + (n % 4) * 2.5 + .85, 13.6 + Math.floor(n / 4) * 3 + .8, 34), w: 330, h: 150, stand: ladenAuf(id) }; },
   dorf: k => ({ m: [1515, 815], w: 800, h: 500, stand: { ren: R.DORF[k - 1].ren }, paket: 'dorf' }),
-  hafen: k => ({ m: [165, 400], w: 760, h: 440, stand: { ren: Math.max(S.ren, R.HAF_REN), haf: { ...S.haf, n: R.HAFEN[k - 1].voll } }, paket: 'hafen' })
+  hafen: k => ({ m: [165, 400], w: 760, h: 440, stand: { ren: Math.max(S.ren, R.HAF_REN), haf: { ...S.haf, n: R.HAFEN[k - 1].voll } }, paket: 'hafen' }),
+  schloss: k => ({ m: [1748, 84], w: 720, h: 540, stand: { burg: { ...S.burg, st: +k, bau: 0 } } })
 };
 // dasselbe für die Toskana, dazu Ölmühle (Stufe), Reitstall und Trüffelwald
 const POST3_IT = {
@@ -12858,7 +13022,7 @@ function post3(k, v) {
 }
 // Platz im Feld für so ein Bild. sonst = gemaltes Bild, solange es das 3D-Bild nicht gibt (Toskana, einfache Karte, Paket noch unterwegs)
 function p3d(k, sonst = () => '') {
-  const pk = (k.startsWith('dorf') || k.startsWith('hafen')) && k.split(':')[0];
+  const pk = (k.startsWith('dorf') || k.startsWith('hafen')) && k.split(':')[0] || k.startsWith('schloss') && k.replace(':', '');
   if (!kopfAn()) return sonst();
   if (pk && !D3.satz.da[pk]) {
     if (performance.now() > (D3.pwart || 0)) d3Ein(D3.satz, pk).then(() => { if (sheet && shownView === 'karte') renderSheet(); }, () => { D3.pwart = performance.now() + 20000; });
@@ -13101,7 +13265,7 @@ function d3Wahl(k, v) {
 // Alle vier stecken in #mapw. Beim Wischen und Zoomen bewegt sich nur #mapw.
 // Gezeichnet wird weiter wie immer in drawOut() und drawCellar(): mvBau() nimmt die beweglichen Teile danach heraus.
 // Maße in Karten-Einheiten, --z rechnet sie in Bildpunkte um (gesetzt in camApply).
-const MV_SEL = '.kflow,.mring,.rduck,.duck,.sheep,.mwalk,.smk,.mbub,.fdan,.fwip,.fnot,.flmp,.ffw,[data-weg],[data-kut],[data-sch],[data-oel],[data-p3],.kgl,.klamp,.kspr,.kwel';
+const MV_SEL = '.kflow,.mring,.rduck,.duck,.sheep,.mwalk,.smk,.mbub,.fdan,.fwip,.fnot,.flmp,.ffw,[data-weg],[data-kut],[data-sch],[data-oel],[data-p3],.kgl,.klamp,.kspr,.kwel,.kfah';
 const MV_WEG = { mwalk: [44, 22], duck: [40, 8], sheep: [8, 4], rduck: [-72, 36], smk: [0, -30], mbub: [0, -22], fnot: [9, -40], kgl: [-58, 29], kspr: [0, -24] }; // wie weit sie sich bewegen (wie im CSS)
 const MV_ID = [1, 0, 0, 1, 0, 0], mvMul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
 let mvBoxen = new WeakMap(), mvMats = new WeakMap(), mvUnits = [];
@@ -13565,7 +13729,7 @@ function updateHud() {
 }
 
 // ---------- Kamera: wischen und zoomen ----------
-const WORLD = { out: () => S.reg === 'it' ? { x0: 190, y0: 130, w: 1830, h: 1290 } : ({ x0: R.hafSt(S) ? -260 : 20, y0: -40, w: (OUT_N * TWH + 60) * 2 + (R.hafSt(S) ? 630 : 350), h: 150 + OUT_N * 2 * THH + 290 }), cellar: () => ({ x0: 0, y0: 0, w: (CELL_N * TWH + 60) * 2, h: 170 + CELL_N * 2 * THH + 80 }) };
+const WORLD = { out: () => S.reg === 'it' ? { x0: 190, y0: 130, w: 1830, h: 1290 } : ({ x0: R.hafSt(S) ? -260 : 20, y0: -240, w: (OUT_N * TWH + 60) * 2 + (R.hafSt(S) ? 630 : 350), h: 150 + OUT_N * 2 * THH + 490 }), cellar: () => ({ x0: 0, y0: 0, w: (CELL_N * TWH + 60) * 2, h: 170 + CELL_N * 2 * THH + 80 }) };
 const cam = {};
 // Finger auf der Karte, und: hat das Wischen gerade erst begonnen? Dann muss alles andere kurz warten, damit die Karte
 // sofort am Daumen klebt (Valentin, 24.12.2026: „bis sich die Karte bewegt ist es verzögert“)
@@ -14352,14 +14516,396 @@ function fyHafenTick() {
   o.l.forEach((q, n) => { const b = $('fyh-b' + n); if (!b) return; b.style.width = Math.min(100, q.got / q.g * 100) + '%'; setTxt($('fyh-v' + n), `${fmt(Math.floor(q.got))} von ${fmt(q.g)}`); });
   setTxt(el, o.run ? `Deine Flaschen gehen jetzt zuerst aufs Schiff. Es legt in ${trMs(o.t)} ab.` : `Beim Beladen gehen deine Flaschen zuerst aufs Schiff. Es wartet noch ${trMs(o.t)}.`);
 }
+// ---------- Schlossberg (Valentin, 29.12.2026: „Ja, so einbauen“) ----------
+// Regeln stehen oben (BURG, burgZahl, festNeu ...). Hier: Wappen, Berg auf der Karte, Felder, Festsaal, Schatzkammer.
+// Bilder: bilder/1/<satz>/schloss<n>.json = Berg mit Burg in Stufe n als ein Bodenstück (nur die aktuelle Stufe wird geladen),
+// bilder/1/spiele/schloss-*.webp und .json = Räume, Gäste und Schätze.
+const BURG_ROEM = ['Ruine', 'Stufe 1', 'Stufe 2', 'Stufe 3', 'Stufe 4', 'Stufe 5'];
+// ----- Eigenes Wappen: Form, Muster, drei Farben, Zeichen -----
+const WAP_F = ['#8f1f38', '#cf4530', '#e6b23c', '#f5ecd6', '#2f7048', '#2f62a6', '#26385a', '#6d4c9c', '#e28b3a', '#2b2523'], WAP_FN = ['Weinrot', 'Rot', 'Gold', 'Creme', 'Grün', 'Blau', 'Nachtblau', 'Violett', 'Orange', 'Schwarz'];
+const WAP_FORM = ['M4 4H96V58C96 86 74 104 50 114C26 104 4 86 4 58Z', 'M4 14Q28 16 50 3Q72 16 96 14V56C96 88 72 104 50 114C28 104 4 88 4 56Z', 'M4 4H96V84Q96 98 82 98H60Q53 100 50 113Q47 100 40 98H18Q4 98 4 84Z', 'M50 3C80 3 97 24 97 56S78 113 50 113S3 90 3 56S20 3 50 3Z'], WAP_FORMN = ['Schild', 'Ritterschild', 'Stadtschild', 'Rund'];
+const WAP_T = [
+  ['Einfarbig', () => ''], ['Halb und halb', (b, W, H) => `<path d="M${W / 2} 0H${W}V${H}H${W / 2}Z" fill="${b}"/>`], ['Oben und unten', (b, W, H) => `<path d="M0 ${H * .46}H${W}V${H}H0Z" fill="${b}"/>`],
+  ['Vier Felder', (b, W, H) => `<path d="M${W / 2} 0H${W}V${H * .46}H${W / 2}ZM0 ${H * .46}H${W / 2}V${H}H0Z" fill="${b}"/>`], ['Schräg', (b, W, H) => `<path d="M${W} 0V${H}H0Z" fill="${b}"/>`],
+  ['Band', (b, W, H) => `<path d="M0 ${H * .32}H${W}V${H * .68}H0Z" fill="${b}"/>`], ['Schräges Band', (b, W, H) => `<path d="M0 0H${W * .32}L${W} ${H * .68}V${H}H${W * .68}L0 ${H * .32}Z" fill="${b}"/>`],
+  ['Streifen', (b, W, H) => `<path d="M${W * .2} 0H${W * .4}V${H}H${W * .2}ZM${W * .6} 0H${W * .8}V${H}H${W * .6}Z" fill="${b}"/>`], ['Spitze', (b, W, H) => `<path d="M0 ${H}L${W / 2} ${H * .22}L${W} ${H}Z" fill="${b}"/>`]
+];
+const wpK = (L, r, c, o) => L.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${o}/>`).join('');
+// Zeichen in einem Feld von etwa 40 mal 40 um die Mitte. Die letzten vier gibt es für volle Regale in der Schatzkammer
+const WAP_S = {
+  traube: ['Traube', (c, o) => wpK([[-9, -3], [0, -5], [9, -3], [-5, 4], [5, 4], [0, 11], [0, 2]], 5.4, c, o) + `<path d="M0 -9V-17M1 -12C8 -20 15 -17 16 -12C11 -8 5 -8 1 -12Z" fill="${c}" ${o}/>`],
+  blatt: ['Weinblatt', (c, o) => `<path d="M0 -17L6 -8L15 -11L12 -2L18 5L9 7L7 14L0 9L-7 14L-9 7L-18 5L-12 -2L-15 -11L-6 -8Z" fill="${c}" ${o}/><path d="M0 9V18" fill="none" ${o}/>`],
+  glas: ['Weinglas', (c, o) => `<path d="M-10 -17H10C12 -6 8 2 1.800 3V13H9V17H-9V13H-1.800V3C-8 2 -12 -6 -10 -17Z" fill="${c}" ${o}/><path d="M-9.500 -9H9.500" fill="none" ${o}/>`],
+  fass: ['Fass', (c, o) => `<path d="M-10 -16H10C16 -6 16 6 10 16H-10C-16 6 -16 -6 -10 -16Z" fill="${c}" ${o}/><path d="M-13 -8H13M-13 8H13M-4 -16C-6 -6 -6 6 -4 16M4 -16C6 -6 6 6 4 16" fill="none" ${o}/>`],
+  stern: ['Stern', (c, o) => `<path d="M0 -18L5 -6L18 -5L8 3L11.500 16L0 9L-11.500 16L-8 3L-18 -5L-5 -6Z" fill="${c}" ${o}/>`],
+  turm: ['Turm', (c, o) => `<path d="M-13 -17H-8V-12H-3V-17H3V-12H8V-17H13V-6H9V16H-9V-6H-13Z" fill="${c}" ${o}/><path d="M-3.500 16V8Q0 3 3.500 8V16M0 -5V1" fill="none" ${o}/>`],
+  schluessel: ['Schlüssel', (c, o) => `<path d="M0 -18A7 7 0 0 1 2.500 -4.600V17H9V11H5.500V8H9V3H2.500M0 -18A7 7 0 0 0 -2.500 -4.600V17H2.500" fill="${c}" ${o}/><circle cy="-11" r="2.600" fill="#fff" fill-opacity=".35" ${o}/>`],
+  rose: ['Rose', (c, o) => wpK([[0, -10], [9.500, -3], [6, 8.500], [-6, 8.500], [-9.500, -3]], 7, c, o) + `<circle r="5.500" fill="#f7e2a0" ${o}/>`],
+  lilie: ['Lilie', (c, o) => `<path d="M0 -19C7 -11 6 -3 3 4H-3C-6 -3 -7 -11 0 -19ZM4 4C5 -7 16 -12 18 -3C19 3 13 5 11 1C10 5 8 6 6 6ZM-4 4C-5 -7 -16 -12 -18 -3C-19 3 -13 5 -11 1C-10 5 -8 6 -6 6ZM-9 5H9V9H-9ZM-2.500 9H2.500L5 18H-5Z" fill="${c}" ${o}/>`],
+  hirsch: ['Hirsch', (c, o) => `<path d="M-6 -2C-15 -4 -16 -11 -15 -17M-12 -7C-17 -7 -19 -10 -19 -13M-9 -4C-10 -9 -9 -13 -8 -16M6 -2C15 -4 16 -11 15 -17M12 -7C17 -7 19 -10 19 -13M9 -4C10 -9 9 -13 8 -16" fill="none" stroke="${c}" stroke-width="3.400" stroke-linecap="round"/><path d="M-6 -3H6L13 0L7 4C6 11 4 17 0 18C-4 17 -6 11 -7 4L-13 0Z" fill="${c}" ${o}/><path d="M-3 5h.1M3 5h.1M-1.500 14H1.500" fill="none" ${o}/>`],
+  loewe: ['Löwe', (c, o) => `<path d="M0 -18L6 -14L12 -14L13 -8L18 -3L15 3L15 9L9 11L6 17L0 15L-6 17L-9 11L-15 9L-15 3L-18 -3L-13 -8L-12 -14L-6 -14Z" fill="${c}" ${o}/><circle r="9.500" cy="-.5" fill="#fff" fill-opacity=".28" ${o}/><path d="M-3.500 -3h.1M3.500 -3h.1M-2.200 1.500H2.200L0 4ZM0 4V6M-4 6.500Q-2 8.500 0 6Q2 8.500 4 6.500" fill="none" ${o}/>`],
+  krone: ['Krone', (c, o) => `<path d="M-17 -10L-9 0L0 -16L9 0L17 -10L14 13H-14Z" fill="${c}" ${o}/><path d="M-13.500 8H13.500" fill="none" ${o}/>${wpK([[-17, -11], [0, -17], [17, -11]], 2.8, c, o)}`]
+};
+const WAP_SONDER = ['lilie', 'hirsch', 'loewe', 'krone'], WAP_NORM = { f: 0, t: 1, a: 0, b: 3, c: 2, s: 'traube' };
+const burgWap = (s = S) => ({ ...WAP_NORM, ...(s.burg && s.burg.wap || {}) });
+const regalVoll = k => fxN(6).every(q => S.burg.sch.includes(k * 6 + q)), wapDa = s => { const k = WAP_SONDER.indexOf(s); return k < 0 || regalVoll(k); };
+const hell3 = c => { const [r, g, b] = h2r(c); return (r * 3 + g * 6 + b) / 2550; };
+let wapNr = 0;
+// Inhalt des Schildes (0..100 mal 0..116). o = Umriss
+function wapInnen(w, o = 3.4) {
+  const id = 'wp' + (++wapNr % 400), c = WAP_F[w.c], u = `stroke="${hell3(c) > .35 ? '#2a1a0a' : '#f5ecd6'}" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"`;
+  return `<clipPath id="${id}"><path d="${WAP_FORM[w.f]}"/></clipPath><g clip-path="url(#${id})"><rect width="100" height="116" fill="${WAP_F[w.a]}"/>${WAP_T[w.t][1](WAP_F[w.b], 100, 116)}<path d="M50 0H100V116H50Z" fill="#000" opacity=".07"/></g><g transform="translate(50 ${w.f === 3 ? 57 : 52}) scale(1.750)">${WAP_S[w.s][1](c, u)}</g><path d="${WAP_FORM[w.f]}" fill="none" stroke="#2a1a0a" stroke-width="${o}" stroke-linejoin="round"/>`;
+}
+const wapSvg = (w, kl = '') => `<svg class="wapp ${kl}" viewBox="0 0 100 116" aria-hidden="true">${wapInnen(w)}</svg>`;
+// Fahne im Wind, 26 mal 13, der Mast steht links. Klein genug, dass Farben, Muster und Zeichen reichen
+function wapFahne(w, B = 26, H = 13, nr = 0) {
+  const id = 'wf' + nr, form = `M0 0C${B * .3} ${-H * .12} ${B * .55} ${H * .16} ${B} ${H * .02}L${B * .88} ${H * .5}L${B} ${H * .98}C${B * .55} ${H * 1.12} ${B * .3} ${H * .86} 0 ${H}Z`, c = WAP_F[w.c];
+  return `<clipPath id="${id}"><path d="${form}"/></clipPath><g clip-path="url(#${id})"><rect y="${-H * .2}" width="${B}" height="${H * 1.4}" fill="${WAP_F[w.a]}"/>${WAP_T[w.t][1](WAP_F[w.b], B, H)}<g transform="translate(${B * .43} ${H * .5}) scale(${(H / 46).toFixed(3)})">${WAP_S[w.s][1](c, `stroke="${hell3(c) > .35 ? '#2a1a0a' : '#f5ecd6'}" stroke-width="2.400" stroke-linejoin="round"`)}</g></g><path d="${form}" fill="none" stroke="#2a1a0a" stroke-width=".7" stroke-opacity=".7"/>`;
+}
+// ----- Auf der Karte -----
+// Wo die Fahnen wehen (Mast oben links, Karten-Punkte) und wo im fertigen Schloss Banner hängen (Vierecke mit Spitze)
+const BURG_FL = [[], [[1650.1, 70.7]], [[1650.1, 70.7], [1743.2, -151.7]], [[1650.1, 70.7], [1743.2, -151.7]], [[1650.1, 70.7], [1743.2, -151.7]], [[1650.1, 70.7], [1557.6, 11.5], [1951.2, 14.3], [1754.4, -78.1], [1743.2, -169.7], [1770.7, -50.3]]];
+const BURG_BN = [[1577.5, 139.6, 11.4, 23, 3.7], [1632.6, 167.1, 11.4, 23, 3.7], [1733.7, 51.5, 19, 33, 0], [1652.6, 194.1, 9.6, 19, 4.8], [1678.2, 206.9, 9.6, 19, 4.8]]; // links oben x, y, Breite, Höhe, wie weit rechts tiefer
+const burgSterne = [[1640, -150, '#ffd23f', 46], [1850, -190, '#ff6f91', 56], [1745, -265, '#8fe0ff', 50], [1575, -70, '#b7f08a', 38], [1925, -90, '#ffb066', 42]];
+let burgFwT = 0;
+const burgFw = () => R.burgSt(S) >= 5 && (Date.now() < burgFwT || lichtSoll() && Date.now() / 60000 % LICHT.runde - LICHT.tag < 1.3);
+const burgStd = ms => { const h = Math.max(1, Math.ceil(ms / 3600e3)); return h > 47 ? `${Math.round(h / 24)} Tage` : h === 1 ? '1 Stunde' : h + ' Stunden'; };
+// Zweite Zeile auf dem Schild
+function burgZeile() {
+  const Q = S.burg, st = Q.st;
+  if (R.burgFestOffen(S)) return 'Festessen!';
+  if (Q.bau) return 'Noch ' + burgStd(Q.bau - Date.now());
+  return st ? R.BURG[st - 1].n : 'Alte Ruine';
+}
+// Am Anfang steht nur die Ruine da. Das Schild kommt, sobald man sich für so etwas interessieren könnte
+const burgSchild = () => S.burg.st > 0 || S.burg.z > 0 || S.burg.bau > 0 || S.ren >= 1 || S.life >= 1e9;
+function burgKarte() {
+  const st = R.burgSt(S), h = st > 1 ? -150 : st ? 20 : 60, label = st ? 'Dein Schlossberg' : 'Alte Burgruine', w = burgWap(), dim = ST.lit ? '#241c3c' : '';
+  add(-98, `<g ${mBtn('burg', label + ' öffnen')}>${poly([[1530, 190], [1590, h + 60], [1700, h], [1790, h], [1900, h + 70], [1985, 180], [1880, 270], [1756, 330], [1620, 270]], '#000', 'fill-opacity="0"')}</g>`, 0);
+  if (st && (!d3An() && !POST || D3.satz && D3.satz.T['v_burg' + st])) { // Fahnen erst, wenn das Bild der Burg da ist
+    const F = BURG_FL[st].map(([x, y], k) => {
+      const g = `<path d="M${x} ${y - 3}V${y + 26}" stroke="#4a3a30" stroke-width="1.300"/><g class="kfah" style="animation-delay:-${(k * .7).toFixed(1)}s"><g transform="translate(${x} ${y})">${wapFahne(w, 26, 13, k)}${dim ? `<path d="M0 0H26V13H0Z" fill="${dim}" opacity=".38"/>` : ''}</g></g>`;
+      return g;
+    }).join('');
+    const B = st > 4 ? BURG_BN.map(([x, y, b, hh, s], k) => `<g transform="matrix(1 ${(s / b).toFixed(3)} 0 1 ${x} ${y})"><clipPath id="wb${k}"><path d="M0 0H${b}V${hh}L${b / 2} ${hh + b * .28}L0 ${hh}Z"/></clipPath><g clip-path="url(#wb${k})"><rect width="${b}" height="${hh * 1.3}" fill="${WAP_F[w.a]}"/>${WAP_T[w.t][1](WAP_F[w.b], b, hh)}<g transform="translate(${b / 2} ${hh * .46}) scale(${(b / 48).toFixed(3)})">${WAP_S[w.s][1](WAP_F[w.c], 'stroke="#2a1a0a" stroke-width="1.500"')}</g>${dim ? `<rect width="${b}" height="${hh * 1.3}" fill="${dim}" opacity=".38"/>` : ''}</g></g>`).join('') : '';
+    if (POST) POST.ob.push([-50, F + B, 0]); else add(-50, `<g pointer-events="none">${B}${F}</g>`, 0);
+  }
+  if (burgFw() && !POST) FX.push(burgSterne.map(([x, y, c, r], k) => {
+    let g = ell(x, y, r, r, 'url(#kglow)', NO);
+    for (let q = 0; q < 16; q++) { const a = Math.cos(Math.PI * q / 8), b = Math.sin(Math.PI * q / 8), l = q % 2 ? r : r * .7; g += `<path d="M${r1(x + a * l * .32)} ${r1(y + b * l * .32)}L${r1(x + a * l * .86)} ${r1(y + b * l * .86)}" stroke="${q % 2 ? c : '#fff3c4'}" stroke-width="2.200" stroke-linecap="round"/>` + circ(x + a * l, y + b * l, 2.5, q % 2 ? '#fff' : c, NO); }
+    return `<g class="ffw" style="animation-delay:-${(k * .67).toFixed(2)}s">${g}</g>`;
+  }).join(''));
+  if (burgSchild()) TOP.push(nameTag(1748, st > 1 ? -196 : st ? -8 : 52, 'Schlossberg', burgZeile(), 'burg', label + ' öffnen'));
+}
+// Gemalte Fassung für „Einfach“: Hügel mit Burg, eine Stufe je Ausbau
+function burgMalen(st) {
+  const O = 'stroke="#2b1a10" stroke-width="1.200" stroke-linejoin="round"', g = ST.grass, w = lt(ST.stone, .25), d = dk(ST.stone, .14), roof = '#5a6b86';
+  const turm = (x, y, b, h, r, dach = true) => `<path d="M${x - b} ${y}V${y - h}H${x + b}V${y}Q${x} ${y + b * .5} ${x - b} ${y}Z" fill="${w}" ${O}/><path d="M${x + b * .2} ${y + b * .22}V${y - h}H${x + b}V${y}Q${x + b * .7} ${y + b * .2} ${x + b * .2} ${y + b * .22}Z" fill="${d}"/>${dach ? `<path d="M${x - b - 4} ${y - h}Q${x} ${y - h + 7} ${x + b + 4} ${y - h}L${x} ${y - h - r}Z" fill="${roof}" ${O}/>` : `<path d="M${x - b - 2} ${y - h}v-7h5v4h4v-4h${2 * b - 14}v4h4v-4h5v7z" fill="${w}" ${O}/>`}<path d="M${x - 2} ${y - h * .6}v-8q2 -3 4 0v8z" fill="#4a3a30"/>`;
+  const haus = (x, y, b, h, r) => `<path d="M${x} ${y}V${y - h}H${x + b}V${y}Z" fill="${lt(ST.plaster, .1)}" ${O}/><path d="M${x - 4} ${y - h}L${x + 8} ${y - h - r}H${x + b - 8}L${x + b + 4} ${y - h}Z" fill="${roof}" ${O}/>${fxN(Math.floor(b / 17)).map(k => `<path d="M${x + 7 + k * 17} ${y - h * .3}v-${r1(h * .34)}q3 -4 6 0v${r1(h * .34)}z" fill="${ST.lit ? '#ffcf6a' : ST.glass}" stroke="#2b1a10" stroke-width=".8"/>`).join('')}`;
+  let s = `<path d="M1440 330C1480 300 1500 200 1560 165C1620 130 1880 130 1950 168C2010 200 2040 300 2090 345C1980 400 1560 410 1440 330Z" fill="${dk(g, .08)}" ${O}/><path d="M1520 300C1560 270 1560 215 1600 190M1960 300C1930 270 1935 220 1915 195" stroke="${dk(g, .22)}" stroke-width="3" fill="none"/><path d="M1590 392C1640 350 1900 350 1905 305S1700 280 1735 205" stroke="${ST.pathE}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M1590 392C1640 350 1900 350 1905 305S1700 280 1735 205" stroke="${ST.path}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M1555 172Q1750 240 1950 172Q1750 105 1555 172Z" fill="${lt(g, .12)}" ${O}/>`;
+  for (const [x, y, q] of [[1490, 300, 1], [1525, 330, .9], [2010, 305, 1], [2045, 335, .9], [1975, 350, .8]]) s += `<path d="M${x} ${y}l${-14 * q} 0l${14 * q} ${-44 * q}l${14 * q} ${44 * q}z" fill="${dk(g, .4)}" ${O}/>`;
+  if (!st) return s + `<path d="M1660 175V120l12 6v-18l16 10l6 -8v48zM1790 172v-40l14 -12v14l18 6v32zM1700 195q40 14 90 0v-16l-20 -6l-16 8l-30 -8z" fill="${d}" ${O}/>`;
+  if (st > 1) s += turm(1743, 150, 24, st > 4 ? 235 : 205, st > 4 ? 62 : 0, st > 4);
+  if (st > 2) s += haus(1790, 172, 105, st > 4 ? 66 : 52, 34);
+  if (st > 3) s += haus(1620, 170, 70, 40, 26);
+  if (st > 4) s += turm(1560, 165, 15, 78, 40) + turm(1950, 168, 15, 78, 40) + turm(1772, 160, 13, 130, 38);
+  return s + `<path d="M1556 172V140Q1750 200 1950 140V172Q1750 240 1556 172Z" fill="${w}" ${O}/>${turm(1652, 200, 15, 58, 34, st > 4)}${turm(1712, 212, 13, 58, 30, st > 4)}<path d="M1672 206v-20q10 -12 20 0v24z" fill="#5a3a22" ${O}/>`;
+}
+const burgBild = st => { const alt = [ISO, ZOFF]; ISO = { ox: OUT_N * TWH + 60, oy: 150 }; ZOFF = 0; const w = burgWap(), s = burgMalen(st) + BURG_FL[st].map(([x, y], k) => `<g transform="translate(${x} ${y})">${wapFahne(w, 26, 13, 'm' + k)}</g>`).join(''); [ISO, ZOFF] = alt; return `<svg viewBox="1400 -200 720 610" aria-hidden="true"><rect x="1400" y="-200" width="720" height="610" fill="#bfe6f5"/><rect x="1400" y="260" width="720" height="150" fill="${ST.bg}"/>${s}</svg>`; };
+// ----- Takt und Meldungen (aus update) -----
+let burgKey, burgLaedt = 0, burgZeig = 0;
+function burgMeld() {
+  if (S.reg === 'it') return;
+  const Q = S.burg;
+  if (Q.bau && Date.now() >= Q.bau && !palRennt) {
+    // Erst das neue Bild holen, dann wechselt die Karte ohne Lücke
+    const p = 'schloss' + Math.min(5, Q.st + 1), s = D3.satz;
+    if (d3Da() && !s.da[p] && !(burgLaedt && performance.now() - burgLaedt > 12000)) { if (!burgLaedt) { burgLaedt = performance.now(); d3Ein(s, p).then(() => s.T['v_burg' + p.slice(7)] && d3Warm(s.T['v_burg' + p.slice(7)])).catch(() => {}); } }
+    else { burgLaedt = 0; const n = R.burgBau(S); if (n) { burgZeig = n; fySel.burg = null; dirty = true; save(); } }
+  }
+  if (burgZeig && !palRennt && S.tut < 0 && shownView === 'karte' && !ptrN() && !document.querySelector('dialog[open]')) { const n = burgZeig; burgZeig = 0; setTimeout(() => burgFeier(n), 900); }
+  // Einmal auf die Ruine hinweisen, wenn die erste Baustufe langsam in Reichweite kommt
+  if (!Q.hin && performance.now() > 20000 && !Q.st && !Q.z && S.money >= R.BURG[0].c * .1 && S.tut < 0 && shownView === 'karte' && mapScene === 'out' && !sheet && !palRennt && $('toast').hidden && !document.querySelector('dialog[open]')) { Q.hin = 1; save(); toast('Hinter dem Lager steht eine alte Burgruine. Du kannst sie Stück für Stück zu einem Schloss ausbauen!'); }
+  const k = [Q.st, burgZeile(), burgFw(), burgSchild()].join('|');
+  if (k !== burgKey) { if (burgKey !== undefined) dirty = true; burgKey = k; }
+}
+function burgHin() {
+  if (!$('tut').hidden || ptrN()) return;
+  if (sheet) closeSheet(); setScene('out'); renderMap();
+  // Kamera auf Burg und Himmel darüber, gleiche Nähe wie vorher
+  const c = cam.out, x0 = c.cx, y0 = c.cy, w0 = c.w, w1 = Math.min(Math.max(c.w, 520), 1100), t0 = performance.now(), D = wegStill() ? 0 : 700, n = ++tutPanN;
+  const f = t1 => { if (n !== tutPanN) return; const t = D ? Math.min(1, Math.max(0, (t1 - t0) / D)) : 1, e = 1 - (1 - t) ** 3; c.cx = x0 + (1750 - x0) * e; c.cy = y0 + (20 - y0) * e; c.w = w0 + (w1 - w0) * e; if (t < 1) { camPan(); requestAnimationFrame(f); } else camApply(); };
+  requestAnimationFrame(f);
+}
+// Vollbild-Rahmen für Festsaal, Kammer und Feier. raus = was danach passiert
+function burgVoll(kl, label, html, raus) {
+  palRennt = true; closeSheet(); $('toast').hidden = true;
+  const el = document.createElement('div'), T = [], still = wegStill(), B = { el, still, weg: false, bei: [] };
+  el.className = 'palv ' + kl; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', label); el.innerHTML = html; document.body.appendChild(el);
+  B.q = s => el.querySelector(s); B.alle = s => [...el.querySelectorAll(s)];
+  B.spaeter = (f, t) => T.push(setTimeout(() => { if (!B.weg) f(); }, still ? Math.min(t, 300) : t));
+  B.zu = dann => { if (B.weg) return; B.weg = true; T.forEach(clearTimeout); B.bei.forEach(f => f()); removeEventListener('keydown', taste, true); el.classList.add('weg'); setTimeout(() => { el.remove(); palRennt = false; dirty = true; (typeof dann === 'function' ? dann : raus)(); }, still ? 0 : 250); };
+  const taste = e => { if (e.key === 'Escape') { e.stopPropagation(); const k = B.q('.pal-k.an [data-weg0]'); if (k) k.click(); else B.zu(); } else if (B.taste) B.taste(e); };
+  addEventListener('keydown', taste, true);
+  const x = B.q('.pal-x'); if (x) { x.addEventListener('click', () => B.zu()); x.focus({ preventScroll: true }); }
+  return B;
+}
+// Eine Stufe ist fertig
+function burgFeier(n) {
+  if (palRennt || S.burg.st !== n) return;
+  const D = R.BURG[n - 1], art = n === 1 || n === 5 ? 'e' : 'r', dein = n === 1 ? 'Burgtor und Mauer stehen!' : n === 4 ? 'Deine Schatzkammer ist fertig!' : n === 5 ? 'Dein Schloss ist fertig!' : `Dein ${D.n} steht!`;
+  const weiter = { 1: ['Wappen gestalten', () => openSheet('wappen')], 2: ['Zum Ausguck', () => openSheet('burg')], 3: ['Zum Festsaal', () => openSheet('burg')], 4: ['Schatzkammer öffnen', () => burgKammer()], 5: ['Feuerwerk ansehen', () => burgZuend()] }[n];
+  if (n === 5) burgFwT = Date.now() + 60000;
+  const B = burgVoll('bfei', dein, `<div class="bf-l" aria-hidden="true">${fxN(wegStill() ? 0 : 26).map(k => `<i style="left:${(k * 37 + 5) % 100}%;--c:${WAP_F[[burgWap().a, burgWap().b, burgWap().c][k % 3]]};--d:-${(k * .37 % 4).toFixed(2)}s;--w:${(k % 2 ? 1 : -1) * (8 + k % 5 * 5)}px"></i>`).join('')}</div>
+    <div class="pal-k an"><div class="pal-kk bf-k"><div class="bf-b"></div>${wapSvg(burgWap(), 'bf-w')}<h2>${dein}</h2><p class="bf-t">${n === 5 ? 'Der König hat davon gehört und kommt persönlich zum nächsten Festessen. Heute Abend gibt es Feuerwerk über dem Schloss!' : D.neu}</p><button class="btn gold" type="button">${weiter[0]}</button><button class="btn ghost" type="button" data-weg0>Zur Karte</button></div></div>`, () => { burgHin(); });
+  const b = B.q('.bf-b');
+  if (kopfAn() && D3.satz.T['v_burg' + n]) { const p = post3('schloss', n); b.innerHTML = p.s; Promise.all(p.kalt.map(d3Warm)).then(() => { if (!B.weg) b.innerHTML = post3('schloss', n).s; }); } else b.innerHTML = burgBild(n);
+  B.q('.btn.gold').addEventListener('click', () => B.zu(weiter[1])); B.q('.btn.ghost').addEventListener('click', () => B.zu()); B.q('.btn.gold').focus({ preventScroll: true });
+}
+function burgZuend() { burgFwT = Date.now() + 45000; dirty = true; burgHin(); if (!ST.lit) toast('Feuerwerk! Am Abend leuchtet es noch viel schöner.'); }
+
+// ----- Feld „Schlossberg“ -----
+const BU_I = {
+  fest: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5H15C16 12 14 16 11.500 16.500V24H15V27H5V24H8.500V16.500C6 16 4 12 5 5Z" fill="#e6b23c" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><ellipse cx="22" cy="24" rx="8" ry="3.200" fill="#fffaf0" stroke="#2a1a0a" stroke-width="2"/><path d="M15.500 22.500C16 14 28 14 28.500 22.500Z" fill="#b9672f" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/></svg>',
+  truhe: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14C4 7 9 5 16 5S28 7 28 14V26H4Z" fill="#9a5a30" stroke="#2a1a0a" stroke-width="2.200" stroke-linejoin="round"/><path d="M4 15H28" stroke="#2a1a0a" stroke-width="2.200"/><path d="M9 6.500V26M23 6.500V26" stroke="#e6b23c" stroke-width="3"/><rect x="13" y="12" width="6" height="7" rx="1.500" fill="#ffd54a" stroke="#2a1a0a" stroke-width="1.800"/></svg>',
+  rakete: '<svg viewBox="0 0 32 32" aria-hidden="true"><g stroke-linecap="round" stroke-width="2.600"><path d="M20 11V4M20 11L26 6M20 11H28M20 11L26 16M20 11L14 6M20 11H12" stroke="#cf4530"/><path d="M20 11L14 16" stroke="#e6b23c"/><path d="M17 14L5 28" stroke="#2a1a0a"/></g><circle cx="20" cy="11" r="3" fill="#ffd54a" stroke="#2a1a0a" stroke-width="1.600"/></svg>',
+  auge: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20L20 9L25 15L10 25Z" fill="#c98a3c" stroke="#2a1a0a" stroke-width="2.200" stroke-linejoin="round"/><path d="M20 9L25 4L30 10L25 15Z" fill="#ffd54a" stroke="#2a1a0a" stroke-width="2.200" stroke-linejoin="round"/><path d="M15 21L11 30M16 21L22 30" stroke="#2a1a0a" stroke-width="2.200" stroke-linecap="round"/></svg>',
+  siegel: (an = true) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800L15 4.200L18.800 4.200L19.600 7.900L22.400 10.500L20.800 14L21.200 17.800L17.600 19L15.400 22.200L12 20.600L8.600 22.200L6.400 19L2.800 17.800L3.200 14L1.600 10.500L4.400 7.900L5.200 4.200L9 4.200Z" fill="${an ? '#b3243c' : '#e4d8bd'}" stroke="${an ? '#5a1220' : '#b8a888'}" stroke-width="1.600" stroke-linejoin="round"/><circle cx="12" cy="12" r="5.600" fill="none" stroke="${an ? '#7c1628' : '#c9bb9c'}" stroke-width="1.500"/><path d="M12 8.800L13 11L15.300 11.200L13.500 12.700L14.100 15L12 13.700L9.900 15L10.500 12.700L8.700 11.200L11 11Z" fill="${an ? '#e88a98' : '#cfc2a4'}"/></svg>`
+};
+const burgSiegel = n => `<div class="bsieg" role="img" aria-label="${n} von ${R.BURG_SIEGEL} Siegeln">${fxN(R.BURG_SIEGEL).map(k => BU_I.siegel(k < n)).join('')}</div>`;
+const burgTage = n => n === 1 ? '1 Tag' : n + ' Tage';
+let burgSah = '';
+const burgStand = () => [S.burg.st, S.burg.bau ? 1 : 0, S.burg.fest, S.burg.sch.length, R.burgFestOffen(S), R.burgZiel(S) ? S.money >= R.burgRest(S) : 0].join('|');
+function fyBurg() {
+  const Q = S.burg, st = Q.st, Z = R.burgZiel(S), bau = !!Q.bau, D = R.BURG; burgSah = burgStand();
+  if (S.reg === 'it') return ['Schlossberg', '<div class="fyw fydorfw"><p class="ct">Der Schlossberg steht an deinem Weingut in Deutschland.</p></div>'];
+  let k = fySel.burg === null || fySel.burg === undefined ? st : +fySel.burg; k = Math.max(0, Math.min(5, k));
+  const [nl, nr] = fyNav('burg', fxN(6).map(String), String(k), 'Stufe'), da = k <= st;
+  const bild = `<div class="fyhero fydorf fyburg${da ? '' : ' zu'}">${p3d('schloss:' + k, () => burgBild(k))}${nl}${nr}<div class="fyplate"><b>${k ? D[k - 1].n : 'Alte Ruine'}</b><span>${k === st ? 'So sieht es jetzt aus' : da ? 'So war es früher' : k === st + 1 && bau ? 'Wird gerade gebaut' : BURG_ROEM[k] + ' von 5'}</span></div></div>`;
+  const fest = st >= 3 ? R.burgFestOffen(S) ? `<button class="btn gold fxbuy bufest" data-act="burgfest"><span class="fxi">${BU_I.fest}</span><span class="fxbuy-l">Zum Festessen<small>${Q.n ? 'Sechs Gäste warten auf dich' : 'Dein erstes Fest im neuen Saal'}</small></span></button>` : `<div class="fytr idle"><span class="fxi">${BU_I.fest}</span><div><small>Festsaal</small><b>Das Fest von heute ist vorbei</b><span id="bu-f"></span></div></div>` : '';
+  const kn = [st >= 1 && ['data-map="wappen"', wapSvg(burgWap()), 'Wappen', ''], st >= 3 && [st >= 4 ? 'data-act="burgkammer"' : 'disabled', BU_I.truhe, st >= 4 ? 'Schatzkammer' : 'Truhe', `${Q.sch.length} von ${R.BURG_SCHATZ}`], st >= 5 && ['data-act="burgfw"', BU_I.rakete, 'Feuerwerk', '']].filter(Boolean);
+  const knopf = kn.length ? `<div class="buknr n${kn.length}">${kn.map(([a, i, t, s]) => `<button ${a}>${i}<b>${t}</b>${s ? `<small>${s}</small>` : ''}</button>`).join('')}</div>` : '';
+  let auf = '';
+  if (bau) auf = `<div class="goal"><b>${D[st].n} wird gebaut</b><br><span id="bu-t"></span><div class="meter"><i id="bu-b"></i></div>${D[st].neu}</div>`;
+  else if (Z) {
+    const rest = R.burgRest(S), reicht = S.money >= rest, zahl = f => `<button class="btn sm" data-act="burgz:${f}" id="bu-z${f * 100}"><small>${{ .1: 'Ein Zehntel', .5: 'Die Hälfte', 1: 'Alles' }[f]}</small><b></b></button>`;
+    auf = `<div class="goal bugoal"><b>${st ? 'Nächster Ausbau' : 'Bau die Burg wieder auf'}: ${Z.n}</b><br>${Z.neu}<div class="meter"><i style="width:${Math.min(100, Q.z / Z.c * 100)}%"></i></div><span>${fyNb(eur(Q.z))} von ${fyNb(eur(Z.c))} eingezahlt · Bauzeit ${burgTage(Z.tage)}</span>
+      ${reicht ? `<button class="btn gold fxbuy" data-act="burgz:1"><span class="fxbuy-l">Bauen<small>${Q.z ? 'Den Rest zahlen, dann geht es los' : 'Bezahlen, dann geht es los'}</small></span><span class="fxbuy-p">${fyNb(eur(rest))}</span></button>` : `<small class="buz">Aus deinem Geld einzahlen:</small><div class="buzl">${zahl(.1)}${zahl(.5)}${zahl(1)}</div>`}</div>`;
+  } else auf = `<div class="goal"><b>Dein Schloss ist fertig!</b><br>${Q.n ? `${Q.n} ${Q.n === 1 ? 'Fest' : 'Feste'} hast du hier schon gefeiert.` : 'Der König kommt zum nächsten Festessen.'}</div>`;
+  const sieg = st >= 3 && Q.sch.length < R.BURG_SCHATZ ? `<div class="fyflow buflow"><div class="palue"><b>Nächster Schatz</b><small>${Q.sieg} von ${R.BURG_SIEGEL} Siegeln</small></div>${burgSiegel(Q.sieg)}<p class="fyhint">Jeder Gast, der gut sitzt und den richtigen Wein bekommt, gibt dir ein Siegel. Für ${R.BURG_SIEGEL} Siegel bringt dir ein Gast einen Schatz mit.${st < 4 ? ' Bis die Schatzkammer steht, liegen die Schätze sicher in der Truhe.' : ''}</p></div>` : '';
+  const aus = st >= 2 ? `<div class="fyflow buflow"><div class="palue"><b>Ausguck</b><small>Das sieht man vom Bergfried</small></div>
+    <div class="buaus"><span class="fxi">${BU_I.auge}</span><div><b>Kutsche</b><small id="bu-k"></small></div><button class="btn sm" id="bu-kb" data-act="kutsee">Ansehen</button></div>
+    <div class="buaus"><span class="fxi">${HAF_ICO}</span><div><b>Schiff</b><small id="bu-s"></small></div><button class="btn sm" id="bu-sb" data-map="hafen">Zum Hafen</button></div></div>` : '';
+  return ['Schlossberg', `<div class="fyw fydorfw fyburgw">${fest}${st >= 3 && R.burgFestOffen(S) ? knopf + auf + bild : bild + auf + knopf}${sieg}${aus}<p class="ct">Der Schlossberg bringt kein Geld und kein Renommee, er ist einfach deiner. Er bleibt bei jedem Neustart stehen${bau ? ', und gebaut wird auch, wenn du nicht spielst' : ''}.</p></div>`];
+}
+const burgMorgen = () => { const d = new Date(), m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); return (m - d) / 3600e3; };
+function fyBurgTick() {
+  if (burgStand() !== burgSah && !pointerDown) { renderSheet(); }
+  const Q = S.burg, f = $('bu-f'), t = $('bu-t');
+  if (f) { const h = Math.ceil(burgMorgen()); setTxt(f, `Neue Gäste kommen in ${h === 1 ? '1 Stunde' : h + ' Stunden'}.`); }
+  if (t && Q.bau) { const ms = Math.max(0, Q.bau - Date.now()), ges = R.BURG[Q.st].tage * 864e5 - 72e5, m = Math.ceil(ms / 60000); setTxt(t, m > 59 ? `Noch ${Math.floor(m / 60)} Std. ${m % 60} Min.` : m > 0 ? `Noch ${m} ${m === 1 ? 'Minute' : 'Minuten'}` : 'Gleich fertig'); $('bu-b').style.width = Math.min(100, (1 - ms / ges) * 100).toFixed(1) + '%'; }
+  const Z = R.burgZiel(S); if (Z) for (const p of [.1, .5, 1]) { const b = $('bu-z' + p * 100); if (b) { const v = Math.min(R.burgRest(S), S.money * p); setTxt(b.lastElementChild, fyNb(eur(v))); b.disabled = !(v >= 1); } }
+  const k = $('bu-k'); if (!k) return;
+  const da = R.kutReady(S), hs = R.hafSt(S), o = S.haf.o;
+  setTxt(k, da ? 'Steht vor deinem Weingut!' : `Kommt in etwa ${trMs(S.kut.t)}`); $('bu-kb').hidden = !da;
+  setTxt($('bu-s'), !hs ? `Ab ${R.HAF_REN} Renommee legen hier Schiffe an` : o ? `Liegt am Kai, noch ${trMs(o.t)}` : `Kommt in etwa ${trMs(S.haf.t)}`); $('bu-sb').hidden = !(hs && o);
+}
+// ----- Feld „Dein Wappen“ -----
+const WAP_REITER = ['Zeichen', 'Farben', 'Muster', 'Form'];
+function fyWappen() {
+  const w = burgWap(), t = +(fySel.wapr || 0), kn = (feld, v, an, inn, lab, zu) => `<button class="wapk${an ? ' an' : ''}${zu ? ' zu' : ''}" ${zu ? 'disabled' : `data-act="wap:${feld}:${v}"`} aria-label="${lab}" aria-pressed="${an}">${inn}</button>`;
+  const farb = (feld, titel) => `<div class="wapz"><small>${titel}</small><div class="wapl f">${WAP_F.map((c, k) => kn(feld, k, w[feld] === k, `<i style="background:${c}"></i>`, WAP_FN[k])).join('')}</div></div>`;
+  const inhalt = [
+    () => `<div class="wapl">${Object.keys(WAP_S).map(s => { const da = wapDa(s), r = WAP_SONDER.indexOf(s); return kn('s', s, w.s === s, `<svg viewBox="-24 -24 48 48" aria-hidden="true">${da ? WAP_S[s][1]('#8f1f38', 'stroke="#2a1a0a" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"') : WAP_S[s][1]('#cfc2a4', 'stroke="#a8977a" stroke-width="1.700" stroke-linejoin="round" stroke-linecap="round"')}</svg><small>${da ? WAP_S[s][0] : `Regal ${r + 1}`}</small>`, WAP_S[s][0] + (da ? '' : ', noch gesperrt'), !da); }).join('')}</div>${WAP_SONDER.every(wapDa) ? '' : '<p class="fyhint">Vier besondere Zeichen schaltest du frei, wenn in der Schatzkammer ein Regal voll ist.</p>'}`,
+    () => farb('a', 'Grundfarbe') + farb('b', 'Zweite Farbe') + farb('c', 'Zeichen'),
+    () => `<div class="wapl">${WAP_T.map(([n], k) => kn('t', k, w.t === k, `<svg viewBox="0 0 100 116" aria-hidden="true">${wapInnen({ ...w, t: k, f: 0 }, 4)}</svg>`, n)).join('')}</div>`,
+    () => `<div class="wapl">${WAP_FORM.map((_, k) => kn('f', k, w.f === k, `<svg viewBox="0 0 100 116" aria-hidden="true">${wapInnen({ ...w, f: k }, 4)}</svg><small>${WAP_FORMN[k]}</small>`, WAP_FORMN[k])).join('')}</div>`
+  ][t]();
+  return ['Dein Wappen', `<div class="fyw fydorfw fywapw"><div class="wapo">${wapSvg(w)}<div><svg class="wapfl" viewBox="-4 -6 66 48" aria-hidden="true"><path d="M0 -4V42" stroke="#4a3a30" stroke-width="3" stroke-linecap="round"/><g transform="translate(1 0)">${wapFahne(w, 56, 28, 'v')}</g></svg><button class="btn gold" data-map="burg">Fertig</button></div></div>
+    <div class="ga-r wapr" role="tablist">${WAP_REITER.map((n, k) => `<button role="tab" class="${k === t ? 'an' : ''}" aria-selected="${k === t}" data-act="fysel:wapr:${k}"><span>${n}</span></button>`).join('')}</div>${inhalt}</div>`];
+}
+// ----- Festsaal: einmal am Tag sechs Gäste richtig setzen und jedem seinen Wein einschenken -----
+const BGAST = [
+  { n: 'Ritter Kunibert', t: 'Hat noch jede Tafel erobert', q: 'Dafür lege ich sogar den Helm ab!', x: 'Ein Ritter klagt nicht. Er schaut nur etwas traurig.' },
+  { n: 'Gräfin Adele', t: 'Kennt jeden Weinkeller im Land', q: 'Exquisit! Das erzähle ich am ganzen Hof.', x: 'Nun ja. Ich habe schon anders gespeist.' },
+  { n: 'Bruder Anselm', t: 'Macht im Kloster selbst Wein', q: 'Himmlisch! Und das sage ich nicht oft.', x: 'Geduld ist eine Tugend. Heute übe ich sie.' },
+  { n: 'Hofnarr Till', t: 'Findet immer etwas zu lachen', q: 'Mir fällt vor Glück kein einziger Witz ein!', x: 'War das jetzt dein Witz oder meiner?' },
+  { n: 'Müllerin Lisbeth', t: 'Backt das beste Brot im Tal', q: 'So gut habe ich lange nicht gesessen!', x: 'Beim nächsten Mal bringe ich mein Brot mit.' },
+  { n: 'Förster Hubert', t: 'Redet lieber mit Rehen', q: 'Schöner ist es nur bei mir im Wald.', x: 'Hm. Im Wald ist es auch nicht schlecht.' },
+  { n: 'Burgfräulein Rosalind', t: 'Übt heimlich Bogenschießen', q: 'Darf ich bitte für immer bleiben?', x: 'Ich lächle, aber nur aus Höflichkeit.' },
+  { n: 'Bürgermeister Wendelin', t: 'Hält gern lange Reden', q: 'Ich fasse mich kurz: großartig!', x: 'Dazu hätte ich ein paar Anmerkungen.' },
+  { n: 'Lautenspielerin Selma', t: 'Hat zu allem ein Lied', q: 'Darüber schreibe ich ein Lied!', x: 'Das wird leider eine traurige Ballade.' },
+  { n: 'Kaufmann Elias', t: 'War schon in jedem Hafen', q: 'Das ist mit Gold nicht zu bezahlen!', x: 'Ich hätte da etwas anderes bestellt.' },
+  { n: 'Sterndeuterin Nour', t: 'Wusste, dass du sie einlädst', q: 'Genau so stand es in den Sternen!', x: 'Das haben die Sterne mir verschwiegen.' },
+  { n: 'König Edmund', t: 'Regiert am liebsten nach dem Essen', q: 'Königlich! Dieses Schloss hat meinen Segen.', x: 'Wir sind nicht ganz zufrieden.' }
+];
+// Schätze: zwei je Gast, in derselben Reihenfolge
+const BSCHATZ = [
+  ['Sonnenklinge', 'Kuniberts Schwert hat nie gekämpft. Er hat damit nur Kuchen angeschnitten.'], ['Goldener Helm', 'Sehr schön, sehr schwer. Wer ihn trägt, hört nur noch die Hälfte.'],
+  ['Spiegel der Gräfin', 'Er zeigt jeden von seiner besten Seite. Deshalb hatte sie ihn so gern.'], ['Mondperle', 'Bei Vollmond schimmert sie von ganz allein. Das behauptet jedenfalls die Gräfin.'],
+  ['Kellerbuch', 'Hundert Jahre Weinwissen aus dem Kloster. Auf Seite sieben ist ein Rotweinfleck.'], ['Kelch der Mönche', 'Daraus wurde jeder neue Jahrgang zuerst probiert. Sehr gründlich.'],
+  ['Goldene Narrenkappe', 'Die Glöckchen klingeln, sobald jemand flunkert.'], ['Karussell-Spieluhr', 'Zieht man sie auf, drehen sich die Pferdchen, und alle im Raum fangen an zu summen.'],
+  ['Goldene Ähren', 'Von dem Feld, auf dem Lisbeth ihr erstes Korn geerntet hat.'], ['Goldene Gans', 'Sie legt leider keine Eier mehr. Zwei hat sie aber mitgebracht.'],
+  ['Altes Jagdhorn', 'Ein Ton, und alle Hirsche im Tal schauen auf.'], ['Goldene Eichel', 'Hubert hat sie einem Eichhörnchen abgekauft. Es war ein harter Handel.'],
+  ['Kristallrose', 'Sie verwelkt nie und braucht kein Wasser. Abstauben muss man sie trotzdem.'], ['Diadem', 'Rosalind trägt lieber Zöpfe. Darum glitzert es jetzt bei dir.'],
+  ['Schlüssel der Stadt', 'Er öffnet jedes Tor der Stadt. Und angeblich auch die Bäckerei.'], ['Amtskette', 'Wendelin trug sie bei jeder Rede. Sie ist deshalb besonders abgenutzt.'],
+  ['Selmas erste Laute', 'Auf ihr hat sie spielen gelernt. Die Nachbarn erinnern sich gut.'], ['Goldene Harfe', 'Im Zugwind spielt sie von selbst. Meistens etwas Langsames.'],
+  ['Goldwaage', 'Darauf hat Elias jedes Wort abgewogen. Und ein paar Edelsteine.'], ['Vase aus der Ferne', 'Drei Monate war sie auf dem Schiff unterwegs, und sie hat keinen einzigen Sprung.'],
+  ['Sternenkugel', 'Dreht man die Ringe richtig, zeigt sie den Himmel von morgen.'], ['Kristallkugel', 'Nour sieht darin die Zukunft. Du siehst darin vor allem dich selbst.'],
+  ['Krone des Königs', 'Seine zweitbeste. Die beste braucht er noch.'], ['Zepter und Reichsapfel', 'Das ganze Reich in zwei Händen. Jetzt steht es in deinem Regal.']
+];
+const BWUNSCH = { kamin: () => 'Am warmen Kamin', vorn: () => 'Weit weg vom Feuer', mitte: () => 'In der Mitte der Tafel', fenster: () => 'Links bei den Fenstern', ritter: () => 'Rechts bei der Rüstung', neben: g => `Neben ${BGAST[g].n}`, gegen: g => `Gegenüber von ${BGAST[g].n}`, nicht: g => `Nicht neben ${BGAST[g].n}` };
+const BWEIN = {
+  mt: ['Etwas Leichtes und Mildes, bitte. Weiß, mit einem Hauch von Muskat.', 'Einen einfachen, frischen Weißwein. Er trägt den Namen eines Schweizer Kantons.'],
+  df: ['Einen Rotwein, so dunkel, dass man nicht hindurchsehen kann.', 'Rot, kräftig und mit viel Kirsche. Er hat ein Dorf im Namen.'],
+  sv: ['Einen trockenen Weißen, der am liebsten neben Spargel steht.', 'Weiß und bodenständig. In Franken füllt man ihn in runde, flache Flaschen.'],
+  ri: ['Einen Weißen mit spritziger Säure, der nach Pfirsich duftet.', 'Den berühmtesten Weißwein aus Deutschland, ganz trocken.'],
+  gb: ['Einen Weißen, dessen Beeren gar nicht grün sind, sondern rötlich grau.', 'Weiß, weich und kräftig. In Italien heißt er Pinot Grigio.'],
+  sb: ['Einen feinen, hellen Rotwein. In Frankreich heißt er Pinot Noir.', 'Einen Roten, der spät reift und sehr empfindlich ist.'],
+  sk: ['Im Glas soll es prickeln!', 'Etwas zum Anstoßen. Der Korken soll knallen!'],
+  au: ['Einen süßen Riesling aus besonders reifen, einzeln ausgesuchten Trauben.', 'Süß, aber ohne Frost und ohne Rosinen. Nur die besten Trauben, von Hand ausgelesen.'],
+  ew: ['Süß, bitte. Die Trauben müssen in einer Frostnacht gelesen worden sein.', 'Einen Wein, für den man im Winter im Dunkeln aufsteht.'],
+  tba: ['Den süßesten von allen, aus Beeren so klein wie Rosinen.', 'Flüssiges Gold aus eingeschrumpften Beeren. Ein Fingerhut davon genügt mir.']
+};
+const BU = { K: {}, kopf: '', SITZ: [[-171, 408.6, 104], [-201.4, 533.5, 122], [-244.8, 716, 146], [171, 408.6, 104], [201.4, 533.5, 122], [244.8, 716, 146]] };
+const buZeit = () => lichtSoll() ? 'abend' : 'tag', buKlein = () => sp3Bild('schloss-koepfe').then(b => { BU.kopf = b.src; });
+// Kopf mit Schultern, aus einem Bogen mit 12 Gästen (Spalten) mal wartet, froh, naja (Zeilen)
+const buKopf = (g, l = 0) => `<svg class="bukopf" viewBox="0 0 84 98" aria-hidden="true"><svg width="84" height="98"><image href="${BU.kopf}" x="${-84 * g}" y="${-98 * l}" width="1008" height="294"/></svg></svg>`;
+function burgFest() {
+  if (palRennt || !R.burgFestOffen(S)) return;
+  const F = R.festNeu(S), P = {}, ok = F.g.map(() => [false, false]), zeit = buZeit(); let wahl = F.g[0], ph = 'laden', r = 0;
+  const B = burgVoll('bsf', 'Festessen im Festsaal', `<div class="bs-o"><div class="bs-b"></div><div class="bs-ti"><i class="bs-wp">${wapSvg(burgWap())}</i><b>Festessen</b><span>Setze deine Gäste</span></div><button class="pal-x" aria-label="Festsaal verlassen">×</button><div class="ga-bl" hidden></div></div><div class="ga-u bs-u"><p class="bs-la">Die Tafel wird gedeckt …</p></div><div class="pal-k"></div>`, () => openSheet('burg'));
+  const o = B.q('.bs-o'), b = B.q('.bs-b'), u = B.q('.bs-u'), bl = B.q('.ga-bl');
+  // Größe des Saals: Alle Plätze bleiben sichtbar, der Rest darf seitlich überstehen
+  const masse = () => { const W = o.clientWidth, H = o.clientHeight; if (!W || !H) return; if (o.classList.contains('bw')) { const v = bl.offsetTop + 104; o.style.setProperty('--e', Math.max(Math.min((H - v - 4) / 350, W / 300), W / 1118, .3).toFixed(4) + 'px'); } else o.style.setProperty('--e', Math.max(W / 1120, Math.min(H / 900, W / 612)).toFixed(4) + 'px'); };
+  const ro = new ResizeObserver(masse); ro.observe(o); B.bei.push(() => ro.disconnect()); masse();
+  const erf = g => R.festWunsch(F.w[F.g.indexOf(g)], g, P), steht = () => F.g.filter(g => P[g] === undefined);
+  const plaetze = () => {
+    const wer = s => F.g.find(g => P[g] === s);
+    B.alle('.bs-m').forEach((m, s) => {
+      const g = wer(s), e = g === undefined ? null : erf(g), k = g === undefined ? '' : g + '|' + e; m.classList.toggle('frei', g === undefined); m.classList.toggle('an', g !== undefined && g === wahl); m.classList.toggle('ok', e === true); m.classList.toggle('nein', e === false); m.classList.toggle('ziel', g === undefined && wahl !== null && P[wahl] === undefined);
+      if (m._k === k) return; m._k = k; const wo = `${s < 3 ? 'Links' : 'Rechts'}, ${['am Kamin', 'in der Mitte', 'vorn'][s % 3]}`;
+      m.setAttribute('aria-label', g === undefined ? `Freier Platz: ${wo}` : `${BGAST[g].n}, sitzt ${wo.toLowerCase()}${e === true ? ', zufrieden' : e === false ? ', unzufrieden' : ''}`);
+      m.innerHTML = g === undefined ? '<i></i><b>+</b>' : `<i></i><span>${buKopf(g, e === true ? 1 : e === false ? 2 : 0)}</span>${e === null ? '' : `<em>${e ? '✓' : '✗'}</em>`}`;
+      if (g !== undefined && !B.still) { m.classList.remove('neu'); void m.offsetWidth; m.classList.add('neu'); }
+    });
+    const n = F.g.filter(g => erf(g) === true).length, voll = !steht().length;
+    B.alle('.bs-g').forEach((c, i) => { const g = F.g[i], e = erf(g); c.classList.toggle('an', g === wahl); c.classList.toggle('sitzt', P[g] !== undefined); c.classList.toggle('ok', e === true); c.classList.toggle('nein', e === false); c.setAttribute('aria-pressed', g === wahl); });
+    const los = B.q('.ga-los'); los.disabled = !voll; los.innerHTML = voll ? n === 6 ? 'Alle sitzen gut. Wein einschenken!' : `Wein einschenken <small>${n} von 6 sitzen gut</small>` : `Noch ${steht().length} ${steht().length === 1 ? 'Gast steht' : 'Gäste stehen'}`;
+  };
+  const setzen = s => {
+    const da = F.g.find(g => P[g] === s);
+    if (wahl === null || wahl === da) { wahl = da === undefined ? null : wahl === da ? null : da; plaetze(); return; }
+    const alt = P[wahl]; P[wahl] = s;
+    if (da !== undefined) { if (alt === undefined) delete P[da]; else P[da] = alt; } // Platz tauschen
+    const w = steht(); wahl = da !== undefined && alt === undefined ? da : w.length ? w[0] : null; plaetze();
+  };
+  const saal = im => {
+    ph = 'saal'; masse(); b.innerHTML = '<div class="bs-r"></div>'; const raum = B.q('.bs-r'); im.className = 'bs-i'; im.alt = ''; raum.append(im);
+    raum.insertAdjacentHTML('beforeend', `<i class="bs-ka" aria-hidden="true"></i>${BU.SITZ.map(([x, y, d], s) => `<button class="bs-m" data-s="${s}" style="--x:${x};--y:${y};--d:${d}"></button>`).join('')}`);
+    u.innerHTML = `<div class="bs-l">${F.g.map((g, i) => `<button class="bs-g" data-g="${g}">${buKopf(g)}<span><b>${BGAST[g].n}</b><small>${BWUNSCH[F.w[i][0]](F.w[i][1])}</small></span></button>`).join('')}</div><button class="btn gold ga-los" disabled></button>`;
+    raum.addEventListener('click', e => { const m = e.target.closest('.bs-m'); if (m && ph === 'saal') setzen(+m.dataset.s); });
+    B.q('.bs-l').addEventListener('click', e => { const c = e.target.closest('.bs-g'); if (c) { const g = +c.dataset.g; wahl = wahl === g && P[g] !== undefined ? null : g; plaetze(); } });
+    B.q('.ga-los').addEventListener('click', () => { if (ph !== 'saal' || steht().length) return; F.g.forEach((g, i) => { ok[i][0] = erf(g) === true; }); wein(); });
+    plaetze();
+  };
+  // Zweiter Teil: Jeder sagt, was er trinken möchte
+  const wein = async () => {
+    ph = 'warten'; B.q('.pal-x').hidden = true; o.classList.add('zu'); u.classList.add('aus');
+    const D = await buTisch().catch(() => null); if (B.weg) return;
+    if (!D) { toast('Die Bilder konnten nicht geladen werden. Bitte versuche es später noch einmal.'); B.zu(); return; }
+    B.spaeter(() => { ph = 'wein'; r = 0; B.q('.bs-ti').hidden = true; bl.hidden = false; o.classList.add('g3', 'bw'); gast(D); }, 320);
+  };
+  const stand = () => `<div class="bs-st">${F.g.map((g, i) => `<span class="${i < r ? ok[i][1] ? 'ok' : 'nein' : i === r ? 'an' : ''}">${buKopf(g, i < r ? ok[i][1] ? 1 : 2 : 0)}</span>`).join('')}</div>`;
+  const gast = async D => {
+    const g = F.g[r], id = F.wein[r]; let J; u.classList.add('aus');
+    try { J = await sp3Json('schloss-gast-' + g); } catch (e) { J = null; } if (B.weg) return;
+    if (r + 1 < F.g.length) sp3Json('schloss-gast-' + F.g[r + 1]).catch(() => {});
+    const bild = (e, kl) => { const i = new Image(); i.alt = ''; i.draggable = false; i.className = kl; i.style.cssText = `--x:${e.x};--v:${(e.v - e.h).toFixed(2)};--b:${e.b}`; i.src = kuUrl(e); return i; };
+    const s = document.createElement('div'), G = document.createElement('div'), gl = document.createElement('div'); s.className = 'ga-s'; G.className = 'g3-g w'; gl.className = 'g3-e';
+    D.nah.className = 'g3-h'; D.tisch.className = 'g3-t'; const L = {};
+    if (J) { for (const n of ['wartet', 'froh', 'naja']) G.append(L[n] = bild(J[n], 'g3-l' + (n === 'wartet' ? ' an' : ''))); if (J.zu && !B.still) G.append(bild(J.zu, 'g3-zu')); await Promise.all(Object.values(L).map(i => i.decode().catch(() => {}))); if (B.weg) return; }
+    gl.append(bild(D.glas['g-1'], '')); s.append(D.nah, D.tisch, G, gl);
+    bl.innerHTML = `<b>${BGAST[g].n}</b><p><span>${BWEIN[id][F.satz[r]]}</span><i></i></p>`;
+    b.replaceChildren(s); masse(); o.classList.remove('zu'); if (!B.still) { G.classList.add('hopp'); }
+    u.innerHTML = `${stand()}<div class="ga-l bs-f">${F.zur[r].map(w => `<button data-w="${w}">${FXI.bottle(R.W[w].col)}<b>${fyHy(R.W[w].n).replace('burgunder', '\u00adburgunder').replace('Trockenbeeren', 'Trocken\u00adbeeren')}</b></button>`).join('')}</div><button class="btn gold ga-los" style="visibility:hidden"></button>`; u.classList.remove('aus');
+    B.q('.bs-f').addEventListener('click', e => {
+      const k = e.target.closest('button'); if (!k || ph !== 'wein') return; ph = 'schaut';
+      const w = k.dataset.w, gut = w === id; ok[r][1] = gut; B.alle('.bs-f button').forEach(q => { q.disabled = true; q.classList.toggle('an', q === k); q.classList.toggle('recht', q.dataset.w === id); });
+      const gi = bild(D.glas['g' + ['Weißwein', 'Rotwein', 'Sekt', 'edelsüß'].indexOf(DEKIND(w))], ''); gi.decode().catch(() => {}).then(() => { gl.replaceChildren(gi); if (!B.still) gl.classList.add('neu'); });
+      B.spaeter(() => {
+        for (const n in L) L[n].classList.toggle('an', n === (gut ? 'froh' : 'naja')); G.classList.remove('w', 'hopp'); if (!B.still) { void G.offsetWidth; G.classList.add('hopp'); }
+        const rund = gut && ok[r][0]; bl.classList.toggle('gutw', gut);
+        bl.innerHTML = `<b>${BGAST[g].n}</b><p class="${gut ? 'ok' : 'nein'}"><span>${gut ? rund ? BGAST[g].q : 'Genau mein Wein!' : BGAST[g].x}</span><i>${rund ? BU_I.siegel() : ''}</i></p><small class="bs-e">${gut ? '' : `Gemeint war: ${R.W[id].n}. `}${ok[r][0] ? gut ? 'Platz und Wein stimmen.' : 'Der Platz hat gestimmt.' : gut ? 'Nur der Platz war nicht ganz richtig.' : 'Auch der Platz war nicht richtig.'}</small>`;
+        const letzt = r === F.g.length - 1; const n = B.q('.ga-los'); n.textContent = letzt ? 'Zum Ende des Abends' : 'Nächster Gast'; n.style.visibility = ''; n.focus({ preventScroll: true }); n.addEventListener('click', () => { if (ph !== 'schaut') return; ph = 'wein'; if (letzt) ende(); else { r++; o.classList.add('zu'); u.classList.add('aus'); B.spaeter(() => gast(D), 260); } });
+      }, 620);
+    });
+  };
+  const ende = () => {
+    const vor = S.burg.sieg, e = R.festEnde(S, F, ok); ph = 'ende'; save();
+    if (!e) { toast('Es ist schon ein neuer Tag, und neue Gäste warten auf dich.'); B.zu(); return; }
+    const k = e.neu[0], n = e.froh.length, st = S.burg.st, voll = WAP_SONDER.map((_, q) => q).find(q => e.neu.some(z => Math.floor(z / 6) === q) && regalVoll(q));
+    B.q('.pal-k').innerHTML = `<div class="pal-kk bs-kk"><h2>${n === 6 ? 'Ein perfektes Fest!' : n > 3 ? 'Ein schönes Fest!' : n ? 'Das war ein netter Abend' : 'Morgen klappt es besser'}</h2><div class="bs-en">${F.g.map((g, i) => `<span class="${ok[i][0] && ok[i][1] ? 'ok' : ''}">${buKopf(g, ok[i][0] && ok[i][1] ? 1 : ok[i][0] || ok[i][1] ? 0 : 2)}${ok[i][0] && ok[i][1] ? BU_I.siegel() : ''}</span>`).join('')}</div>
+      ${k === undefined ? `<p class="bf-t">${n ? `${n === 1 ? 'Ein Gast war' : n + ' Gäste waren'} rundum glücklich.` : 'Achte auf die Wünsche und die Hinweise zum Wein.'} Du hast jetzt ${S.burg.sieg} von ${R.BURG_SIEGEL} Siegeln.</p>${burgSiegel(S.burg.sieg)}` : `<div class="bs-sz"><img alt="" src=""><b>${BSCHATZ[k][0]}</b><small>Ein Geschenk von ${BGAST[k >> 1].n}</small></div><p class="bf-t">${voll !== undefined ? `Regal ${voll + 1} ist voll! Neues Zeichen für dein Wappen: ${WAP_S[WAP_SONDER[voll]][0]}.` : st < 4 ? 'Der Schatz wartet in der Truhe auf deine Schatzkammer.' : 'Er steht schon in deiner Schatzkammer.'}</p>`}
+      ${k !== undefined && st >= 4 ? '<button class="btn gold bs-ka2" type="button">In die Schatzkammer</button><button class="btn ghost" type="button" data-weg0>Fertig</button>' : '<button class="btn gold" type="button" data-weg0>Fertig</button>'}</div>`;
+    if (k !== undefined) sp3Bild('schloss-schatz-' + k).then(im => { const q = B.q('.bs-sz img'); if (q) q.src = im.src; }).catch(() => {});
+    B.q('.pal-k').classList.add('an'); B.q('[data-weg0]').addEventListener('click', () => B.zu()); const kk = B.q('.bs-ka2'); if (kk) kk.addEventListener('click', () => B.zu(burgKammer)); B.q('.pal-k .gold').focus({ preventScroll: true });
+  };
+  const fehler = () => { if (B.weg) return; toast('Die Bilder vom Festsaal konnten nicht geladen werden. Bitte prüfe dein Internet.'); B.zu(); };
+  Promise.all([sp3Bild('schloss-saal-' + zeit), buKlein()]).then(([im]) => { if (!B.weg) saal(im); buTisch().catch(() => {}); sp3Json('schloss-gast-' + F.g[0]).catch(() => {}); }).catch(fehler);
+}
+const DEKIND = id => ({ df: 'Rotwein', sb: 'Rotwein', sk: 'Sekt', au: 'edelsüß', ew: 'edelsüß', tba: 'edelsüß' })[id] || 'Weißwein';
+const buTisch = () => Promise.all([sp3Bild('schloss-nah-' + buZeit()), sp3Bild('schloss-tisch'), sp3Json('schloss-glas')]).then(([nah, tisch, glas]) => ({ nah, tisch, glas }));
+
+// ----- Schatzkammer: rundum begehbar. Ein Rundblick aus vier Bildern, zweimal nebeneinander, damit es ohne Naht weitergeht -----
+const BK = { B: 2513.27, H: 680, X0: -15.8 }; // Punkte: 400 je Bogenmaß
+function burgKammer() {
+  if (palRennt || R.burgSt(S) < 4) return;
+  const Q = S.burg, neu = Q.neu.slice(), B = burgVoll('bk', 'Schatzkammer', `<div class="bk-w"></div><div class="bk-t" aria-hidden="true"><i></i><i></i></div><div class="bs-ti"><b>Schatzkammer</b><span>${Q.sch.length} von ${R.BURG_SCHATZ} Schätzen</span></div><button class="pal-x" aria-label="Schatzkammer verlassen">×</button><button class="bk-p l" aria-label="Nach links drehen">${FXCH(0)}</button><button class="bk-p r" aria-label="Nach rechts drehen">${FXCH(1)}</button><p class="bk-h">Wische zum Umsehen</p><div class="pal-k"></div>`, () => openSheet('burg'));
+  const w = B.q('.bk-w'), el = B.el; let s = 1, x = 0, v = 0, zug = null, raf = 0, ziel = null, hin = 0;
+  const grad = a => ((a - BK.X0) / 360 % 1 + 1) % 1 * BK.B, W = () => el.clientWidth, voll = () => BK.B * s;
+  const setz = () => { const u = voll(); x = (x % u + u) % u; w.style.transform = `translate3d(${(-x).toFixed(2)}px,${hin.toFixed(1)}px,0) scale(${s.toFixed(5)})`; };
+  const blick = a => { x = grad(a) * s - W() / 2; };
+  const masse = () => { const m = (x + W() / 2) / s; s = Math.max(el.clientHeight / BK.H, W() / (BK.B * .8)); hin = (el.clientHeight - BK.H * s) / 2; x = m * s - W() / 2; setz(); };
+  let t0 = 0; const lauf = t => {
+    const dt = Math.min(50, t - t0 || 16); t0 = t; raf = 0;
+    if (ziel !== null) { const d = ziel - x; x += d * Math.min(1, dt / 130); if (Math.abs(d) < .6) { x = ziel; ziel = null; } setz(); if (ziel !== null) raf = requestAnimationFrame(lauf); return; }
+    if (zug) { setz(); return; }
+    x += v * dt; v *= Math.pow(.996, dt); setz(); if (Math.abs(v) > .012) raf = requestAnimationFrame(lauf);
+  };
+  const an = () => { if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(lauf); } };
+  const drehe = d => { v = 0; const z = x + d * Math.min(voll() / 4, W() * .8); if (B.still) { x = z; setz(); return; } setz(); ziel = x + d * Math.min(voll() / 4, W() * .8); an(); };
+  const ro = new ResizeObserver(masse); ro.observe(el); B.bei.push(() => { ro.disconnect(); cancelAnimationFrame(raf); if (Q.neu.length) { Q.neu = []; save(); } });
+  const zeig = k => {
+    const da = Q.sch.includes(k), g = BGAST[k >> 1], ko = k >> 1 === R.BURG_KOENIG && Q.st < 5, kk = B.q('.pal-k');
+    kk.innerHTML = `<div class="pal-kk bs-kk">${da ? `<div class="bs-sz gross"><img alt="" src=""></div><h2>${BSCHATZ[k][0]}</h2><p class="bs-von">Von ${g.n}</p><p class="bf-t">${BSCHATZ[k][1]}</p>` : `<div class="bk-leer">?</div><h2>Hier ist noch Platz</h2><p class="bf-t">${ko ? 'Diesen Schatz bringt der König mit, sobald dein Schloss fertig ist.' : `Diesen Schatz hat noch ${g.n}. Mach ${k >> 1 === 1 || [4, 8, 10].includes(k >> 1) ? 'sie' : k >> 1 === 6 ? 'es' : 'ihn'} beim Festessen glücklich!`}</p>`}<button class="btn gold" type="button" data-weg0>Weiter umsehen</button></div>`;
+    if (da) sp3Bild('schloss-schatz-' + k).then(im => { const q = B.q('.bs-sz img'); if (q) q.src = im.src; }).catch(() => {});
+    kk.classList.add('an'); const z = B.q('[data-weg0]'); z.focus({ preventScroll: true }); z.addEventListener('click', () => { kk.classList.remove('an'); const p = B.q(`[data-k="${k}"]`); if (p) p.focus({ preventScroll: true }); });
+  };
+  B.taste = e => { if (B.q('.pal-k.an')) return; if (e.key === 'ArrowLeft') drehe(-1); else if (e.key === 'ArrowRight') drehe(1); };
+  B.q('.bk-p.l').addEventListener('click', () => drehe(-1)); B.q('.bk-p.r').addEventListener('click', () => drehe(1));
+  el.addEventListener('pointerdown', e => { if (e.target.closest('.pal-k,.pal-x,.bk-p') || !e.isPrimary) return; zug = { id: e.pointerId, x: e.clientX, a: e.clientX, t: e.timeStamp, v: 0, weit: 0, k: e.target.closest('[data-k]') }; v = 0; ziel = null; });
+  const auf = e => { if (!zug || e.pointerId !== zug.id) return; const z = zug; zug = null; if (z.weit < 9) { if (z.k && e.type === 'pointerup') zeig(+z.k.dataset.k); return; } v = B.still || e.timeStamp - z.t > 90 ? 0 : Math.max(-3, Math.min(3, z.v)); an(); };
+  el.addEventListener('pointermove', e => { if (!zug || e.pointerId !== zug.id) return; const d = zug.x - e.clientX, dt = Math.max(1, e.timeStamp - zug.t); zug.weit = Math.max(zug.weit, Math.abs(e.clientX - zug.a)); zug.v = zug.v * .6 + d / dt * .4; zug.x = e.clientX; zug.t = e.timeStamp; x += d; if (zug.weit >= 9) B.q('.bk-h').classList.add('weg'); an(); });
+  el.addEventListener('pointerup', auf); el.addEventListener('pointercancel', auf);
+  el.addEventListener('wheel', e => { if (B.q('.pal-k.an')) return; x += e.deltaX || e.deltaY; v = 0; ziel = null; setz(); }, { passive: true });
+  w.addEventListener('keydown', e => { const k = e.target.closest('[data-k]'); if (k && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zeig(+k.dataset.k); } });
+  Promise.all([...fxN(4).map(k => sp3Bild('schloss-kammer-' + k)), sp3Json('schloss-schatz')]).then(L => {
+    if (B.weg) return; const J = L.pop();
+    w.innerHTML = [0, 1].map(c => `<div style="left:${c * BK.B}px"${c ? ' aria-hidden="true"' : ''}>${L.map((im, k) => `<img class="bk-r" alt="" draggable="false" src="${im.src}" style="left:${(k * BK.B / 4).toFixed(2)}px">`).join('')}${BSCHATZ.map(([n], k) => { const e = J[k], da = Q.sch.includes(k); return `${da ? `<img alt="" draggable="false" src="${kuUrl(e)}" style="left:${e.x}px;top:${e.y}px;width:${e.b}px;height:${e.h}px">` : ''}<i ${c ? '' : `role="button" tabindex="0" aria-label="${da ? n : 'Leerer Platz'}"`} data-k="${k}" class="${neu.includes(k) ? 'neu' : ''}" style="left:${e.x}px;top:${e.y}px;width:${e.b}px;height:${e.h}px">${neu.includes(k) ? '<b>Neu</b>' : ''}</i>`; }).join('')}<svg class="bk-f" viewBox="0 0 100 116" style="left:${grad(180) - 46}px">${wapInnen(burgWap(), 2.6)}</svg></div>`).join('');
+    s = 0.0001; masse(); blick(neu.length ? 45 + Math.floor(neu[0] / 6) * 90 : 180); setz(); el.classList.add('offen');
+  }).catch(() => { if (B.weg) return; toast('Die Bilder der Schatzkammer konnten nicht geladen werden. Bitte prüfe dein Internet.'); B.zu(); });
+  B.spaeter(() => B.q('.bk-h').classList.add('weg'), 6000);
+}
 const HAF_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v11" stroke="#6b4226" stroke-width="2"/><path d="M12.500 3.500c4 2 5.500 5 5.500 9h-5.500z" fill="#fff3d8" stroke="#2a1a0a" stroke-width="1.300"/><path d="M9.800 6c-2.500 1.500-4 3.700-4.300 6.500h4.300z" fill="#c8405a" stroke="#2a1a0a" stroke-width="1.300"/><path d="M3 15h18l-3 5.500H6.500z" fill="#9a5a30" stroke="#2a1a0a" stroke-width="1.400" stroke-linejoin="round"/></svg>';
-const FYS = { gast: fyGast, tru: fyTru, stall: fyStall, ciao: fyCiao, oel: fyOel, hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
+const FYS = { burg: fyBurg, wappen: fyWappen, gast: fyGast, tru: fyTru, stall: fyStall, ciao: fyCiao, oel: fyOel, hafen: fyHafen, dorf: fyDorf, wines: fyWines, shop: fyShops, comp: fyComp, staff: fyStaff, quests: fyQuests, auto: fyAuto };
 
 // Laufende Anzeige in diesen Feldern (aus update)
 function fyTick(f) {
   if (!FYV || !sheet || !FYS[sheet.k] || effView() !== 'karte') return;
   const k = sheet.k;
   if (k === 'hafen') fyHafenTick();
+  else if (k === 'burg') fyBurgTick();
   else if (k === 'oel') fyOelTick();
   else if (k === 'stall') fyStallTick();
   else if (k === 'tru') fyTruTick();
