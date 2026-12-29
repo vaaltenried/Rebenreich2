@@ -7184,7 +7184,7 @@ function nature() {
 // a = Start (i, j), b = Ziel, v = Kacheln pro Sekunde, wa / wb = Pause am Start / am Ziel in ms, t = Stelle in der Runde.
 const WEGE = {
   trac: { a: [11.92, 6.5], b: [11.92, 1.0], v: 0.55, wa: 2600, wb: 2600, run: 'on-vine', t: 0 },
-  truck: { a: [21.4, 11.95], b: [4.6, 11.95], v: 1.1, wa: 2600, wb: 2400, run: 'on-ship', t: 0 },
+  truck: { a: [21.4, 12.0], b: [4.6, 12.0], v: 1.1, wa: 2600, wb: 2400, run: 'on-ship', t: 0 },
   ppl0: { a: [11.1, 12.55], b: [2.25, 12.55], v: 0.5, wa: 1600, wb: 2200, run: 'on-ship', t: 0 },
   ppl1: { a: [11.1, 12.55], b: [2.25, 12.55], v: 0.46, wa: 1600, wb: 2200, run: 'on-ship', t: 13000 },
   ppl2: { a: [11.1, 12.55], b: [2.25, 12.55], v: 0.53, wa: 1600, wb: 2200, run: 'on-ship', t: 26000 },
@@ -7193,8 +7193,8 @@ const WEGE = {
   dorf1: { a: [31.9, 11.3], b: [38.3, 11.3], v: 0.45, wa: 3500, wb: 3000, t: 0 },
   dorf2: { a: [28.6, 20.55], b: [40.2, 20.55], v: 0.5, wa: 3000, wb: 3000, t: 9000 },
   // Toskana (h: Weg folgt der Höhe des Geländes): Traktor an den Terrassen, Ape zur Piazza, Kundschaft, Spaziergänger
-  itrac: { a: [12.25, 21.4], b: [12.25, 10.6], v: 0.55, wa: 2600, wb: 2600, run: 'on-vine', t: 0, h: 1 },
-  iape: { a: [29.98, 11.2], b: [29.98, 22.4], v: 1.1, wa: 2600, wb: 2400, run: 'on-ship', t: 0, h: 1 },
+  itrac: { a: [12.25, 20.7], b: [12.25, 11.2], v: 0.55, wa: 2600, wb: 2600, run: 'on-vine', t: 0, h: 1, mi: 0.3, mj: 1.04, lg: 0.6 },
+  iape: { a: [29.98, 13.9], b: [29.98, 22.4], v: 1.1, wa: 2600, wb: 2400, run: 'on-ship', t: 0, h: 1, mi: 0.31, mj: 0.74, lg: 0.45 },
   ppli0: { a: [24.3, 27.6], b: [24.3, 23.2], v: 0.45, wa: 1600, wb: 2200, run: 'on-ship', t: 0, h: 1 },
   ppli1: { a: [24.6, 31.35], b: [18, 31.35], v: 0.5, wa: 1600, wb: 2200, run: 'on-ship', t: 9000, h: 1 },
   ppli2: { a: [23.4, 24.8], b: [18, 24.8], v: 0.46, wa: 1600, wb: 2200, run: 'on-ship', t: 4000, h: 1 },
@@ -7204,7 +7204,10 @@ const WEGE = {
   itg2: { a: [35.5, 14.9], b: [35.5, 23.4], v: 0.45, wa: 3000, wb: 3000, t: 12000, h: 1 },
   itg3: { a: [26, 34.8], b: [19.6, 34.8], v: 0.38, wa: 5000, wb: 3000, t: 0, h: 1 }
 };
-const wegHoch = (w, i, j) => w.h ? TOSK.H(i, j) : 0;
+// Gefährte (mi, mj = ihre Mitte neben dem Wegpunkt, lg = halber Radstand) stehen vorn und hinten auf dem Boden, Leute genau auf ihrem Punkt
+  const wegHoch = (w, i, j) => !w.h ? 0 : w.lg ? (TOSK.H(i + w.mi, j + w.mj - w.lg) + TOSK.H(i + w.mi, j + w.mj + w.lg)) / 2 : TOSK.H(i, j);
+  // Wie steil steht das Gefährt? Karten-Punkte je Kachel, plus = der Weg fällt nach vorn links ab (nach +j)
+  const wegSteil = (w, i, j) => w.lg ? (TOSK.H(i + w.mi, j + w.mj - w.lg) - TOSK.H(i + w.mi, j + w.mj + w.lg)) / 2 / w.lg : 0;
 const wegDur = w => Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) / w.v * 1000;
 const wegEase = f => f * f * (3 - 2 * f);
 // Wo steht die Figur gerade? dx/dy = Verschiebung gegenüber dem Start, back = dreht zurück zum Start, go = bewegt sich
@@ -7216,8 +7219,8 @@ function wegState(id) {
   else if (t < 2 * D + w.wb) { f = 1 - wegEase((t - D - w.wb) / D); back = true; go = true; }
   else { f = 0; back = t < 2 * D + w.wb + w.wa / 2; }
   const di = (w.b[0] - w.a[0]) * f, dj = (w.b[1] - w.a[1]) * f;
-  const z = w.h ? TOSK.H(w.a[0] + di, w.a[1] + dj) - TOSK.H(...w.a) : 0;
-  return { dx: (di - dj) * TWH, dy: (di + dj) * THH - z, back, go, f };
+  const z = w.h ? wegHoch(w, w.a[0] + di, w.a[1] + dj) - wegHoch(w, ...w.a) : 0;
+  return { dx: (di - dj) * TWH, dy: (di + dj) * THH - z, back, go, f, st: w.h ? wegSteil(w, w.a[0] + di, w.a[1] + dj) : 0 };
 }
 const wegT = st => `translate(${r1(st.dx)} ${r1(st.dy)})`;
 // Neues Ziel (z. B. weil ein Laden dazukam): nur übernehmen, wenn die Figur am Start steht, sonst vormerken.
@@ -7347,17 +7350,17 @@ function wegLeute(list) {
 // Wann sie kommt, steht im Spielstand (S.kut). Wo sie gerade fährt, steht nur hier (KUT), darum springt beim Neuzeichnen nichts.
 // Weg: rechts auf der Querstraße herein, an der Kreuzung kurz anhalten, nach unten hinaus. Jede zweite Fahrt andersherum.
 const KUT = { on: false, s: 0, halt: 0, hit: false, n: 0, v: 0.8, wait: 6000 };
-const KUT_WEG = [[30.6, 12.5], [12.2, 12.5], [12.2, 23.2]]; // vom Marktplatz im Dorf über die Brücke
+const KUT_WEG = [[30.6, 12.38], [12.2, 12.38], [12.2, 23.2]]; // vom Marktplatz im Dorf über die Brücke
 // Solange es noch kein Dorf gibt, kommt sie wie früher vom rechten Rand des Hofs
-const KUT_IT = [[30.55, 12.4], [30.55, 36.9], [14, 36.9]], kutZ = (i, j) => S.reg === 'it' ? TOSK.H(i, j) : 0;
-const kutWeg = () => { const w = S.reg === 'it' ? KUT_IT : R.dorfSt(S) ? KUT_WEG : [[23.3, 12.5], [12.2, 12.5], KUT_WEG[2]]; return KUT.n % 2 ? w.slice().reverse() : w; };
+const KUT_IT = [[30.5, 14.6], [30.5, 36.85], [14.6, 36.85]], kutZ = (i, j) => S.reg === 'it' ? TOSK.H(i, j) : 0;
+const kutWeg = () => { const w = S.reg === 'it' ? KUT_IT : R.dorfSt(S) ? KUT_WEG : [[23.3, 12.38], [12.2, 12.38], KUT_WEG[2]]; return KUT.n % 2 ? w.slice().reverse() : w; };
 const kutLen = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 // Vier Fahrtrichtungen: Name, Schritt in i und j
 const KUT_DIR = [['im', -1, 0], ['ip', 1, 0], ['jm', 0, -1], ['jp', 0, 1]];
 function kutOrt() {
   const [a, b, c] = kutWeg(), l1 = kutLen(a, b), l2 = kutLen(b, c);
-  const eins = KUT.s < l1 || (KUT.s === l1 && KUT.halt > KUT.wait / 2), p = eins ? a : b, q = eins ? b : c; // während der Pause biegt sie ab
-  const f = eins ? KUT.s / l1 : (KUT.s - l1) / l2, di = Math.sign(q[0] - p[0]), dj = Math.sign(q[1] - p[1]);
+  const eins = KUT.s < l1 || (KUT.s === l1 && KUT.halt > KUT.wait / 2), p = eins ? a : b, q = eins ? b : c; // während der Pause biegt sie ab, dabei rückt sie 0,75 Kacheln vor: sonst stünden die Hinterräder neben der Straße
+  const f = eins ? KUT.s / l1 : (0.75 + (KUT.s - l1) * (1 - 0.75 / l2)) / l2, di = Math.sign(q[0] - p[0]), dj = Math.sign(q[1] - p[1]);
   return { i: p[0] + (q[0] - p[0]) * f, j: p[1] + (q[1] - p[1]) * f, d: KUT_DIR.findIndex(x => x[1] === di && x[2] === dj),
     o: Math.max(0, Math.min(1, KUT.s / 0.9, (l1 + l2 - KUT.s) / 0.9)), go: KUT.s !== l1 };
 }
@@ -12122,7 +12125,7 @@ function drawCellar() {
 // drawOut3 stellt die Bilder genau dorthin, wo drawOut die gemalten Häuser hinstellt. Kamera, Wege, Schilder und Tippflächen sind dieselben.
 // Der Boden liegt als eigene Ebene (#map3) unter allem. Ohne Bilder (kein Netz oder „Einfach“ in den Einstellungen) bleibt die gemalte Karte.
 const D3 = { pfad: 'bilder/1/', satz: null, warte: false, alle: {}, kalt: new Set(), leer: new Set(), fig: {}, pen: {}, trocken: false, laedt: '', fehl: 0, wart: 0, seit: 0 };
-const D3_GR = {'fruehling-abend': {'boden': 4641866, 'dorf': 2185523, 'hafen': 1108156, 'hof': 2847302, 'fahr': 1121744}, 'fruehling-tag': {'boden': 5500012, 'dorf': 2473593, 'hafen': 1252905, 'hof': 2843344, 'fahr': 1084530}, 'herbst-abend': {'boden': 4105979, 'dorf': 2049727, 'hafen': 1054030, 'hof': 2806417, 'fahr': 1101873}, 'herbst-tag': {'boden': 4946565, 'dorf': 2067109, 'hafen': 1094971, 'hof': 2955562, 'fahr': 1065888}, 'it-fruehling-abend': {'boden': 3825431, 'hof': 4589973, 'fahr': 1153416}, 'it-fruehling-tag': {'boden': 4609261, 'hof': 4307566, 'fahr': 1094100}, 'it-herbst-abend': {'boden': 2985003, 'hof': 4448824, 'fahr': 1140949}, 'it-herbst-tag': {'boden': 3257389, 'hof': 4295026, 'fahr': 1073329}, 'it-schnee-abend': {'boden': 3785648, 'hof': 4872576, 'fahr': 1165974}, 'it-schnee-tag': {'boden': 4128982, 'hof': 4773978, 'fahr': 1178551}, 'it-sommer-abend': {'boden': 3584956, 'hof': 4760884, 'fahr': 1174441}, 'it-sommer-tag': {'boden': 4184042, 'hof': 4657957, 'fahr': 1102182}, 'it-winter-abend': {'boden': 2591236, 'hof': 4560023, 'fahr': 1140382}, 'it-winter-tag': {'boden': 2710238, 'hof': 4241156, 'fahr': 1057266}, 'sommer-abend': {'boden': 4084515, 'dorf': 2079290, 'hafen': 1063057, 'hof': 3224711, 'fahr': 1114680}, 'sommer-tag': {'boden': 5205989, 'dorf': 2091196, 'hafen': 1200411, 'hof': 2910033, 'fahr': 1059295}, 'winter-abend': {'boden': 3381843, 'dorf': 1495166, 'hafen': 916972, 'hof': 3119600, 'fahr': 1170121}, 'winter-tag': {'boden': 3828297, 'dorf': 1491614, 'hafen': 936718, 'hof': 3119200, 'fahr': 1182903}}; // Größe der Pakete in Bytes, für den Balken beim Laden
+const D3_GR = {'fruehling-abend': {'boden': 4641866, 'dorf': 2185523, 'hafen': 1108156, 'hof': 2847302, 'fahr': 1121744}, 'fruehling-tag': {'boden': 5500012, 'dorf': 2473593, 'hafen': 1252905, 'hof': 2843344, 'fahr': 1084530}, 'herbst-abend': {'boden': 4105979, 'dorf': 2049727, 'hafen': 1054030, 'hof': 2806417, 'fahr': 1101873}, 'herbst-tag': {'boden': 4946565, 'dorf': 2067109, 'hafen': 1094971, 'hof': 2955562, 'fahr': 1065888}, 'it-fruehling-abend': {'boden': 3825431, 'hof': 4589973, 'fahr': 1153416, 'hang': 448521}, 'it-fruehling-tag': {'boden': 4609261, 'hof': 4307566, 'fahr': 1094100, 'hang': 395709}, 'it-herbst-abend': {'boden': 2985003, 'hof': 4448824, 'fahr': 1140949, 'hang': 445273}, 'it-herbst-tag': {'boden': 3257389, 'hof': 4295026, 'fahr': 1073329, 'hang': 388904}, 'it-schnee-abend': {'boden': 3785648, 'hof': 4872576, 'fahr': 1165974, 'hang': 474335}, 'it-schnee-tag': {'boden': 4128982, 'hof': 4773978, 'fahr': 1178551, 'hang': 463783}, 'it-sommer-abend': {'boden': 3584956, 'hof': 4760884, 'fahr': 1174441, 'hang': 447445}, 'it-sommer-tag': {'boden': 4184042, 'hof': 4657957, 'fahr': 1102182, 'hang': 389600}, 'it-winter-abend': {'boden': 2591236, 'hof': 4560023, 'fahr': 1140382, 'hang': 441151}, 'it-winter-tag': {'boden': 2710238, 'hof': 4241156, 'fahr': 1057266, 'hang': 384420}, 'sommer-abend': {'boden': 4084515, 'dorf': 2079290, 'hafen': 1063057, 'hof': 3224711, 'fahr': 1114680}, 'sommer-tag': {'boden': 5205989, 'dorf': 2091196, 'hafen': 1200411, 'hof': 2910033, 'fahr': 1059295}, 'winter-abend': {'boden': 3381843, 'dorf': 1495166, 'hafen': 916972, 'hof': 3119600, 'fahr': 1170121}, 'winter-tag': {'boden': 3828297, 'dorf': 1491614, 'hafen': 936718, 'hof': 3119200, 'fahr': 1182903}}; // Größe der Pakete in Bytes, für den Balken beim Laden
 const D3_JAHR = ['winter', 'fruehling', 'sommer', 'herbst'], D3_JN = { winter: 'Winter', fruehling: 'Frühling', sommer: 'Sommer', herbst: 'Herbst' };
 const d3Lies = (k, d) => { try { return localStorage.getItem('rebenreich-' + k) || d; } catch (e) { return d; } };
 const d3Merk = (k, v) => { try { localStorage.setItem('rebenreich-' + k, v); } catch (e) {} };
@@ -12140,7 +12143,8 @@ const schneeSoll = () => !D3_JN[d3Lies('jahr', 'auto')] && schneeAm(new Date());
 const artVon = (abend, reg = S.reg) => (reg === 'it' ? 'it-' + (schneeSoll() ? 'schnee' : jahrSoll()) : jahrSoll()) + (abend ? '-abend' : '-tag');
 // fahr = Gefährte (Traktor, Lieferwagen, Kutsche, Ape, Vespa, Lager mit Stapler), neu seit 29.12.2026. Sie ersetzen die alten Bilder in hof.
 // Dorf und Hafen gibt es nur in Deutschland. Sie werden erst geladen, wenn sie gebaut sind. In der Toskana: leer = Reitstall ohne Pferde, gold = das goldene Pferd
-const d3Pakete = (s = S) => ['boden', 'hof', 'fahr', ...(s.reg !== 'it' && R.dorfSt(s) ? ['dorf'] : []), ...(s.reg !== 'it' && R.hafSt(s) ? ['hafen'] : []),
+// hang = Traktor der Toskana in fünf Neigungen und die Terrassenkante, hinter der er vorbeifährt
+  const d3Pakete = (s = S) => ['boden', 'hof', 'fahr', ...(s.reg === 'it' ? ['hang'] : []), ...(s.reg !== 'it' && R.dorfSt(s) ? ['dorf'] : []), ...(s.reg !== 'it' && R.hafSt(s) ? ['hafen'] : []),
   ...(s.reg === 'it' && s.pal ? [...(s.pal.h.length ? [] : ['leer']), ...(s.pal.h.some(x => x.id === 'tek') ? ['gold'] : [])] : [])];
 
 // ----- Laden -----
@@ -12162,7 +12166,7 @@ const d3Ein = (s, p, fort) => s.P[p] || (s.P[p] = d3Paket(s.art, p, fort).then(H
   if (p === 'boden') { s.nebel = H.nebel; s.fern = H.fern; s.K = Object.values(H.kacheln); }
   if (p === 'fahr') s.neu = H.teile;
   Object.assign(s.T, H.teile, s.neu); s.da[p] = true; // egal, was zuerst da ist: die neuen Gefährte gewinnen
-}, e => { delete s.P[p]; if (p === 'fahr') { s.da[p] = true; return; } throw e; })); // fehlen sie (kein Netz), fahren die alten
+}, e => { delete s.P[p]; if (p === 'fahr' || p === 'hang') { s.da[p] = true; return; } throw e; })); // fehlen sie (kein Netz), fahren die alten
 const d3Bytes = t => { if (Uint8Array.fromBase64) return Uint8Array.fromBase64(t); const b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
 // Adresse eines Bildes (f = 'd') oder seines Schattens (f = 'e'), erst angelegt, wenn es gebraucht wird
 const d3Url = (t, f = 'd') => t['_' + f] || (t['_' + f] = URL.createObjectURL(new Blob([d3Bytes(t[f])], { type: 'image/webp' })));
@@ -12274,19 +12278,21 @@ function rahmen3(id, x, y, L) {
   D3.fig[id] = { x, y, L: F };
   const E = F.flatMap(([, t, dx, dy]) => [t.b, t.s].filter(Boolean).flatMap(b => [[b[0] + dx, b[1] + dy], [b[0] + b[2] + dx, b[1] + b[3] + dy]]));
   if (!E.length) return '';
-  const r = mvRahmen(E);
-  return `<rect x="${r1(x + r.x)}" y="${r1(y + r.y)}" width="${r1(r.width)}" height="${r1(r.height)}" fill="none"/>`;
+  if (WEGE[id] && WEGE[id].lg) E.push(...F.map(([, t, dx, dy]) => [t.b[0] + dx, t.b[1] + dy - 8]), ...F.map(([, t, dx, dy]) => [t.b[0] + dx, t.b[1] + t.b[3] + dy + 16]));
+    const r = mvRahmen(E);
+    return `<rect x="${r1(x + r.x)}" y="${r1(y + r.y)}" width="${r1(r.width)}" height="${r1(r.height)}" fill="none"/>`;
 }
 function figur3(d, id, B) {
   const F = D3.fig[id], px = n => `calc(var(--z)*${r2(n)}px)`;
   const lege = (el, b, dx, dy) => { el.style.left = px(F.x + dx + b[0] - B.x); el.style.top = px(F.y + dy + b[1] - B.y); el.style.width = px(b[2]); el.style.height = px(b[3]); };
   const neu = (t, f) => { const im = new Image(); im.alt = ''; im.decoding = 'sync'; im.src = d3Url(t, f); return im; };
   d._f3 = F.L.map(([k, t, dx, dy]) => {
-    const g = document.createElement('div'), w = document.createElement('div'), im = neu(t), n = t.n || 1;
+    const g = document.createElement('div'), w = document.createElement('div'), im = neu(t), n = t.n || 1, weg = WEGE[id]; let s;
     g.className = 'f3 ' + k; w.className = 'f3w'; im.style.width = n * 100 + '%'; w.append(im); lege(w, t.b, dx, dy);
-    if (t.e) { const s = neu(t, 'e'); lege(s, t.s, dx, dy); g.append(s); }
+    if (t.e) { s = neu(t, 'e'); lege(s, t.s, dx, dy); g.append(s); }
+      if (weg && weg.lg) for (const [el, b] of [[w, t.b], [s, t.s]]) if (el) el.style.transformOrigin = `${px((weg.mi - weg.mj) * TWH - b[0])} 0`; // gedreht wird um die Mitte des Gefährts
     g.append(w); d.append(g);
-    return { im, n, v: 0 };
+    return { im, n, v: 0, w, s };
   });
 }
 const zeig3 = (f, k) => { if (f && f.v !== k) { f.v = k; f.im.style.transform = `translateX(${-100 * k / f.n}%)`; } };
@@ -12296,9 +12302,14 @@ function weg3(id, hin, zur, tiefe, band) {
   const w = WEGE[id], st = wegState(id), [x, y] = P(...w.a, wegHoch(w, ...w.a));
   add(tiefe, `<g class="wg${st.back ? ' zur' : ''}${st.go ? ' wgo' : ''}" data-weg="${id}" transform="${wegT(st)}" pointer-events="none" data-f3="${id}">${rahmen3(id, x, y, [['h', hin], ['z', zur]])}</g>`, band);
 }
-function geh3(g, id, st) {
+const schraeg3 = (el, k) => { k = Math.round(k * 200) / 200; if (el && el._k !== k) { el._k = k; el.style.transform = k ? `matrix(1,${-k},0,1,0,0)` : ''; } };
+  function geh3(g, id, st) {
   const w = WEGE[id], L = Math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]), f = g._f3[st.back ? 1 : 0];
-  zeig3(f, st.go && f ? Math.floor((st.back ? 1 - st.f : st.f) * L * (WEG_BILD[id] || 23.5)) % f.n : 0);
+  if (!f) return;
+    // Am Hang: das Bild mit der passenden Neigung (Stufen von 5,5 Grad), der kleine Rest wird geschert. Der Schatten liegt flach und wird ganz geschert
+    const hg = f.n === 20, m = hg ? 4 : f.n, nv = hg ? Math.max(0, Math.min(4, Math.round(Math.atan(st.st / 39.19) / .096))) : 0;
+    zeig3(f, nv * 4 * hg + (st.go ? Math.floor((st.back ? 1 - st.f : st.f) * L * (WEG_BILD[id] || 23.5)) % m : 0));
+    if (w.lg) { schraeg3(f.w, (st.st - Math.tan(nv * .096) * 39.19) / 32); schraeg3(f.s, st.st / 32); }
 }
 // Was von selbst hin und her geht (Lesehelfer, Enten) oder auf der Stelle tanzt. T = Zeit für einen Weg, v = Versatz, je = Einzelbilder je Kachel,
 // takt = Millisekunden je Einzelbild (Tanz), les = nur solange gelesen wird
@@ -12659,7 +12670,8 @@ function neuland3() {
 // ----- Traktor, Ape und Leute auf ihren Wegen (WEGE) -----
 function verkehr3() {
   if (POST) return;
-  weg3('itrac', 'trach', 'tracz', 0, .5); weg3('iape', 'apeh', 'apez', 0, 1.5);
+  const hg = D3.satz.T.hangh ? 'hang' : 'trac'; weg3('itrac', hg + 'h', hg + 'z', 0, .5);
+    /* Terrassenkante davor */ if (S.up.fluss && D3.satz.T.sonrand) add(.01, bild3({ t: teil3('sonrand').t, x: 0, y: 0, k: 1 }), .5); weg3('iape', 'apeh', 'apez', 0, 1.5);
   ['hof', 'bar', 'vino', 'online'].forEach((l, k) => { if (S.shops[l] !== undefined) weg3('ppli' + k, `ppli${k}h`, `ppli${k}z`, k, [1.6, 1.6, 1.56, 1.585][k]); }); // der Vierte läuft vor dem Brunnen, aber hinter Zelt und Bühne vorbei (Fest 1.59)
   [.4, 1.7, 2.5, 1.7].forEach((b, k) => weg3('itg' + k, `itg${k}h`, `itg${k}z`, k === 3 ? 1 : 0, b));
 }
@@ -13198,7 +13210,7 @@ function mvFlaeche(M, k, b, svg) {
   if (k === 'weg') {
     const w = WEGE[M.dataset.weg];
     if (w.h) { // Weg über Hügel: unterwegs mehrmals messen
-      const [ax, ay] = P(...w.a, TOSK.H(...w.a)), Q = Array.from({ length: 9 }, (_, q) => { const i = w.a[0] + (w.b[0] - w.a[0]) * q / 8, j = w.a[1] + (w.b[1] - w.a[1]) * q / 8, [x, y] = P(i, j, TOSK.H(i, j)); return [x - ax, y - ay]; });
+      const [ax, ay] = P(...w.a, wegHoch(w, ...w.a)), Q = Array.from({ length: 9 }, (_, q) => { const i = w.a[0] + (w.b[0] - w.a[0]) * q / 8, j = w.a[1] + (w.b[1] - w.a[1]) * q / 8, [x, y] = P(i, j, wegHoch(w, i, j)); return [x - ax, y - ay]; });
       return [hull(Q.flatMap(([dx, dy]) => mvEcken(b, dx, dy)))];
     }
     const [ax, ay] = P(...w.a), Z = [w.b, w.b0 || w.b, w.nb].filter(Boolean).map(q => { const [x, y] = P(...q); return [x - ax, y - ay]; });
