@@ -1503,7 +1503,9 @@ body:has(#tut:not([hidden]):not(.away)) #mapbn{animation:none}
 .pal-ti b{display:block;font:900 18px/1.15 "Fraunces",Georgia,serif}
 .pal-ti span{font-size:14px;font-weight:900;color:#7a4a1a}
 .pal-x{justify-self:end;width:44px;height:44px;border:2.5px solid #2a1a0a;border-radius:50%;background:linear-gradient(#fffdf6,#f0e2c4);color:#2a1a0a;font:900 25px/1 "Nunito Sans",system-ui,sans-serif;box-shadow:0 3px 0 rgba(42,26,10,.3);pointer-events:auto;padding:0 0 3px;cursor:pointer}
-.pal-l{grid-column:1/-1;justify-self:center;position:relative;width:188px;height:36px}
+.pal-mu{grid-column:3;grid-row:2;align-self:start;margin-bottom:-8px;padding:0;display:grid;place-items:center}
+.d3mus .d3k{min-height:44px}
+.pal-l{grid-row:2;grid-column:1/-1;justify-self:center;position:relative;width:188px;height:36px}
 .pal-l i{position:absolute;left:0;top:0;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fffaf0;border:2px solid #2a1a0a;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
 .pal-l i.du{background:#ffe14a;box-shadow:0 0 0 2.5px #ffe14a,0 0 0 4px #2a1a0a;z-index:1}
 .pal-l svg{width:24px;height:24px}
@@ -6188,6 +6190,7 @@ function act(a) {
   else if (k === 'kut') { kutTipp(); return; }
   else if (k === 'kutsee') { kutHin(); return; }
   else if (k === 'grafik' || k === 'jahr') { d3Wahl(k, v); return; }
+  else if (k === 'musik') { musikWahl(v); return; }
   else if (k === 'zoom') { if (cam[mapScene]) camZoom(v === 'in' ? 0.78 : 1.28); return; }
   else if (k === 'quest') ok = R.claimQuest(S, v) > 0;
   else if (k === 'trade') ok = v === 'ok' ? R.trAccept(S) : R.trDecline(S);
@@ -9969,16 +9972,55 @@ const palPunkte = (si, n = R.PAL.SIEGE) => `<span class="pal-pk" role="img" aria
 
 // Das Rennen in 3D: Bilder der Piazza je Jahreszeit und Tageszeit, Pferd und Zuschauer als Netze
 const rnArt = () => artVon(!!LICHT.abend, 'it').slice(3), rnVor = (a = rnArt()) => (sp3Weg('rennen-' + a, 'stall-'), 1) && Promise.all([sp3Json('pferd'), sp3Json('mensch'), sp3Bild('rennen-' + a), sp3Bild('rennen-' + a + '-v')]);
+// ---------- Musik ----------
+// Ein neues Lied: Datei nach bilder/1/musik/ legen (geänderte Lieder unter neuem Namen, die Web-App behält sie für immer), hier eine Zeile
+// eintragen und an der passenden Stelle musik('name') rufen, musik('') blendet aus. a und e = Schleife in Sekunden: Bei e springt es ohne
+// Naht nach a zurück (in der Datei schon übergeblendet, siehe design/musik/LIESMICH.md). v = Lautstärke.
+// Der Ton läuft über Web Audio: iPhone-Stummschalter wird beachtet, nichts auf dem Sperrbildschirm.
+const LIEDER = { rennen: { d: 'rennen-1', a: 25.262875, e: 67.25, v: .8 } };
+const MUS = { C: null, jetzt: null, soll: '', B: {}, ruhe: 0, wart: 0 };
+const musikWill = () => d3Lies('musik', 'an') !== 'aus';
+const musikLaden = n => MUS.B[n] || (MUS.B[n] = fetch(D3.pfad + 'musik/' + LIEDER[n].d + '.mp3').then(r => { if (!r.ok) throw Error('Lied ' + n + ': ' + r.status); return r.arrayBuffer(); }).catch(e => { delete MUS.B[n]; throw e; }));
+const musikVorab = n => { if (musikWill() && performance.now() > MUS.wart) musikLaden(n).catch(() => { MUS.wart = performance.now() + 20000; }); };
+// Das iPhone gibt Ton erst nach einem Antippen frei. Deshalb wird bei jedem Antippen nachgesehen, ob die Musik noch schläft
+const musikWach = () => { const C = MUS.C; if (C && MUS.jetzt && !document.hidden && C.state !== 'running') C.resume().catch(() => {}); };
+const musikRuhe = () => { const C = MUS.C; if (C && C.state === 'running') C.suspend().catch(() => {}); };
+const musikBlende = (J, v, s) => { const g = J.g.gain, t = MUS.C.currentTime, w = g.value; g.cancelScheduledValues(t); g.setValueAtTime(w, t); g.linearRampToValueAtTime(v, t + s); };
+function musik(n) {
+  MUS.soll = n; const J0 = MUS.jetzt, L = LIEDER[n], an = L && musikWill();
+  if (an && J0 && J0.n === n) { musikWach(); return; }
+  if (J0) { // altes Lied weich ausblenden, danach schläft der Ton
+    MUS.jetzt = null; J0.weg = true; musikBlende(J0, 0, .9); if (J0.q) J0.q.stop(MUS.C.currentTime + 1);
+    clearTimeout(MUS.ruhe); MUS.ruhe = setTimeout(() => { if (!MUS.jetzt) musikRuhe(); }, 1300);
+  }
+  if (!an) return;
+  try { if (!MUS.C) MUS.C = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  const C = MUS.C, J = MUS.jetzt = { n, g: C.createGain(), q: null, weg: false };
+  J.g.gain.value = 0; J.g.connect(C.destination); musikWach();
+  musikLaden(n).then(b => new Promise((ja, nein) => C.decodeAudioData(b.slice(0), ja, nein))).then(ton => {
+    if (J.weg) return;
+    const q = J.q = C.createBufferSource(); q.buffer = ton; q.loop = true; q.loopStart = L.a; q.loopEnd = L.e; q.connect(J.g); q.start(); musikBlende(J, L.v, .5);
+  }).catch(() => { if (MUS.jetzt === J) MUS.jetzt = null; });
+}
+function musikWahl(v) { d3Merk('musik', v); musik(MUS.soll); d3Set(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) musikRuhe(); else musikWach(); });
+addEventListener('pagehide', musikRuhe); addEventListener('pageshow', musikWach);
+for (const n of ['touchend', 'pointerup', 'click', 'keydown']) addEventListener(n, musikWach, { capture: true, passive: true });
+// Knopf mit Note, im Rennen unter dem Kreuz
+const musikBild = () => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.500V5.500l10-2v12"/><ellipse cx="6.300" cy="17.500" rx="2.700" ry="2.200" fill="currentColor"/><ellipse cx="16.300" cy="15.500" rx="2.700" ry="2.200" fill="currentColor"/>${musikWill() ? '' : '<path d="M3 3l18 18" stroke="#fff6e6" stroke-width="6"/><path d="M3 3l18 18" stroke="#d0283f" stroke-width="3"/>'}</svg>`;
+const musikKnopf = b => { const m = () => { b.innerHTML = musikBild(); b.setAttribute('aria-pressed', musikWill()); }; m(); b.addEventListener('click', () => { musikWahl(musikWill() ? 'aus' : 'an'); m(); }); };
+
 function palRennen(ueb) {
   if (palRennt || !S.pal.h.length || (!ueb && S.pal.t > 0)) return;
   palRennt = true; closeSheet(); $('toast').hidden = true;
+  musik('rennen');
   const Q = S.pal, still = wegStill(), kl = Q.kl, r = R.rennNeu(kl, Q.tr, Q.b >= R.PALIO.length ? Q.si : 0), W = PAL_W, ST0 = { abend: LICHT.abend };
   // Gegner: vier aus der Liste, jeder mit eigener Farbe
   const farben = PF_HEMD.map((_, k) => k).filter(k => k !== Q.hemd).sort(() => Math.random() - .5), topf = PAL_GEGNER.slice().sort(() => Math.random() - .5);
   const wer = r.H.map((h, n) => n ? { n: topf[n][0], fell: topf[n][1], hemd: farben[n - 1] } : { n: palName(), fell: Q.fell, hemd: Q.hemd, st: R.pfArt(pfAkt()).st });
   const el = document.createElement('div'); el.className = 'palv'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Pferderennen');
   el.innerHTML = `<div class="pal-w"></div><canvas aria-hidden="true"></canvas>
-    <div class="pal-o"><div class="pal-pl"><b id="pal-p">–</b><small>Platz</small></div><div class="pal-ti"><b>${ueb ? 'Übungsrennen' : R.PALIO[kl].n}</b><span id="pal-r">Runde 1 von ${R.PAL.RUNDEN}</span></div><button class="pal-x" aria-label="Rennen verlassen">×</button>
+    <div class="pal-o"><div class="pal-pl"><b id="pal-p">–</b><small>Platz</small></div><div class="pal-ti"><b>${ueb ? 'Übungsrennen' : R.PALIO[kl].n}</b><span id="pal-r">Runde 1 von ${R.PAL.RUNDEN}</span></div><button class="pal-x" aria-label="Rennen verlassen">×</button><button class="pal-x pal-mu" type="button" aria-label="Musik"></button>
       <div class="pal-l" aria-hidden="true">${wer.map((w, n) => `<i class="${n ? '' : 'du'}" id="pal-c${n}">${palHelm(w.hemd)}</i>`).join('')}</div></div>
     <div class="pal-u"><div class="pal-h" id="pal-h" role="status"></div><div class="pal-kr"><small>Kraft</small><div><i id="pal-k"></i></div></div><button class="pal-b" id="pal-b" type="button"><b>VAI!</b><small>Anfeuern</small></button></div><div class="pal-k" id="pal-m"></div>`;
   document.body.appendChild(el);
@@ -10054,11 +10096,11 @@ function palRennen(ueb) {
   el.addEventListener('touchend', e => { if (!e.target.closest('.pal-x,.pal-k') && e.cancelable) e.preventDefault(); }, { passive: false }); // kein Hineinzoomen beim schnellen Tippen
   const taste = e => { if (e.repeat) return; if ((e.key === ' ' || e.key === 'Enter') && phase === 'los') { e.preventDefault(); tipp(); } else if (e.key === 'Escape') raus(); };
   addEventListener('keydown', taste, true);
-  const zu = () => { if (weg) return; weg = true; cancelAnimationFrame(raf); removeEventListener('resize', aufMass); removeEventListener('keydown', taste, true); el.classList.add('weg'); setTimeout(() => { el.remove(); palRennt = false; if (E) E.zu(); }, still ? 0 : 260); };
+  const zu = weiter => { if (weg) return; weg = true; if (weiter !== true) musik(''); cancelAnimationFrame(raf); removeEventListener('resize', aufMass); removeEventListener('keydown', taste, true); el.classList.add('weg'); setTimeout(() => { el.remove(); palRennt = false; if (E) E.zu(); }, still ? 0 : 260); };
   const raus = () => { // Wer mitten im Rennen geht, kann es gleich noch einmal starten: nichts wird gewertet
     if (phase === 'ziel') return; zu(); openSheet('stall');
   };
-  $$('.pal-x').addEventListener('click', raus);
+  $$('.pal-x').addEventListener('click', raus); musikKnopf($$('.pal-mu'));
 
   // ----- Karten vor und nach dem Rennen -----
   const karte = inn => { const m = $$('#pal-m'); m.innerHTML = inn ? `<div class="pal-kk">${inn}</div>` : ''; m.classList.toggle('an', !!inn); };
@@ -10078,7 +10120,7 @@ function palRennen(ueb) {
     karte(`<div class="pal-e p${p}">${bild}</div><h2>${text}</h2>${e ? `<p class="pal-geld">+${eur(e.geld)}</p>` : ''}${mehr}${rat ? `<p class="pal-kl">${rat}</p>` : ''}
       <div class="pal-kn">${ueb ? '<button class="btn ghost pal-nz" type="button">Fertig</button><button class="btn gold pal-no" type="button">Nochmal üben</button>' : '<button class="btn gold pal-nz" type="button">Weiter</button>'}</div>`);
     $$('.pal-nz').addEventListener('click', () => { zu(); update(); openSheet('stall'); });
-    const no = $$('.pal-no'); if (no) no.addEventListener('click', () => { zu(); setTimeout(() => palRennen(true), still ? 30 : 300); });
+    const no = $$('.pal-no'); if (no) no.addEventListener('click', () => { zu(true); setTimeout(() => palRennen(true), still ? 30 : 300); });
   };
   let rutscht = 0;
   const jubel = () => { if (still) return; for (let k = 0; k < 90; k++) konf.push({ x: Math.random() * w, y: -20 - Math.random() * h * .5, vx: (Math.random() - .5) * 60, vy: 120 + Math.random() * 160, d: Math.random() * 7, v: 3 + Math.random() * 6, c: FA[k % 8], g: 5 + Math.random() * 5 }); };
@@ -10178,7 +10220,7 @@ function fyStall() {
   if (!Q.da) return ['Reitstall', `<div class="fyw fydorfw">${bild(true, 'Reitstall', 'Noch nicht gebaut')}
     <div class="fyunl"><div class="fyunl-h">Reite beim Palio mit!</div><button class="btn gold fxbuy" data-act="palbau" data-cost="${c}"><span class="fxbuy-l">Reitstall bauen<small>Platz für alle deine Pferde</small></span><span class="fxbuy-p">${fyNb(eur(c))}</span></button>
       <p class="fyhint">Auf der Piazza rennen Pferde um die Wette, und du feuerst dein eigenes an. Die Pferde kaufst du auf dem Pferdemarkt und trainierst sie selbst. Alle 15 Minuten gibt es ein Rennen mit Preisgeld, und mit drei Siegen steigst du auf, bis zum Goldenen Palio.</p></div></div>`];
-  sp3Vorab(pfmVor); if (S.pal.h.length) sp3Vorab(rnVor);
+  sp3Vorab(pfmVor); if (S.pal.h.length) { sp3Vorab(rnVor); musikVorab('rennen'); }
   const x = pfAkt();
   if (!x) return ['Reitstall', `<div class="fyw fydorfw">${bild(false, 'Noch kein Pferd', 'Such dir eins aus')}
     <div class="fyunl"><div class="pfleer">${R.PFERDE.map(p => pfKopf(p.f)).join('')}</div>
@@ -13026,7 +13068,8 @@ function d3Set() {
   const j = d3Lies('jahr', 'auto'), an = d3Will(), art = artVon(lichtSoll()), it = S.reg === 'it' ? 'it-' : ''; // die kleinen Bilder zeigen das Weingut, auf dem man gerade ist
   const kachel = (act, bild, name, on) => `<button class="d3k${on ? ' on' : ''}" data-act="${act}" aria-pressed="${on}">${D3_VOR[bild] ? `<img src="data:image/webp;base64,${D3_VOR[bild]}" alt="" width="112" height="84">` : ''}<span>${name}</span></button>`;
   const h = `<b>Karte</b><div class="d3wahl w2">${kachel('grafik:3d', it + jahrSoll(), '3D', an)}${kachel('grafik:einfach', it + 'gemalt', 'Gemalt', !an)}</div>` + (an ? `<b>Jahreszeit</b><div class="d3wahl">${['fruehling', 'sommer', 'herbst', 'winter'].map(k => kachel('jahr:' + k, it + k, D3_JN[k], j === k)).join('')}</div>
-    <button class="btn sm ${D3_JN[j] ? 'ghost' : 'gold'} d3auto" data-act="jahr:auto" aria-pressed="${!D3_JN[j]}">Automatisch, jeden Tag eine andere</button><small aria-live="polite">${!D3.satz || D3.satz.art !== art ? (D3.fehl ? 'Die Bilder lassen sich gerade nicht laden. Bist du online?' : D3_JN[jahrSoll()] + ' wird geladen …') : D3_JN[j] ? 'Es bleibt ' + D3_JN[j] + ', bis du etwas anderes wählst.' : it && schneeSoll() ? 'Heute liegt sogar in der Toskana Schnee. Das gibt es nur ganz selten!' : `Heute ist ${D3_JN[jahrSoll()]}, morgen ${jahrAm(new Date(Date.now() + 864e5)) === jahrSoll() ? 'auch' : D3_JN[jahrAm(new Date(Date.now() + 864e5))]}.`}</small>` : '<small>Die einfache, gemalte Karte. Gut, wenn dein Handy älter ist.</small>');
+    <button class="btn sm ${D3_JN[j] ? 'ghost' : 'gold'} d3auto" data-act="jahr:auto" aria-pressed="${!D3_JN[j]}">Automatisch, jeden Tag eine andere</button><small aria-live="polite">${!D3.satz || D3.satz.art !== art ? (D3.fehl ? 'Die Bilder lassen sich gerade nicht laden. Bist du online?' : D3_JN[jahrSoll()] + ' wird geladen …') : D3_JN[j] ? 'Es bleibt ' + D3_JN[j] + ', bis du etwas anderes wählst.' : it && schneeSoll() ? 'Heute liegt sogar in der Toskana Schnee. Das gibt es nur ganz selten!' : `Heute ist ${D3_JN[jahrSoll()]}, morgen ${jahrAm(new Date(Date.now() + 864e5)) === jahrSoll() ? 'auch' : D3_JN[jahrAm(new Date(Date.now() + 864e5))]}.`}</small>` : '<small>Die einfache, gemalte Karte. Gut, wenn dein Handy älter ist.</small>') +
+    `<b>Musik</b><div class="d3wahl w2 d3mus">${kachel('musik:an', '', 'An', musikWill())}${kachel('musik:aus', '', 'Aus', !musikWill())}</div><small>Zurzeit beim Pferderennen in der Toskana.</small>`;
   if (el._h !== h) el.innerHTML = el._h = h;
 }
 function d3Wahl(k, v) {
